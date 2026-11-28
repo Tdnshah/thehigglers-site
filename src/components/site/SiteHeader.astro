@@ -12,6 +12,11 @@ interface Props {
 	siteLogo: { url: string; alt?: string | null } | null;
 	menuItems: MenuItem[];
 	/**
+	 * Header buttons from the "header-cta" menu (first = main button, max 2).
+	 * null = menu does not exist yet, show the built-in default.
+	 */
+	ctaItems?: MenuItem[] | null;
+	/**
 	 * Home-page mode: fixed, full-width and transparent over the hero, then
 	 * morphs into a floating container (aligned to the content column below)
 	 * once the page scrolls.
@@ -19,7 +24,8 @@ interface Props {
 	overlay?: boolean;
 }
 
-const { siteTitle, siteLogo, menuItems, overlay = false } = Astro.props;
+const { siteTitle, siteLogo, menuItems, ctaItems = null, overlay = false } = Astro.props;
+const buttons = (ctaItems ?? [{ label: "Get in touch", url: "/contact" }]).slice(0, 2);
 
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 const isActive = (url: string) => {
@@ -53,7 +59,7 @@ const isActive = (url: string) => {
 
 		<div class="site-header__actions">
 			<slot name="search" />
-			<Button href="/contact" variant="ghost" class="site-header__cta">Get in touch</Button>
+			{buttons.map((b) => <Button href={b.url} target={b.target} variant="ghost" class="site-header__cta">{b.label}</Button>)}
 		</div>
 
 		<button
@@ -75,7 +81,7 @@ const isActive = (url: string) => {
 					</a>
 				))
 			}
-			<Button href="/contact" variant="primary">Get in touch</Button>
+			{buttons.map((b, i) => <Button href={b.url} target={b.target} variant={i === 0 ? "primary" : "ghost"}>{b.label}</Button>)}
 		</div>
 	</div>
 </header>
