@@ -8,6 +8,8 @@ import type { ImageValue } from "emdash";
 import SectionShell from "./SectionShell.astro";
 
 interface Settings {
+	/** Grouped title design (JSON from the "Title design" field group). */
+	title_design?: unknown;
 	show_title?: boolean | null;
 	title_align?: string | null;
 	title_width?: string | null;
@@ -27,7 +29,25 @@ interface Props {
 	settings?: Settings;
 }
 
-const { title, edit = {}, settings = {} } = Astro.props;
+const { title, edit = {}, settings: rawSettings = {} } = Astro.props;
+
+// Title design lives in one collapsible "title_design" group (JSON). Entries that
+// have not been migrated yet still carry the old flat title_* fields, so read the
+// group first and fall back to the flat value per setting.
+const group = (rawSettings.title_design && typeof rawSettings.title_design === "object" ? rawSettings.title_design : {}) as Record<string, unknown>;
+const text = (key: string, legacy: string | null | undefined) => (typeof group[key] === "string" && group[key] !== "" ? (group[key] as string) : legacy);
+const settings: Settings = {
+	show_title: typeof group.show_title === "boolean" ? group.show_title : rawSettings.show_title,
+	title_align: text("align", rawSettings.title_align),
+	title_width: text("width", rawSettings.title_width),
+	title_size: text("size", rawSettings.title_size),
+	title_background: text("background", rawSettings.title_background),
+	title_background_image: rawSettings.title_background_image,
+	title_image_overlay: text("image_overlay", rawSettings.title_image_overlay),
+	title_text_color: text("text_color", rawSettings.title_text_color),
+	title_padding_top: text("padding_top", rawSettings.title_padding_top),
+	title_padding_bottom: text("padding_bottom", rawSettings.title_padding_bottom),
+};
 
 const pick = (v: string | null | undefined, allowed: readonly string[], fallback: string) => (allowed.includes(v ?? "") ? (v as string) : fallback);
 const show = settings.show_title !== false;

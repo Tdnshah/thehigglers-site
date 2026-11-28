@@ -3,7 +3,7 @@
 import "../styles/global.css";
 import "../styles/theme.css";
 import { Font } from "astro:assets";
-import { getMenu, getSiteSettings } from "emdash";
+import { getMenu, getSiteSettings, sanitizeHref } from "emdash";
 import {
 	WidgetArea,
 	EmDashHead,
@@ -28,16 +28,21 @@ interface Props {
 	content?: { collection: string; id: string; slug?: string | null };
 	/** Home-page header: fixed, full-width, morphs to a container on scroll. */
 	overlayHeader?: boolean;
+	/** True when the page was opened from a signed preview link (shows a banner). */
+	preview?: boolean;
 }
 
-const { title, pageTitle, description, image, canonical, content, overlayHeader = false } = Astro.props;
+const { title, pageTitle, description, image, canonical, content, overlayHeader = false, preview = false } = Astro.props;
 const { siteTitle, siteTagline, siteLogo } = resolveStarterSiteIdentity(await getSiteSettings());
 const fullTitle = title.includes(siteTitle) ? title : `${title} — ${siteTitle}`;
 const pageDescription = description ?? siteTagline;
 
 const menu = await getMenu("primary");
 // Safe fallback if menu items don't exist yet in the CMS
-const menuItems = menu?.items || []; 
+const menuItems = menu?.items || [];
+// Header buttons: editable in Menus as "header-cta". Missing menu = built-in default.
+const ctaMenu = await getMenu("header-cta");
+const ctaItems = ctaMenu ? ctaMenu.items.map((i) => ({ label: i.label, url: sanitizeHref(i.url), target: i.target || undefined })) : null;
 
 const pageCtx = createPublicPageContext({
 	Astro,
@@ -67,7 +72,17 @@ const pageCtx = createPublicPageContext({
 	<body>
 		<EmDashBodyStart page={pageCtx} />
 
-		<SiteHeader siteTitle={siteTitle} siteLogo={siteLogo} menuItems={menuItems} overlay={overlayHeader}>
+		{
+			preview && (
+				<div class="preview-banner" role="status">
+					<strong>Preview</strong>
+					<span>You are viewing an unpublished draft. Visitors cannot see this version.</span>
+					<a href={Astro.url.pathname}>Exit preview</a>
+				</div>
+			)
+		}
+
+		<SiteHeader siteTitle={siteTitle} siteLogo={siteLogo} menuItems={menuItems} ctaItems={ctaItems} overlay={overlayHeader}>
 			<LiveSearch slot="search" placeholder="Search..." collections={["posts", "pages"]} />
 		</SiteHeader>
 
@@ -112,3 +127,43 @@ const pageCtx = createPublicPageContext({
 		</script>
 	</body>
 </html>
+
+<style>
+	.preview-banner {
+		position: fixed;
+		z-index: 1000;
+		left: 50%;
+		bottom: 1rem;
+		transform: translateX(-50%);
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: center;
+		gap: 0.25rem 0.75rem;
+		max-width: calc(100vw - 2rem);
+		padding: 0.6rem 1rem;
+		font-size: var(--text-small);
+		color: var(--color-text-on-ink);
+		background: var(--color-ink);
+		border: 1px solid var(--color-line-on-ink);
+		border-radius: 999px;
+		box-shadow: 0 6px 24px rgb(0 0 0 / 0.25);
+	}
+
+	.preview-banner strong {
+		font-family: var(--font-mono);
+		font-size: var(--text-label);
+		letter-spacing: var(--tracking-label);
+		text-transform: uppercase;
+	}
+
+	.preview-banner a {
+		color: inherit;
+		text-underline-offset: 3px;
+	}
+
+	.preview-banner a:focus-visible {
+		outline: 2px solid currentColor;
+		outline-offset: 2px;
+	}
+</style>

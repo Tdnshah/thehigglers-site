@@ -17,13 +17,19 @@ if (!slug) {
 	return Astro.redirect("/404");
 }
 
-const { entry: post, cacheHint } = await getEmDashEntry("posts", slug);
+// Title design is one collapsible group; posts default to the wide (content) width.
+const { entry: post, cacheHint, isPreview } = await getEmDashEntry("posts", slug);
 
 if (!post) {
 	return Astro.redirect("/404");
 }
 
 if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+
+const titleDesign: Record<string, unknown> = {
+	width: "wide",
+	...(post.data.title_design && typeof post.data.title_design === "object" ? (post.data.title_design as Record<string, unknown>) : {}),
+};
 const { siteTitle } = resolveStarterSiteIdentity(await getSiteSettings());
 
 const seo = getSeoMeta(post, {
@@ -82,6 +88,7 @@ const related = relatedEntries.map((p) => ({
 	href: `/posts/${p.id}`,
 	image: p.data.featured_image,
 	date: formatDate(p.data.publishedAt),
+	excerpt: p.data.excerpt,
 	readTime: `${estimateReadingMinutes(p.data.content)} min read`,
 }));
 const relatedColumns = Math.min(4, Math.max(1, related.length)) as 1 | 2 | 3 | 4;
@@ -94,9 +101,10 @@ const relatedColumns = Math.min(4, Math.max(1, related.length)) as 1 | 2 | 3 | 4
 	canonical={seo.canonical}
 	image={seo.ogImage}
 	content={{ collection: "posts", id: post.data.id, slug }}
+	preview={isPreview}
 >
-	<PageTitle title={post.data.title} edit={post.edit.title} settings={post.data}>
-		{post.data.show_title !== false && categories.length > 0 && <Eyebrow tone="accent">{categories[0].label}</Eyebrow>}
+	<PageTitle title={post.data.title} edit={post.edit.title} settings={{ ...post.data, title_design: titleDesign }}>
+		{titleDesign.show_title !== false && categories.length > 0 && <Eyebrow tone="accent">{categories[0].label}</Eyebrow>}
 	</PageTitle>
 
 	<div class="post">
