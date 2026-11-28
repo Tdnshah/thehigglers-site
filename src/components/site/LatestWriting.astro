@@ -11,6 +11,7 @@ interface Props {
 		title: string;
 		href: string;
 		image?: ImageValue | null;
+		excerpt?: string | null;
 		date?: string | null;
 		readTime?: string | null;
 	}>;
@@ -21,7 +22,8 @@ const { heading, items } = Astro.props;
 
 <section class="latest-writing">
 	<div class="latest-writing__inner">
-		<Eyebrow tone="muted">{heading || "Latest writing"}</Eyebrow>
+		<Eyebrow tone="muted">Latest articles</Eyebrow>
+		<h2 class="latest-writing__heading">{heading?.trim() || "Latest articles"}</h2>
 		<PostCardGrid items={items} emptyLabel="No posts yet." featureFirst />
 	</div>
 </section>
@@ -32,12 +34,21 @@ const { heading, items } = Astro.props;
 	}
 
 	.latest-writing__inner {
-		max-width: var(--content-max);
+		max-width: var(--section-max, var(--content-max));
 		margin: 0 auto;
 	}
 
 	.latest-writing__inner > :global(.eyebrow) {
 		display: block;
-		margin-bottom: 1.5rem;
+		text-align: var(--heading-align, left);
+	}
+
+	.latest-writing__heading {
+		font-family: var(--font-display);
+		font-weight: 600;
+		font-size: var(--text-h1);
+		line-height: var(--leading-tight);
+		margin: 1rem 0 2rem;
+		text-align: var(--heading-align, left);
 	}
 </style>

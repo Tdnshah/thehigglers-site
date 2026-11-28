@@ -53,7 +53,7 @@ const hasHeading = Boolean(value.eyebrow || value.heading || value.description);
 
 {
 	items.length > 0 && (
-		<SectionShell background={value.background} paddingTop={value.padding_top} paddingBottom={value.padding_bottom} image={value.background_image} overlay={value.image_overlay} imagePosition={value.image_position} textColor={value.text_color}>
+		<SectionShell background={value.background} paddingTop={value.padding_top} paddingBottom={value.padding_bottom} image={value.background_image} overlay={value.image_overlay} imagePosition={value.image_position} textColor={value.text_color} width={(value as { width?: string | null }).width}>
 			<div class="card-grid-block">
 				{hasHeading && (
 					<header class={`card-grid-block__head card-grid-block__head--${align}`}>
@@ -70,7 +70,7 @@ const hasHeading = Boolean(value.eyebrow || value.heading || value.description);
 
 <style>
 	.card-grid-block {
-		max-width: var(--content-max);
+		max-width: var(--section-max, var(--content-max));
 		margin: 0 auto;
 		padding: var(--pad-top, var(--section-pad-y)) var(--gutter) var(--pad-bottom, var(--section-pad-y));
 		color: var(--color-text);

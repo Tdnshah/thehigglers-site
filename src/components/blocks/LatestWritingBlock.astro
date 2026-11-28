@@ -30,10 +30,11 @@ const items = posts.map((post) => ({
 				day: "numeric",
 			})
 		: null,
+	excerpt: post.data.excerpt,
 	readTime: `${estimateReadingMinutes(post.data.content)} min read`,
 }));
 ---
 
-<SectionShell background={value.background} paddingTop={value.padding_top} paddingBottom={value.padding_bottom} image={value.background_image} overlay={value.image_overlay} imagePosition={value.image_position} textColor={value.text_color}>
+<SectionShell background={value.background} paddingTop={value.padding_top} paddingBottom={value.padding_bottom} image={value.background_image} overlay={value.image_overlay} imagePosition={value.image_position} textColor={value.text_color} width={(value as { width?: string | null }).width} headingAlign={(value as { heading_align?: string | null }).heading_align}>
 	<LatestWriting heading={value.heading} items={items} />
 </SectionShell>
