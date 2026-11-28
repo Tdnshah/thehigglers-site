@@ -1,0 +1,97 @@
+---
+// One footer widget (rich text or a menu), rendered for the dark footer.
+// Component widgets (search, categories...) are not supported in the footer.
+import { getMenu, sanitizeHref } from "emdash";
+import type { Widget } from "emdash";
+import { PortableText } from "emdash/ui";
+import Eyebrow from "./Eyebrow.astro";
+
+interface Props {
+	widget: Widget;
+	/** Replace {year} in rich text with the current year (copyright line). */
+	yearToken?: boolean;
+}
+
+const { widget, yearToken = false } = Astro.props;
+const year = String(new Date().getFullYear());
+
+const content =
+	widget.type === "content" && widget.content
+		? yearToken
+			? widget.content.map((block: any) => ({
+					...block,
+					children: Array.isArray(block.children)
+						? block.children.map((c: any) => (typeof c.text === "string" ? { ...c, text: c.text.replaceAll("{year}", year) } : c))
+						: block.children,
+				}))
+			: widget.content
+		: null;
+
+const menu = widget.type === "menu" && widget.menuName ? await getMenu(widget.menuName) : null;
+---
+
+{
+	(content || menu) && (
+		<div class="footer-widget">
+			{widget.title && <Eyebrow tone="muted">{widget.title}</Eyebrow>}
+			{content && <div class="footer-widget__text"><PortableText value={content} /></div>}
+			{
+				menu && (
+					<ul class="footer-widget__links">
+						{menu.items.map((item) => (
+							<li>
+								<a href={sanitizeHref(item.url)} title={item.titleAttr || undefined}>{item.label}</a>
+							</li>
+						))}
+					</ul>
+				)
+			}
+		</div>
+	)
+}
+
+<style>
+	.footer-widget + .footer-widget {
+		margin-top: 1.5rem;
+	}
+
+	.footer-widget__text {
+		margin-top: 0.75rem;
+		color: var(--color-text-on-ink-muted);
+		max-width: 26rem;
+	}
+
+	.footer-widget__text :global(p) {
+		margin: 0 0 0.75rem;
+	}
+
+	.footer-widget__text :global(a) {
+		color: var(--color-text-on-ink);
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+
+	.footer-widget__text :global(strong) {
+		color: var(--color-text-on-ink);
+	}
+
+	.footer-widget__links {
+		list-style: none;
+		margin: 0.75rem 0 0;
+		padding: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+	}
+
+	.footer-widget__links a {
+		color: var(--color-text-on-ink-muted);
+		text-decoration: none;
+		font-size: var(--text-small);
+		transition: color 0.15s ease;
+	}
+
+	.footer-widget__links a:hover {
+		color: var(--color-text-on-ink);
+	}
+</style>
