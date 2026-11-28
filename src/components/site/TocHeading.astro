@@ -5,7 +5,6 @@ interface Props {
 	node: { style?: string; _tocId?: string };
 	index?: number;
 	isInline?: boolean;
-	[attr: string]: unknown;
 }
 const { node, index: _index, isInline: _isInline, ...attrs } = Astro.props;
 const Tag = node.style === "h3" ? "h3" : "h2";
