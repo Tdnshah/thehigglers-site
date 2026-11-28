@@ -22,6 +22,7 @@ const toItem = (post: (typeof posts)[number]) => ({
 				day: "numeric",
 			})
 		: null,
+	excerpt: post.data.excerpt,
 	readTime: `${estimateReadingMinutes(post.data.content)} min read`,
 });
 

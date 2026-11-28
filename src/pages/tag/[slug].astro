@@ -28,6 +28,7 @@ const items = posts.map((post) => ({
 				day: "numeric",
 			})
 		: null,
+	excerpt: post.data.excerpt,
 	readTime: `${estimateReadingMinutes(post.data.content)} min read`,
 }));
 ---

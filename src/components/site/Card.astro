@@ -76,7 +76,7 @@ const target = newTab ? "_blank" : undefined;
 const rel = newTab ? "noopener noreferrer" : undefined;
 ---
 
-<article class:list={["card", `card--${variant}`, featured && "card--featured", fit === "cover" || variant === "editorial" ? "card--fit-cover" : "card--fit-contain"]} data-tone={cardTone} data-linked={href ? "" : undefined}>
+<article class:list={["card", `card--${variant}`, featured && "card--featured", fit === "cover" ? "card--fit-cover" : "card--fit-contain"]} data-tone={cardTone} data-linked={href ? "" : undefined}>
 	{
 		hasMedia && (hasImage || variant === "editorial") && (
 			<div class="card__media">
@@ -337,7 +337,7 @@ const rel = newTab ? "noopener noreferrer" : undefined;
 		transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 	}
 
-	.card:hover .card__media :global(img) {
+	.card:not(.card--editorial):hover .card__media :global(img) {
 		transform: scale(1.04);
 	}
 
@@ -608,6 +608,21 @@ const rel = newTab ? "noopener noreferrer" : undefined;
 	.card--editorial .card__title {
 		font-size: 1.2rem;
 		margin: 0 0 0.5rem;
+	}
+
+	/* Excerpt: at most 3 lines, so cards in a row stay the same height. */
+	.card--editorial .card__text {
+		display: -webkit-box;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 3;
+		line-clamp: 3;
+		overflow: hidden;
+		margin: 0 0 0.9rem;
+	}
+
+	/* Read time sits at the bottom of every card, whatever the excerpt length. */
+	.card--editorial .card__meta--after {
+		margin-top: auto;
 	}
 
 	.card--editorial .card__meta {
