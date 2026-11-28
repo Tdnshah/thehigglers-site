@@ -5,6 +5,7 @@ import emdash, { local } from "emdash/astro";
 import { postgres, sqlite } from "emdash/db";
 import { emdashSmtp } from "emdash-smtp";
 import { formsPlugin } from "@emdash-cms/plugin-forms";
+import { fieldKitPlugin } from "@emdash-cms/plugin-field-kit";
 
 // Local dev uses the SQLite file (no DATABASE_URL set). Production Docker
 // builds pass a Postgres connection string as a build-time env var (see
@@ -72,7 +73,7 @@ export default defineConfig({
           // Enables the email pipeline (magic links, invites, recovery).
           // Actual SMTP/provider credentials are entered in the admin under
           // Settings -> Email after deploying, not here.
-          plugins: [emdashSmtp(), formsPlugin()],
+          plugins: [emdashSmtp(), formsPlugin(), fieldKitPlugin()],
       }),
 	],
 
