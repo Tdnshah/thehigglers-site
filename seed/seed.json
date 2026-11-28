@@ -95,8 +95,34 @@
 							"type": "url"
 						},
 						{
+							"slug": "width",
+							"label": "Design: Width (contained = narrow, wide = site container, full = edge to edge)",
+							"type": "select",
+							"defaultValue": "wide",
+							"validation": {
+								"options": [
+									"contained",
+									"wide",
+									"full"
+								]
+							}
+						},
+						{
+							"slug": "heading_align",
+							"label": "Design: Heading alignment",
+							"type": "select",
+							"defaultValue": "left",
+							"validation": {
+								"options": [
+									"left",
+									"center",
+									"right"
+								]
+							}
+						},
+						{
 							"slug": "background",
-							"label": "Background colour (default = the section's own look)",
+							"label": "Design: Background colour (default = the section's own look)",
 							"type": "select",
 							"defaultValue": "default",
 							"validation": {
@@ -111,7 +137,7 @@
 						},
 						{
 							"slug": "padding_top",
-							"label": "Padding top (default = built-in spacing)",
+							"label": "Design: Padding top (default = built-in spacing)",
 							"type": "select",
 							"defaultValue": "default",
 							"validation": {
@@ -126,7 +152,7 @@
 						},
 						{
 							"slug": "padding_bottom",
-							"label": "Padding bottom (default = built-in spacing)",
+							"label": "Design: Padding bottom (default = built-in spacing)",
 							"type": "select",
 							"defaultValue": "default",
 							"validation": {
@@ -141,12 +167,12 @@
 						},
 						{
 							"slug": "background_image",
-							"label": "Background image (optional, shown behind the section)",
+							"label": "Design: Background image (optional, shown behind the section)",
 							"type": "image"
 						},
 						{
 							"slug": "image_overlay",
-							"label": "Image overlay (dark = light text, light = dark text; none can make text hard to read)",
+							"label": "Design: Image overlay (dark = light text, light = dark text; none can make text hard to read)",
 							"type": "select",
 							"defaultValue": "dark",
 							"validation": {
@@ -159,7 +185,7 @@
 						},
 						{
 							"slug": "image_position",
-							"label": "Image position",
+							"label": "Design: Image position",
 							"type": "select",
 							"defaultValue": "center",
 							"validation": {
@@ -172,7 +198,7 @@
 						},
 						{
 							"slug": "text_color",
-							"label": "Text colour (default = automatic; override if a background image makes text hard to read)",
+							"label": "Design: Text colour (default = automatic; override if a background image makes text hard to read)",
 							"type": "select",
 							"defaultValue": "default",
 							"validation": {
@@ -202,8 +228,21 @@
 							"type": "portableText"
 						},
 						{
+							"slug": "width",
+							"label": "Design: Width (contained = narrow reading column, wide = site container, full = edge to edge)",
+							"type": "select",
+							"defaultValue": "contained",
+							"validation": {
+								"options": [
+									"contained",
+									"wide",
+									"full"
+								]
+							}
+						},
+						{
 							"slug": "background",
-							"label": "Background colour (default = the section's own look)",
+							"label": "Design: Background colour (default = the section's own look)",
 							"type": "select",
 							"defaultValue": "default",
 							"validation": {
@@ -218,7 +257,7 @@
 						},
 						{
 							"slug": "padding_top",
-							"label": "Padding top (default = built-in spacing)",
+							"label": "Design: Padding top (default = built-in spacing)",
 							"type": "select",
 							"defaultValue": "default",
 							"validation": {
@@ -233,7 +272,7 @@
 						},
 						{
 							"slug": "padding_bottom",
-							"label": "Padding bottom (default = built-in spacing)",
+							"label": "Design: Padding bottom (default = built-in spacing)",
 							"type": "select",
 							"defaultValue": "default",
 							"validation": {
@@ -248,12 +287,12 @@
 						},
 						{
 							"slug": "background_image",
-							"label": "Background image (optional, shown behind the section)",
+							"label": "Design: Background image (optional, shown behind the section)",
 							"type": "image"
 						},
 						{
 							"slug": "image_overlay",
-							"label": "Image overlay (dark = light text, light = dark text; none can make text hard to read)",
+							"label": "Design: Image overlay (dark = light text, light = dark text; none can make text hard to read)",
 							"type": "select",
 							"defaultValue": "dark",
 							"validation": {
@@ -266,7 +305,7 @@
 						},
 						{
 							"slug": "image_position",
-							"label": "Image position",
+							"label": "Design: Image position",
 							"type": "select",
 							"defaultValue": "center",
 							"validation": {
@@ -279,7 +318,7 @@
 						},
 						{
 							"slug": "text_color",
-							"label": "Text colour (default = automatic; override if a background image makes text hard to read)",
+							"label": "Design: Text colour (default = automatic; override if a background image makes text hard to read)",
 							"type": "select",
 							"defaultValue": "default",
 							"validation": {
@@ -325,19 +364,6 @@
 							"type": "text"
 						},
 						{
-							"slug": "heading_align",
-							"label": "Heading alignment",
-							"type": "select",
-							"defaultValue": "left",
-							"validation": {
-								"options": [
-									"left",
-									"center",
-									"right"
-								]
-							}
-						},
-						{
 							"slug": "content",
 							"label": "Text",
 							"type": "portableText"
@@ -351,18 +377,6 @@
 							"slug": "cta_href",
 							"label": "Button 1 link",
 							"type": "url"
-						},
-						{
-							"slug": "cta_style",
-							"label": "Button 1 style",
-							"type": "select",
-							"defaultValue": "primary",
-							"validation": {
-								"options": [
-									"primary",
-									"ghost"
-								]
-							}
 						},
 						{
 							"slug": "cta_new_tab",
@@ -379,18 +393,6 @@
 							"slug": "cta2_href",
 							"label": "Button 2 link",
 							"type": "url"
-						},
-						{
-							"slug": "cta2_style",
-							"label": "Button 2 style",
-							"type": "select",
-							"defaultValue": "ghost",
-							"validation": {
-								"options": [
-									"primary",
-									"ghost"
-								]
-							}
 						},
 						{
 							"slug": "cta2_new_tab",
@@ -420,8 +422,45 @@
 							"defaultValue": false
 						},
 						{
+							"slug": "heading_align",
+							"label": "Design: Heading alignment",
+							"type": "select",
+							"defaultValue": "left",
+							"validation": {
+								"options": [
+									"left",
+									"center",
+									"right"
+								]
+							}
+						},
+						{
+							"slug": "cta_style",
+							"label": "Design: Button 1 style",
+							"type": "select",
+							"defaultValue": "primary",
+							"validation": {
+								"options": [
+									"primary",
+									"ghost"
+								]
+							}
+						},
+						{
+							"slug": "cta2_style",
+							"label": "Design: Button 2 style",
+							"type": "select",
+							"defaultValue": "ghost",
+							"validation": {
+								"options": [
+									"primary",
+									"ghost"
+								]
+							}
+						},
+						{
 							"slug": "image_side",
-							"label": "Image side",
+							"label": "Design: Image side",
 							"type": "select",
 							"defaultValue": "right",
 							"validation": {
@@ -433,7 +472,7 @@
 						},
 						{
 							"slug": "image_frame",
-							"label": "Image frame (none, thin offset border, or soft tinted panel)",
+							"label": "Design: Image frame (none, thin offset border, or soft tinted panel)",
 							"type": "select",
 							"defaultValue": "offset",
 							"validation": {
@@ -446,7 +485,7 @@
 						},
 						{
 							"slug": "image_ratio",
-							"label": "Image ratio (fixed ratios letterbox, never crop)",
+							"label": "Design: Image ratio (fixed ratios letterbox, never crop)",
 							"type": "select",
 							"defaultValue": "original",
 							"validation": {
@@ -460,7 +499,7 @@
 						},
 						{
 							"slug": "image_width",
-							"label": "Image column width",
+							"label": "Design: Image column width",
 							"type": "select",
 							"defaultValue": "50",
 							"validation": {
@@ -473,7 +512,7 @@
 						},
 						{
 							"slug": "vertical_align",
-							"label": "Vertical alignment of text vs image",
+							"label": "Design: Vertical alignment of text vs image",
 							"type": "select",
 							"defaultValue": "center",
 							"validation": {
@@ -486,7 +525,7 @@
 						},
 						{
 							"slug": "mobile_order",
-							"label": "On mobile show",
+							"label": "Design: On mobile show",
 							"type": "select",
 							"defaultValue": "text_first",
 							"validation": {
@@ -497,8 +536,21 @@
 							}
 						},
 						{
+							"slug": "width",
+							"label": "Design: Width (contained = narrow, wide = site container, full = edge to edge)",
+							"type": "select",
+							"defaultValue": "wide",
+							"validation": {
+								"options": [
+									"contained",
+									"wide",
+									"full"
+								]
+							}
+						},
+						{
 							"slug": "background",
-							"label": "Background colour (default = the section's own look)",
+							"label": "Design: Background colour (default = the section's own look)",
 							"type": "select",
 							"defaultValue": "default",
 							"validation": {
@@ -513,7 +565,7 @@
 						},
 						{
 							"slug": "padding_top",
-							"label": "Padding top (default = built-in spacing)",
+							"label": "Design: Padding top (default = built-in spacing)",
 							"type": "select",
 							"defaultValue": "default",
 							"validation": {
@@ -528,7 +580,7 @@
 						},
 						{
 							"slug": "padding_bottom",
-							"label": "Padding bottom (default = built-in spacing)",
+							"label": "Design: Padding bottom (default = built-in spacing)",
 							"type": "select",
 							"defaultValue": "default",
 							"validation": {
@@ -543,12 +595,12 @@
 						},
 						{
 							"slug": "background_image",
-							"label": "Background image (optional, shown behind the section)",
+							"label": "Design: Background image (optional, shown behind the section)",
 							"type": "image"
 						},
 						{
 							"slug": "image_overlay",
-							"label": "Image overlay (dark = light text, light = dark text; none can make text hard to read)",
+							"label": "Design: Image overlay (dark = light text, light = dark text; none can make text hard to read)",
 							"type": "select",
 							"defaultValue": "dark",
 							"validation": {
@@ -561,7 +613,7 @@
 						},
 						{
 							"slug": "image_position",
-							"label": "Image position",
+							"label": "Design: Image position",
 							"type": "select",
 							"defaultValue": "center",
 							"validation": {
@@ -574,7 +626,7 @@
 						},
 						{
 							"slug": "text_color",
-							"label": "Text colour (default = automatic; override if a background image makes text hard to read)",
+							"label": "Design: Text colour (default = automatic; override if a background image makes text hard to read)",
 							"type": "select",
 							"defaultValue": "default",
 							"validation": {
@@ -626,8 +678,34 @@
 							"defaultValue": "Thank you, {name}."
 						},
 						{
+							"slug": "width",
+							"label": "Design: Width (contained = narrow, wide = site container, full = edge to edge)",
+							"type": "select",
+							"defaultValue": "contained",
+							"validation": {
+								"options": [
+									"contained",
+									"wide",
+									"full"
+								]
+							}
+						},
+						{
+							"slug": "heading_align",
+							"label": "Design: Heading alignment",
+							"type": "select",
+							"defaultValue": "left",
+							"validation": {
+								"options": [
+									"left",
+									"center",
+									"right"
+								]
+							}
+						},
+						{
 							"slug": "background",
-							"label": "Background colour (default = the section's own look)",
+							"label": "Design: Background colour (default = the section's own look)",
 							"type": "select",
 							"defaultValue": "default",
 							"validation": {
@@ -642,7 +720,7 @@
 						},
 						{
 							"slug": "padding_top",
-							"label": "Padding top (default = built-in spacing)",
+							"label": "Design: Padding top (default = built-in spacing)",
 							"type": "select",
 							"defaultValue": "default",
 							"validation": {
@@ -657,7 +735,7 @@
 						},
 						{
 							"slug": "padding_bottom",
-							"label": "Padding bottom (default = built-in spacing)",
+							"label": "Design: Padding bottom (default = built-in spacing)",
 							"type": "select",
 							"defaultValue": "default",
 							"validation": {
@@ -672,12 +750,12 @@
 						},
 						{
 							"slug": "background_image",
-							"label": "Background image (optional, shown behind the section)",
+							"label": "Design: Background image (optional, shown behind the section)",
 							"type": "image"
 						},
 						{
 							"slug": "image_overlay",
-							"label": "Image overlay (dark = light text, light = dark text; none can make text hard to read)",
+							"label": "Design: Image overlay (dark = light text, light = dark text; none can make text hard to read)",
 							"type": "select",
 							"defaultValue": "dark",
 							"validation": {
@@ -690,7 +768,7 @@
 						},
 						{
 							"slug": "image_position",
-							"label": "Image position",
+							"label": "Design: Image position",
 							"type": "select",
 							"defaultValue": "center",
 							"validation": {
@@ -703,7 +781,7 @@
 						},
 						{
 							"slug": "text_color",
-							"label": "Text colour (default = automatic; override if a background image makes text hard to read)",
+							"label": "Design: Text colour (default = automatic; override if a background image makes text hard to read)",
 							"type": "select",
 							"defaultValue": "default",
 							"validation": {
@@ -1061,19 +1139,6 @@
 							"type": "text"
 						},
 						{
-							"slug": "heading_align",
-							"label": "Heading alignment",
-							"type": "select",
-							"defaultValue": "left",
-							"validation": {
-								"options": [
-									"left",
-									"center",
-									"right"
-								]
-							}
-						},
-						{
 							"slug": "cards",
 							"label": "Cards",
 							"type": "repeater",
@@ -1188,8 +1253,21 @@
 							}
 						},
 						{
+							"slug": "heading_align",
+							"label": "Design: Heading alignment",
+							"type": "select",
+							"defaultValue": "left",
+							"validation": {
+								"options": [
+									"left",
+									"center",
+									"right"
+								]
+							}
+						},
+						{
 							"slug": "columns",
-							"label": "Columns (cards per row on desktop)",
+							"label": "Design: Columns (cards per row on desktop)",
 							"type": "select",
 							"defaultValue": "3",
 							"validation": {
@@ -1203,7 +1281,7 @@
 						},
 						{
 							"slug": "variant",
-							"label": "Default card layout",
+							"label": "Design: Default card layout",
 							"type": "select",
 							"defaultValue": "image-top",
 							"validation": {
@@ -1221,7 +1299,7 @@
 						},
 						{
 							"slug": "gap",
-							"label": "Gap between cards",
+							"label": "Design: Gap between cards",
 							"type": "select",
 							"defaultValue": "medium",
 							"validation": {
@@ -1234,7 +1312,7 @@
 						},
 						{
 							"slug": "hover",
-							"label": "Hover effect (lift = raise, glow = light follows the pointer)",
+							"label": "Design: Hover effect (lift = raise, glow = light follows the pointer)",
 							"type": "select",
 							"defaultValue": "lift",
 							"validation": {
@@ -1247,7 +1325,7 @@
 						},
 						{
 							"slug": "image_fit",
-							"label": "Image fit (contain = whole image visible, cover = fills the frame and may crop edges)",
+							"label": "Design: Image fit (contain = whole image visible, cover = fills the frame and may crop edges)",
 							"type": "select",
 							"defaultValue": "contain",
 							"validation": {
@@ -1259,7 +1337,7 @@
 						},
 						{
 							"slug": "reveal",
-							"label": "Entrance animation",
+							"label": "Design: Entrance animation",
 							"type": "select",
 							"defaultValue": "fade-up",
 							"validation": {
@@ -1270,8 +1348,21 @@
 							}
 						},
 						{
+							"slug": "width",
+							"label": "Design: Width (contained = narrow, wide = site container, full = edge to edge)",
+							"type": "select",
+							"defaultValue": "wide",
+							"validation": {
+								"options": [
+									"contained",
+									"wide",
+									"full"
+								]
+							}
+						},
+						{
 							"slug": "background",
-							"label": "Background colour (default = the section's own look)",
+							"label": "Design: Background colour (default = the section's own look)",
 							"type": "select",
 							"defaultValue": "default",
 							"validation": {
@@ -1286,7 +1377,7 @@
 						},
 						{
 							"slug": "padding_top",
-							"label": "Padding top (default = built-in spacing)",
+							"label": "Design: Padding top (default = built-in spacing)",
 							"type": "select",
 							"defaultValue": "default",
 							"validation": {
@@ -1301,7 +1392,7 @@
 						},
 						{
 							"slug": "padding_bottom",
-							"label": "Padding bottom (default = built-in spacing)",
+							"label": "Design: Padding bottom (default = built-in spacing)",
 							"type": "select",
 							"defaultValue": "default",
 							"validation": {
@@ -1316,12 +1407,12 @@
 						},
 						{
 							"slug": "background_image",
-							"label": "Background image (optional, shown behind the section)",
+							"label": "Design: Background image (optional, shown behind the section)",
 							"type": "image"
 						},
 						{
 							"slug": "image_overlay",
-							"label": "Image overlay (dark = light text, light = dark text; none can make text hard to read)",
+							"label": "Design: Image overlay (dark = light text, light = dark text; none can make text hard to read)",
 							"type": "select",
 							"defaultValue": "dark",
 							"validation": {
@@ -1334,7 +1425,7 @@
 						},
 						{
 							"slug": "image_position",
-							"label": "Image position",
+							"label": "Design: Image position",
 							"type": "select",
 							"defaultValue": "center",
 							"validation": {
@@ -1347,7 +1438,7 @@
 						},
 						{
 							"slug": "text_color",
-							"label": "Text colour (default = automatic; override if a background image makes text hard to read)",
+							"label": "Design: Text colour (default = automatic; override if a background image makes text hard to read)",
 							"type": "select",
 							"defaultValue": "default",
 							"validation": {
@@ -1450,7 +1541,7 @@
 						},
 						{
 							"slug": "background",
-							"label": "Background colour (default = the section's own look)",
+							"label": "Design: Background colour (default = the section's own look)",
 							"type": "select",
 							"defaultValue": "default",
 							"validation": {
@@ -1465,7 +1556,7 @@
 						},
 						{
 							"slug": "padding_top",
-							"label": "Padding top (default = built-in spacing)",
+							"label": "Design: Padding top (default = built-in spacing)",
 							"type": "select",
 							"defaultValue": "default",
 							"validation": {
@@ -1480,7 +1571,7 @@
 						},
 						{
 							"slug": "padding_bottom",
-							"label": "Padding bottom (default = built-in spacing)",
+							"label": "Design: Padding bottom (default = built-in spacing)",
 							"type": "select",
 							"defaultValue": "default",
 							"validation": {
@@ -1495,12 +1586,12 @@
 						},
 						{
 							"slug": "background_image",
-							"label": "Background image (optional, shown behind the section)",
+							"label": "Design: Background image (optional, shown behind the section)",
 							"type": "image"
 						},
 						{
 							"slug": "image_overlay",
-							"label": "Image overlay (dark = light text, light = dark text; none can make text hard to read)",
+							"label": "Design: Image overlay (dark = light text, light = dark text; none can make text hard to read)",
 							"type": "select",
 							"defaultValue": "dark",
 							"validation": {
@@ -1513,7 +1604,7 @@
 						},
 						{
 							"slug": "image_position",
-							"label": "Image position",
+							"label": "Design: Image position",
 							"type": "select",
 							"defaultValue": "center",
 							"validation": {
@@ -1526,7 +1617,7 @@
 						},
 						{
 							"slug": "text_color",
-							"label": "Text colour (default = automatic; override if a background image makes text hard to read)",
+							"label": "Design: Text colour (default = automatic; override if a background image makes text hard to read)",
 							"type": "select",
 							"defaultValue": "default",
 							"validation": {
@@ -1760,7 +1851,7 @@
 						},
 						{
 							"slug": "background",
-							"label": "Background colour (default = the section's own look)",
+							"label": "Design: Background colour (default = the section's own look)",
 							"type": "select",
 							"defaultValue": "default",
 							"validation": {
@@ -1775,7 +1866,7 @@
 						},
 						{
 							"slug": "padding_top",
-							"label": "Padding top (default = built-in spacing)",
+							"label": "Design: Padding top (default = built-in spacing)",
 							"type": "select",
 							"defaultValue": "default",
 							"validation": {
@@ -1790,7 +1881,7 @@
 						},
 						{
 							"slug": "padding_bottom",
-							"label": "Padding bottom (default = built-in spacing)",
+							"label": "Design: Padding bottom (default = built-in spacing)",
 							"type": "select",
 							"defaultValue": "default",
 							"validation": {
@@ -1805,12 +1896,12 @@
 						},
 						{
 							"slug": "background_image",
-							"label": "Background image (optional, shown behind the section)",
+							"label": "Design: Background image (optional, shown behind the section)",
 							"type": "image"
 						},
 						{
 							"slug": "image_overlay",
-							"label": "Image overlay (dark = light text, light = dark text; none can make text hard to read)",
+							"label": "Design: Image overlay (dark = light text, light = dark text; none can make text hard to read)",
 							"type": "select",
 							"defaultValue": "dark",
 							"validation": {
@@ -1823,7 +1914,7 @@
 						},
 						{
 							"slug": "image_position",
-							"label": "Image position",
+							"label": "Design: Image position",
 							"type": "select",
 							"defaultValue": "center",
 							"validation": {
@@ -1836,7 +1927,7 @@
 						},
 						{
 							"slug": "text_color",
-							"label": "Text colour (default = automatic; override if a background image makes text hard to read)",
+							"label": "Design: Text colour (default = automatic; override if a background image makes text hard to read)",
 							"type": "select",
 							"defaultValue": "default",
 							"validation": {
@@ -2019,8 +2110,34 @@
 							}
 						},
 						{
+							"slug": "width",
+							"label": "Design: Width (contained = narrow, wide = site container, full = edge to edge)",
+							"type": "select",
+							"defaultValue": "wide",
+							"validation": {
+								"options": [
+									"contained",
+									"wide",
+									"full"
+								]
+							}
+						},
+						{
+							"slug": "heading_align",
+							"label": "Design: Heading alignment",
+							"type": "select",
+							"defaultValue": "left",
+							"validation": {
+								"options": [
+									"left",
+									"center",
+									"right"
+								]
+							}
+						},
+						{
 							"slug": "background",
-							"label": "Background colour (default = the section's own look)",
+							"label": "Design: Background colour (default = the section's own look)",
 							"type": "select",
 							"defaultValue": "default",
 							"validation": {
@@ -2035,7 +2152,7 @@
 						},
 						{
 							"slug": "padding_top",
-							"label": "Padding top (default = built-in spacing)",
+							"label": "Design: Padding top (default = built-in spacing)",
 							"type": "select",
 							"defaultValue": "default",
 							"validation": {
@@ -2050,7 +2167,7 @@
 						},
 						{
 							"slug": "padding_bottom",
-							"label": "Padding bottom (default = built-in spacing)",
+							"label": "Design: Padding bottom (default = built-in spacing)",
 							"type": "select",
 							"defaultValue": "default",
 							"validation": {
@@ -2065,12 +2182,12 @@
 						},
 						{
 							"slug": "background_image",
-							"label": "Background image (optional, shown behind the section)",
+							"label": "Design: Background image (optional, shown behind the section)",
 							"type": "image"
 						},
 						{
 							"slug": "image_overlay",
-							"label": "Image overlay (dark = light text, light = dark text; none can make text hard to read)",
+							"label": "Design: Image overlay (dark = light text, light = dark text; none can make text hard to read)",
 							"type": "select",
 							"defaultValue": "dark",
 							"validation": {
@@ -2083,7 +2200,7 @@
 						},
 						{
 							"slug": "image_position",
-							"label": "Image position",
+							"label": "Design: Image position",
 							"type": "select",
 							"defaultValue": "center",
 							"validation": {
@@ -2096,7 +2213,7 @@
 						},
 						{
 							"slug": "text_color",
-							"label": "Text colour (default = automatic; override if a background image makes text hard to read)",
+							"label": "Design: Text colour (default = automatic; override if a background image makes text hard to read)",
 							"type": "select",
 							"defaultValue": "default",
 							"validation": {
@@ -2160,7 +2277,7 @@
 						},
 						{
 							"slug": "background",
-							"label": "Background colour (default = the section's own look)",
+							"label": "Design: Background colour (default = the section's own look)",
 							"type": "select",
 							"defaultValue": "default",
 							"validation": {
@@ -2175,7 +2292,7 @@
 						},
 						{
 							"slug": "padding_top",
-							"label": "Padding top (default = built-in spacing)",
+							"label": "Design: Padding top (default = built-in spacing)",
 							"type": "select",
 							"defaultValue": "default",
 							"validation": {
@@ -2190,7 +2307,7 @@
 						},
 						{
 							"slug": "padding_bottom",
-							"label": "Padding bottom (default = built-in spacing)",
+							"label": "Design: Padding bottom (default = built-in spacing)",
 							"type": "select",
 							"defaultValue": "default",
 							"validation": {
@@ -2205,12 +2322,12 @@
 						},
 						{
 							"slug": "background_image",
-							"label": "Background image (optional, shown behind the section)",
+							"label": "Design: Background image (optional, shown behind the section)",
 							"type": "image"
 						},
 						{
 							"slug": "image_overlay",
-							"label": "Image overlay (dark = light text, light = dark text; none can make text hard to read)",
+							"label": "Design: Image overlay (dark = light text, light = dark text; none can make text hard to read)",
 							"type": "select",
 							"defaultValue": "dark",
 							"validation": {
@@ -2223,7 +2340,7 @@
 						},
 						{
 							"slug": "image_position",
-							"label": "Image position",
+							"label": "Design: Image position",
 							"type": "select",
 							"defaultValue": "center",
 							"validation": {
@@ -2236,7 +2353,7 @@
 						},
 						{
 							"slug": "text_color",
-							"label": "Text colour (default = automatic; override if a background image makes text hard to read)",
+							"label": "Design: Text colour (default = automatic; override if a background image makes text hard to read)",
 							"type": "select",
 							"defaultValue": "default",
 							"validation": {
@@ -2276,8 +2393,34 @@
 							}
 						},
 						{
+							"slug": "width",
+							"label": "Design: Width (contained = narrow, wide = site container, full = edge to edge)",
+							"type": "select",
+							"defaultValue": "wide",
+							"validation": {
+								"options": [
+									"contained",
+									"wide",
+									"full"
+								]
+							}
+						},
+						{
+							"slug": "heading_align",
+							"label": "Design: Heading alignment",
+							"type": "select",
+							"defaultValue": "left",
+							"validation": {
+								"options": [
+									"left",
+									"center",
+									"right"
+								]
+							}
+						},
+						{
 							"slug": "background",
-							"label": "Background colour (default = the section's own look)",
+							"label": "Design: Background colour (default = the section's own look)",
 							"type": "select",
 							"defaultValue": "default",
 							"validation": {
@@ -2292,7 +2435,7 @@
 						},
 						{
 							"slug": "padding_top",
-							"label": "Padding top (default = built-in spacing)",
+							"label": "Design: Padding top (default = built-in spacing)",
 							"type": "select",
 							"defaultValue": "default",
 							"validation": {
@@ -2307,7 +2450,7 @@
 						},
 						{
 							"slug": "padding_bottom",
-							"label": "Padding bottom (default = built-in spacing)",
+							"label": "Design: Padding bottom (default = built-in spacing)",
 							"type": "select",
 							"defaultValue": "default",
 							"validation": {
@@ -2322,12 +2465,12 @@
 						},
 						{
 							"slug": "background_image",
-							"label": "Background image (optional, shown behind the section)",
+							"label": "Design: Background image (optional, shown behind the section)",
 							"type": "image"
 						},
 						{
 							"slug": "image_overlay",
-							"label": "Image overlay (dark = light text, light = dark text; none can make text hard to read)",
+							"label": "Design: Image overlay (dark = light text, light = dark text; none can make text hard to read)",
 							"type": "select",
 							"defaultValue": "dark",
 							"validation": {
@@ -2340,7 +2483,7 @@
 						},
 						{
 							"slug": "image_position",
-							"label": "Image position",
+							"label": "Design: Image position",
 							"type": "select",
 							"defaultValue": "center",
 							"validation": {
@@ -2353,7 +2496,7 @@
 						},
 						{
 							"slug": "text_color",
-							"label": "Text colour (default = automatic; override if a background image makes text hard to read)",
+							"label": "Design: Text colour (default = automatic; override if a background image makes text hard to read)",
 							"type": "select",
 							"defaultValue": "default",
 							"validation": {
@@ -2658,7 +2801,7 @@
 						},
 						{
 							"slug": "shape",
-							"label": "Icon style",
+							"label": "Design: Icon style",
 							"type": "select",
 							"defaultValue": "circle",
 							"validation": {
@@ -2671,7 +2814,7 @@
 						},
 						{
 							"slug": "size",
-							"label": "Size",
+							"label": "Design: Size",
 							"type": "select",
 							"defaultValue": "medium",
 							"validation": {
@@ -2684,7 +2827,7 @@
 						},
 						{
 							"slug": "align",
-							"label": "Alignment",
+							"label": "Design: Alignment",
 							"type": "select",
 							"defaultValue": "left",
 							"validation": {
@@ -2696,8 +2839,21 @@
 							}
 						},
 						{
+							"slug": "width",
+							"label": "Design: Width (contained = narrow, wide = site container, full = edge to edge)",
+							"type": "select",
+							"defaultValue": "wide",
+							"validation": {
+								"options": [
+									"contained",
+									"wide",
+									"full"
+								]
+							}
+						},
+						{
 							"slug": "background",
-							"label": "Background colour (default = the section's own look)",
+							"label": "Design: Background colour (default = the section's own look)",
 							"type": "select",
 							"defaultValue": "default",
 							"validation": {
@@ -2712,7 +2868,7 @@
 						},
 						{
 							"slug": "padding_top",
-							"label": "Padding top (default = built-in spacing)",
+							"label": "Design: Padding top (default = built-in spacing)",
 							"type": "select",
 							"defaultValue": "default",
 							"validation": {
@@ -2727,7 +2883,7 @@
 						},
 						{
 							"slug": "padding_bottom",
-							"label": "Padding bottom (default = built-in spacing)",
+							"label": "Design: Padding bottom (default = built-in spacing)",
 							"type": "select",
 							"defaultValue": "default",
 							"validation": {
@@ -2742,12 +2898,12 @@
 						},
 						{
 							"slug": "background_image",
-							"label": "Background image (optional, shown behind the section)",
+							"label": "Design: Background image (optional, shown behind the section)",
 							"type": "image"
 						},
 						{
 							"slug": "image_overlay",
-							"label": "Image overlay (dark = light text, light = dark text; none can make text hard to read)",
+							"label": "Design: Image overlay (dark = light text, light = dark text; none can make text hard to read)",
 							"type": "select",
 							"defaultValue": "dark",
 							"validation": {
@@ -2760,7 +2916,7 @@
 						},
 						{
 							"slug": "image_position",
-							"label": "Image position",
+							"label": "Design: Image position",
 							"type": "select",
 							"defaultValue": "center",
 							"validation": {
@@ -2773,7 +2929,7 @@
 						},
 						{
 							"slug": "text_color",
-							"label": "Text colour (default = automatic; override if a background image makes text hard to read)",
+							"label": "Design: Text colour (default = automatic; override if a background image makes text hard to read)",
 							"type": "select",
 							"defaultValue": "default",
 							"validation": {
@@ -2893,7 +3049,8 @@
 				"drafts",
 				"revisions",
 				"search",
-				"seo"
+				"seo",
+				"preview"
 			],
 			"fields": [
 				{
@@ -2902,6 +3059,122 @@
 					"type": "string",
 					"required": true,
 					"searchable": true
+				},
+				{
+					"slug": "title_design",
+					"label": "Title design",
+					"type": "json",
+					"widget": "field-kit:object-form",
+					"options": {
+						"collapsed": true,
+						"helpText": "Open to change how the page title looks. Leave closed to keep the defaults.",
+						"fields": [
+							{
+								"key": "show_title",
+								"label": "Show the page title",
+								"type": "boolean",
+								"defaultValue": true
+							},
+							{
+								"key": "align",
+								"label": "Text alignment",
+								"type": "select",
+								"options": [
+									"left",
+									"center",
+									"right"
+								],
+								"defaultValue": "left"
+							},
+							{
+								"key": "width",
+								"label": "Width (contained = narrow, wide = site container, full = edge to edge)",
+								"type": "select",
+								"options": [
+									"contained",
+									"wide",
+									"full"
+								],
+								"defaultValue": "wide"
+							},
+							{
+								"key": "size",
+								"label": "Size",
+								"type": "select",
+								"options": [
+									"normal",
+									"large"
+								],
+								"defaultValue": "normal"
+							},
+							{
+								"key": "background",
+								"label": "Background colour (default = none)",
+								"type": "select",
+								"options": [
+									"default",
+									"white",
+									"soft",
+									"dark",
+									"accent"
+								],
+								"defaultValue": "default"
+							},
+							{
+								"key": "image_overlay",
+								"label": "Image overlay (dark = light text, light = dark text)",
+								"type": "select",
+								"options": [
+									"dark",
+									"light",
+									"none"
+								],
+								"defaultValue": "dark"
+							},
+							{
+								"key": "text_color",
+								"label": "Text colour (default = automatic)",
+								"type": "select",
+								"options": [
+									"default",
+									"light",
+									"dark"
+								],
+								"defaultValue": "default"
+							},
+							{
+								"key": "padding_top",
+								"label": "Padding top (default = built-in spacing)",
+								"type": "select",
+								"options": [
+									"default",
+									"none",
+									"small",
+									"medium",
+									"large"
+								],
+								"defaultValue": "default"
+							},
+							{
+								"key": "padding_bottom",
+								"label": "Padding bottom (default = built-in spacing)",
+								"type": "select",
+								"options": [
+									"default",
+									"none",
+									"small",
+									"medium",
+									"large"
+								],
+								"defaultValue": "default"
+							}
+						]
+					}
+				},
+				{
+					"slug": "title_background_image",
+					"label": "Title design: background image (optional)",
+					"type": "image"
 				},
 				{
 					"slug": "featured_image",
@@ -2928,126 +3201,6 @@
 						"min": 0,
 						"max": 8
 					}
-				},
-				{
-					"slug": "show_title",
-					"label": "Title: show the page title",
-					"type": "boolean",
-					"defaultValue": true
-				},
-				{
-					"slug": "title_align",
-					"label": "Title: text alignment",
-					"type": "select",
-					"defaultValue": "left",
-					"validation": {
-						"options": [
-							"left",
-							"center",
-							"right"
-						]
-					}
-				},
-				{
-					"slug": "title_width",
-					"label": "Title: width (contained = narrow, wide = site container, full = edge to edge)",
-					"type": "select",
-					"defaultValue": "contained",
-					"validation": {
-						"options": [
-							"contained",
-							"wide",
-							"full"
-						]
-					}
-				},
-				{
-					"slug": "title_size",
-					"label": "Title: size",
-					"type": "select",
-					"defaultValue": "normal",
-					"validation": {
-						"options": [
-							"normal",
-							"large"
-						]
-					}
-				},
-				{
-					"slug": "title_background",
-					"label": "Title: background colour (default = none)",
-					"type": "select",
-					"defaultValue": "default",
-					"validation": {
-						"options": [
-							"default",
-							"white",
-							"soft",
-							"dark",
-							"accent"
-						]
-					}
-				},
-				{
-					"slug": "title_background_image",
-					"label": "Title: background image (optional)",
-					"type": "image"
-				},
-				{
-					"slug": "title_image_overlay",
-					"label": "Title: image overlay (dark = light text, light = dark text)",
-					"type": "select",
-					"defaultValue": "dark",
-					"validation": {
-						"options": [
-							"dark",
-							"light",
-							"none"
-						]
-					}
-				},
-				{
-					"slug": "title_text_color",
-					"label": "Title: text colour (default = automatic)",
-					"type": "select",
-					"defaultValue": "default",
-					"validation": {
-						"options": [
-							"default",
-							"light",
-							"dark"
-						]
-					}
-				},
-				{
-					"slug": "title_padding_top",
-					"label": "Title: padding top (default = built-in spacing)",
-					"type": "select",
-					"defaultValue": "default",
-					"validation": {
-						"options": [
-							"default",
-							"none",
-							"small",
-							"medium",
-							"large"
-						]
-					}
-				},
-				{
-					"slug": "title_padding_bottom",
-					"label": "Title: padding bottom (default = built-in spacing)",
-					"type": "select",
-					"defaultValue": "default",
-					"validation": {
-						"options": [
-							"default",
-							"none",
-							"small",
-							"medium",
-							"large"
-						]
-					}
 				}
 			]
 		},
@@ -3060,7 +3213,8 @@
 				"drafts",
 				"revisions",
 				"search",
-				"seo"
+				"seo",
+				"preview"
 			],
 			"fields": [
 				{
@@ -3069,6 +3223,122 @@
 					"type": "string",
 					"required": true,
 					"searchable": true
+				},
+				{
+					"slug": "title_design",
+					"label": "Title design",
+					"type": "json",
+					"widget": "field-kit:object-form",
+					"options": {
+						"collapsed": true,
+						"helpText": "Open to change how the page title looks. Leave closed to keep the defaults.",
+						"fields": [
+							{
+								"key": "show_title",
+								"label": "Show the page title",
+								"type": "boolean",
+								"defaultValue": true
+							},
+							{
+								"key": "align",
+								"label": "Text alignment",
+								"type": "select",
+								"options": [
+									"left",
+									"center",
+									"right"
+								],
+								"defaultValue": "left"
+							},
+							{
+								"key": "width",
+								"label": "Width (contained = narrow, wide = site container, full = edge to edge)",
+								"type": "select",
+								"options": [
+									"contained",
+									"wide",
+									"full"
+								],
+								"defaultValue": "contained"
+							},
+							{
+								"key": "size",
+								"label": "Size",
+								"type": "select",
+								"options": [
+									"normal",
+									"large"
+								],
+								"defaultValue": "normal"
+							},
+							{
+								"key": "background",
+								"label": "Background colour (default = none)",
+								"type": "select",
+								"options": [
+									"default",
+									"white",
+									"soft",
+									"dark",
+									"accent"
+								],
+								"defaultValue": "default"
+							},
+							{
+								"key": "image_overlay",
+								"label": "Image overlay (dark = light text, light = dark text)",
+								"type": "select",
+								"options": [
+									"dark",
+									"light",
+									"none"
+								],
+								"defaultValue": "dark"
+							},
+							{
+								"key": "text_color",
+								"label": "Text colour (default = automatic)",
+								"type": "select",
+								"options": [
+									"default",
+									"light",
+									"dark"
+								],
+								"defaultValue": "default"
+							},
+							{
+								"key": "padding_top",
+								"label": "Padding top (default = built-in spacing)",
+								"type": "select",
+								"options": [
+									"default",
+									"none",
+									"small",
+									"medium",
+									"large"
+								],
+								"defaultValue": "default"
+							},
+							{
+								"key": "padding_bottom",
+								"label": "Padding bottom (default = built-in spacing)",
+								"type": "select",
+								"options": [
+									"default",
+									"none",
+									"small",
+									"medium",
+									"large"
+								],
+								"defaultValue": "default"
+							}
+						]
+					}
+				},
+				{
+					"slug": "title_background_image",
+					"label": "Title design: background image (optional)",
+					"type": "image"
 				},
 				{
 					"slug": "layout",
@@ -3090,126 +3360,6 @@
 							"social_links"
 						],
 						"maxItems": 30
-					}
-				},
-				{
-					"slug": "show_title",
-					"label": "Title: show the page title",
-					"type": "boolean",
-					"defaultValue": true
-				},
-				{
-					"slug": "title_align",
-					"label": "Title: text alignment",
-					"type": "select",
-					"defaultValue": "left",
-					"validation": {
-						"options": [
-							"left",
-							"center",
-							"right"
-						]
-					}
-				},
-				{
-					"slug": "title_width",
-					"label": "Title: width (contained = narrow, wide = site container, full = edge to edge)",
-					"type": "select",
-					"defaultValue": "contained",
-					"validation": {
-						"options": [
-							"contained",
-							"wide",
-							"full"
-						]
-					}
-				},
-				{
-					"slug": "title_size",
-					"label": "Title: size",
-					"type": "select",
-					"defaultValue": "normal",
-					"validation": {
-						"options": [
-							"normal",
-							"large"
-						]
-					}
-				},
-				{
-					"slug": "title_background",
-					"label": "Title: background colour (default = none)",
-					"type": "select",
-					"defaultValue": "default",
-					"validation": {
-						"options": [
-							"default",
-							"white",
-							"soft",
-							"dark",
-							"accent"
-						]
-					}
-				},
-				{
-					"slug": "title_background_image",
-					"label": "Title: background image (optional)",
-					"type": "image"
-				},
-				{
-					"slug": "title_image_overlay",
-					"label": "Title: image overlay (dark = light text, light = dark text)",
-					"type": "select",
-					"defaultValue": "dark",
-					"validation": {
-						"options": [
-							"dark",
-							"light",
-							"none"
-						]
-					}
-				},
-				{
-					"slug": "title_text_color",
-					"label": "Title: text colour (default = automatic)",
-					"type": "select",
-					"defaultValue": "default",
-					"validation": {
-						"options": [
-							"default",
-							"light",
-							"dark"
-						]
-					}
-				},
-				{
-					"slug": "title_padding_top",
-					"label": "Title: padding top (default = built-in spacing)",
-					"type": "select",
-					"defaultValue": "default",
-					"validation": {
-						"options": [
-							"default",
-							"none",
-							"small",
-							"medium",
-							"large"
-						]
-					}
-				},
-				{
-					"slug": "title_padding_bottom",
-					"label": "Title: padding bottom (default = built-in spacing)",
-					"type": "select",
-					"defaultValue": "default",
-					"validation": {
-						"options": [
-							"default",
-							"none",
-							"small",
-							"medium",
-							"large"
-						]
 					}
 				}
 			]
@@ -3276,6 +3426,54 @@
 					"url": "/about"
 				}
 			]
+		},
+		{
+			"name": "footer-pages",
+			"label": "Footer: Pages",
+			"items": [
+				{
+					"type": "custom",
+					"label": "Work",
+					"url": "/work"
+				},
+				{
+					"type": "custom",
+					"label": "Insights",
+					"url": "/posts"
+				},
+				{
+					"type": "custom",
+					"label": "About",
+					"url": "/about"
+				},
+				{
+					"type": "custom",
+					"label": "Contact",
+					"url": "/contact"
+				}
+			]
+		},
+		{
+			"name": "footer-cta",
+			"label": "Footer: CTA buttons",
+			"items": [
+				{
+					"type": "custom",
+					"label": "Start a conversation",
+					"url": "/contact"
+				}
+			]
+		},
+		{
+			"name": "header-cta",
+			"label": "Header: buttons",
+			"items": [
+				{
+					"type": "custom",
+					"label": "Get in touch",
+					"url": "/contact"
+				}
+			]
 		}
 	],
 	"widgetAreas": [
@@ -3301,6 +3499,132 @@
 					"settings": {
 						"count": 5
 					}
+				}
+			]
+		},
+		{
+			"name": "footer-cta",
+			"label": "Bottom call to action",
+			"description": "Heading (Content widget) and buttons (Menu widget; first item is the main button). Empty = hidden.",
+			"widgets": [
+				{
+					"type": "content",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "fc1",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "fc1s",
+									"text": "Let's build something worth remembering.",
+									"marks": []
+								}
+							]
+						}
+					]
+				},
+				{
+					"type": "menu",
+					"menuName": "footer-cta"
+				}
+			]
+		},
+		{
+			"name": "footer",
+			"label": "Footer",
+			"description": "Footer columns. Each widget (Content, Menu, Recent Posts, Categories, Tags, Search, Archives) becomes one column, in order. Empty = hidden.",
+			"widgets": [
+				{
+					"type": "content",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "a1",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "a1s",
+									"text": "The Higglers Company",
+									"marks": [
+										"strong"
+									]
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "a2",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "a2s",
+									"text": "Technological Solution Delivered.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "a3",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "l1",
+									"href": "mailto:hello@thehigglers.com"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "a3s",
+									"text": "hello@thehigglers.com",
+									"marks": [
+										"l1"
+									]
+								}
+							]
+						}
+					],
+					"title": "About"
+				},
+				{
+					"type": "menu",
+					"title": "Pages",
+					"menuName": "footer-pages"
+				}
+			]
+		},
+		{
+			"name": "footer-bottom",
+			"label": "Copyright area",
+			"description": "Copyright line. {year} becomes the current year. Social icons come from Settings; the cookie button is always shown.",
+			"widgets": [
+				{
+					"type": "content",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "b1",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "b1s",
+									"text": "© {year} The Higglers Company. All rights reserved.",
+									"marks": []
+								}
+							]
+						}
+					]
 				}
 			]
 		}
