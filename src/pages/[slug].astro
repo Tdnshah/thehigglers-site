@@ -13,11 +13,12 @@ if (!slug) {
 }
 
 // The CMS home page is served at "/"; keep one canonical URL.
+// Keep the query string so a signed preview link (?_preview=...) still works.
 if (slug === "home") {
-	return Astro.redirect("/", 301);
+	return Astro.redirect(`/${Astro.url.search}`, Astro.url.search ? 302 : 301);
 }
 
-const { entry: page, cacheHint } = await getEmDashEntry("pages", slug);
+const { entry: page, cacheHint, isPreview } = await getEmDashEntry("pages", slug);
 
 if (!page) {
 	return Astro.redirect("/404");
@@ -41,6 +42,7 @@ const seo = getSeoMeta(page, {
 	canonical={seo.canonical}
 	content={{ collection: "pages", id: page.data.id, slug }}
 	overlayHeader={heroFirst}
+	preview={isPreview}
 >
 	{!heroFirst && <PageTitle title={page.data.title} edit={page.edit.title} settings={page.data} />}
 

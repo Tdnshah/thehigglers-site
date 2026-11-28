@@ -9,6 +9,7 @@ interface PostItem {
 	title: string;
 	href: string;
 	image?: ImageValue | null;
+	excerpt?: string | null;
 	date?: string | null;
 	readTime?: string | null;
 }
@@ -28,6 +29,7 @@ const cards = items.map((p) => ({
 	title: p.title,
 	href: p.href,
 	image: p.image,
+	description: p.excerpt,
 	meta: p.date,
 	metaAfter: p.readTime,
 }));

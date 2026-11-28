@@ -23,7 +23,7 @@ const { siteTitle, siteTagline } = resolveStarterSiteIdentity(await getSiteSetti
 // The home page is a CMS page (slug "home") composed of layout blocks. Until
 // that entry exists (e.g. production before it is created), fall back to the
 // hardcoded sections below so the site never renders empty.
-const { entry: homePage, cacheHint: homeCacheHint } = await getEmDashEntry("pages", "home");
+const { entry: homePage, cacheHint: homeCacheHint, isPreview } = await getEmDashEntry("pages", "home");
 const layout = homePage?.data.layout ?? [];
 const cmsDriven = layout.length > 0;
 if (Astro.cache?.enabled) Astro.cache.set(cmsDriven ? homeCacheHint : cacheHint);
@@ -39,6 +39,7 @@ const postItems = posts.map((post) => ({
 				day: "numeric",
 			})
 		: null,
+	excerpt: post.data.excerpt,
 	readTime: `${estimateReadingMinutes(post.data.content)} min read`,
 }));
 
@@ -141,6 +142,7 @@ const faqItems = [
 	description={siteTagline}
 	overlayHeader={cmsDriven ? startsWithHero(layout) : true}
 	content={cmsDriven && homePage ? { collection: "pages", id: homePage.data.id, slug: "home" } : undefined}
+	preview={isPreview}
 >
 {cmsDriven ? (
 	<Blocks value={layout} components={blockComponents} />
@@ -214,7 +216,8 @@ const faqItems = [
 
 	<section class="section">
 		<div class="section__inner">
-			<Eyebrow tone="muted">Latest writing</Eyebrow>
+			<Eyebrow tone="muted">Latest articles</Eyebrow>
+			<h2 class="section__heading">Latest articles</h2>
 			<PostCardGrid items={postItems} emptyLabel="No posts yet." featureFirst />
 		</div>
 	</section>
@@ -234,6 +237,13 @@ const faqItems = [
 
 	.section__inner > :global(.eyebrow) {
 		display: block;
-		margin-bottom: 1.5rem;
+	}
+
+	.section__heading {
+		font-family: var(--font-display);
+		font-weight: 600;
+		font-size: var(--text-h1);
+		line-height: var(--leading-tight);
+		margin: 1rem 0 2rem;
 	}
 </style>

@@ -12,6 +12,7 @@
  *   2. block types missing from the site (creates them at version 1)
  *   3. block types whose fields differ from the seed (amends the active version)
  *   4. the `pages.layout` blocks field allowed types
+ *   4b. collection field labels and field order (editor layout only, no data touched)
  *   5. a block type whose seed is exactly one version ahead (a breaking change such
  *      as a field type change): creates the new version inactive, then activates it.
  *      Deploy the renderer first, then move stored blocks over with
@@ -152,7 +153,15 @@ for (const collection of seed.collections ?? []) {
 				label: `add field ${collection.slug}.${field.slug} (${field.type})`,
 				run: () => call("POST", `/schema/collections/${collection.slug}/fields`, pickField(field)),
 			});
-		} else if (field.type === "blocks" && !same(field.validation?.allowedTypes, live.validation?.allowedTypes)) {
+		} else if (field.label !== live.label) {
+			// Editor labels only (grouping/prefix changes). Safe: no data is touched.
+			plan.push({
+				phase: 5,
+				label: `rename field ${collection.slug}.${field.slug}: "${live.label}" -> "${field.label}"`,
+				run: () => call("PUT", `/schema/collections/${collection.slug}/fields/${field.slug}`, { label: field.label }),
+			});
+		}
+		if (live && field.type === "blocks" && !same(field.validation?.allowedTypes, live.validation?.allowedTypes)) {
 			plan.push({
 				phase: 4,
 				label: `set ${collection.slug}.${field.slug} allowed types -> ${field.validation.allowedTypes.join(", ")}`,
@@ -166,6 +175,18 @@ for (const collection of seed.collections ?? []) {
 					}),
 			});
 		}
+	}
+	// Editor field order (e.g. title design fields next to the title). Order only,
+	// no data is touched. Fields the seed does not know keep their relative place at the end.
+	const liveOrder = [...existing.keys()];
+	const predicted = [...liveOrder, ...collection.fields.map((f) => f.slug).filter((slug) => !existing.has(slug))];
+	const wanted = [...collection.fields.map((f) => f.slug), ...liveOrder.filter((slug) => !seedSlugs.has(slug))];
+	if (!same(predicted, wanted)) {
+		plan.push({
+			phase: 6,
+			label: `reorder fields on ${collection.slug}: ${wanted.slice(0, 4).join(", ")}...`,
+			run: () => call("POST", `/schema/collections/${collection.slug}/fields/reorder`, { fieldSlugs: wanted }),
+		});
 	}
 }
 

@@ -48,12 +48,13 @@ const { items } = Astro.props;
 	}
 
 	.testimonials__inner {
-		max-width: var(--content-max);
+		max-width: var(--section-max, var(--content-max));
 		margin: 0 auto;
 	}
 
 	.testimonials__inner > :global(.eyebrow) {
 		display: block;
+		text-align: var(--heading-align, left);
 		margin-bottom: 1.5rem;
 	}
 

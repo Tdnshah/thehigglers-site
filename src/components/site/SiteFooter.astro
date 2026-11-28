@@ -1,10 +1,18 @@
 ---
 import Button from "./Button.astro";
 import Eyebrow from "./Eyebrow.astro";
+import { WidgetArea } from "emdash/ui";
+import FooterWidget from "./FooterWidget.astro";
 import SocialLinks from "./SocialLinks.astro";
 import { socialLinksFromSettings } from "../../utils/social-icons";
-import { getSiteSettings } from "emdash";
+import { getMenu, getSiteSettings, getWidgetAreaWithCacheHint, sanitizeHref } from "emdash";
 
+// Editable in the admin under Widget Areas:
+//   footer-cta     heading (Content widget) + buttons (Menu widget)
+//   footer         any widgets (Content, Menu, Recent Posts, Categories...), one per column
+//   footer-bottom  copyright line
+// An area that does not exist yet falls back to the built-in default below;
+// an area that exists but is empty hides that part of the footer.
 interface LinkGroup {
 	heading: string;
 	links: { label: string; url: string }[];
@@ -17,45 +25,88 @@ interface Props {
 	groups?: LinkGroup[];
 }
 
-const { siteTitle, siteTagline, contactEmail = "hello@thehigglers.com", groups = [] } =
-	Astro.props;
+const { siteTitle, siteTagline, contactEmail = "hello@thehigglers.com", groups = [] } = Astro.props;
 
 const year = new Date().getFullYear();
 const socialLinks = socialLinksFromSettings((await getSiteSettings()).social);
+
+const AREAS = ["footer-cta", "footer-bottom", "footer"];
+const results = await Promise.all(AREAS.map((name) => getWidgetAreaWithCacheHint(name)));
+for (const r of results) if (r.cacheHint) Astro.cache?.set(r.cacheHint);
+const [ctaArea, bottomArea, widgetArea] = results.map((r) => r.data);
+
+// Plain text of the first rich-text widget: the CTA heading.
+const plainText = (blocks: any[] = []) =>
+	blocks.map((b) => (Array.isArray(b.children) ? b.children.map((c: any) => c.text ?? "").join("") : "")).join(" ").trim();
+
+const ctaHeading = ctaArea ? plainText(ctaArea.widgets.find((w) => w.type === "content")?.content) : "Let's build something worth remembering.";
+const ctaMenuName = ctaArea?.widgets.find((w) => w.type === "menu")?.menuName;
+const ctaMenu = ctaMenuName ? await getMenu(ctaMenuName) : null;
+const ctaButtons = ctaArea ? (ctaMenu?.items ?? []).map((i) => ({ label: i.label, url: sanitizeHref(i.url) })) : [{ label: "Start a conversation", url: "/contact" }];
+const showCta = Boolean(ctaHeading) || ctaButtons.length > 0;
+
+// Main area: every widget placed in "footer" renders. No area at all = built-in default.
+const usingDefaultColumns = !widgetArea;
+const showWidgets = usingDefaultColumns || widgetArea.widgets.length > 0;
 ---
 
 <footer class="site-footer">
-	<div class="site-footer__cta">
-		<h2>Let's build something worth remembering.</h2>
-		<Button href="/contact" variant="primary">Start a conversation</Button>
-	</div>
-
-	<div class="site-footer__grid">
-		<div class="site-footer__about">
-			<span class="site-footer__brand">{siteTitle}</span>
-			{siteTagline && <p>{siteTagline}</p>}
-			<a href={`mailto:${contactEmail}`}>{contactEmail}</a>
-			{socialLinks.length > 0 && <div class="site-footer__social"><SocialLinks links={socialLinks} shape="outline" size="small" /></div>}
-		</div>
-
-		{
-			groups.map((group) => (
-				<div class="site-footer__group">
-					<Eyebrow tone="muted">{group.heading}</Eyebrow>
-					<ul>
-						{group.links.map((link) => (
-							<li>
-								<a href={link.url}>{link.label}</a>
-							</li>
+	{
+		showCta && (
+			<div class="site-footer__cta">
+				{ctaHeading && <h2>{ctaHeading}</h2>}
+				{ctaButtons.length > 0 && (
+					<div class="site-footer__cta-buttons">
+						{ctaButtons.map((b, i) => (
+							<Button href={b.url} variant={i === 0 ? "primary" : "ghost"}>{b.label}</Button>
 						))}
-					</ul>
+					</div>
+				)}
+			</div>
+		)
+	}
+
+	{
+		showWidgets && (
+			usingDefaultColumns ? (
+				<div class="site-footer__grid">
+					<div class="site-footer__about">
+						<span class="site-footer__brand">{siteTitle}</span>
+						{siteTagline && <p>{siteTagline}</p>}
+						<a href={`mailto:${contactEmail}`}>{contactEmail}</a>
+					</div>
+					{groups.map((group) => (
+						<div class="site-footer__group">
+							<Eyebrow tone="muted">{group.heading}</Eyebrow>
+							<ul>
+								{group.links.map((link) => (
+									<li>
+										<a href={link.url}>{link.label}</a>
+									</li>
+								))}
+							</ul>
+						</div>
+					))}
 				</div>
-			))
-		}
-	</div>
+			) : (
+				<div class="site-footer__grid site-footer__grid--widgets">
+					<WidgetArea name="footer" />
+				</div>
+			)
+		)
+	}
 
 	<div class="site-footer__bottom">
-		<span>© {year} {siteTitle}. All rights reserved.</span>
+		<div class="site-footer__legal">
+			{
+				bottomArea ? (
+					bottomArea.widgets.map((widget) => <FooterWidget widget={widget} yearToken />)
+				) : (
+					<span>© {year} {siteTitle}. All rights reserved.</span>
+				)
+			}
+		</div>
+		{socialLinks.length > 0 && <div class="site-footer__social"><SocialLinks links={socialLinks} shape="outline" size="small" /></div>}
 		<button type="button" class="site-footer__cookies" data-cookie-settings>Cookie settings</button>
 	</div>
 </footer>
@@ -100,6 +151,127 @@ const socialLinks = socialLinksFromSettings((await getSiteSettings()).social);
 		padding: 2.5rem 0;
 	}
 
+	/* Widget-driven footer: one column per widget, wrapping to any number. */
+	.site-footer__grid--widgets {
+		display: block;
+	}
+
+	.site-footer__grid--widgets :global(.widget-area) {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 2.5rem;
+	}
+
+	.site-footer__grid--widgets :global(.widget) {
+		flex: 1 1 13rem;
+		min-width: 0;
+	}
+
+	.site-footer__grid--widgets :global(.widget:first-child) {
+		flex: 2 1 22rem;
+	}
+
+	.site-footer__grid--widgets :global(.widget__title) {
+		margin: 0 0 0.75rem;
+		font-family: var(--font-mono);
+		font-size: var(--text-label);
+		font-weight: 400;
+		letter-spacing: var(--tracking-label);
+		text-transform: uppercase;
+		line-height: 1;
+		color: var(--color-text-on-ink-muted);
+	}
+
+	.site-footer__grid--widgets :global(.widget__content) {
+		color: var(--color-text-on-ink-muted);
+		font-size: var(--text-small);
+	}
+
+	.site-footer__grid--widgets :global(.widget__content p) {
+		margin: 0 0 0.75rem;
+	}
+
+	.site-footer__grid--widgets :global(.widget__content strong) {
+		color: var(--color-text-on-ink);
+	}
+
+	.site-footer__grid--widgets :global(.widget__content a) {
+		color: var(--color-text-on-ink-muted);
+		text-decoration: none;
+		transition: color 0.15s ease;
+	}
+
+	.site-footer__grid--widgets :global(.widget__content p a) {
+		color: var(--color-text-on-ink);
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+
+	.site-footer__grid--widgets :global(.widget__content a:hover) {
+		color: var(--color-text-on-ink);
+	}
+
+	.site-footer__grid--widgets :global(.widget__content ul) {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+	}
+
+	.site-footer__grid--widgets :global(.widget-tags__cloud) {
+		flex-direction: row;
+		flex-wrap: wrap;
+	}
+
+	.site-footer__grid--widgets :global(.widget-recent-posts li) {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+	}
+
+	.site-footer__grid--widgets :global(.widget-recent-posts__thumbnail) {
+		width: 3rem;
+		height: 3rem;
+		object-fit: contain;
+		background: var(--color-line-on-ink);
+		border-radius: 0.35rem;
+		flex: none;
+	}
+
+	.site-footer__grid--widgets :global(.widget-search) {
+		display: flex;
+		gap: 0.5rem;
+	}
+
+	.site-footer__grid--widgets :global(.widget-search__input) {
+		flex: 1;
+		min-width: 0;
+		padding: 0.55rem 0.75rem;
+		font: inherit;
+		color: var(--color-text-on-ink);
+		background: transparent;
+		border: 1px solid var(--color-line-on-ink);
+		border-radius: 0.5rem;
+	}
+
+	.site-footer__grid--widgets :global(.widget-search__input:focus-visible),
+	.site-footer__grid--widgets :global(.widget-search__button:focus-visible) {
+		outline: 2px solid var(--color-text-on-ink);
+		outline-offset: 2px;
+	}
+
+	.site-footer__grid--widgets :global(.widget-search__button) {
+		padding: 0.55rem 0.9rem;
+		font: inherit;
+		color: var(--color-text-on-ink);
+		background: transparent;
+		border: 1px solid var(--color-line-on-ink);
+		border-radius: 0.5rem;
+		cursor: pointer;
+	}
+
 	.site-footer__brand {
 		display: block;
 		font-family: var(--font-display);
@@ -119,8 +291,26 @@ const socialLinks = socialLinksFromSettings((await getSiteSettings()).social);
 		text-decoration: none;
 	}
 
-	.site-footer__social {
-		margin-top: 1.25rem;
+	.site-footer__cta-buttons {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+	}
+
+	.site-footer__legal {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.25rem 1rem;
+	}
+
+	.site-footer__legal :global(.footer-widget__text),
+	.site-footer__legal :global(.footer-widget__text p) {
+		margin: 0;
+		max-width: none;
+		font-family: var(--font-mono);
+		font-size: var(--text-label);
+		color: var(--color-text-on-ink-muted);
 	}
 
 	.site-footer__group ul {
@@ -154,6 +344,7 @@ const socialLinks = socialLinksFromSettings((await getSiteSettings()).social);
 	.site-footer__bottom {
 		display: flex;
 		flex-wrap: wrap;
+		align-items: center;
 		justify-content: space-between;
 		gap: 0.75rem 1.5rem;
 	}
@@ -175,7 +366,11 @@ const socialLinks = socialLinksFromSettings((await getSiteSettings()).social);
 	}
 
 	@media (max-width: 720px) {
-		.site-footer__grid {
+		.site-footer__grid--widgets :global(.widget-area) {
+			gap: 2rem;
+		}
+
+		.site-footer__grid:not(.site-footer__grid--widgets) {
 			grid-template-columns: 1fr;
 			gap: 2rem;
 		}

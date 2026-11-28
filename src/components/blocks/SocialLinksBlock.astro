@@ -25,7 +25,7 @@ const links: SocialLink[] =
 
 {
 	links.length > 0 && (
-		<SectionShell background={value.background} paddingTop={value.padding_top} paddingBottom={value.padding_bottom} image={value.background_image} overlay={value.image_overlay} imagePosition={value.image_position} textColor={value.text_color}>
+		<SectionShell background={value.background} paddingTop={value.padding_top} paddingBottom={value.padding_bottom} image={value.background_image} overlay={value.image_overlay} imagePosition={value.image_position} textColor={value.text_color} width={(value as { width?: string | null }).width}>
 			<div class="social-block" data-align={value.align ?? "left"}>
 				{value.heading && <h2 class="social-block__heading">{value.heading}</h2>}
 				<SocialLinks links={links} display={value.display} shape={value.shape} size={value.size} align={value.align} />
@@ -36,7 +36,7 @@ const links: SocialLink[] =
 
 <style>
 	.social-block {
-		max-width: var(--content-max);
+		max-width: var(--section-max, var(--content-max));
 		margin: 0 auto;
 		padding: var(--pad-top, 3rem) var(--gutter) var(--pad-bottom, 3rem);
 	}

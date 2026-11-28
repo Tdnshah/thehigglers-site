@@ -28,9 +28,13 @@ interface Props {
 	imagePosition?: string | null;
 	/** Editor override: "light" or "dark" text regardless of background. */
 	textColor?: string | null;
+	/** Section content width: contained (narrow) | wide (site container) | full. Unset = the section's own default. */
+	width?: string | null;
+	/** Heading area alignment: left | center | right. Unset = the section's own default. */
+	headingAlign?: string | null;
 }
 
-const { background, paddingTop, paddingBottom, pinned = false, image, overlay, imagePosition, textColor } = Astro.props;
+const { background, paddingTop, paddingBottom, pinned = false, image, overlay, imagePosition, textColor, width, headingAlign } = Astro.props;
 const text = textColor === "light" || textColor === "dark" ? textColor : undefined;
 
 const PADDING: Record<string, string> = { none: "0rem", small: "2rem", medium: "4rem", large: "8rem" };
@@ -49,6 +53,10 @@ else if (hasImage && overlayTone === "light") theme = "white";
 const vars: string[] = [];
 if (paddingTop && PADDING[paddingTop]) vars.push(`--pad-top:${PADDING[paddingTop]}`);
 if (paddingBottom && PADDING[paddingBottom]) vars.push(`--pad-bottom:${PADDING[paddingBottom]}`);
+// Content width (read by each section as var(--section-max, <its own default>)).
+const WIDTHS: Record<string, string> = { contained: "44rem", wide: "var(--content-max)", full: "none" };
+if (width && WIDTHS[width]) vars.push(`--section-max:${WIDTHS[width]}`);
+if (headingAlign === "left" || headingAlign === "center" || headingAlign === "right") vars.push(`--heading-align:${headingAlign}`);
 ---
 
 <div

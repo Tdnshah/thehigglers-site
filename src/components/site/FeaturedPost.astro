@@ -45,20 +45,18 @@ const { title, href, image, date, readTime } = Astro.props;
 		overflow: hidden;
 	}
 
+	/* Whole image visible: letterbox on a soft panel instead of cropping. No hover zoom. */
 	.featured-post__media {
 		aspect-ratio: 5 / 4;
 		overflow: hidden;
+		background: var(--color-paper-soft);
 	}
 
 	.featured-post__media :global(img) {
+		display: block;
 		width: 100%;
 		height: 100%;
-		object-fit: cover;
-		transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-	}
-
-	.featured-post:hover .featured-post__media :global(img) {
-		transform: scale(1.03);
+		object-fit: contain;
 	}
 
 	.featured-post__placeholder {

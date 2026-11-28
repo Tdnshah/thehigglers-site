@@ -19,7 +19,7 @@ const formId = value.form || "contact-form";
 const successHeading = value.success_heading || "Thank you, {name}.";
 ---
 
-<SectionShell background={value.background} paddingTop={value.padding_top} paddingBottom={value.padding_bottom} image={value.background_image} overlay={value.image_overlay} imagePosition={value.image_position} textColor={value.text_color}>
+<SectionShell background={value.background} paddingTop={value.padding_top} paddingBottom={value.padding_bottom} image={value.background_image} overlay={value.image_overlay} imagePosition={value.image_position} textColor={value.text_color} width={(value as { width?: string | null }).width} headingAlign={(value as { heading_align?: string | null }).heading_align}>
 	<div class="contact-form" id="contact-form" data-contact-form data-heading={successHeading}>
 		{
 			(value.eyebrow || value.heading || value.description) && (
@@ -132,7 +132,7 @@ const successHeading = value.success_heading || "Thank you, {name}.";
 
 <style>
 	.contact-form {
-		max-width: 44rem;
+		max-width: var(--section-max, 44rem);
 		margin: 0 auto;
 		padding: var(--pad-top, var(--section-pad-y)) var(--gutter) var(--pad-bottom, var(--section-pad-y));
 		color: var(--color-text);
@@ -140,6 +140,7 @@ const successHeading = value.success_heading || "Thank you, {name}.";
 
 	.contact-form__head {
 		margin-bottom: 2.5rem;
+		text-align: var(--heading-align, left);
 	}
 
 	.contact-form__head :global(.contact-form__eyebrow) {
