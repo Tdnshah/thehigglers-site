@@ -45,6 +45,23 @@ export interface FeedItem {
 	pubDate: Date | null;
 	summary: string;
 	categories: string[];
+	/** Featured image with an absolute URL, shown above the summary. */
+	image?: { url: string; alt: string; width?: number; height?: number } | null;
+}
+
+/** Wraps HTML in CDATA, splitting any "]]>" so it cannot end the section early. */
+const cdata = (html: string) => `<![CDATA[${html.replace(/]]>/g, "]]]]><![CDATA[>")}]]>`;
+
+/**
+ * Item description as HTML: the featured image (absolute URL, as Planet Drupal asks)
+ * followed by the plain-text summary.
+ */
+function itemDescription(item: FeedItem): string {
+	if (!item.image) return `<description>${esc(item.summary)}</description>`;
+	const { url, alt, width, height } = item.image;
+	const size = width && height ? ` width="${width}" height="${height}"` : "";
+	const html = `<p><img src="${esc(url)}" alt="${esc(alt)}"${size} /></p>\n<p>${esc(item.summary)}</p>`;
+	return `<description>${cdata(html)}</description>`;
 }
 
 export interface FeedInput {
@@ -66,7 +83,7 @@ export function buildRss(feed: FeedInput): string {
       <title>${esc(item.title)}</title>
       <link>${esc(item.link)}</link>
       <guid isPermaLink="true">${esc(item.link)}</guid>${date}${cats}
-      <description>${esc(item.summary)}</description>
+      ${itemDescription(item)}
     </item>`;
 		})
 		.join("\n");
