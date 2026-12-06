@@ -23,22 +23,8 @@ const isDev = import.meta.env.DEV;
 </div>
 
 <script>
-	const KEY = "thg-consent";
-	const MAX_AGE_MS = 365 * 24 * 60 * 60 * 1000;
-
-	type Choice = "granted" | "denied";
-	const read = (): Choice | null => {
-		try {
-			const raw = JSON.parse(localStorage.getItem(KEY) ?? "null");
-			if (raw && (raw.v === "granted" || raw.v === "denied") && Date.now() - raw.t < MAX_AGE_MS) return raw.v;
-		} catch {}
-		return null;
-	};
-	const write = (v: Choice) => {
-		try {
-			localStorage.setItem(KEY, JSON.stringify({ v, t: Date.now() }));
-		} catch {}
-	};
+	import { readConsent as read, writeConsent as write } from "../../utils/analytics-consent";
+	import { initTracking } from "../../scripts/track";
 
 	const root = document.querySelector<HTMLElement>("[data-consent]");
 	if (root) {
@@ -118,6 +104,10 @@ const isDev = import.meta.env.DEV;
 			}
 		});
 	}
+
+	// Conversion events (CTAs, forms, contact and marketplace links). They check
+	// consent on every event, so "Decline" stops them immediately.
+	initTracking();
 </script>
 
 <style>

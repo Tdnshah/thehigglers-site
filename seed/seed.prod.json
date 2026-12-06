@@ -672,6 +672,11 @@
 							"defaultValue": "contact-form"
 						},
 						{
+							"slug": "service",
+							"label": "Preselected service (e.g. drupal-development; a ?service= link overrides it)",
+							"type": "string"
+						},
+						{
 							"slug": "success_heading",
 							"label": "Thank-you heading ({name} = the visitor's first name)",
 							"type": "string",
@@ -2943,6 +2948,2107 @@
 					]
 				}
 			]
+		},
+		{
+			"slug": "service_hero",
+			"label": "Service hero",
+			"category": "Service pages",
+			"icon": "rocket-launch",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "variant",
+							"label": "Design: Layout (editorial = type only, split = image right, visual = image behind, technical = diagram panel, dark = ink, product = framed screen, minimal = short and centred)",
+							"type": "select",
+							"defaultValue": "split",
+							"validation": {
+								"options": [
+									"editorial",
+									"split",
+									"visual",
+									"technical",
+									"dark",
+									"product",
+									"minimal"
+								]
+							}
+						},
+						{
+							"slug": "accent",
+							"label": "Design: Practice colour",
+							"type": "select",
+							"defaultValue": "brand",
+							"validation": {
+								"options": [
+									"brand",
+									"drupal",
+									"payload",
+									"devops",
+									"ai",
+									"support"
+								]
+							}
+						},
+						{
+							"slug": "eyebrow",
+							"label": "Eyebrow (small label above the headline)",
+							"type": "string"
+						},
+						{
+							"slug": "headline",
+							"label": "Headline (wrap words in *asterisks* to colour them)",
+							"type": "text"
+						},
+						{
+							"slug": "subheadline",
+							"label": "Subheadline",
+							"type": "text"
+						},
+						{
+							"slug": "audience",
+							"label": "Who it is for (e.g. For CTOs, product owners and Drupal leads)",
+							"type": "string"
+						},
+						{
+							"slug": "primary_cta_label",
+							"label": "Primary button label",
+							"type": "string"
+						},
+						{
+							"slug": "primary_cta_href",
+							"label": "Primary button link (#enquiry, /contact-us?service=... or https://...)",
+							"type": "string"
+						},
+						{
+							"slug": "secondary_cta_label",
+							"label": "Secondary link label (optional)",
+							"type": "string"
+						},
+						{
+							"slug": "secondary_cta_href",
+							"label": "Secondary link (optional)",
+							"type": "string"
+						},
+						{
+							"slug": "image",
+							"label": "Image (split, visual, technical, dark and product layouts)",
+							"type": "image"
+						},
+						{
+							"slug": "image_caption",
+							"label": "Image caption (optional)",
+							"type": "string"
+						},
+						{
+							"slug": "highlights",
+							"label": "Highlights (short chips, up to 5)",
+							"type": "repeater",
+							"validation": {
+								"minItems": 0,
+								"maxItems": 5,
+								"subFields": [
+									{
+										"slug": "label",
+										"label": "Label",
+										"type": "string",
+										"required": true
+									}
+								]
+							}
+						},
+						{
+							"slug": "proof_note",
+							"label": "Proof note (small line under the buttons, optional)",
+							"type": "string"
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "audience_section",
+			"label": "Audience",
+			"category": "Service pages",
+			"icon": "users-three",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "eyebrow",
+							"label": "Eyebrow (small label above the heading)",
+							"type": "string"
+						},
+						{
+							"slug": "heading",
+							"label": "Section heading",
+							"type": "string"
+						},
+						{
+							"slug": "description",
+							"label": "Section description (optional)",
+							"type": "text"
+						},
+						{
+							"slug": "roles",
+							"label": "Roles",
+							"type": "repeater",
+							"validation": {
+								"minItems": 0,
+								"maxItems": 8,
+								"subFields": [
+									{
+										"slug": "role",
+										"label": "Role (e.g. CTO)",
+										"type": "string",
+										"required": true
+									},
+									{
+										"slug": "concern",
+										"label": "What worries them",
+										"type": "text"
+									},
+									{
+										"slug": "we_help",
+										"label": "How we help",
+										"type": "text"
+									}
+								]
+							}
+						},
+						{
+							"slug": "width",
+							"label": "Design: Width (contained = narrow, wide = site container, full = edge to edge)",
+							"type": "select",
+							"defaultValue": "wide",
+							"validation": {
+								"options": [
+									"contained",
+									"wide",
+									"full"
+								]
+							}
+						},
+						{
+							"slug": "heading_align",
+							"label": "Design: Heading alignment",
+							"type": "select",
+							"defaultValue": "left",
+							"validation": {
+								"options": [
+									"left",
+									"center",
+									"right"
+								]
+							}
+						},
+						{
+							"slug": "background",
+							"label": "Design: Background colour (default = the section's own look)",
+							"type": "select",
+							"defaultValue": "default",
+							"validation": {
+								"options": [
+									"default",
+									"white",
+									"soft",
+									"dark",
+									"accent"
+								]
+							}
+						},
+						{
+							"slug": "padding_top",
+							"label": "Design: Padding top (default = built-in spacing)",
+							"type": "select",
+							"defaultValue": "default",
+							"validation": {
+								"options": [
+									"default",
+									"none",
+									"small",
+									"medium",
+									"large"
+								]
+							}
+						},
+						{
+							"slug": "padding_bottom",
+							"label": "Design: Padding bottom (default = built-in spacing)",
+							"type": "select",
+							"defaultValue": "default",
+							"validation": {
+								"options": [
+									"default",
+									"none",
+									"small",
+									"medium",
+									"large"
+								]
+							}
+						},
+						{
+							"slug": "background_image",
+							"label": "Design: Background image (optional, shown behind the section)",
+							"type": "image"
+						},
+						{
+							"slug": "image_overlay",
+							"label": "Design: Image overlay (dark = light text, light = dark text; none can make text hard to read)",
+							"type": "select",
+							"defaultValue": "dark",
+							"validation": {
+								"options": [
+									"dark",
+									"light",
+									"none"
+								]
+							}
+						},
+						{
+							"slug": "image_position",
+							"label": "Design: Image position",
+							"type": "select",
+							"defaultValue": "center",
+							"validation": {
+								"options": [
+									"center",
+									"top",
+									"bottom"
+								]
+							}
+						},
+						{
+							"slug": "text_color",
+							"label": "Design: Text colour (default = automatic; override if a background image makes text hard to read)",
+							"type": "select",
+							"defaultValue": "default",
+							"validation": {
+								"options": [
+									"default",
+									"light",
+									"dark"
+								]
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "problem_solution",
+			"label": "Problems and solutions",
+			"category": "Service pages",
+			"icon": "arrows-left-right",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "eyebrow",
+							"label": "Eyebrow (small label above the heading)",
+							"type": "string"
+						},
+						{
+							"slug": "heading",
+							"label": "Section heading",
+							"type": "string"
+						},
+						{
+							"slug": "description",
+							"label": "Section description (optional)",
+							"type": "text"
+						},
+						{
+							"slug": "items",
+							"label": "Items",
+							"type": "repeater",
+							"validation": {
+								"minItems": 0,
+								"maxItems": 10,
+								"subFields": [
+									{
+										"slug": "problem",
+										"label": "Problem",
+										"type": "string",
+										"required": true
+									},
+									{
+										"slug": "impact",
+										"label": "Impact on the business",
+										"type": "text"
+									},
+									{
+										"slug": "solution",
+										"label": "How we solve it",
+										"type": "text"
+									}
+								]
+							}
+						},
+						{
+							"slug": "width",
+							"label": "Design: Width (contained = narrow, wide = site container, full = edge to edge)",
+							"type": "select",
+							"defaultValue": "wide",
+							"validation": {
+								"options": [
+									"contained",
+									"wide",
+									"full"
+								]
+							}
+						},
+						{
+							"slug": "heading_align",
+							"label": "Design: Heading alignment",
+							"type": "select",
+							"defaultValue": "left",
+							"validation": {
+								"options": [
+									"left",
+									"center",
+									"right"
+								]
+							}
+						},
+						{
+							"slug": "background",
+							"label": "Design: Background colour (default = the section's own look)",
+							"type": "select",
+							"defaultValue": "default",
+							"validation": {
+								"options": [
+									"default",
+									"white",
+									"soft",
+									"dark",
+									"accent"
+								]
+							}
+						},
+						{
+							"slug": "padding_top",
+							"label": "Design: Padding top (default = built-in spacing)",
+							"type": "select",
+							"defaultValue": "default",
+							"validation": {
+								"options": [
+									"default",
+									"none",
+									"small",
+									"medium",
+									"large"
+								]
+							}
+						},
+						{
+							"slug": "padding_bottom",
+							"label": "Design: Padding bottom (default = built-in spacing)",
+							"type": "select",
+							"defaultValue": "default",
+							"validation": {
+								"options": [
+									"default",
+									"none",
+									"small",
+									"medium",
+									"large"
+								]
+							}
+						},
+						{
+							"slug": "background_image",
+							"label": "Design: Background image (optional, shown behind the section)",
+							"type": "image"
+						},
+						{
+							"slug": "image_overlay",
+							"label": "Design: Image overlay (dark = light text, light = dark text; none can make text hard to read)",
+							"type": "select",
+							"defaultValue": "dark",
+							"validation": {
+								"options": [
+									"dark",
+									"light",
+									"none"
+								]
+							}
+						},
+						{
+							"slug": "image_position",
+							"label": "Design: Image position",
+							"type": "select",
+							"defaultValue": "center",
+							"validation": {
+								"options": [
+									"center",
+									"top",
+									"bottom"
+								]
+							}
+						},
+						{
+							"slug": "text_color",
+							"label": "Design: Text colour (default = automatic; override if a background image makes text hard to read)",
+							"type": "select",
+							"defaultValue": "default",
+							"validation": {
+								"options": [
+									"default",
+									"light",
+									"dark"
+								]
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "architecture_section",
+			"label": "Architecture",
+			"category": "Service pages",
+			"icon": "tree-structure",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "eyebrow",
+							"label": "Eyebrow (small label above the heading)",
+							"type": "string"
+						},
+						{
+							"slug": "heading",
+							"label": "Section heading",
+							"type": "string"
+						},
+						{
+							"slug": "description",
+							"label": "Section description (optional)",
+							"type": "text"
+						},
+						{
+							"slug": "image",
+							"label": "Diagram or image (shown whole, never cropped)",
+							"type": "image"
+						},
+						{
+							"slug": "image_caption",
+							"label": "Image caption (optional)",
+							"type": "string"
+						},
+						{
+							"slug": "layout",
+							"label": "Design: Layout (full = diagram across the page, callouts below)",
+							"type": "select",
+							"defaultValue": "image_full",
+							"validation": {
+								"options": [
+									"image_full",
+									"image_right",
+									"image_left"
+								]
+							}
+						},
+						{
+							"slug": "callouts",
+							"label": "Callouts (numbered)",
+							"type": "repeater",
+							"validation": {
+								"minItems": 0,
+								"maxItems": 10,
+								"subFields": [
+									{
+										"slug": "title",
+										"label": "Title",
+										"type": "string",
+										"required": true
+									},
+									{
+										"slug": "description",
+										"label": "Description",
+										"type": "text"
+									}
+								]
+							}
+						},
+						{
+							"slug": "width",
+							"label": "Design: Width (contained = narrow, wide = site container, full = edge to edge)",
+							"type": "select",
+							"defaultValue": "wide",
+							"validation": {
+								"options": [
+									"contained",
+									"wide",
+									"full"
+								]
+							}
+						},
+						{
+							"slug": "heading_align",
+							"label": "Design: Heading alignment",
+							"type": "select",
+							"defaultValue": "left",
+							"validation": {
+								"options": [
+									"left",
+									"center",
+									"right"
+								]
+							}
+						},
+						{
+							"slug": "background",
+							"label": "Design: Background colour (default = the section's own look)",
+							"type": "select",
+							"defaultValue": "default",
+							"validation": {
+								"options": [
+									"default",
+									"white",
+									"soft",
+									"dark",
+									"accent"
+								]
+							}
+						},
+						{
+							"slug": "padding_top",
+							"label": "Design: Padding top (default = built-in spacing)",
+							"type": "select",
+							"defaultValue": "default",
+							"validation": {
+								"options": [
+									"default",
+									"none",
+									"small",
+									"medium",
+									"large"
+								]
+							}
+						},
+						{
+							"slug": "padding_bottom",
+							"label": "Design: Padding bottom (default = built-in spacing)",
+							"type": "select",
+							"defaultValue": "default",
+							"validation": {
+								"options": [
+									"default",
+									"none",
+									"small",
+									"medium",
+									"large"
+								]
+							}
+						},
+						{
+							"slug": "background_image",
+							"label": "Design: Background image (optional, shown behind the section)",
+							"type": "image"
+						},
+						{
+							"slug": "image_overlay",
+							"label": "Design: Image overlay (dark = light text, light = dark text; none can make text hard to read)",
+							"type": "select",
+							"defaultValue": "dark",
+							"validation": {
+								"options": [
+									"dark",
+									"light",
+									"none"
+								]
+							}
+						},
+						{
+							"slug": "image_position",
+							"label": "Design: Image position",
+							"type": "select",
+							"defaultValue": "center",
+							"validation": {
+								"options": [
+									"center",
+									"top",
+									"bottom"
+								]
+							}
+						},
+						{
+							"slug": "text_color",
+							"label": "Design: Text colour (default = automatic; override if a background image makes text hard to read)",
+							"type": "select",
+							"defaultValue": "default",
+							"validation": {
+								"options": [
+									"default",
+									"light",
+									"dark"
+								]
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "process_steps",
+			"label": "Process steps",
+			"category": "Service pages",
+			"icon": "path",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "eyebrow",
+							"label": "Eyebrow (small label above the heading)",
+							"type": "string"
+						},
+						{
+							"slug": "heading",
+							"label": "Section heading",
+							"type": "string"
+						},
+						{
+							"slug": "description",
+							"label": "Section description (optional)",
+							"type": "text"
+						},
+						{
+							"slug": "style",
+							"label": "Design: Style (timeline = vertical, columns = side by side)",
+							"type": "select",
+							"defaultValue": "timeline",
+							"validation": {
+								"options": [
+									"timeline",
+									"columns"
+								]
+							}
+						},
+						{
+							"slug": "steps",
+							"label": "Steps",
+							"type": "repeater",
+							"validation": {
+								"minItems": 0,
+								"maxItems": 10,
+								"subFields": [
+									{
+										"slug": "phase",
+										"label": "Phase (e.g. Week 1)",
+										"type": "string"
+									},
+									{
+										"slug": "title",
+										"label": "Title",
+										"type": "string",
+										"required": true
+									},
+									{
+										"slug": "description",
+										"label": "Description",
+										"type": "text"
+									},
+									{
+										"slug": "deliverable",
+										"label": "Deliverable (optional)",
+										"type": "string"
+									}
+								]
+							}
+						},
+						{
+							"slug": "width",
+							"label": "Design: Width (contained = narrow, wide = site container, full = edge to edge)",
+							"type": "select",
+							"defaultValue": "wide",
+							"validation": {
+								"options": [
+									"contained",
+									"wide",
+									"full"
+								]
+							}
+						},
+						{
+							"slug": "heading_align",
+							"label": "Design: Heading alignment",
+							"type": "select",
+							"defaultValue": "left",
+							"validation": {
+								"options": [
+									"left",
+									"center",
+									"right"
+								]
+							}
+						},
+						{
+							"slug": "background",
+							"label": "Design: Background colour (default = the section's own look)",
+							"type": "select",
+							"defaultValue": "default",
+							"validation": {
+								"options": [
+									"default",
+									"white",
+									"soft",
+									"dark",
+									"accent"
+								]
+							}
+						},
+						{
+							"slug": "padding_top",
+							"label": "Design: Padding top (default = built-in spacing)",
+							"type": "select",
+							"defaultValue": "default",
+							"validation": {
+								"options": [
+									"default",
+									"none",
+									"small",
+									"medium",
+									"large"
+								]
+							}
+						},
+						{
+							"slug": "padding_bottom",
+							"label": "Design: Padding bottom (default = built-in spacing)",
+							"type": "select",
+							"defaultValue": "default",
+							"validation": {
+								"options": [
+									"default",
+									"none",
+									"small",
+									"medium",
+									"large"
+								]
+							}
+						},
+						{
+							"slug": "background_image",
+							"label": "Design: Background image (optional, shown behind the section)",
+							"type": "image"
+						},
+						{
+							"slug": "image_overlay",
+							"label": "Design: Image overlay (dark = light text, light = dark text; none can make text hard to read)",
+							"type": "select",
+							"defaultValue": "dark",
+							"validation": {
+								"options": [
+									"dark",
+									"light",
+									"none"
+								]
+							}
+						},
+						{
+							"slug": "image_position",
+							"label": "Design: Image position",
+							"type": "select",
+							"defaultValue": "center",
+							"validation": {
+								"options": [
+									"center",
+									"top",
+									"bottom"
+								]
+							}
+						},
+						{
+							"slug": "text_color",
+							"label": "Design: Text colour (default = automatic; override if a background image makes text hard to read)",
+							"type": "select",
+							"defaultValue": "default",
+							"validation": {
+								"options": [
+									"default",
+									"light",
+									"dark"
+								]
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "tech_stack",
+			"label": "Tech stack",
+			"category": "Service pages",
+			"icon": "stack",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "eyebrow",
+							"label": "Eyebrow (small label above the heading)",
+							"type": "string"
+						},
+						{
+							"slug": "heading",
+							"label": "Section heading",
+							"type": "string"
+						},
+						{
+							"slug": "description",
+							"label": "Section description (optional)",
+							"type": "text"
+						},
+						{
+							"slug": "groups",
+							"label": "Groups",
+							"type": "repeater",
+							"validation": {
+								"minItems": 0,
+								"maxItems": 12,
+								"subFields": [
+									{
+										"slug": "label",
+										"label": "Group label (e.g. Hosting)",
+										"type": "string",
+										"required": true
+									},
+									{
+										"slug": "items",
+										"label": "Items (comma separated)",
+										"type": "string"
+									}
+								]
+							}
+						},
+						{
+							"slug": "width",
+							"label": "Design: Width (contained = narrow, wide = site container, full = edge to edge)",
+							"type": "select",
+							"defaultValue": "wide",
+							"validation": {
+								"options": [
+									"contained",
+									"wide",
+									"full"
+								]
+							}
+						},
+						{
+							"slug": "heading_align",
+							"label": "Design: Heading alignment",
+							"type": "select",
+							"defaultValue": "left",
+							"validation": {
+								"options": [
+									"left",
+									"center",
+									"right"
+								]
+							}
+						},
+						{
+							"slug": "background",
+							"label": "Design: Background colour (default = the section's own look)",
+							"type": "select",
+							"defaultValue": "default",
+							"validation": {
+								"options": [
+									"default",
+									"white",
+									"soft",
+									"dark",
+									"accent"
+								]
+							}
+						},
+						{
+							"slug": "padding_top",
+							"label": "Design: Padding top (default = built-in spacing)",
+							"type": "select",
+							"defaultValue": "default",
+							"validation": {
+								"options": [
+									"default",
+									"none",
+									"small",
+									"medium",
+									"large"
+								]
+							}
+						},
+						{
+							"slug": "padding_bottom",
+							"label": "Design: Padding bottom (default = built-in spacing)",
+							"type": "select",
+							"defaultValue": "default",
+							"validation": {
+								"options": [
+									"default",
+									"none",
+									"small",
+									"medium",
+									"large"
+								]
+							}
+						},
+						{
+							"slug": "background_image",
+							"label": "Design: Background image (optional, shown behind the section)",
+							"type": "image"
+						},
+						{
+							"slug": "image_overlay",
+							"label": "Design: Image overlay (dark = light text, light = dark text; none can make text hard to read)",
+							"type": "select",
+							"defaultValue": "dark",
+							"validation": {
+								"options": [
+									"dark",
+									"light",
+									"none"
+								]
+							}
+						},
+						{
+							"slug": "image_position",
+							"label": "Design: Image position",
+							"type": "select",
+							"defaultValue": "center",
+							"validation": {
+								"options": [
+									"center",
+									"top",
+									"bottom"
+								]
+							}
+						},
+						{
+							"slug": "text_color",
+							"label": "Design: Text colour (default = automatic; override if a background image makes text hard to read)",
+							"type": "select",
+							"defaultValue": "default",
+							"validation": {
+								"options": [
+									"default",
+									"light",
+									"dark"
+								]
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "engagement_models",
+			"label": "Engagement models",
+			"category": "Service pages",
+			"icon": "handshake",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "eyebrow",
+							"label": "Eyebrow (small label above the heading)",
+							"type": "string"
+						},
+						{
+							"slug": "heading",
+							"label": "Section heading",
+							"type": "string"
+						},
+						{
+							"slug": "description",
+							"label": "Section description (optional)",
+							"type": "text"
+						},
+						{
+							"slug": "models",
+							"label": "Models",
+							"type": "repeater",
+							"validation": {
+								"minItems": 0,
+								"maxItems": 4,
+								"subFields": [
+									{
+										"slug": "name",
+										"label": "Name",
+										"type": "string",
+										"required": true
+									},
+									{
+										"slug": "best_for",
+										"label": "Best for",
+										"type": "text"
+									},
+									{
+										"slug": "includes",
+										"label": "What is included (one per line)",
+										"type": "text"
+									},
+									{
+										"slug": "commitment",
+										"label": "Commitment (e.g. Fixed scope, 2 to 3 weeks (estimate))",
+										"type": "string"
+									},
+									{
+										"slug": "cta_label",
+										"label": "Button label (optional)",
+										"type": "string"
+									},
+									{
+										"slug": "cta_href",
+										"label": "Button link (optional)",
+										"type": "string"
+									},
+									{
+										"slug": "featured",
+										"label": "Highlight this model",
+										"type": "boolean"
+									}
+								]
+							}
+						},
+						{
+							"slug": "width",
+							"label": "Design: Width (contained = narrow, wide = site container, full = edge to edge)",
+							"type": "select",
+							"defaultValue": "wide",
+							"validation": {
+								"options": [
+									"contained",
+									"wide",
+									"full"
+								]
+							}
+						},
+						{
+							"slug": "heading_align",
+							"label": "Design: Heading alignment",
+							"type": "select",
+							"defaultValue": "left",
+							"validation": {
+								"options": [
+									"left",
+									"center",
+									"right"
+								]
+							}
+						},
+						{
+							"slug": "background",
+							"label": "Design: Background colour (default = the section's own look)",
+							"type": "select",
+							"defaultValue": "default",
+							"validation": {
+								"options": [
+									"default",
+									"white",
+									"soft",
+									"dark",
+									"accent"
+								]
+							}
+						},
+						{
+							"slug": "padding_top",
+							"label": "Design: Padding top (default = built-in spacing)",
+							"type": "select",
+							"defaultValue": "default",
+							"validation": {
+								"options": [
+									"default",
+									"none",
+									"small",
+									"medium",
+									"large"
+								]
+							}
+						},
+						{
+							"slug": "padding_bottom",
+							"label": "Design: Padding bottom (default = built-in spacing)",
+							"type": "select",
+							"defaultValue": "default",
+							"validation": {
+								"options": [
+									"default",
+									"none",
+									"small",
+									"medium",
+									"large"
+								]
+							}
+						},
+						{
+							"slug": "background_image",
+							"label": "Design: Background image (optional, shown behind the section)",
+							"type": "image"
+						},
+						{
+							"slug": "image_overlay",
+							"label": "Design: Image overlay (dark = light text, light = dark text; none can make text hard to read)",
+							"type": "select",
+							"defaultValue": "dark",
+							"validation": {
+								"options": [
+									"dark",
+									"light",
+									"none"
+								]
+							}
+						},
+						{
+							"slug": "image_position",
+							"label": "Design: Image position",
+							"type": "select",
+							"defaultValue": "center",
+							"validation": {
+								"options": [
+									"center",
+									"top",
+									"bottom"
+								]
+							}
+						},
+						{
+							"slug": "text_color",
+							"label": "Design: Text colour (default = automatic; override if a background image makes text hard to read)",
+							"type": "select",
+							"defaultValue": "default",
+							"validation": {
+								"options": [
+									"default",
+									"light",
+									"dark"
+								]
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "case_studies",
+			"label": "Case studies",
+			"category": "Service pages",
+			"icon": "briefcase",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "eyebrow",
+							"label": "Eyebrow (small label above the heading)",
+							"type": "string"
+						},
+						{
+							"slug": "heading",
+							"label": "Section heading",
+							"type": "string"
+						},
+						{
+							"slug": "description",
+							"label": "Section description (optional)",
+							"type": "text"
+						},
+						{
+							"slug": "items",
+							"label": "Items",
+							"type": "repeater",
+							"validation": {
+								"minItems": 0,
+								"maxItems": 9,
+								"subFields": [
+									{
+										"slug": "kind",
+										"label": "Kind (use Capability example unless the project is verified and approved)",
+										"type": "select",
+										"options": [
+											"capability_example",
+											"client_project"
+										]
+									},
+									{
+										"slug": "sector",
+										"label": "Sector (optional)",
+										"type": "string"
+									},
+									{
+										"slug": "title",
+										"label": "Title",
+										"type": "string",
+										"required": true
+									},
+									{
+										"slug": "challenge",
+										"label": "Challenge",
+										"type": "text"
+									},
+									{
+										"slug": "approach",
+										"label": "Approach",
+										"type": "text"
+									},
+									{
+										"slug": "outcome",
+										"label": "Outcome",
+										"type": "text"
+									},
+									{
+										"slug": "tags",
+										"label": "Tags (comma separated)",
+										"type": "string"
+									},
+									{
+										"slug": "image",
+										"label": "Image (optional, shown whole)",
+										"type": "image"
+									},
+									{
+										"slug": "href",
+										"label": "Link (optional)",
+										"type": "string"
+									}
+								]
+							}
+						},
+						{
+							"slug": "width",
+							"label": "Design: Width (contained = narrow, wide = site container, full = edge to edge)",
+							"type": "select",
+							"defaultValue": "wide",
+							"validation": {
+								"options": [
+									"contained",
+									"wide",
+									"full"
+								]
+							}
+						},
+						{
+							"slug": "heading_align",
+							"label": "Design: Heading alignment",
+							"type": "select",
+							"defaultValue": "left",
+							"validation": {
+								"options": [
+									"left",
+									"center",
+									"right"
+								]
+							}
+						},
+						{
+							"slug": "background",
+							"label": "Design: Background colour (default = the section's own look)",
+							"type": "select",
+							"defaultValue": "default",
+							"validation": {
+								"options": [
+									"default",
+									"white",
+									"soft",
+									"dark",
+									"accent"
+								]
+							}
+						},
+						{
+							"slug": "padding_top",
+							"label": "Design: Padding top (default = built-in spacing)",
+							"type": "select",
+							"defaultValue": "default",
+							"validation": {
+								"options": [
+									"default",
+									"none",
+									"small",
+									"medium",
+									"large"
+								]
+							}
+						},
+						{
+							"slug": "padding_bottom",
+							"label": "Design: Padding bottom (default = built-in spacing)",
+							"type": "select",
+							"defaultValue": "default",
+							"validation": {
+								"options": [
+									"default",
+									"none",
+									"small",
+									"medium",
+									"large"
+								]
+							}
+						},
+						{
+							"slug": "background_image",
+							"label": "Design: Background image (optional, shown behind the section)",
+							"type": "image"
+						},
+						{
+							"slug": "image_overlay",
+							"label": "Design: Image overlay (dark = light text, light = dark text; none can make text hard to read)",
+							"type": "select",
+							"defaultValue": "dark",
+							"validation": {
+								"options": [
+									"dark",
+									"light",
+									"none"
+								]
+							}
+						},
+						{
+							"slug": "image_position",
+							"label": "Design: Image position",
+							"type": "select",
+							"defaultValue": "center",
+							"validation": {
+								"options": [
+									"center",
+									"top",
+									"bottom"
+								]
+							}
+						},
+						{
+							"slug": "text_color",
+							"label": "Design: Text colour (default = automatic; override if a background image makes text hard to read)",
+							"type": "select",
+							"defaultValue": "default",
+							"validation": {
+								"options": [
+									"default",
+									"light",
+									"dark"
+								]
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "proof_points",
+			"label": "Proof points",
+			"category": "Service pages",
+			"icon": "seal-check",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "eyebrow",
+							"label": "Eyebrow (small label above the heading)",
+							"type": "string"
+						},
+						{
+							"slug": "heading",
+							"label": "Section heading",
+							"type": "string"
+						},
+						{
+							"slug": "items",
+							"label": "Facts (verifiable only)",
+							"type": "repeater",
+							"validation": {
+								"minItems": 0,
+								"maxItems": 6,
+								"subFields": [
+									{
+										"slug": "value",
+										"label": "Value (e.g. 9 Dec 2026)",
+										"type": "string",
+										"required": true
+									},
+									{
+										"slug": "label",
+										"label": "Label",
+										"type": "string"
+									},
+									{
+										"slug": "note",
+										"label": "Source or qualifier (optional)",
+										"type": "string"
+									}
+								]
+							}
+						},
+						{
+							"slug": "width",
+							"label": "Design: Width (contained = narrow, wide = site container, full = edge to edge)",
+							"type": "select",
+							"defaultValue": "wide",
+							"validation": {
+								"options": [
+									"contained",
+									"wide",
+									"full"
+								]
+							}
+						},
+						{
+							"slug": "heading_align",
+							"label": "Design: Heading alignment",
+							"type": "select",
+							"defaultValue": "left",
+							"validation": {
+								"options": [
+									"left",
+									"center",
+									"right"
+								]
+							}
+						},
+						{
+							"slug": "background",
+							"label": "Design: Background colour (default = the section's own look)",
+							"type": "select",
+							"defaultValue": "default",
+							"validation": {
+								"options": [
+									"default",
+									"white",
+									"soft",
+									"dark",
+									"accent"
+								]
+							}
+						},
+						{
+							"slug": "padding_top",
+							"label": "Design: Padding top (default = built-in spacing)",
+							"type": "select",
+							"defaultValue": "default",
+							"validation": {
+								"options": [
+									"default",
+									"none",
+									"small",
+									"medium",
+									"large"
+								]
+							}
+						},
+						{
+							"slug": "padding_bottom",
+							"label": "Design: Padding bottom (default = built-in spacing)",
+							"type": "select",
+							"defaultValue": "default",
+							"validation": {
+								"options": [
+									"default",
+									"none",
+									"small",
+									"medium",
+									"large"
+								]
+							}
+						},
+						{
+							"slug": "background_image",
+							"label": "Design: Background image (optional, shown behind the section)",
+							"type": "image"
+						},
+						{
+							"slug": "image_overlay",
+							"label": "Design: Image overlay (dark = light text, light = dark text; none can make text hard to read)",
+							"type": "select",
+							"defaultValue": "dark",
+							"validation": {
+								"options": [
+									"dark",
+									"light",
+									"none"
+								]
+							}
+						},
+						{
+							"slug": "image_position",
+							"label": "Design: Image position",
+							"type": "select",
+							"defaultValue": "center",
+							"validation": {
+								"options": [
+									"center",
+									"top",
+									"bottom"
+								]
+							}
+						},
+						{
+							"slug": "text_color",
+							"label": "Design: Text colour (default = automatic; override if a background image makes text hard to read)",
+							"type": "select",
+							"defaultValue": "default",
+							"validation": {
+								"options": [
+									"default",
+									"light",
+									"dark"
+								]
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "cta_band",
+			"label": "Call to action band",
+			"category": "Service pages",
+			"icon": "megaphone",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "style",
+							"label": "Design: Style",
+							"type": "select",
+							"defaultValue": "assessment",
+							"validation": {
+								"options": [
+									"assessment",
+									"call",
+									"resource",
+									"dark"
+								]
+							}
+						},
+						{
+							"slug": "eyebrow",
+							"label": "Eyebrow (small label above the heading)",
+							"type": "string"
+						},
+						{
+							"slug": "heading",
+							"label": "Heading",
+							"type": "string"
+						},
+						{
+							"slug": "description",
+							"label": "Description (optional)",
+							"type": "text"
+						},
+						{
+							"slug": "primary_cta_label",
+							"label": "Primary button label",
+							"type": "string"
+						},
+						{
+							"slug": "primary_cta_href",
+							"label": "Primary button link",
+							"type": "string"
+						},
+						{
+							"slug": "secondary_cta_label",
+							"label": "Secondary link label (optional)",
+							"type": "string"
+						},
+						{
+							"slug": "secondary_cta_href",
+							"label": "Secondary link (optional)",
+							"type": "string"
+						},
+						{
+							"slug": "reassurance",
+							"label": "Reassurance line (e.g. A senior engineer replies within two working days.)",
+							"type": "string"
+						},
+						{
+							"slug": "width",
+							"label": "Design: Width (contained = narrow, wide = site container, full = edge to edge)",
+							"type": "select",
+							"defaultValue": "wide",
+							"validation": {
+								"options": [
+									"contained",
+									"wide",
+									"full"
+								]
+							}
+						},
+						{
+							"slug": "heading_align",
+							"label": "Design: Heading alignment",
+							"type": "select",
+							"defaultValue": "left",
+							"validation": {
+								"options": [
+									"left",
+									"center",
+									"right"
+								]
+							}
+						},
+						{
+							"slug": "background",
+							"label": "Design: Background colour (default = the section's own look)",
+							"type": "select",
+							"defaultValue": "default",
+							"validation": {
+								"options": [
+									"default",
+									"white",
+									"soft",
+									"dark",
+									"accent"
+								]
+							}
+						},
+						{
+							"slug": "padding_top",
+							"label": "Design: Padding top (default = built-in spacing)",
+							"type": "select",
+							"defaultValue": "default",
+							"validation": {
+								"options": [
+									"default",
+									"none",
+									"small",
+									"medium",
+									"large"
+								]
+							}
+						},
+						{
+							"slug": "padding_bottom",
+							"label": "Design: Padding bottom (default = built-in spacing)",
+							"type": "select",
+							"defaultValue": "default",
+							"validation": {
+								"options": [
+									"default",
+									"none",
+									"small",
+									"medium",
+									"large"
+								]
+							}
+						},
+						{
+							"slug": "background_image",
+							"label": "Design: Background image (optional, shown behind the section)",
+							"type": "image"
+						},
+						{
+							"slug": "image_overlay",
+							"label": "Design: Image overlay (dark = light text, light = dark text; none can make text hard to read)",
+							"type": "select",
+							"defaultValue": "dark",
+							"validation": {
+								"options": [
+									"dark",
+									"light",
+									"none"
+								]
+							}
+						},
+						{
+							"slug": "image_position",
+							"label": "Design: Image position",
+							"type": "select",
+							"defaultValue": "center",
+							"validation": {
+								"options": [
+									"center",
+									"top",
+									"bottom"
+								]
+							}
+						},
+						{
+							"slug": "text_color",
+							"label": "Design: Text colour (default = automatic; override if a background image makes text hard to read)",
+							"type": "select",
+							"defaultValue": "default",
+							"validation": {
+								"options": [
+									"default",
+									"light",
+									"dark"
+								]
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "newsletter_signup",
+			"label": "Newsletter signup",
+			"category": "Service pages",
+			"icon": "envelope-simple",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "eyebrow",
+							"label": "Eyebrow (small label above the heading)",
+							"type": "string"
+						},
+						{
+							"slug": "heading",
+							"label": "Section heading",
+							"type": "string"
+						},
+						{
+							"slug": "description",
+							"label": "Section description (optional)",
+							"type": "text"
+						},
+						{
+							"slug": "benefits",
+							"label": "Benefits (one per line, optional)",
+							"type": "text"
+						},
+						{
+							"slug": "form",
+							"label": "Form (slug of a form under Forms)",
+							"type": "string",
+							"defaultValue": "newsletter"
+						},
+						{
+							"slug": "button_label",
+							"label": "Button label (optional, overrides the form's own)",
+							"type": "string"
+						},
+						{
+							"slug": "consent_text",
+							"label": "Consent note (small print under the form, optional)",
+							"type": "text"
+						},
+						{
+							"slug": "layout",
+							"label": "Design: Layout (inline = text beside the form, card = framed panel)",
+							"type": "select",
+							"defaultValue": "card",
+							"validation": {
+								"options": [
+									"inline",
+									"card"
+								]
+							}
+						},
+						{
+							"slug": "width",
+							"label": "Design: Width (contained = narrow, wide = site container, full = edge to edge)",
+							"type": "select",
+							"defaultValue": "wide",
+							"validation": {
+								"options": [
+									"contained",
+									"wide",
+									"full"
+								]
+							}
+						},
+						{
+							"slug": "heading_align",
+							"label": "Design: Heading alignment",
+							"type": "select",
+							"defaultValue": "left",
+							"validation": {
+								"options": [
+									"left",
+									"center",
+									"right"
+								]
+							}
+						},
+						{
+							"slug": "background",
+							"label": "Design: Background colour (default = the section's own look)",
+							"type": "select",
+							"defaultValue": "default",
+							"validation": {
+								"options": [
+									"default",
+									"white",
+									"soft",
+									"dark",
+									"accent"
+								]
+							}
+						},
+						{
+							"slug": "padding_top",
+							"label": "Design: Padding top (default = built-in spacing)",
+							"type": "select",
+							"defaultValue": "default",
+							"validation": {
+								"options": [
+									"default",
+									"none",
+									"small",
+									"medium",
+									"large"
+								]
+							}
+						},
+						{
+							"slug": "padding_bottom",
+							"label": "Design: Padding bottom (default = built-in spacing)",
+							"type": "select",
+							"defaultValue": "default",
+							"validation": {
+								"options": [
+									"default",
+									"none",
+									"small",
+									"medium",
+									"large"
+								]
+							}
+						},
+						{
+							"slug": "background_image",
+							"label": "Design: Background image (optional, shown behind the section)",
+							"type": "image"
+						},
+						{
+							"slug": "image_overlay",
+							"label": "Design: Image overlay (dark = light text, light = dark text; none can make text hard to read)",
+							"type": "select",
+							"defaultValue": "dark",
+							"validation": {
+								"options": [
+									"dark",
+									"light",
+									"none"
+								]
+							}
+						},
+						{
+							"slug": "image_position",
+							"label": "Design: Image position",
+							"type": "select",
+							"defaultValue": "center",
+							"validation": {
+								"options": [
+									"center",
+									"top",
+									"bottom"
+								]
+							}
+						},
+						{
+							"slug": "text_color",
+							"label": "Design: Text colour (default = automatic; override if a background image makes text hard to read)",
+							"type": "select",
+							"defaultValue": "default",
+							"validation": {
+								"options": [
+									"default",
+									"light",
+									"dark"
+								]
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "lead_magnet",
+			"label": "Lead magnet (gated download)",
+			"category": "Service pages",
+			"icon": "file-arrow-down",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "eyebrow",
+							"label": "Eyebrow (small label above the title)",
+							"type": "string"
+						},
+						{
+							"slug": "title",
+							"label": "Resource title",
+							"type": "string"
+						},
+						{
+							"slug": "description",
+							"label": "Description",
+							"type": "text"
+						},
+						{
+							"slug": "contents",
+							"label": "What is inside (one per line)",
+							"type": "text"
+						},
+						{
+							"slug": "cover_image",
+							"label": "Cover image (shown whole)",
+							"type": "image"
+						},
+						{
+							"slug": "resource_id",
+							"label": "Resource ID (e.g. drupal-11-upgrade-checklist)",
+							"type": "string"
+						},
+						{
+							"slug": "file_url",
+							"label": "Download link (revealed after the form is sent)",
+							"type": "string"
+						},
+						{
+							"slug": "form",
+							"label": "Form (slug of a form under Forms)",
+							"type": "string",
+							"defaultValue": "resource-request"
+						},
+						{
+							"slug": "button_label",
+							"label": "Button label (optional, overrides the form's own)",
+							"type": "string"
+						},
+						{
+							"slug": "width",
+							"label": "Design: Width (contained = narrow, wide = site container, full = edge to edge)",
+							"type": "select",
+							"defaultValue": "wide",
+							"validation": {
+								"options": [
+									"contained",
+									"wide",
+									"full"
+								]
+							}
+						},
+						{
+							"slug": "heading_align",
+							"label": "Design: Heading alignment",
+							"type": "select",
+							"defaultValue": "left",
+							"validation": {
+								"options": [
+									"left",
+									"center",
+									"right"
+								]
+							}
+						},
+						{
+							"slug": "background",
+							"label": "Design: Background colour (default = the section's own look)",
+							"type": "select",
+							"defaultValue": "default",
+							"validation": {
+								"options": [
+									"default",
+									"white",
+									"soft",
+									"dark",
+									"accent"
+								]
+							}
+						},
+						{
+							"slug": "padding_top",
+							"label": "Design: Padding top (default = built-in spacing)",
+							"type": "select",
+							"defaultValue": "default",
+							"validation": {
+								"options": [
+									"default",
+									"none",
+									"small",
+									"medium",
+									"large"
+								]
+							}
+						},
+						{
+							"slug": "padding_bottom",
+							"label": "Design: Padding bottom (default = built-in spacing)",
+							"type": "select",
+							"defaultValue": "default",
+							"validation": {
+								"options": [
+									"default",
+									"none",
+									"small",
+									"medium",
+									"large"
+								]
+							}
+						},
+						{
+							"slug": "background_image",
+							"label": "Design: Background image (optional, shown behind the section)",
+							"type": "image"
+						},
+						{
+							"slug": "image_overlay",
+							"label": "Design: Image overlay (dark = light text, light = dark text; none can make text hard to read)",
+							"type": "select",
+							"defaultValue": "dark",
+							"validation": {
+								"options": [
+									"dark",
+									"light",
+									"none"
+								]
+							}
+						},
+						{
+							"slug": "image_position",
+							"label": "Design: Image position",
+							"type": "select",
+							"defaultValue": "center",
+							"validation": {
+								"options": [
+									"center",
+									"top",
+									"bottom"
+								]
+							}
+						},
+						{
+							"slug": "text_color",
+							"label": "Design: Text colour (default = automatic; override if a background image makes text hard to read)",
+							"type": "select",
+							"defaultValue": "default",
+							"validation": {
+								"options": [
+									"default",
+									"light",
+									"dark"
+								]
+							}
+						}
+					]
+				}
+			]
 		}
 	],
 	"collections": [
@@ -3357,7 +5463,19 @@
 							"text_image",
 							"form_section",
 							"card_grid",
-							"social_links"
+							"social_links",
+							"service_hero",
+							"audience_section",
+							"problem_solution",
+							"architecture_section",
+							"process_steps",
+							"tech_stack",
+							"engagement_models",
+							"case_studies",
+							"proof_points",
+							"cta_band",
+							"newsletter_signup",
+							"lead_magnet"
 						],
 						"maxItems": 30
 					}
@@ -3410,7 +5528,7 @@
 				{
 					"type": "custom",
 					"label": "Contact",
-					"url": "/contact"
+					"url": "/contact-us"
 				}
 			]
 		},
@@ -3436,7 +5554,7 @@
 				{
 					"type": "custom",
 					"label": "Contact",
-					"url": "/contact"
+					"url": "/contact-us"
 				}
 			]
 		},
@@ -3447,7 +5565,7 @@
 				{
 					"type": "custom",
 					"label": "Start a conversation",
-					"url": "/contact"
+					"url": "/contact-us"
 				}
 			]
 		},
@@ -3458,7 +5576,7 @@
 				{
 					"type": "custom",
 					"label": "Get in touch",
-					"url": "/contact"
+					"url": "/contact-us"
 				}
 			]
 		}

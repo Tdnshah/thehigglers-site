@@ -1,0 +1,357 @@
+---
+// "Newsletter signup" block: text + benefits beside a forms-plugin form
+// (default slug "newsletter"). On a confirmed success the form is replaced by
+// a confirmation panel (focus moves to it) and `higglers:form-success` fires.
+import { Form } from "@emdash-cms/plugin-forms/ui";
+import "@emdash-cms/plugin-forms/styles";
+import "../../styles/forms-theme.css";
+import type { BlockComponentProps } from "emdash/ui";
+import type { PageLayoutBlock } from "../../../emdash-env";
+import Eyebrow from "../site/Eyebrow.astro";
+import SectionShell from "../site/SectionShell.astro";
+import { lines, pick, shellProps } from "../../utils/blocks";
+
+type V = Extract<PageLayoutBlock, { _type: "newsletter_signup" }>;
+type Props = BlockComponentProps<V>;
+
+const { value } = Astro.props;
+const formId = value.form?.trim() || "newsletter";
+const layout = pick(value.layout, ["inline", "card"] as const, "card");
+const benefits = lines(value.benefits);
+---
+
+<SectionShell {...shellProps(value)}>
+	<div class="nl-wrap">
+		<section class:list={["nl", `nl--${layout}`, "hf"]} data-newsletter data-form={formId} data-button={value.button_label || undefined} aria-label={value.heading || "Newsletter"}>
+			{
+				layout === "card" && (
+					<span class="nl__issue" aria-hidden="true">
+						<i />
+						<i />
+						<i />
+						<i />
+						<i />
+					</span>
+				)
+			}
+			<div class="nl__text">
+				{value.eyebrow && <Eyebrow class="nl__eyebrow">{value.eyebrow}</Eyebrow>}
+				{value.heading && <h2>{value.heading}</h2>}
+				{value.description && <p class="nl__desc">{value.description}</p>}
+				{
+					benefits.length > 0 && (
+						<ul class="nl__benefits">
+							{benefits.map((b) => (
+								<li>{b}</li>
+							))}
+						</ul>
+					)
+				}
+			</div>
+
+			<div class="nl__form">
+				<div class="hf__stage" data-stage>
+					<div class="hf__formwrap" data-formwrap>
+						<Form id={formId} />
+					</div>
+					<p class="hf__missing">Sign-up is not available right now. Please <a href="/contact-us">get in touch</a> instead.</p>
+
+					<div class="nl__done hf__done" data-done tabindex="-1" role="status" hidden>
+						<svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true">
+							<circle cx="24" cy="24" r="22" class="hf__check-ring" />
+							<path d="M14 25.5l7 7L34.5 17" class="hf__check-tick" />
+						</svg>
+						<div>
+							<Eyebrow class="nl__done-eyebrow">You are subscribed</Eyebrow>
+							<h3 data-done-heading>Thank you.</h3>
+							<p data-done-message></p>
+						</div>
+					</div>
+				</div>
+				{value.consent_text && <p class="nl__consent">{value.consent_text}</p>}
+			</div>
+		</section>
+	</div>
+</SectionShell>
+
+<script>
+	import { announce, linkifyConsent, prefill, setSubmitLabel, swapPanels, watch } from "../../scripts/form-flow";
+
+	function init() {
+		document.querySelectorAll<HTMLElement>("[data-newsletter]").forEach((root) => {
+			if (root.dataset.bound) return;
+			const form = root.querySelector<HTMLFormElement>("form[data-ec-form]");
+			if (!form) return;
+			root.dataset.bound = "1";
+			const stage = root.querySelector<HTMLElement>("[data-stage]")!;
+			const wrap = root.querySelector<HTMLElement>("[data-formwrap]")!;
+			const done = root.querySelector<HTMLElement>("[data-done]")!;
+			setSubmitLabel(form, root.dataset.button);
+			linkifyConsent(form);
+			prefill(form);
+			watch(form, {
+				onSuccess(message, snap) {
+					root.querySelector("[data-done-heading]")!.textContent = snap.firstName ? `Thank you, ${snap.firstName}.` : "Thank you.";
+					root.querySelector("[data-done-message]")!.textContent = message;
+					swapPanels(stage, wrap, done, () => done.focus({ preventScroll: true }));
+					announce({ form: form.dataset.formId ?? root.dataset.form ?? "newsletter", service: null, resource_id: null });
+				},
+			});
+		});
+	}
+	init();
+	document.addEventListener("astro:page-load", init);
+</script>
+
+<style>
+	/* Our display rules would otherwise beat the browser's [hidden] default. */
+	.nl__done[hidden] {
+		display: none;
+	}
+
+	.nl-wrap {
+		max-width: var(--section-max, var(--content-max));
+		margin: 0 auto;
+		padding: var(--pad-top, clamp(3rem, 2rem + 4vw, 6rem)) var(--gutter) var(--pad-bottom, clamp(3rem, 2rem + 4vw, 6rem));
+	}
+
+	.nl {
+		position: relative;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		gap: 2rem clamp(2rem, 1rem + 4vw, 5rem);
+		align-items: start;
+		color: var(--color-text);
+	}
+
+	.nl--card {
+		overflow: hidden;
+		padding: clamp(1.75rem, 1.25rem + 3vw, 3.5rem);
+		border: 1px solid var(--section-line, var(--color-line));
+		border-radius: calc(var(--radius-card) + 6px);
+		background: linear-gradient(160deg, var(--color-paper) 30%, var(--accent-tint) 100%);
+	}
+
+	.nl--inline {
+		padding-top: 2rem;
+		border-top: 2px solid var(--color-text);
+	}
+
+	/* Abstract "issue" motif: five short rules, bottom left of the card, clear of the form. */
+	.nl__issue {
+		position: absolute;
+		bottom: clamp(1.25rem, 3vw, 2rem);
+		left: clamp(1.25rem, 3vw, 2rem);
+		display: grid;
+		gap: 6px;
+		width: 4.5rem;
+		opacity: 0.5;
+	}
+
+	.nl__issue i {
+		height: 3px;
+		border-radius: 2px;
+		background: var(--accent-fg);
+	}
+
+	.nl__issue i:nth-child(2) {
+		width: 70%;
+	}
+
+	.nl__issue i:nth-child(3) {
+		width: 85%;
+		opacity: 0.6;
+	}
+
+	.nl__issue i:nth-child(4) {
+		width: 55%;
+		opacity: 0.6;
+	}
+
+	.nl__issue i:nth-child(5) {
+		width: 75%;
+		opacity: 0.6;
+	}
+
+	.nl__text :global(.nl__eyebrow) {
+		display: block;
+		margin-bottom: 1rem;
+		color: var(--accent-fg);
+	}
+
+	.nl h2 {
+		margin: 0;
+		font-family: var(--font-display);
+		font-size: clamp(1.6rem, 1.25rem + 1.4vw, 2.4rem);
+		font-weight: 600;
+		line-height: 1.1;
+		letter-spacing: -0.03em;
+		text-wrap: balance;
+	}
+
+	.nl__desc {
+		margin: 1rem 0 0;
+		font-size: var(--text-body);
+		line-height: 1.55;
+		color: var(--section-fg-muted, var(--color-text-muted));
+	}
+
+	.nl__benefits {
+		display: grid;
+		gap: 0.6rem;
+		margin: 1.5rem 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.nl__benefits li {
+		position: relative;
+		padding-left: 1.5rem;
+		font-size: 0.98rem;
+		line-height: 1.5;
+	}
+
+	.nl__benefits li::before {
+		content: "";
+		position: absolute;
+		left: 0;
+		top: 0.6em;
+		width: 0.65rem;
+		height: 2px;
+		background: var(--accent-fg);
+	}
+
+	/* Inline: a compact band. Text on top, then the fields in one row. */
+	.nl--inline {
+		grid-template-columns: 1fr;
+		gap: 1.75rem;
+	}
+
+	.nl--inline .nl__text {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 0.5rem 3rem;
+	}
+
+	.nl--inline .nl__text :global(.nl__eyebrow) {
+		flex-basis: 100%;
+		margin-bottom: 0;
+	}
+
+	.nl--inline .nl__desc {
+		margin: 0;
+		max-width: 34rem;
+	}
+
+	/* Fields and the button share one row on desktop; consent below. */
+	.nl--inline .nl__form :global(.ec-form) {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		column-gap: 1rem;
+		align-items: start;
+	}
+
+	.nl--inline .nl__form :global(.ec-form > :not(.ec-form-page, .ec-form-nav)) {
+		grid-column: 1 / -1;
+	}
+
+	.nl--inline .nl__form :global(.ec-form-page) {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.85rem 1rem;
+	}
+
+	.nl--inline .nl__form :global(.ec-form-page > .ec-form-field) {
+		flex: 1 1 11rem;
+	}
+
+	.nl--inline .nl__form :global(.ec-form-nav) {
+		grid-column: 2;
+		grid-row: 1;
+		margin: 0;
+		padding-top: calc(var(--text-label) * 1.6 + 0.3rem);
+	}
+
+	@media (max-width: 760px) {
+		.nl--inline .nl__form :global(.ec-form) {
+			grid-template-columns: 1fr;
+		}
+
+		.nl--inline .nl__form :global(.ec-form-nav) {
+			grid-column: 1;
+			grid-row: auto;
+			padding-top: 1rem;
+		}
+	}
+
+	.nl--inline .nl__form :global(.ec-form-field) {
+		width: auto;
+	}
+
+	.nl--inline .nl__form :global(.ec-form-page > .ec-form-field--checkbox) {
+		flex-basis: 100%;
+	}
+
+	.nl__consent {
+		margin: 1rem 0 0;
+		font-size: 0.8rem;
+		line-height: 1.5;
+		color: var(--section-fg-muted, var(--color-text-muted));
+	}
+
+	.nl__done {
+		display: grid;
+		grid-template-columns: auto 1fr;
+		gap: 1.25rem;
+		align-items: start;
+		padding: clamp(1.5rem, 1rem + 2vw, 2.25rem);
+		border: 1px solid var(--section-line, var(--color-line));
+		border-radius: var(--radius-card);
+		background: var(--color-paper);
+		outline: none;
+	}
+
+	.nl__done:focus-visible {
+		box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-fg) 40%, transparent);
+	}
+
+	.nl__done :global(.nl__done-eyebrow) {
+		color: var(--accent-fg);
+	}
+
+	.nl__done h3 {
+		margin: 0.6rem 0 0;
+		font-family: var(--font-display);
+		font-size: 1.5rem;
+		font-weight: 600;
+		letter-spacing: -0.02em;
+	}
+
+	.nl__done p {
+		margin: 0.5rem 0 0;
+		line-height: 1.55;
+		color: var(--section-fg-muted, var(--color-text-muted));
+	}
+
+	.nl__done-note {
+		font-size: var(--text-small);
+	}
+
+	@media (max-width: 820px) {
+		.nl {
+			grid-template-columns: 1fr;
+		}
+
+		.nl__issue {
+			display: none;
+		}
+	}
+
+	@media (max-width: 420px) {
+		.nl__done {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

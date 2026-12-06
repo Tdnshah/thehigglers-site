@@ -1,0 +1,1085 @@
+---
+/**
+ * "Service hero" page-layout block (docs/gtm/BLOCK_CONTRACT.md).
+ * Seven layouts that differ in structure, type and image treatment, tinted by
+ * the practice accent. First on the page = overlay header + the page's h1.
+ * Images are never cropped, except the "visual" layout, which is an intentional
+ * full-bleed background that keeps the editor's focal point in view.
+ */
+import type { BlockComponentProps } from "emdash/ui";
+import { Image } from "emdash/ui";
+import type { PageLayoutBlock } from "../../../emdash-env";
+import Button from "../site/Button.astro";
+import Eyebrow from "../site/Eyebrow.astro";
+import { cta, hasImage, pick } from "../../utils/blocks";
+
+type HeroValue = Extract<PageLayoutBlock, { _type: "service_hero" }>;
+type Props = BlockComponentProps<HeroValue>;
+
+const { value, index } = Astro.props;
+
+const VARIANTS = ["editorial", "split", "visual", "technical", "dark", "product", "minimal"] as const;
+const variant = pick(value.variant, VARIANTS, "split");
+const accent = pick(value.accent, ["brand", "drupal", "payload", "devops", "ai", "support"] as const, "brand");
+const first = index === 0;
+const ink = variant === "dark" || variant === "visual";
+const Heading = first ? "h1" : "h2";
+
+// *words* in the headline get the practice colour.
+const headlineParts = (value.headline ?? "").split(/(\*[^*]+\*)/g).filter(Boolean).map((part) =>
+	part.startsWith("*") && part.endsWith("*") && part.length > 2 ? { em: true, text: part.slice(1, -1) } : { em: false, text: part },
+);
+
+const primary = cta(value.primary_cta_label, value.primary_cta_href, "service_hero");
+const secondary = cta(value.secondary_cta_label, value.secondary_cta_href, "service_hero");
+const highlights = (value.highlights ?? []).map((h) => h.label?.trim()).filter(Boolean).slice(0, 5) as string[];
+const image = variant !== "minimal" && hasImage(value.image) ? value.image : null;
+const caption = value.image_caption?.trim();
+// Long headlines step down a size so the hero stays readable above the fold.
+const longTitle = (value.headline ?? "").replace(/\*/g, "").length > 60;
+// Product window: short captions read as the address bar; long ones go under the window.
+const shortCaption = !!caption && caption.length <= 48;
+
+// Visual layout: honour the image's focal point on the cover crop.
+const focal = image && typeof image.focalX === "number" && typeof image.focalY === "number" ? `${Math.round(image.focalX * 100)}% ${Math.round(image.focalY * 100)}%` : "60% 50%";
+
+const primaryVariant = ink ? "on-ink" : "accent";
+const secondaryVariant = "ghost";
+const figLabel = `${String((index ?? 0) + 1).padStart(2, "0")}`;
+---
+
+<section
+	class:list={["sh", `sh--${variant}`, first && "sh--first", image && "sh--has-image", longTitle && "sh--long-title"]}
+	data-accent={accent}
+	data-tone={ink ? "ink" : undefined}
+	data-header={first && ink ? "pill" : undefined}
+	style={variant === "visual" && image ? `--sh-focal:${focal}` : undefined}
+>
+	{/* ---------- Backgrounds ---------- */}
+	{variant === "visual" && image && <Image image={{ ...image, alt: "" }} class="sh__bg-image" priority={first} sizes="100vw" />}
+	{variant === "visual" && <span class="sh__bg-shade" aria-hidden="true" />}
+	{variant === "dark" && <span class="sh__bg-horizon" aria-hidden="true" />}
+	{variant === "technical" && <span class="sh__bg-grid" aria-hidden="true" />}
+	{variant === "editorial" && <span class="sh__bg-columns" aria-hidden="true" />}
+
+	<div class="sh__inner">
+		<div class="sh__copy">
+			{
+				value.eyebrow && (
+					<p class="sh__eyebrow">
+						{variant === "technical" && <span class="sh__index" aria-hidden="true">{figLabel} /</span>}
+						<Eyebrow>{value.eyebrow}</Eyebrow>
+					</p>
+				)
+			}
+
+			{
+				headlineParts.length > 0 && (
+					<Heading class="sh__title">
+						{headlineParts.map((p) => (p.em ? <em>{p.text}</em> : p.text))}
+					</Heading>
+				)
+			}
+
+			{value.subheadline && <p class="sh__sub">{value.subheadline}</p>}
+
+			{value.audience && <p class="sh__audience">{value.audience}</p>}
+
+			{
+				(primary || secondary) && (
+					<div class="sh__ctas">
+						{primary && (
+							<Button href={primary.href} variant={primaryVariant} class="sh__cta" {...primary.track}>
+								{primary.label}
+							</Button>
+						)}
+						{secondary && (
+							<a href={secondary.href} class="sh__link" {...secondary.track}>
+								<span>{secondary.label}</span>
+								<span aria-hidden="true" class="sh__link-arrow">→</span>
+							</a>
+						)}
+					</div>
+				)
+			}
+
+			{value.proof_note && <p class="sh__proof">{value.proof_note}</p>}
+
+			{
+				highlights.length > 0 && variant !== "technical" && variant !== "editorial" && (
+					<ul class="sh__chips" aria-label="Highlights">
+						{highlights.map((h) => (
+							<li>
+								{variant === "product" && (
+									<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+										<path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+									</svg>
+								)}
+								{h}
+							</li>
+						))}
+					</ul>
+				)
+			}
+		</div>
+
+		{/* ---------- Media / side panel per layout ---------- */}
+
+		{
+			variant === "editorial" && (highlights.length > 0 || image) && (
+				<aside class="sh__index-panel" aria-label="Highlights">
+					{image && (
+						<figure class="sh__inline-art">
+							<Image image={image} priority={first} sizes="(min-width: 960px) 22rem, 90vw" />
+							{caption && <figcaption>{caption}</figcaption>}
+						</figure>
+					)}
+					{highlights.length > 0 && (
+						<ol class="sh__toc">
+							{highlights.map((h, i) => (
+								<li>
+									<span class="sh__toc-n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+									<span>{h}</span>
+								</li>
+							))}
+						</ol>
+					)}
+				</aside>
+			)
+		}
+
+		{
+			variant === "split" && image && (
+				<figure class="sh__frame">
+					<Image image={image} priority={first} sizes="(min-width: 960px) 46vw, 92vw" />
+					{caption && <figcaption>{caption}</figcaption>}
+				</figure>
+			)
+		}
+
+		{
+			variant === "technical" && (
+				<figure class="sh__diagram">
+					<div class="sh__diagram-bar" aria-hidden="true">
+						<span>FIG. {figLabel}</span>
+						<span class="sh__diagram-dots"><i /><i /><i /></span>
+					</div>
+					{image ? (
+						<div class="sh__diagram-body">
+							<Image image={image} priority={first} sizes="(min-width: 960px) 46vw, 92vw" />
+						</div>
+					) : (
+						highlights.length > 0 && (
+							<ol class="sh__schematic">
+								{highlights.map((h, i) => (
+									<li>
+										<span class="sh__node-n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+										{h}
+									</li>
+								))}
+							</ol>
+						)
+					)}
+					{(caption || (image && highlights.length > 0)) && (
+						<figcaption>
+							{caption && <span>{caption}</span>}
+							{image && highlights.length > 0 && (
+								<ul class="sh__spec" aria-label="Highlights">
+									{highlights.map((h) => <li>{h}</li>)}
+								</ul>
+							)}
+						</figcaption>
+					)}
+				</figure>
+			)
+		}
+
+		{
+			variant === "dark" && image && (
+				<figure class="sh__glow-frame">
+					<Image image={image} priority={first} sizes="(min-width: 960px) 44vw, 92vw" />
+					{caption && <figcaption>{caption}</figcaption>}
+				</figure>
+			)
+		}
+
+		{
+			variant === "product" && image && (
+				<figure class="sh__window">
+					<div class="sh__window-bar" aria-hidden="true">
+						<span class="sh__window-dots"><i /><i /><i /></span>
+						<span class="sh__window-url">{shortCaption ? caption : "preview"}</span>
+					</div>
+					<div class="sh__window-body">
+						<Image image={image} priority={first} sizes="(min-width: 960px) 52vw, 92vw" />
+					</div>
+					{caption && <figcaption class:list={[shortCaption && "sr-only", "sh__window-caption"]}>{caption}</figcaption>}
+				</figure>
+			)
+		}
+	</div>
+
+	{variant === "visual" && image && caption && <p class="sh__bg-caption">{caption}</p>}
+</section>
+
+<style>
+	/* ================= Base ================= */
+	.sh {
+		position: relative;
+		isolation: isolate;
+		overflow: hidden;
+		background: var(--color-paper);
+		color: var(--color-text);
+		padding: clamp(3.5rem, 2.5rem + 5vw, 7rem) var(--gutter);
+		border-bottom: 1px solid var(--color-line);
+	}
+
+	.sh--first {
+		padding-top: calc(var(--site-header-h) + clamp(2.5rem, 1.5rem + 5vw, 6rem));
+	}
+
+	.sh[data-tone="ink"] {
+		background: var(--color-ink);
+		color: var(--color-text-on-ink);
+		border-bottom-color: var(--color-line-on-ink);
+		--color-text: var(--color-text-on-ink);
+		--color-text-muted: var(--color-text-on-ink-muted);
+		--color-line: var(--color-line-on-ink);
+	}
+
+	.sh__inner {
+		position: relative;
+		z-index: 1;
+		max-width: var(--content-max);
+		margin: 0 auto;
+		display: grid;
+		gap: clamp(2.5rem, 2rem + 3vw, 4.5rem);
+		align-items: center;
+	}
+
+	.sh__copy {
+		max-width: 40rem;
+		animation: sh-rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+	}
+
+	.sh__eyebrow {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		margin: 0 0 1.5rem;
+		color: var(--accent-fg);
+	}
+
+	.sh__eyebrow::before {
+		content: "";
+		width: 1.75rem;
+		height: 2px;
+		background: currentColor;
+	}
+
+	.sh__title {
+		margin: 0;
+		font-family: var(--font-display);
+		font-weight: 600;
+		font-size: clamp(2.2rem, 1.4rem + 3.2vw, 4rem);
+		line-height: 1.04;
+		letter-spacing: -0.04em;
+		text-wrap: balance;
+	}
+
+	.sh.sh--long-title .sh__title,
+	.sh.sh--long-title.sh--dark .sh__title {
+		font-size: clamp(2rem, 1.3rem + 2.4vw, 3.4rem);
+	}
+
+	.sh--product .sh__window-body:has(+ .sh__window-caption:not(.sr-only)) {
+		border-radius: 0;
+	}
+
+	.sh__window-caption:not(.sr-only) {
+		position: relative;
+		padding: 0.6rem 0.9rem 0.75rem;
+		border-top: 1px solid var(--color-line);
+		border-radius: 0 0 12px 12px;
+		background: var(--color-paper);
+	}
+
+	.sh__title em {
+		font-style: normal;
+		color: var(--accent-fg);
+	}
+
+	.sh__sub {
+		margin: 1.5rem 0 0;
+		max-width: 36rem;
+		font-size: clamp(1.05rem, 0.98rem + 0.3vw, 1.25rem);
+		line-height: 1.55;
+		color: var(--color-text-muted);
+		text-wrap: pretty;
+	}
+
+	.sh__audience {
+		margin: 1.25rem 0 0;
+		padding-left: 0.85rem;
+		border-left: 2px solid var(--accent-fg);
+		font-size: var(--text-small);
+		line-height: 1.5;
+		color: var(--color-text);
+	}
+
+	.sh__ctas {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 1rem 1.75rem;
+		margin-top: 2rem;
+	}
+
+	.sh__ctas :global(.sh__cta) {
+		padding: 0.95rem 1.6rem;
+		transition:
+			transform 0.25s ease,
+			box-shadow 0.25s ease,
+			opacity 0.2s ease;
+	}
+
+	.sh__ctas :global(.sh__cta:hover) {
+		opacity: 1;
+		transform: translateY(-2px);
+		box-shadow: 0 14px 32px color-mix(in srgb, var(--accent-fg) 28%, transparent);
+	}
+
+	.sh__link {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		padding: 0.4rem 0;
+		font-family: var(--font-mono);
+		font-size: var(--text-label);
+		letter-spacing: var(--tracking-label);
+		text-transform: uppercase;
+		color: var(--color-text);
+		text-decoration: none;
+		border-bottom: 1px solid var(--color-line);
+		transition: border-color 0.2s ease;
+	}
+
+	.sh__link:hover {
+		border-color: var(--accent-fg);
+	}
+
+	.sh__link-arrow {
+		transition: transform 0.2s ease;
+	}
+
+	.sh__link:hover .sh__link-arrow {
+		transform: translateX(3px);
+	}
+
+	.sh__link:focus-visible {
+		outline: 2px solid var(--accent-fg);
+		outline-offset: 4px;
+		border-radius: 2px;
+	}
+
+	.sh__proof {
+		margin: 1.25rem 0 0;
+		font-size: var(--text-small);
+		line-height: 1.5;
+		color: var(--color-text-muted);
+	}
+
+	.sh__chips {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		margin: 2rem 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.sh__chips li {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		padding: 0.45rem 0.8rem;
+		border: 1px solid var(--color-line);
+		border-radius: var(--radius-pill);
+		font-family: var(--font-mono);
+		font-size: 0.7rem;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		line-height: 1.2;
+		color: var(--color-text);
+		background: color-mix(in srgb, var(--color-paper) 70%, transparent);
+	}
+
+	.sh[data-tone="ink"] .sh__chips li {
+		background: rgba(255, 255, 255, 0.06);
+	}
+
+	.sh__chips li svg {
+		color: var(--accent-fg);
+		flex: none;
+	}
+
+	figure {
+		margin: 0;
+	}
+
+	figcaption {
+		margin-top: 0.85rem;
+		font-family: var(--font-mono);
+		font-size: 0.7rem;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--color-text-muted);
+		line-height: 1.5;
+	}
+
+	/* Images keep their natural aspect ratio everywhere except "visual". */
+	.sh :global(img) {
+		display: block;
+		max-width: 100%;
+		height: auto;
+		object-fit: contain;
+	}
+
+	@media (min-width: 960px) {
+		.sh--has-image .sh__inner,
+		.sh--editorial .sh__inner,
+		.sh--technical .sh__inner {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		}
+	}
+
+	/* ================= Editorial: type-led, column rules, index list ================= */
+	.sh--editorial .sh__bg-columns {
+		position: absolute;
+		inset: 0;
+		z-index: 0;
+		pointer-events: none;
+		background-image: linear-gradient(to right, var(--color-line) 1px, transparent 1px);
+		background-size: calc(100% / 6) 100%;
+		mask-image: linear-gradient(to bottom, transparent 0, transparent calc(var(--site-header-h) + 1rem), rgba(0, 0, 0, 0.7) calc(var(--site-header-h) + 6rem), transparent 85%);
+		opacity: 0.6;
+	}
+
+	.sh--editorial .sh__copy {
+		max-width: 52rem;
+	}
+
+	.sh--editorial .sh__title {
+		font-size: clamp(2.5rem, 1.4rem + 4.8vw, 5.5rem);
+		line-height: 0.98;
+		letter-spacing: -0.05em;
+		font-weight: 600;
+	}
+
+	.sh--editorial .sh__title em {
+		color: var(--accent-fg);
+		text-decoration: underline;
+		text-decoration-thickness: 0.06em;
+		text-underline-offset: 0.12em;
+		text-decoration-skip-ink: auto;
+	}
+
+	.sh--editorial .sh__sub {
+		font-size: clamp(1.1rem, 1rem + 0.45vw, 1.4rem);
+		max-width: 40rem;
+		color: var(--color-text);
+	}
+
+	.sh__index-panel {
+		align-self: end;
+		display: grid;
+		gap: 2rem;
+		justify-items: start;
+	}
+
+	.sh__inline-art {
+		max-width: 22rem;
+	}
+
+	.sh__toc {
+		width: 100%;
+		max-width: 24rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		border-top: 2px solid var(--color-text);
+	}
+
+	.sh__toc li {
+		display: grid;
+		grid-template-columns: 2.5rem 1fr;
+		gap: 0.75rem;
+		padding: 0.95rem 0;
+		border-bottom: 1px solid var(--color-line);
+		font-size: 1rem;
+		line-height: 1.4;
+	}
+
+	.sh__toc-n {
+		font-family: var(--font-mono);
+		font-size: var(--text-label);
+		color: var(--accent-fg);
+		padding-top: 0.2rem;
+	}
+
+	@media (min-width: 960px) {
+		.sh--editorial .sh__inner {
+			grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.75fr);
+			align-items: end;
+		}
+	}
+
+	/* ================= Split: soft field, framed image ================= */
+	.sh--split {
+		background:
+			radial-gradient(60% 80% at 85% 40%, var(--accent-tint), transparent 70%),
+			var(--color-paper-soft);
+	}
+
+	.sh__frame {
+		justify-self: end;
+		width: 100%;
+		padding: clamp(0.75rem, 0.5rem + 1vw, 1.25rem);
+		background: var(--color-paper);
+		border: 1px solid var(--color-line);
+		border-radius: var(--radius-card);
+		box-shadow: 0 30px 60px -30px rgba(20, 30, 60, 0.25);
+		animation: sh-in 0.9s 0.1s cubic-bezier(0.16, 1, 0.3, 1) both;
+	}
+
+	.sh__frame :global(img) {
+		width: 100%;
+		border-radius: calc(var(--radius-card) - 6px);
+	}
+
+	.sh__frame figcaption {
+		padding: 0 0.25rem;
+	}
+
+	/* ================= Visual: full-bleed image behind text ================= */
+	.sh--visual {
+		min-height: min(54rem, 92svh);
+		display: flex;
+		align-items: center;
+		background:
+			radial-gradient(70% 90% at 80% 30%, color-mix(in srgb, var(--service-accent-bright) 22%, transparent), transparent 70%),
+			var(--color-ink);
+	}
+
+	.sh--visual .sh__inner {
+		width: 100%;
+		display: block;
+	}
+
+	.sh__bg-image {
+		position: absolute !important;
+		inset: 0;
+		z-index: -2;
+		width: 100% !important;
+		max-width: none !important;
+		height: 100% !important;
+		object-fit: cover !important;
+		object-position: var(--sh-focal, 60% 50%);
+	}
+
+	.sh__bg-shade {
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		background:
+			linear-gradient(90deg, rgba(11, 11, 12, 0.92) 0%, rgba(11, 11, 12, 0.78) 40%, rgba(11, 11, 12, 0.25) 100%),
+			linear-gradient(0deg, rgba(11, 11, 12, 0.7), transparent 40%);
+	}
+
+	.sh--visual .sh__title {
+		font-size: clamp(2.4rem, 1.5rem + 3.8vw, 4.75rem);
+	}
+
+	.sh__bg-caption {
+		position: absolute;
+		right: var(--gutter);
+		bottom: 1.25rem;
+		z-index: 1;
+		margin: 0;
+		max-width: 22rem;
+		font-family: var(--font-mono);
+		font-size: 0.68rem;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		text-align: right;
+		color: var(--color-text-on-ink-muted);
+	}
+
+	/* ================= Technical: blueprint grid + diagram panel ================= */
+	.sh--technical .sh__bg-grid {
+		position: absolute;
+		inset: 0;
+		z-index: 0;
+		pointer-events: none;
+		background-image:
+			linear-gradient(color-mix(in srgb, var(--service-accent) 9%, transparent) 1px, transparent 1px),
+			linear-gradient(90deg, color-mix(in srgb, var(--service-accent) 9%, transparent) 1px, transparent 1px);
+		background-size: 28px 28px;
+		mask-image: radial-gradient(120% 90% at 70% 40%, #000 40%, transparent 85%);
+	}
+
+	.sh--technical .sh__title {
+		font-size: clamp(2.1rem, 1.4rem + 2.8vw, 3.6rem);
+		letter-spacing: -0.035em;
+	}
+
+	.sh__index {
+		font-family: var(--font-mono);
+		font-size: var(--text-label);
+		color: var(--color-text-muted);
+	}
+
+	.sh--technical .sh__eyebrow::before {
+		display: none;
+	}
+
+	.sh--technical .sh__audience {
+		font-family: var(--font-mono);
+		font-size: 0.78rem;
+		letter-spacing: 0.02em;
+	}
+
+	.sh__diagram {
+		position: relative;
+		background: var(--color-paper);
+		border: 1px solid color-mix(in srgb, var(--service-accent) 35%, var(--color-line));
+		border-radius: 6px;
+		box-shadow: 0 1px 0 var(--color-line), 0 24px 48px -32px rgba(20, 30, 60, 0.35);
+		animation: sh-in 0.9s 0.1s cubic-bezier(0.16, 1, 0.3, 1) both;
+	}
+
+	/* Corner crop marks */
+	.sh__diagram::before,
+	.sh__diagram::after {
+		content: "";
+		position: absolute;
+		width: 14px;
+		height: 14px;
+		border: 0 solid var(--accent-fg);
+	}
+
+	.sh__diagram::before {
+		top: -7px;
+		left: -7px;
+		border-top-width: 2px;
+		border-left-width: 2px;
+	}
+
+	.sh__diagram::after {
+		right: -7px;
+		bottom: -7px;
+		border-right-width: 2px;
+		border-bottom-width: 2px;
+	}
+
+	.sh__diagram-bar {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		padding: 0.6rem 0.9rem;
+		border-bottom: 1px dashed color-mix(in srgb, var(--service-accent) 35%, var(--color-line));
+		font-family: var(--font-mono);
+		font-size: 0.68rem;
+		letter-spacing: 0.12em;
+		color: var(--accent-fg);
+	}
+
+	.sh__diagram-dots,
+	.sh__window-dots {
+		display: inline-flex;
+		gap: 5px;
+	}
+
+	.sh__diagram-dots i {
+		width: 6px;
+		height: 6px;
+		border: 1px solid currentColor;
+		border-radius: 50%;
+	}
+
+	.sh__diagram-body {
+		padding: clamp(0.75rem, 0.5rem + 1vw, 1.25rem);
+	}
+
+	.sh__diagram-body :global(img) {
+		width: 100%;
+	}
+
+	.sh__diagram figcaption {
+		margin: 0;
+		padding: 0.75rem 0.9rem 0.9rem;
+		border-top: 1px dashed color-mix(in srgb, var(--service-accent) 35%, var(--color-line));
+		display: grid;
+		gap: 0.6rem;
+	}
+
+	.sh__spec {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.35rem 1rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		color: var(--color-text);
+	}
+
+	.sh__spec li::before {
+		content: "→ ";
+		color: var(--accent-fg);
+	}
+
+	/* No image: highlights drawn as a linked node list */
+	.sh__schematic {
+		position: relative;
+		display: grid;
+		gap: 0.9rem;
+		margin: 0;
+		padding: 1.5rem 1.25rem 1.5rem 2.75rem;
+		list-style: none;
+	}
+
+	.sh__schematic::before {
+		content: "";
+		position: absolute;
+		left: 1.6rem;
+		top: 2.1rem;
+		bottom: 2.1rem;
+		border-left: 1px dashed var(--accent-fg);
+	}
+
+	.sh__schematic li {
+		position: relative;
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		padding: 0.8rem 1rem;
+		border: 1px solid var(--color-line);
+		border-radius: 6px;
+		background: var(--color-paper);
+		font-size: 0.95rem;
+	}
+
+	.sh__schematic li::before {
+		content: "";
+		position: absolute;
+		left: -1.45rem;
+		width: 9px;
+		height: 9px;
+		border-radius: 50%;
+		background: var(--color-paper);
+		border: 2px solid var(--accent-fg);
+	}
+
+	.sh__node-n {
+		font-family: var(--font-mono);
+		font-size: var(--text-label);
+		color: var(--accent-fg);
+	}
+
+	/* ================= Dark: ink, horizon glow ================= */
+	.sh--dark .sh__bg-horizon {
+		position: absolute;
+		inset: auto -15% -92% -15%;
+		height: 100%;
+		z-index: 0;
+		pointer-events: none;
+		background: radial-gradient(50% 50% at 50% 50%, color-mix(in srgb, var(--service-accent-bright) 30%, transparent), transparent 70%);
+		border-top: 1px solid color-mix(in srgb, var(--service-accent-bright) 30%, transparent);
+		border-radius: 50%;
+		animation: sh-glow 1.4s ease-out both;
+	}
+
+	.sh--dark .sh__title {
+		font-size: clamp(2.4rem, 1.4rem + 4vw, 5rem);
+		letter-spacing: -0.045em;
+	}
+
+	.sh--dark:not(.sh--has-image) .sh__copy {
+		max-width: 54rem;
+	}
+
+	.sh__glow-frame {
+		padding: 1px;
+		border-radius: var(--radius-card);
+		background: linear-gradient(140deg, color-mix(in srgb, var(--service-accent-bright) 70%, transparent), rgba(255, 255, 255, 0.08) 45%, rgba(255, 255, 255, 0.04));
+		box-shadow: 0 40px 90px -40px color-mix(in srgb, var(--service-accent-bright) 45%, transparent);
+		animation: sh-in 0.9s 0.1s cubic-bezier(0.16, 1, 0.3, 1) both;
+	}
+
+	.sh__glow-frame :global(img) {
+		width: 100%;
+		border-radius: calc(var(--radius-card) - 1px);
+		background: var(--color-ink-raised);
+	}
+
+	.sh__glow-frame figcaption {
+		padding: 0 0.75rem 0.5rem;
+	}
+
+	/* ================= Product: framed interface window ================= */
+	@media (min-width: 960px) {
+		.sh--product.sh--has-image .sh__inner {
+			grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+		}
+	}
+
+	.sh--product .sh__title {
+		font-size: clamp(2.1rem, 1.4rem + 2.6vw, 3.5rem);
+	}
+
+	/* The window sits on a tinted stage that bleeds to the right edge. */
+	.sh--product .sh__window {
+		position: relative;
+		overflow: visible;
+	}
+
+	.sh--product .sh__window::before {
+		content: "";
+		position: absolute;
+		z-index: -1;
+		inset: 12% -100vw -18% 10%;
+		border-radius: var(--radius-card) 0 0 var(--radius-card);
+		background: var(--accent-tint);
+	}
+
+	.sh--product .sh__window-bar {
+		border-radius: 12px 12px 0 0;
+	}
+
+	.sh--product .sh__window-body {
+		border-radius: 0 0 12px 12px;
+		overflow: hidden;
+	}
+
+	.sh--product .sh__chips li {
+		border-color: transparent;
+		background: var(--accent-tint);
+		color: var(--color-text);
+	}
+
+	.sh__window {
+		border-radius: 12px;
+		overflow: hidden;
+		background: var(--color-paper);
+		border: 1px solid var(--color-line);
+		box-shadow:
+			0 2px 4px rgba(20, 30, 60, 0.04),
+			0 40px 80px -30px rgba(20, 30, 60, 0.35);
+		animation: sh-in 0.9s 0.1s cubic-bezier(0.16, 1, 0.3, 1) both;
+	}
+
+	.sh__window-bar {
+		display: grid;
+		grid-template-columns: auto 1fr;
+		align-items: center;
+		gap: 1rem;
+		padding: 0.65rem 0.9rem;
+		background: var(--color-paper-soft);
+		border-bottom: 1px solid var(--color-line);
+	}
+
+	.sh__window-dots i {
+		width: 9px;
+		height: 9px;
+		border-radius: 50%;
+		background: var(--color-line);
+	}
+
+	.sh__window-dots i:first-child {
+		background: var(--accent-fg);
+	}
+
+	.sh__window-url {
+		justify-self: center;
+		max-width: 100%;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+		padding: 0.25rem 1rem;
+		border-radius: var(--radius-pill);
+		background: var(--color-paper);
+		border: 1px solid var(--color-line);
+		font-family: var(--font-mono);
+		font-size: 0.66rem;
+		letter-spacing: 0.06em;
+		color: var(--color-text-muted);
+	}
+
+	.sh__window-body :global(img) {
+		width: 100%;
+	}
+
+	/* ================= Minimal: short, centred, consulting tone ================= */
+	.sh--minimal {
+		text-align: center;
+		padding-bottom: clamp(3rem, 2rem + 4vw, 5.5rem);
+	}
+
+	.sh--minimal .sh__inner {
+		justify-items: center;
+	}
+
+	.sh--minimal .sh__copy {
+		max-width: 46rem;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+	}
+
+	.sh--minimal .sh__eyebrow::before {
+		display: none;
+	}
+
+	.sh--minimal .sh__title {
+		font-size: clamp(2rem, 1.4rem + 2.4vw, 3.4rem);
+		letter-spacing: -0.035em;
+	}
+
+	.sh--minimal .sh__title::after {
+		content: "";
+		display: block;
+		width: 3rem;
+		height: 2px;
+		margin: 1.75rem auto 0;
+		background: var(--accent-fg);
+	}
+
+	.sh--minimal .sh__audience {
+		border-left: 0;
+		padding-left: 0;
+		color: var(--color-text-muted);
+	}
+
+	.sh--minimal .sh__ctas {
+		justify-content: center;
+	}
+
+	.sh--minimal .sh__chips {
+		justify-content: center;
+		gap: 0.25rem 0;
+	}
+
+	.sh--minimal .sh__chips li {
+		border: 0;
+		border-radius: 0;
+		background: none;
+		padding: 0.25rem 0.75rem;
+		color: var(--color-text-muted);
+	}
+
+	.sh--minimal .sh__chips li + li {
+		border-left: 1px solid var(--color-line);
+	}
+
+	/* ================= Small screens ================= */
+	@media (max-width: 959px) {
+		.sh__frame,
+		.sh__window,
+		.sh__diagram,
+		.sh__glow-frame {
+			justify-self: stretch;
+		}
+
+
+		.sh__bg-caption {
+			position: relative;
+			right: auto;
+			bottom: auto;
+			margin-top: 2rem;
+			text-align: left;
+		}
+
+		.sh--visual {
+			flex-direction: column;
+			align-items: stretch;
+			justify-content: center;
+		}
+
+		.sh--visual .sh__bg-shade {
+			background: linear-gradient(180deg, rgba(11, 11, 12, 0.7) 0%, rgba(11, 11, 12, 0.88) 100%);
+		}
+	}
+
+	@media (max-width: 480px) {
+		.sh__ctas {
+			flex-direction: column;
+			align-items: stretch;
+		}
+
+		.sh--minimal .sh__ctas {
+			align-items: center;
+		}
+
+		.sh__ctas :global(.sh__cta) {
+			justify-content: center;
+		}
+
+		.sh__link {
+			align-self: flex-start;
+		}
+
+		.sh--minimal .sh__link {
+			align-self: center;
+		}
+	}
+
+	/* ================= Motion ================= */
+	@keyframes sh-rise {
+		from {
+			opacity: 0;
+			transform: translateY(16px);
+		}
+		to {
+			opacity: 1;
+			transform: none;
+		}
+	}
+
+	@keyframes sh-in {
+		from {
+			opacity: 0;
+			transform: translateY(24px) scale(0.985);
+		}
+		to {
+			opacity: 1;
+			transform: none;
+		}
+	}
+
+	@keyframes sh-glow {
+		from {
+			opacity: 0;
+			transform: translateY(8%);
+		}
+		to {
+			opacity: 1;
+			transform: none;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.sh__copy,
+		.sh__frame,
+		.sh__diagram,
+		.sh__glow-frame,
+		.sh__window,
+		.sh--dark .sh__bg-horizon {
+			animation: none;
+		}
+
+		.sh__link-arrow,
+		.sh__ctas :global(.sh__cta) {
+			transition: none;
+		}
+	}
+</style>

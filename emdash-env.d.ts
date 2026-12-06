@@ -239,6 +239,7 @@ export interface PageLayoutFormSectionV1Block {
   "heading"?: string | null;
   "description"?: string | null;
   "form"?: string | null;
+  "service"?: string | null;
   "success_heading"?: string | null;
   "width"?: "contained" | "wide" | "full" | null;
   "heading_align"?: "left" | "center" | "right" | null;
@@ -347,7 +348,277 @@ export interface PageLayoutSocialLinksV2Block {
 
 export type PageLayoutSocialLinksBlock = PageLayoutSocialLinksV1Block | PageLayoutSocialLinksV2Block;
 
-export type PageLayoutBlock = PageLayoutHeroSectionBlock | PageLayoutLogoWallBlock | PageLayoutGoalsSectionBlock | PageLayoutWorkSectionBlock | PageLayoutTestimonialsSectionBlock | PageLayoutFaqSectionBlock | PageLayoutLatestWritingBlock | PageLayoutRichTextBlock | PageLayoutTextImageBlock | PageLayoutFormSectionBlock | PageLayoutCardGridBlock | PageLayoutSocialLinksBlock;
+export interface PageLayoutServiceHeroV1Block {
+  _type: "service_hero";
+  _version: 1;
+  _key: string;
+  "variant"?: "editorial" | "split" | "visual" | "technical" | "dark" | "product" | "minimal" | null;
+  "accent"?: "brand" | "drupal" | "payload" | "devops" | "ai" | "support" | null;
+  "eyebrow"?: string | null;
+  "headline"?: string | null;
+  "subheadline"?: string | null;
+  "audience"?: string | null;
+  "primary_cta_label"?: string | null;
+  "primary_cta_href"?: string | null;
+  "secondary_cta_label"?: string | null;
+  "secondary_cta_href"?: string | null;
+  "image"?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } } | null;
+  "image_caption"?: string | null;
+  "highlights"?: { "label": string }[] | null;
+  "proof_note"?: string | null;
+}
+
+export type PageLayoutServiceHeroBlock = PageLayoutServiceHeroV1Block;
+
+export interface PageLayoutAudienceSectionV1Block {
+  _type: "audience_section";
+  _version: 1;
+  _key: string;
+  "eyebrow"?: string | null;
+  "heading"?: string | null;
+  "description"?: string | null;
+  "roles"?: { "role": string; "concern"?: string | null; "we_help"?: string | null }[] | null;
+  "width"?: "contained" | "wide" | "full" | null;
+  "heading_align"?: "left" | "center" | "right" | null;
+  "background"?: "default" | "white" | "soft" | "dark" | "accent" | null;
+  "padding_top"?: "default" | "none" | "small" | "medium" | "large" | null;
+  "padding_bottom"?: "default" | "none" | "small" | "medium" | "large" | null;
+  "background_image"?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } } | null;
+  "image_overlay"?: "dark" | "light" | "none" | null;
+  "image_position"?: "center" | "top" | "bottom" | null;
+  "text_color"?: "default" | "light" | "dark" | null;
+}
+
+export type PageLayoutAudienceSectionBlock = PageLayoutAudienceSectionV1Block;
+
+export interface PageLayoutProblemSolutionV1Block {
+  _type: "problem_solution";
+  _version: 1;
+  _key: string;
+  "eyebrow"?: string | null;
+  "heading"?: string | null;
+  "description"?: string | null;
+  "items"?: { "problem": string; "impact"?: string | null; "solution"?: string | null }[] | null;
+  "width"?: "contained" | "wide" | "full" | null;
+  "heading_align"?: "left" | "center" | "right" | null;
+  "background"?: "default" | "white" | "soft" | "dark" | "accent" | null;
+  "padding_top"?: "default" | "none" | "small" | "medium" | "large" | null;
+  "padding_bottom"?: "default" | "none" | "small" | "medium" | "large" | null;
+  "background_image"?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } } | null;
+  "image_overlay"?: "dark" | "light" | "none" | null;
+  "image_position"?: "center" | "top" | "bottom" | null;
+  "text_color"?: "default" | "light" | "dark" | null;
+}
+
+export type PageLayoutProblemSolutionBlock = PageLayoutProblemSolutionV1Block;
+
+export interface PageLayoutArchitectureSectionV1Block {
+  _type: "architecture_section";
+  _version: 1;
+  _key: string;
+  "eyebrow"?: string | null;
+  "heading"?: string | null;
+  "description"?: string | null;
+  "image"?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } } | null;
+  "image_caption"?: string | null;
+  "layout"?: "image_full" | "image_right" | "image_left" | null;
+  "callouts"?: { "title": string; "description"?: string | null }[] | null;
+  "width"?: "contained" | "wide" | "full" | null;
+  "heading_align"?: "left" | "center" | "right" | null;
+  "background"?: "default" | "white" | "soft" | "dark" | "accent" | null;
+  "padding_top"?: "default" | "none" | "small" | "medium" | "large" | null;
+  "padding_bottom"?: "default" | "none" | "small" | "medium" | "large" | null;
+  "background_image"?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } } | null;
+  "image_overlay"?: "dark" | "light" | "none" | null;
+  "image_position"?: "center" | "top" | "bottom" | null;
+  "text_color"?: "default" | "light" | "dark" | null;
+}
+
+export type PageLayoutArchitectureSectionBlock = PageLayoutArchitectureSectionV1Block;
+
+export interface PageLayoutProcessStepsV1Block {
+  _type: "process_steps";
+  _version: 1;
+  _key: string;
+  "eyebrow"?: string | null;
+  "heading"?: string | null;
+  "description"?: string | null;
+  "style"?: "timeline" | "columns" | null;
+  "steps"?: { "phase"?: string | null; "title": string; "description"?: string | null; "deliverable"?: string | null }[] | null;
+  "width"?: "contained" | "wide" | "full" | null;
+  "heading_align"?: "left" | "center" | "right" | null;
+  "background"?: "default" | "white" | "soft" | "dark" | "accent" | null;
+  "padding_top"?: "default" | "none" | "small" | "medium" | "large" | null;
+  "padding_bottom"?: "default" | "none" | "small" | "medium" | "large" | null;
+  "background_image"?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } } | null;
+  "image_overlay"?: "dark" | "light" | "none" | null;
+  "image_position"?: "center" | "top" | "bottom" | null;
+  "text_color"?: "default" | "light" | "dark" | null;
+}
+
+export type PageLayoutProcessStepsBlock = PageLayoutProcessStepsV1Block;
+
+export interface PageLayoutTechStackV1Block {
+  _type: "tech_stack";
+  _version: 1;
+  _key: string;
+  "eyebrow"?: string | null;
+  "heading"?: string | null;
+  "description"?: string | null;
+  "groups"?: { "label": string; "items"?: string | null }[] | null;
+  "width"?: "contained" | "wide" | "full" | null;
+  "heading_align"?: "left" | "center" | "right" | null;
+  "background"?: "default" | "white" | "soft" | "dark" | "accent" | null;
+  "padding_top"?: "default" | "none" | "small" | "medium" | "large" | null;
+  "padding_bottom"?: "default" | "none" | "small" | "medium" | "large" | null;
+  "background_image"?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } } | null;
+  "image_overlay"?: "dark" | "light" | "none" | null;
+  "image_position"?: "center" | "top" | "bottom" | null;
+  "text_color"?: "default" | "light" | "dark" | null;
+}
+
+export type PageLayoutTechStackBlock = PageLayoutTechStackV1Block;
+
+export interface PageLayoutEngagementModelsV1Block {
+  _type: "engagement_models";
+  _version: 1;
+  _key: string;
+  "eyebrow"?: string | null;
+  "heading"?: string | null;
+  "description"?: string | null;
+  "models"?: { "name": string; "best_for"?: string | null; "includes"?: string | null; "commitment"?: string | null; "cta_label"?: string | null; "cta_href"?: string | null; "featured"?: boolean | null }[] | null;
+  "width"?: "contained" | "wide" | "full" | null;
+  "heading_align"?: "left" | "center" | "right" | null;
+  "background"?: "default" | "white" | "soft" | "dark" | "accent" | null;
+  "padding_top"?: "default" | "none" | "small" | "medium" | "large" | null;
+  "padding_bottom"?: "default" | "none" | "small" | "medium" | "large" | null;
+  "background_image"?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } } | null;
+  "image_overlay"?: "dark" | "light" | "none" | null;
+  "image_position"?: "center" | "top" | "bottom" | null;
+  "text_color"?: "default" | "light" | "dark" | null;
+}
+
+export type PageLayoutEngagementModelsBlock = PageLayoutEngagementModelsV1Block;
+
+export interface PageLayoutCaseStudiesV1Block {
+  _type: "case_studies";
+  _version: 1;
+  _key: string;
+  "eyebrow"?: string | null;
+  "heading"?: string | null;
+  "description"?: string | null;
+  "items"?: { "kind"?: "capability_example" | "client_project" | null; "sector"?: string | null; "title": string; "challenge"?: string | null; "approach"?: string | null; "outcome"?: string | null; "tags"?: string | null; "image"?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } } | null; "href"?: string | null }[] | null;
+  "width"?: "contained" | "wide" | "full" | null;
+  "heading_align"?: "left" | "center" | "right" | null;
+  "background"?: "default" | "white" | "soft" | "dark" | "accent" | null;
+  "padding_top"?: "default" | "none" | "small" | "medium" | "large" | null;
+  "padding_bottom"?: "default" | "none" | "small" | "medium" | "large" | null;
+  "background_image"?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } } | null;
+  "image_overlay"?: "dark" | "light" | "none" | null;
+  "image_position"?: "center" | "top" | "bottom" | null;
+  "text_color"?: "default" | "light" | "dark" | null;
+}
+
+export type PageLayoutCaseStudiesBlock = PageLayoutCaseStudiesV1Block;
+
+export interface PageLayoutProofPointsV1Block {
+  _type: "proof_points";
+  _version: 1;
+  _key: string;
+  "eyebrow"?: string | null;
+  "heading"?: string | null;
+  "items"?: { "value": string; "label"?: string | null; "note"?: string | null }[] | null;
+  "width"?: "contained" | "wide" | "full" | null;
+  "heading_align"?: "left" | "center" | "right" | null;
+  "background"?: "default" | "white" | "soft" | "dark" | "accent" | null;
+  "padding_top"?: "default" | "none" | "small" | "medium" | "large" | null;
+  "padding_bottom"?: "default" | "none" | "small" | "medium" | "large" | null;
+  "background_image"?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } } | null;
+  "image_overlay"?: "dark" | "light" | "none" | null;
+  "image_position"?: "center" | "top" | "bottom" | null;
+  "text_color"?: "default" | "light" | "dark" | null;
+}
+
+export type PageLayoutProofPointsBlock = PageLayoutProofPointsV1Block;
+
+export interface PageLayoutCtaBandV1Block {
+  _type: "cta_band";
+  _version: 1;
+  _key: string;
+  "style"?: "assessment" | "call" | "resource" | "dark" | null;
+  "eyebrow"?: string | null;
+  "heading"?: string | null;
+  "description"?: string | null;
+  "primary_cta_label"?: string | null;
+  "primary_cta_href"?: string | null;
+  "secondary_cta_label"?: string | null;
+  "secondary_cta_href"?: string | null;
+  "reassurance"?: string | null;
+  "width"?: "contained" | "wide" | "full" | null;
+  "heading_align"?: "left" | "center" | "right" | null;
+  "background"?: "default" | "white" | "soft" | "dark" | "accent" | null;
+  "padding_top"?: "default" | "none" | "small" | "medium" | "large" | null;
+  "padding_bottom"?: "default" | "none" | "small" | "medium" | "large" | null;
+  "background_image"?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } } | null;
+  "image_overlay"?: "dark" | "light" | "none" | null;
+  "image_position"?: "center" | "top" | "bottom" | null;
+  "text_color"?: "default" | "light" | "dark" | null;
+}
+
+export type PageLayoutCtaBandBlock = PageLayoutCtaBandV1Block;
+
+export interface PageLayoutNewsletterSignupV1Block {
+  _type: "newsletter_signup";
+  _version: 1;
+  _key: string;
+  "eyebrow"?: string | null;
+  "heading"?: string | null;
+  "description"?: string | null;
+  "benefits"?: string | null;
+  "form"?: string | null;
+  "button_label"?: string | null;
+  "consent_text"?: string | null;
+  "layout"?: "inline" | "card" | null;
+  "width"?: "contained" | "wide" | "full" | null;
+  "heading_align"?: "left" | "center" | "right" | null;
+  "background"?: "default" | "white" | "soft" | "dark" | "accent" | null;
+  "padding_top"?: "default" | "none" | "small" | "medium" | "large" | null;
+  "padding_bottom"?: "default" | "none" | "small" | "medium" | "large" | null;
+  "background_image"?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } } | null;
+  "image_overlay"?: "dark" | "light" | "none" | null;
+  "image_position"?: "center" | "top" | "bottom" | null;
+  "text_color"?: "default" | "light" | "dark" | null;
+}
+
+export type PageLayoutNewsletterSignupBlock = PageLayoutNewsletterSignupV1Block;
+
+export interface PageLayoutLeadMagnetV1Block {
+  _type: "lead_magnet";
+  _version: 1;
+  _key: string;
+  "eyebrow"?: string | null;
+  "title"?: string | null;
+  "description"?: string | null;
+  "contents"?: string | null;
+  "cover_image"?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } } | null;
+  "resource_id"?: string | null;
+  "file_url"?: string | null;
+  "form"?: string | null;
+  "button_label"?: string | null;
+  "width"?: "contained" | "wide" | "full" | null;
+  "heading_align"?: "left" | "center" | "right" | null;
+  "background"?: "default" | "white" | "soft" | "dark" | "accent" | null;
+  "padding_top"?: "default" | "none" | "small" | "medium" | "large" | null;
+  "padding_bottom"?: "default" | "none" | "small" | "medium" | "large" | null;
+  "background_image"?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } } | null;
+  "image_overlay"?: "dark" | "light" | "none" | null;
+  "image_position"?: "center" | "top" | "bottom" | null;
+  "text_color"?: "default" | "light" | "dark" | null;
+}
+
+export type PageLayoutLeadMagnetBlock = PageLayoutLeadMagnetV1Block;
+
+export type PageLayoutBlock = PageLayoutHeroSectionBlock | PageLayoutLogoWallBlock | PageLayoutGoalsSectionBlock | PageLayoutWorkSectionBlock | PageLayoutTestimonialsSectionBlock | PageLayoutFaqSectionBlock | PageLayoutLatestWritingBlock | PageLayoutRichTextBlock | PageLayoutTextImageBlock | PageLayoutFormSectionBlock | PageLayoutCardGridBlock | PageLayoutSocialLinksBlock | PageLayoutServiceHeroBlock | PageLayoutAudienceSectionBlock | PageLayoutProblemSolutionBlock | PageLayoutArchitectureSectionBlock | PageLayoutProcessStepsBlock | PageLayoutTechStackBlock | PageLayoutEngagementModelsBlock | PageLayoutCaseStudiesBlock | PageLayoutProofPointsBlock | PageLayoutCtaBandBlock | PageLayoutNewsletterSignupBlock | PageLayoutLeadMagnetBlock;
 
 export interface Page {
   id: string;

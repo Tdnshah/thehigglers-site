@@ -1,0 +1,148 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<meta name="art-size" content="1200x900">
+<meta name="art-alt" content="An exploded, layered view of a Drupal platform: configuration in code at the base, then the content model of entities and fields, custom modules, an API layer connecting to CRM, SSO and DAM systems, and the theme layer on top. It shows how a well-structured Drupal build separates concerns so each layer can change safely.">
+<link rel="stylesheet" href="_base.css">
+<style>
+  :root { --w: 1200px; --h: 900px; }
+  body { background: var(--soft); }
+  .grid { position: absolute; inset: 0;
+    background-image: radial-gradient(circle, rgba(13,79,139,0.16) 1px, transparent 1.2px);
+    background-size: 24px 24px; }
+  .scene { position: absolute; left: 40px; top: 75px; width: 680px; height: 760px; perspective: 5000px; }
+  .stack { position: absolute; left: 150px; top: 470px; width: 400px; height: 250px;
+    transform-style: preserve-3d; transform: rotateX(60deg) rotateZ(-36deg); }
+  .layer > * { position: absolute; left: 16px; right: 16px; bottom: 16px; }
+  .layer { position: absolute; inset: 0; border-radius: 10px; background: #fff;
+    border: 1px solid #c9d6e4; box-shadow: 0 30px 50px -30px rgba(13,40,70,0.35); transform-style: preserve-3d; padding: 18px; }
+  .layer.l0 { transform: translateZ(0px); background: var(--drupal); border-color: var(--drupal); }
+  .layer.l1 { transform: translateZ(130px); }
+  .layer.l2 { transform: translateZ(260px); }
+  .layer.l3 { transform: translateZ(390px); }
+  .layer.l4 { transform: translateZ(520px); }
+  .tag { font-family: var(--mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--drupal); }
+
+  /* l0 config */
+  .yml { font-family: var(--mono); font-size: 11px; line-height: 1.75; color: #cfe0f1; }
+  .yml b { color: #fff; font-weight: 400; }
+  .yml i { font-style: normal; color: #8fb8e0; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; top: 16px; }
+  .file { border: 1px solid rgba(255,255,255,0.22); border-radius: 6px; padding: 10px 12px; }
+
+  /* l1 entities */
+  .ents { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; top: 16px; }
+  .ent { border: 1px solid #cbd8e6; border-radius: 6px; background: #fbfcfe; overflow: hidden; }
+  .ent h5 { font: 600 12px var(--sans); padding: 8px 10px; background: var(--drupal-soft); color: var(--drupal); border-bottom: 1px solid #cbd8e6; }
+  .ent ul { list-style: none; padding: 6px 10px; }
+  .ent li { font: 10.5px/1.9 var(--mono); color: #3a4350; display: flex; justify-content: space-between; border-bottom: 1px dashed #e1e8f0; }
+  .ent li:last-child { border: 0; }
+  .ent li span { color: #8a94a3; }
+
+  /* l2 modules */
+  .mods { display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: 1fr 1fr; gap: 10px; top: 16px; }
+  .mod { border: 1.5px solid var(--drupal); border-radius: 6px; padding: 10px; display: flex; flex-direction: column; justify-content: space-between; }
+  .mod.c { background: var(--drupal); color: #fff; }
+  .mod.c .tag { color: #bcd5ee; }
+  .mod.ghost { border-style: dashed; border-color: #9fb6cf; }
+  .mod strong { font: 600 12px var(--sans); }
+
+  /* l3 apis */
+  .apis { display: flex; flex-direction: column; justify-content: center; gap: 14px; top: 16px; }
+  .ep { display: flex; align-items: center; gap: 10px; font: 11.5px var(--mono); color: #2c3440; }
+  .verb { font: 700 10px var(--mono); padding: 3px 7px; border-radius: 4px; background: var(--drupal-soft); color: var(--drupal); width: 54px; text-align: center; }
+  .ep .bar { flex: 1; height: 1px; background: repeating-linear-gradient(90deg, #9fb6cf 0 4px, transparent 4px 8px); }
+  .ext { font: 600 11px var(--sans); color: #fff; background: #14161a; padding: 4px 9px; border-radius: 99px; }
+
+  /* l4 theme */
+  .page { top: 16px; display: grid; grid-template-rows: 20px 1fr 44px; gap: 10px; }
+  .nav { display: flex; gap: 8px; align-items: center; }
+  .nav i { display: block; height: 8px; border-radius: 4px; background: #d7e2ee; width: 48px; }
+  .nav i:first-child { width: 80px; background: var(--drupal); }
+  .herob { border-radius: 6px; background: linear-gradient(135deg, var(--drupal-soft), #fff); border: 1px solid #cbd8e6; padding: 18px; }
+  .herob .t1 { height: 14px; width: 62%; border-radius: 3px; background: #14161a; margin-bottom: 8px; }
+  .herob .t2 { height: 14px; width: 44%; border-radius: 3px; background: #14161a; margin-bottom: 14px; }
+  .herob .t3 { height: 7px; width: 70%; border-radius: 3px; background: #b6c6d8; margin-bottom: 6px; }
+  .herob .btn { margin-top: 14px; width: 90px; height: 22px; border-radius: 99px; background: var(--drupal); }
+  .cards3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; }
+  .cards3 div { border: 1px solid #cbd8e6; border-radius: 6px; }
+
+  /* side legend */
+  .legend { position: absolute; left: 790px; top: 0; width: 360px; height: 900px; }
+  .item { position: absolute; left: 0; width: 360px; }
+  .item .n { font: 400 11px var(--mono); color: var(--drupal); letter-spacing: .14em; }
+  .item h3 { font: 600 20px/1.2 var(--sans); letter-spacing: -0.01em; margin: 6px 0 6px; color: var(--text); }
+  .item p { font: 12px/1.6 var(--mono); color: var(--muted); }
+  .lead { position: absolute; inset: 0; pointer-events: none; }
+  .dot { position: absolute; width: 9px; height: 9px; border-radius: 50%; background: var(--soft); border: 2px solid var(--drupal); }
+  .head { position: absolute; left: 70px; top: 56px; }
+  .head .label { color: var(--drupal); }
+  .foot { position: absolute; left: 70px; bottom: 40px; right: 60px; display: flex; justify-content: space-between; color: var(--muted); }
+</style></head>
+<body><div class="canvas">
+  <div class="grid"></div>
+  <div class="head"><div class="label">Drupal platform / exploded view</div></div>
+
+  <div class="scene"><div class="stack">
+    <div class="layer l0"><div class="cols">
+      <div class="file yml"><b>config/sync/</b><br><i>core.extension.yml</i><br><i>node.type.article.yml</i><br><i>field.storage.node.*</i><br><i>views.view.search.yml</i></div>
+      <div class="file yml"><b>$ composer install</b><br><b>$ drush deploy</b><br><i>updatedb, config:import,</i><br><i>cache:rebuild, deploy:hook</i></div>
+    </div></div>
+    <div class="layer l1"><div class="ents">
+      <div class="ent"><h5>Node: Article</h5><ul><li>title<span>string</span></li><li>body<span>text</span></li><li>field_tags<span>ref</span></li><li>field_media<span>ref</span></li></ul></div>
+      <div class="ent"><h5>Media: Image</h5><ul><li>name<span>string</span></li><li>field_image<span>image</span></li><li>alt<span>string</span></li><li>credit<span>string</span></li></ul></div>
+      <div class="ent"><h5>Term: Topic</h5><ul><li>name<span>string</span></li><li>parent<span>ref</span></li><li>weight<span>int</span></li><li>path<span>alias</span></li></ul></div>
+    </div></div>
+    <div class="layer l2"><div class="mods">
+      <div class="mod c"><span class="tag">core</span><strong>node</strong></div>
+      <div class="mod c"><span class="tag">core</span><strong>views</strong></div>
+      <div class="mod"><span class="tag">contrib</span><strong>search_api</strong></div>
+      <div class="mod"><span class="tag">contrib</span><strong>paragraphs</strong></div>
+      <div class="mod"><span class="tag">contrib</span><strong>metatag</strong></div>
+      <div class="mod ghost"><span class="tag">custom</span><strong>sample_sync</strong></div>
+      <div class="mod ghost"><span class="tag">custom</span><strong>sample_sso</strong></div>
+      <div class="mod ghost"><span class="tag">custom</span><strong>event subscribers</strong></div>
+    </div></div>
+    <div class="layer l3"><div class="apis">
+      <div class="ep"><span class="verb">GET</span>/jsonapi/node/article<span class="bar"></span><span class="ext">Front end</span></div>
+      <div class="ep"><span class="verb">POST</span>/webhook/crm<span class="bar"></span><span class="ext">CRM</span></div>
+      <div class="ep"><span class="verb">OIDC</span>/openid-connect/login<span class="bar"></span><span class="ext">SSO</span></div>
+      <div class="ep"><span class="verb">SYNC</span>media:import<span class="bar"></span><span class="ext">DAM</span></div>
+    </div></div>
+    <div class="layer l4"><div class="page">
+      <div class="nav"><i></i><i></i><i></i><i></i></div>
+      <div class="herob"><div class="t1"></div><div class="t2"></div><div class="t3"></div><div class="t3" style="width:52%"></div><div class="btn"></div></div>
+      <div class="cards3"><div></div><div></div><div></div></div>
+    </div></div>
+  </div></div>
+
+  <div class="legend" id="legend">
+    <div class="item" data-l="l4"><div class="n">05 / THEME</div><h3>Theme layer</h3><p>Twig templates, SDC components,<br>design tokens, responsive images.</p></div>
+    <div class="item" data-l="l3"><div class="n">04 / APIS</div><h3>APIs and integrations</h3><p>JSON:API, REST, webhooks and OIDC<br>to CRM, SSO and DAM systems.</p></div>
+    <div class="item" data-l="l2"><div class="n">03 / MODULES</div><h3>Core, contrib, custom</h3><p>Maintained contrib first; custom<br>modules only where the domain needs it.</p></div>
+    <div class="item" data-l="l1"><div class="n">02 / CONTENT MODEL</div><h3>Entities and fields</h3><p>Content types, media, taxonomy and<br>references, modelled for reuse.</p></div>
+    <div class="item" data-l="l0"><div class="n">01 / CONFIG</div><h3>Configuration in code</h3><p>Composer, config sync and Drush<br>deploy in every environment.</p></div>
+  </div>
+<svg class="lead" id="lead" width="1200" height="900"></svg>
+</div>
+<script>
+document.fonts.ready.then(() => {
+  // Place each legend item level with its layer and draw a leader from the layer's right corner.
+  const svg = document.getElementById('lead');
+  const items = [...document.querySelectorAll('.item')];
+  const tops = [];
+  items.forEach((it) => {
+    const r = document.querySelector('.layer.' + it.dataset.l).getBoundingClientRect();
+    const y = r.top + r.height * 0.42;
+    tops.push({ it, y, x: r.right });
+  });
+  // keep a minimum spacing between items
+  tops.sort((a, b) => a.y - b.y);
+  let last = -1e9;
+  tops.forEach((t) => { const top = Math.max(t.y - 12, last + 124); t.it.style.top = top + 'px'; last = top; t.ly = top + 12; });
+  tops.forEach((t) => {
+    const x0 = t.x - 6, x1 = 770;
+    svg.insertAdjacentHTML('beforeend', `<path d="M${x0} ${t.y} L${x0 + 30} ${t.y} L${x0 + 30 + Math.abs(t.ly - t.y)} ${t.ly} L${x1} ${t.ly}" fill="none" stroke="#0d4f8b" stroke-opacity=".45" stroke-width="1"/><circle cx="${x0}" cy="${t.y}" r="3.5" fill="#f5f4f2" stroke="#0d4f8b" stroke-width="1.5"/><circle cx="${x1}" cy="${t.ly}" r="2" fill="#0d4f8b"/>`);
+  });
+});
+</script>
+</body></html>

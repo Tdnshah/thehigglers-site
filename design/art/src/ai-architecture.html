@@ -1,0 +1,90 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<meta name="art-size" content="1600x900">
+<meta name="art-alt" content="RAG and agent reference architecture. Offline, source documents are parsed, chunked and embedded into a vector store with access metadata. Online, a request passes input guardrails, then an orchestrator that retrieves permission-filtered context, calls the LLM and invokes tools on internal systems, before output guardrails and a cited response. Every step writes to an audit log, feeds evaluation, and routes risky actions to human review. It shows a production AI system that is grounded, controlled and measurable.">
+<link rel="stylesheet" href="_base.css">
+<style>
+  :root { --w: 1600px; --h: 900px; --v: #6b46e5; --v2: #a78bfa; --vs: #f1edfd; }
+  body { background: #fff; }
+  .zone { position: absolute; border-radius: 16px; background: #faf9fe; border: 1px solid #ebe6fb; }
+  .zone > .k { position: absolute; left: 18px; top: 14px; }
+  .k { font: 10.5px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--v); }
+  .k.g { color: #75777e; }
+  .b { position: absolute; background: #fff; border: 1px solid #d9d2f3; border-radius: 10px; padding: 12px 14px; }
+  .b h4 { font: 600 15px/1.2 var(--sans); color: #14161a; letter-spacing: -0.005em; }
+  .b p { font: 10.5px/1.55 var(--mono); color: #5a5d66; margin-top: 5px; }
+  .b .n { font: 10px var(--mono); color: var(--v); letter-spacing: .12em; display: block; margin-bottom: 5px; }
+  .b.v { background: var(--v); border-color: var(--v); }
+  .b.v h4 { color: #fff; font-size: 18px; } .b.v p { color: #e2d9ff; } .b.v .n { color: #cfc2ff; }
+  .b.ink { background: #14161a; border-color: #14161a; }
+  .b.ink h4 { color: #fff; } .b.ink p { color: #b3b3ba; } .b.ink .n { color: var(--v2); }
+  .b.guard { border: 1.5px solid #14161a; }
+  .b.guard .n { color: #14161a; }
+  .chunks { display: flex; gap: 4px; margin-top: 8px; }
+  .chunks i { height: 8px; border-radius: 2px; background: var(--v2); opacity: .55; }
+  .vec { display: flex; gap: 3px; align-items: flex-end; height: 18px; margin-top: 6px; }
+  .vec i { width: 6px; background: var(--v); border-radius: 1px; opacity: .8; }
+  .dots { position: absolute; right: 14px; top: 14px; width: 74px; height: 74px; }
+  #wires { position: absolute; inset: 0; }
+  .bottom .b { height: 120px; }
+</style></head>
+<body><div class="canvas">
+  <div class="k" style="position:absolute;left:60px;top:44px">AI engineering / RAG and agent reference architecture</div>
+
+  <div class="zone" style="left:44px;top:78px;width:304px;height:590px"><span class="k">Indexing / offline</span></div>
+  <div class="zone" style="left:376px;top:78px;width:1180px;height:590px"><span class="k">Request path / online</span></div>
+
+  <div class="b" id="src" style="left:60px;top:110px;width:272px;height:84px"><span class="n">01 ingest</span><h4>Sources</h4><p>docs, wiki, tickets, PDFs</p></div>
+  <div class="b" id="parse" style="left:60px;top:214px;width:272px;height:84px"><span class="n">02 parse</span><h4>Parse and clean</h4><p>OCR, dedupe, PII tagging</p></div>
+  <div class="b" id="chunk" style="left:60px;top:318px;width:272px;height:84px"><span class="n">03 chunk</span><h4>Chunking</h4><div class="chunks"><i style="width:52px"></i><i style="width:38px"></i><i style="width:60px"></i><i style="width:30px"></i><i style="width:44px"></i></div></div>
+  <div class="b" id="embed" style="left:60px;top:422px;width:272px;height:84px"><span class="n">04 embed</span><h4>Embeddings</h4><div class="vec" id="vec"></div></div>
+  <div class="b ink" id="vs" style="left:60px;top:526px;width:272px;height:126px"><span class="n">05 store</span><h4>Vector store</h4><p>vectors + metadata:<br>source, version, ACL</p><svg class="dots" id="dots" viewBox="0 0 74 74"></svg></div>
+
+  <div class="b" id="user" style="left:400px;top:150px;width:140px;height:96px"><span class="n">request</span><h4>User or app</h4><p>chat, API, workflow</p></div>
+  <div class="b guard" id="gin" style="left:578px;top:140px;width:196px;height:116px"><span class="n">guardrails in</span><h4>Input checks</h4><p>auth, PII redaction,<br>prompt-injection filter</p></div>
+  <div class="b v" id="orch" style="left:812px;top:128px;width:224px;height:140px"><span class="n">orchestrator</span><h4>Agent</h4><p>plans steps, picks tools,<br>tracks state and budget,<br>retries with limits</p></div>
+  <div class="b" id="llm" style="left:1074px;top:140px;width:196px;height:116px"><span class="n">model</span><h4>LLM</h4><p>versioned prompts,<br>structured output</p></div>
+  <div class="b guard" id="gout" style="left:1308px;top:140px;width:230px;height:116px"><span class="n">guardrails out</span><h4>Output checks</h4><p>grounding vs sources,<br>policy, PII, schema</p></div>
+  <div class="b ink" id="resp" style="left:1308px;top:300px;width:230px;height:96px"><span class="n">response</span><h4>Answer + citations</h4><p>or a proposed action</p></div>
+
+  <div class="b" id="ret" style="left:812px;top:420px;width:224px;height:116px"><span class="n">retrieval</span><h4>Hybrid search</h4><p>vector + keyword, rerank,<br>ACL filter per user</p></div>
+  <div class="b" id="tools" style="left:1074px;top:420px;width:196px;height:116px"><span class="n">tool calls</span><h4>Tools</h4><p>typed schemas,<br>scoped credentials</p></div>
+  <div class="b" id="sys" style="left:1308px;top:420px;width:230px;height:116px"><span class="n">systems</span><h4>Internal systems</h4><p>CRM, ticketing, CMS,<br>databases via APIs</p></div>
+
+  <div class="bottom">
+    <div class="b" id="audit" style="left:60px;top:716px;width:470px"><span class="n">audit log</span><h4>Every step recorded</h4><p>prompt, retrieved chunks, model + prompt version,<br>tool call and result, guardrail decision, latency, cost</p></div>
+    <div class="b" id="eval" style="left:560px;top:716px;width:470px"><span class="n">evaluation</span><h4>Measured, not assumed</h4><p>offline test set before release, online sampling after;<br>groundedness, task success, safety, cost per task</p></div>
+    <div class="b guard" id="hr" style="left:1060px;top:716px;width:478px"><span class="n">human review</span><h4>People approve what matters</h4><p>write actions and low-confidence answers queue<br>for review; decisions feed the evaluation set</p></div>
+  </div>
+
+  <svg id="wires" width="1600" height="900"></svg>
+</div>
+<script src="_wires.js"></script>
+<script>
+document.fonts.ready.then(() => {
+  const V = '#6b46e5', K = '#14161a';
+  // embedding bars + dot cloud
+  const vec = document.getElementById('vec');
+  [12, 6, 16, 9, 18, 4, 14, 10, 7, 17, 11, 5, 15, 8, 13, 16, 6, 12, 9, 14, 18, 7, 11, 4].forEach((h) => vec.insertAdjacentHTML('beforeend', `<i style="height:${h}px"></i>`));
+  const dots = document.getElementById('dots');
+  for (let i = 0; i < 46; i++) { const a = i * 2.39996, rr = 5 + Math.sqrt(i) * 4.4; dots.insertAdjacentHTML('beforeend', `<circle cx="${37 + Math.cos(a) * rr}" cy="${37 + Math.sin(a) * rr}" r="${i % 7 === 0 ? 2.6 : 1.6}" fill="${i % 7 === 0 ? '#a78bfa' : '#6b6b74'}"/>`); }
+
+  ['src','parse','chunk','embed'].forEach((a, i) => wire(a, ['parse','chunk','embed','vs'][i], { from: 'b', to: 't', color: V }));
+  wire('user', 'gin', { color: K });
+  wire('gin', 'orch', { color: K });
+  wire('orch', 'llm', { color: V, both: true });
+  wire('llm', 'gout', { color: K });
+  wire('gout', 'resp', { from: 'b', to: 't', color: K });
+  wire('orch', 'ret', { from: 'b', to: 't', color: V, both: true, fo: -40, too: -40 });
+  wire('orch', 'tools', { from: 'b', to: 't', color: V, fo: 70, mid: 360 });
+  wire('tools', 'sys', { color: V, both: true });
+  wire('vs', 'ret', { color: V, mid: 760, label: 'top-k, filtered', lx: 560, ly: 589, lbg: '#faf9fe' });
+  // event lines to audit / eval / review
+  const svg = document.getElementById('wires');
+  svg.insertAdjacentHTML('beforeend', `<line x1="60" y1="690" x2="1538" y2="690" stroke="${V}" stroke-opacity=".5" stroke-dasharray="2 4"/>`);
+  svg.insertAdjacentHTML('beforeend', `<rect x="290" y="681" width="260" height="18" fill="#fff"/><text x="420" y="694" text-anchor="middle" font-size="10" fill="${V}" letter-spacing="1.2">EVERY STEP EMITS EVENTS</text>`);
+  [160, 660, 1160].forEach((x) => svg.insertAdjacentHTML('beforeend', `<line x1="${x}" y1="690" x2="${x}" y2="714" stroke="${V}" stroke-opacity=".6"/><circle cx="${x}" cy="690" r="3" fill="${V}"/>`));
+  [924, 1172, 1423].forEach((x) => svg.insertAdjacentHTML('beforeend', `<line x1="${x}" y1="538" x2="${x}" y2="688" stroke="${V}" stroke-opacity=".35" stroke-dasharray="2 4"/>`));
+});
+</script>
+</body></html>

@@ -1,0 +1,310 @@
+{
+ "title": "Privacy policy",
+ "seo": {
+  "title": "Privacy policy",
+  "description": "How The Higglers Company collects, uses and protects personal data from enquiries, downloads, the newsletter and analytics on thehigglers.com."
+ },
+ "layout": [
+  {
+   "_type": "rich_text",
+   "content": [
+    {
+     "_type": "block",
+     "style": "normal",
+     "children": [
+      {
+       "_type": "span",
+       "text": "DRAFT FOR LEGAL REVIEW. Items in [square brackets] are decisions still to confirm before publishing."
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "style": "normal",
+     "children": [
+      {
+       "_type": "span",
+       "text": "Last updated: [date of publication]. This notice explains what personal data The Higglers Company collects through thehigglers.com, why, and the choices you have."
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "style": "h2",
+     "children": [
+      {
+       "_type": "span",
+       "text": "Who we are"
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "style": "normal",
+     "children": [
+      {
+       "_type": "span",
+       "text": "The Higglers Company is a digital technology consulting and software engineering company based in India, serving clients globally. For any privacy question or request, email hello@thehigglers.com."
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "style": "h2",
+     "children": [
+      {
+       "_type": "span",
+       "text": "What we collect and why"
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "style": "normal",
+     "listItem": "bullet",
+     "level": 1,
+     "children": [
+      {
+       "_type": "span",
+       "text": "Project enquiries: your name, work email, company, role, the service you are interested in, your project details, and optional budget and timeline. We use them only to reply to your enquiry and discuss the work."
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "style": "normal",
+     "listItem": "bullet",
+     "level": 1,
+     "children": [
+      {
+       "_type": "span",
+       "text": "Resource downloads: your name, email, and optionally company and role, plus which resource you requested. We use them to send the resource and, if you agree, to follow up about it."
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "style": "normal",
+     "listItem": "bullet",
+     "level": 1,
+     "children": [
+      {
+       "_type": "span",
+       "text": "Newsletter: your email, and optionally your first name and role. We use them only to send The Higglers Engineering Brief."
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "style": "normal",
+     "listItem": "bullet",
+     "level": 1,
+     "children": [
+      {
+       "_type": "span",
+       "text": "Context: the page you sent the form from and any campaign tags in the link (UTM parameters), so we know which content is useful."
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "style": "normal",
+     "listItem": "bullet",
+     "level": 1,
+     "children": [
+      {
+       "_type": "span",
+       "text": "Analytics: if you accept analytics cookies, Google Analytics 4 records how pages are used (pages viewed, approximate location, device, and actions such as form submissions). Analytics stays off unless you accept."
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "style": "normal",
+     "children": [
+      {
+       "_type": "span",
+       "text": "We do not sell your personal data, and we do not use it for automated decisions about you."
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "style": "h2",
+     "children": [
+      {
+       "_type": "span",
+       "text": "Legal basis"
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "style": "normal",
+     "children": [
+      {
+       "_type": "span",
+       "text": "We rely on your consent (the tick box on each form, and the cookie banner) and on our legitimate interest in replying to people who contact us. You can withdraw consent at any time."
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "style": "h2",
+     "children": [
+      {
+       "_type": "span",
+       "text": "Who processes your data"
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "style": "normal",
+     "listItem": "bullet",
+     "level": 1,
+     "children": [
+      {
+       "_type": "span",
+       "text": "Our web hosting provider, where form submissions are stored: [hosting provider and region]."
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "style": "normal",
+     "listItem": "bullet",
+     "level": 1,
+     "children": [
+      {
+       "_type": "span",
+       "text": "Our email provider, used to send replies, confirmations and the newsletter: [email provider; Brevo when connected]."
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "style": "normal",
+     "listItem": "bullet",
+     "level": 1,
+     "children": [
+      {
+       "_type": "span",
+       "text": "Google (Google Analytics 4), only if you accept analytics cookies."
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "style": "normal",
+     "children": [
+      {
+       "_type": "span",
+       "text": "These providers process data on our behalf under their own terms. Some may process data outside your country, with the safeguards those terms provide."
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "style": "h2",
+     "children": [
+      {
+       "_type": "span",
+       "text": "How long we keep it"
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "style": "normal",
+     "children": [
+      {
+       "_type": "span",
+       "text": "[Retention period to confirm, for example: enquiries for 24 months after our last contact; newsletter details until you unsubscribe; resource requests for 12 months.]"
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "style": "h2",
+     "children": [
+      {
+       "_type": "span",
+       "text": "Cookies"
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "style": "normal",
+     "children": [
+      {
+       "_type": "span",
+       "text": "We use one essential cookie to remember your cookie choice. Google Analytics cookies are set only if you click Accept, and you can change your choice at any time from the cookie settings link in the footer."
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "style": "h2",
+     "children": [
+      {
+       "_type": "span",
+       "text": "Your rights"
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "style": "normal",
+     "children": [
+      {
+       "_type": "span",
+       "text": "Depending on where you live (for example under the EU or UK GDPR, or India's Digital Personal Data Protection Act 2023), you can ask to access, correct or delete your data, object to or restrict its use, or withdraw consent. Email hello@thehigglers.com and we will respond within the time the law requires. You can also complain to your local data protection authority."
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "style": "h2",
+     "children": [
+      {
+       "_type": "span",
+       "text": "Newsletter"
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "style": "normal",
+     "children": [
+      {
+       "_type": "span",
+       "text": "Every newsletter email lets you unsubscribe. You can also reply \"unsubscribe\" and we will remove you."
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "style": "h2",
+     "children": [
+      {
+       "_type": "span",
+       "text": "Changes"
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "style": "normal",
+     "children": [
+      {
+       "_type": "span",
+       "text": "If we change this notice, we will update the date at the top of this page."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

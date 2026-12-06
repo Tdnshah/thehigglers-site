@@ -14,14 +14,14 @@ import { estimateReadingMinutes } from "../../utils/reading-time";
 const slug = decodeSlug(Astro.params.slug);
 
 if (!slug) {
-	return Astro.redirect("/404");
+	return Astro.rewrite("/404"); // render the 404 page with a real 404 status (a 302 to /404 is a soft 404)
 }
 
 // Title design is one collapsible group; posts default to the wide (content) width.
 const { entry: post, cacheHint, isPreview } = await getEmDashEntry("posts", slug);
 
 if (!post) {
-	return Astro.redirect("/404");
+	return Astro.rewrite("/404"); // render the 404 page with a real 404 status (a 302 to /404 is a soft 404)
 }
 
 if (Astro.cache?.enabled) Astro.cache.set(cacheHint);

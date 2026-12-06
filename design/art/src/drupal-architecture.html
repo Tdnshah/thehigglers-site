@@ -1,0 +1,121 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<meta name="art-size" content="1600x900">
+<meta name="art-alt" content="Drupal reference architecture: visitors reach Drupal through a CDN with WAF and a Varnish cache that is purged by cache tags, while editors work uncached in the admin. The Drupal 11 application (core, contrib, custom modules and theme) uses a database, Redis, Solr or OpenSearch and object storage, and connects to CRM, SSO, DAM and analytics. A CI/CD pipeline builds with Composer, tests, and promotes one artefact from dev to stage to production with drush deploy.">
+<link rel="stylesheet" href="_base.css">
+<style>
+  :root { --w: 1600px; --h: 900px; }
+  body { background: #fbfcfd; color: var(--text); }
+  .grid { position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(13,79,139,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(13,79,139,.05) 1px, transparent 1px);
+    background-size: 20px 20px; }
+  .zone { position: absolute; border: 1px dashed #b9cbe0; border-radius: 12px; }
+  .zone > .label { position: absolute; top: -8px; left: 14px; background: #fbfcfd; padding: 0 8px; color: var(--drupal); font-size: 10.5px; }
+  .box { position: absolute; background: #fff; border: 1px solid #c6d4e3; border-radius: 8px; padding: 12px 14px; box-shadow: 0 1px 0 rgba(13,40,70,.04); }
+  .box h4 { font: 600 15px/1.2 var(--sans); color: var(--text); letter-spacing: -0.005em; }
+  .box p { font: 11px/1.55 var(--mono); color: var(--muted); margin-top: 5px; }
+  .box .k { font: 10px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--drupal); display: block; margin-bottom: 6px; }
+  .box.solid { background: var(--drupal); border-color: var(--drupal); }
+  .box.solid h4 { color: #fff; } .box.solid p { color: #c4d8ee; font-size: 10px; white-space: nowrap; } .box.solid .k { color: #9fc2e6; }
+  .app { position: absolute; left: 600px; top: 96px; width: 480px; height: 424px; border: 1.5px solid var(--drupal); border-radius: 12px; background: #fff; padding: 16px; }
+  .app .hd { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
+  .app .hd h3 { font: 600 19px var(--sans); letter-spacing: -0.01em; }
+  .app .hd span { font: 10.5px var(--mono); color: var(--muted); letter-spacing: .1em; }
+  .tier { border-radius: 7px; padding: 10px 12px; margin-bottom: 8px; display: grid; grid-template-columns: 130px 1fr; align-items: center; border: 1px solid #d3deea; background: #f7fafd; }
+  .tier b { font: 600 13px var(--sans); }
+  .tier .chips { display: flex; flex-wrap: wrap; gap: 5px; }
+  .tier .chips i { font: normal 10.5px var(--mono); padding: 3px 7px; border-radius: 4px; background: #fff; border: 1px solid #d3deea; color: #2c3440; }
+  .tier.core { background: var(--drupal); border-color: var(--drupal); color: #fff; }
+  .tier.core .chips i { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.25); color: #e3eef9; }
+  .tier.custom { background: #fff; border-style: dashed; border-color: #8fb0d2; }
+  .runtime { font: 10.5px var(--mono); color: var(--muted); display: flex; justify-content: space-between; margin-top: 10px; padding-top: 10px; border-top: 1px dashed #d3deea; }
+  .port { position: absolute; font: 700 10px var(--mono); letter-spacing: .08em; color: #fff; background: #14161a; padding: 4px 8px; border-radius: 4px; }
+  .ci { position: absolute; left: 50px; top: 740px; width: 1500px; height: 116px; border-radius: 12px; background: #0f1a26; color: #e6eef7; padding: 0 22px; display: flex; align-items: center; gap: 0; }
+  .ci .label { color: #8fb8e0; width: 120px; flex: none; line-height: 1.6; }
+  .stage { flex: 1; height: 62px; border: 1px solid rgba(255,255,255,.16); border-radius: 8px; padding: 9px 12px; position: relative; margin-right: 22px; }
+  .stage:last-child { margin-right: 0; }
+  .stage b { font: 600 13.5px var(--sans); display: block; }
+  .stage small { font: 10.5px var(--mono); color: #9fb3c8; }
+  .stage::after { content: ""; position: absolute; right: -17px; top: 50%; width: 12px; height: 1px; background: #8fb8e0; }
+  .stage::before { content: ""; position: absolute; right: -18px; top: calc(50% - 3px); border-left: 5px solid #8fb8e0; border-top: 3.5px solid transparent; border-bottom: 3.5px solid transparent; }
+  .stage:last-child::after, .stage:last-child::before { display: none; }
+  .stage.env { border-color: #2f7bc4; background: rgba(47,123,196,.14); }
+  .title { position: absolute; left: 50px; top: 36px; display: flex; gap: 18px; align-items: baseline; }
+  .title .label { color: var(--drupal); }
+  .key { position: absolute; right: 50px; top: 34px; display: flex; gap: 22px; font: 10.5px var(--mono); color: var(--muted); align-items: center; }
+  .key span { display: inline-flex; align-items: center; gap: 8px; }
+  .key svg { display: block; }
+  #wires { position: absolute; inset: 0; color: var(--drupal); }
+</style></head>
+<body><div class="canvas">
+  <div class="grid"></div>
+  <div class="title"><span class="label">Drupal / reference architecture</span></div>
+  <div class="key">
+    <span><svg width="28" height="8"><line x1="0" y1="4" x2="28" y2="4" stroke="#0d4f8b" stroke-width="1.5"/></svg>request / data</span>
+    <span><svg width="28" height="8"><line x1="0" y1="4" x2="28" y2="4" stroke="#0d4f8b" stroke-width="1.5" stroke-dasharray="4 4"/></svg>invalidation / auth</span>
+  </div>
+
+  <div class="zone" style="left:50px;top:96px;width:200px;height:452px"><span class="label">People</span></div>
+  <div class="box" id="visitors" style="left:66px;top:130px;width:168px;height:100px"><span class="k">Public</span><h4>Visitors</h4><p>Browser, mobile apps</p></div>
+  <div class="box" id="editors" style="left:66px;top:380px;width:168px;height:132px"><span class="k">Authenticated</span><h4>Editors</h4><p>Moderation workflow,<br>media library,<br>Layout Builder</p></div>
+
+  <div class="zone" style="left:300px;top:96px;width:240px;height:290px"><span class="label">Edge</span></div>
+  <div class="box" id="cdn" style="left:318px;top:130px;width:204px;height:100px"><span class="k">Layer 1</span><h4>CDN and WAF</h4><p>TLS, edge cache, bot rules</p></div>
+  <div class="box" id="varnish" style="left:318px;top:262px;width:204px;height:100px"><span class="k">Layer 2</span><h4>Varnish</h4><p>Reverse proxy, cache tags</p></div>
+
+  <div class="app" id="app">
+    <div class="hd"><h3>Drupal 11 application</h3><span>PHP 8.3 / FPM</span></div>
+    <div class="tier"><b>Theme</b><div class="chips"><i>Twig</i><i>SDC components</i><i>responsive images</i></div></div>
+    <div class="tier custom"><b>Custom modules</b><div class="chips"><i>services</i><i>plugins</i><i>event subscribers</i></div></div>
+    <div class="tier"><b>Contrib</b><div class="chips"><i>search_api</i><i>paragraphs</i><i>metatag</i><i>webform</i><i>purge</i></div></div>
+    <div class="tier core"><b>Core</b><div class="chips"><i>Entity API</i><i>Field API</i><i>Config API</i><i>Cache API</i><i>JSON:API</i></div></div>
+    <div class="tier" style="grid-template-columns:130px 1fr;background:#fff"><b>Content model</b><div class="chips"><i>node</i><i>media</i><i>taxonomy_term</i><i>user</i></div></div>
+    <div class="runtime"><span>config/sync in Git</span><span>composer.lock pinned</span><span>drush deploy</span></div>
+  </div>
+  <div class="port" id="api" style="left:1058px;top:150px">JSON:API</div>
+  <div class="port" id="hooks" style="left:1058px;top:330px">QUEUE / HOOKS</div>
+
+  <div class="zone" style="left:1150px;top:96px;width:400px;height:452px"><span class="label">Integrations</span></div>
+  <div class="box" id="crm" style="left:1180px;top:126px;width:340px;height:84px"><span class="k">Sync</span><h4>CRM</h4><p>Form submissions, contact records</p></div>
+  <div class="box" id="sso" style="left:1180px;top:228px;width:340px;height:84px"><span class="k">Identity</span><h4>SSO</h4><p>SAML or OpenID Connect, role mapping</p></div>
+  <div class="box" id="dam" style="left:1180px;top:330px;width:340px;height:84px"><span class="k">Assets</span><h4>DAM</h4><p>Media import, renditions, rights</p></div>
+  <div class="box" id="an" style="left:1180px;top:432px;width:340px;height:84px"><span class="k">Measure</span><h4>Analytics and tag manager</h4><p>Consent-aware events</p></div>
+
+  <div class="zone" style="left:300px;top:594px;width:1250px;height:110px"><span class="label">Data and services</span></div>
+  <div class="box solid" id="db" style="left:570px;top:614px;width:130px;height:72px"><h4>Database</h4><p>MariaDB, PgSQL</p></div>
+  <div class="box solid" id="redis" style="left:710px;top:614px;width:130px;height:72px"><h4>Redis</h4><p>cache, locks</p></div>
+  <div class="box solid" id="search" style="left:850px;top:614px;width:130px;height:72px"><h4>Search</h4><p>Solr, OpenSearch</p></div>
+  <div class="box solid" id="files" style="left:990px;top:614px;width:130px;height:72px"><h4>Files</h4><p>object storage</p></div>
+  <div class="box" id="cron" style="left:318px;top:614px;width:230px;height:72px"><h4>Cron and queues</h4><p>drush queue:run</p></div>
+  <div class="box" id="mon" style="left:1180px;top:614px;width:340px;height:72px"><h4>Monitoring</h4><p>uptime, logs, Core Web Vitals, errors</p></div>
+
+  <div class="ci">
+    <div class="label">CI / CD<br>one artefact</div>
+    <div class="stage"><b>Git push</b><small>branch, PR review</small></div>
+    <div class="stage"><b>Composer build</b><small>install, theme assets</small></div>
+    <div class="stage"><b>Checks</b><small>PHPStan, PHPUnit</small></div>
+    <div class="stage"><b>Artefact</b><small>versioned image</small></div>
+    <div class="stage env"><b>Dev</b><small>drush deploy</small></div>
+    <div class="stage env"><b>Stage</b><small>QA gate, sign-off</small></div>
+    <div class="stage env" id="prod"><b>Production</b><small>drush deploy</small></div>
+  </div>
+  <svg id="wires" width="1600" height="900"></svg>
+</div>
+<script src="_wires.js"></script>
+<script>
+document.fonts.ready.then(() => {
+  const C = '#0d4f8b';
+  wire('visitors', 'cdn', { color: C });
+  wire('cdn', 'varnish', { from: 'b', to: 't', color: C });
+  wire('varnish', 'app', { color: C, too: -10, label: 'MISS' });
+  wire('app', 'varnish', { from: 'l', to: 'r', fo: 60, too: 22, color: C, dash: '4 4', label: 'PURGE tags', mid: 560 });
+  wire('editors', 'app', { color: C, dash: '4 4', too: 124, label: 'authenticated, uncached', lx: 420 });
+  wire('api', 'crm', { color: C, from: 'r', to: 'l', mid: 1160 });
+  wire('api', 'sso', { color: C, from: 'r', to: 'l', mid: 1160, both: true });
+  wire('hooks', 'dam', { color: C, from: 'r', to: 'l', mid: 1160, both: true });
+  wire('hooks', 'an', { color: C, from: 'r', to: 'l', mid: 1160 });
+  ['db','redis','search','files'].forEach((id) => wire('app', id, { from: 'b', to: 't', color: C, both: true, fo: ({db:-205,redis:-65,search:75,files:215})[id] }));
+  wire('app', 'mon', { from: 'b', to: 't', color: C, fo: 230, dash: '2 4', mid: 575, head: true });
+});
+</script>
+</body></html>

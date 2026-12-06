@@ -1,0 +1,33 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<meta name="art-size" content="1200x630">
+<meta name="art-alt" content="DevOps and cloud engineering by The Higglers Company, shown with a teal and green delivery pipeline running from commit to production.">
+<link rel="stylesheet" href="_base.css"><link rel="stylesheet" href="_og.css">
+<style>:root { --bg: #0b0b0c; --fg: #f2f1ee; --acc: #2dd4bf; --muted: #9a9a9f; --rule: rgba(242,241,238,.14); }
+body { background: radial-gradient(90% 90% at 90% 50%, #0f2a26 0%, #0b0b0c 65%); }
+.motif { width: 500px; }</style>
+</head><body><div class="canvas">
+  <div class="motif"><svg viewBox="0 0 500 630" id="m"></svg></div>
+  <div class="og">
+    <div><div class="lb">DevOps and cloud</div><div class="t">Ship faster, roll back safely</div><div class="s">CI/CD, infrastructure as code, Kubernetes and observability.</div></div>
+    <div class="ft"><span class="wm">The Higglers Company</span><span class="url">thehigglers.com</span></div>
+  </div>
+</div>
+<script>
+document.fonts.ready.then(() => {
+  const m = document.getElementById('m'), T = '#2dd4bf', G = '#8be28b';
+  const add = (h) => m.insertAdjacentHTML('beforeend', h);
+  add(`<defs><filter id="gl"><feGaussianBlur stdDeviation="4"/></filter></defs>`);
+  const st = ['commit', 'build', 'test', 'scan', 'deploy', 'observe'];
+  const x = 150;
+  const d = `M${x} 90 V540`;
+  add(`<path d="${d}" stroke="${T}" stroke-width="3" opacity=".5" filter="url(#gl)"/><path d="${d}" stroke="${T}" stroke-width="1.8"/>`);
+  st.forEach((n, i) => {
+    const y = 90 + i * 90, last = i >= 4;
+    add(`<circle cx="${x}" cy="${y}" r="15" fill="#0b0b0c" stroke="${last ? G : T}" stroke-width="2"/><circle cx="${x}" cy="${y}" r="5" fill="${last ? G : T}"/>`);
+    add(`<text x="${x + 32}" y="${y + 5}" font-size="14" fill="#f2f1ee" letter-spacing="1.4">${n.toUpperCase()}</text>`);
+    add(`<text x="${x + 150}" y="${y + 5}" font-size="12" fill="#5f6a68">${['0:00', '1:48', '3:05', '1:10', 'canary', 'SLO ok'][i]}</text>`);
+  });
+  add(`<path d="M${x - 15} 540 C 40 540 40 90 ${x - 18} 90" fill="none" stroke="${G}" stroke-width="1.4" stroke-dasharray="4 5"/>`);
+});
+</script></body></html>

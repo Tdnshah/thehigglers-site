@@ -1,0 +1,30 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<meta name="art-size" content="1200x630">
+<meta name="art-alt" content="Drupal development, migration and support by The Higglers Company, shown with a layered platform motif of content model, modules, APIs and theme.">
+<link rel="stylesheet" href="_base.css"><link rel="stylesheet" href="_og.css">
+<style>:root { --bg: #0a2f52; --fg: #ffffff; --acc: #9cc4ec; --muted: #a9c3dd; --rule: rgba(255,255,255,.2); }
+body { background: linear-gradient(135deg, #0d4f8b 0%, #0a2f52 70%); }
+.motif { width: 560px; }</style>
+</head><body><div class="canvas">
+  <div class="motif"><svg viewBox="0 0 560 630" id="m"></svg></div>
+  <div class="og">
+    <div><div class="lb">Drupal</div><div class="t">Drupal development, done properly</div><div class="s">Builds, migrations to Drupal 11, and ongoing support.</div></div>
+    <div class="ft"><span class="wm">The Higglers Company</span><span class="url">thehigglers.com</span></div>
+  </div>
+</div>
+<script>
+document.fonts.ready.then(() => {
+  const m = document.getElementById('m');
+  const add = (h) => m.insertAdjacentHTML('beforeend', h);
+  // isometric stacked slabs
+  const iso = (x, y) => [300 + (x - y) * 0.866, 0 + (x + y) * 0.5];
+  const labels = ['config in code', 'entities + fields', 'core / contrib / custom', 'APIs', 'theme'];
+  for (let i = 0; i < 5; i++) {
+    const z = 520 - i * 74, w = 190, d = 140;
+    const p = [iso(0, 0), iso(w, 0), iso(w, d), iso(0, d)].map(([x, y]) => [x - 20, y + z - 175]);
+    const top = i === 4;
+    add(`<polygon points="${p.map(q => q.join(',')).join(' ')}" fill="${i === 0 ? '#ffffff' : top ? 'rgba(255,255,255,.16)' : 'rgba(255,255,255,.06)'}" stroke="rgba(255,255,255,${top ? .9 : .5})" stroke-width="1.2"/>`);
+  }
+});
+</script></body></html>

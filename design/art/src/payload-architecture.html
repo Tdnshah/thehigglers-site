@@ -1,0 +1,101 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<meta name="art-size" content="1600x900">
+<meta name="art-alt" content="Payload CMS architecture inside a single Next.js App Router application. Front-end routes read content through Payload's Local API in server components; the admin panel, REST and GraphQL endpoints sit alongside. Collections, globals, access control and hooks define the model and its rules. Database adapters (Postgres or MongoDB), a storage adapter and an email adapter sit underneath, and live preview links the admin to the front end. It shows how one codebase serves editors, the site and external clients.">
+<link rel="stylesheet" href="_base.css">
+<style>
+  :root { --w: 1600px; --h: 900px; --sig: #ff5b1f; }
+  body { background: #fff; }
+  .ticks { position: absolute; inset: 0; background-image: radial-gradient(circle, #cfcfcb 1px, transparent 1.3px); background-size: 40px 40px; background-position: 20px 20px; opacity: .7; }
+  .k { font: 10.5px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #14161a; }
+  .k.g { color: #75777e; }
+  .c { position: absolute; border: 2px solid #14161a; border-radius: 3px; background: #fff; }
+  .c > .k { position: absolute; top: -9px; left: 16px; background: #fff; padding: 0 8px; }
+  .b { position: absolute; border: 1px solid #14161a; border-radius: 3px; background: #fff; padding: 12px 14px; }
+  .b h4 { font: 600 15px var(--sans); letter-spacing: -0.005em; }
+  .b p { font: 11px/1.6 var(--mono); color: #50525a; margin-top: 5px; }
+  .b code { font: 11px var(--mono); color: #14161a; }
+  .b.ink { background: #0b0b0c; color: #fff; border-color: #0b0b0c; }
+  .b.ink p { color: #a7a7ad; }
+  .b.ink code { color: #ffa47f; }
+  .b.soft { background: #f5f4f2; border-color: #d7d6d2; }
+  .route { font: 11.5px/2 var(--mono); color: #14161a; }
+  .route span { color: #75777e; }
+  .tag { display: inline-block; font: 10px var(--mono); padding: 2px 7px; border: 1px solid #14161a; border-radius: 99px; margin: 6px 4px 0 0; }
+  .tag.s { border-color: var(--sig); color: #c2410c; }
+  #wires { position: absolute; inset: 0; color: #14161a; }
+  .legend { position: absolute; right: 60px; top: 40px; display: flex; gap: 22px; font: 10.5px var(--mono); color: #50525a; align-items: center; }
+  .legend span { display: inline-flex; gap: 8px; align-items: center; }
+</style></head>
+<body><div class="canvas">
+  <div class="ticks"></div>
+  <div class="k" style="position:absolute;left:60px;top:44px">Payload CMS / architecture <span style="color:var(--sig)">/</span> one Next.js app</div>
+  <div class="legend">
+    <span><svg width="28" height="8"><line x1="0" y1="4" x2="28" y2="4" stroke="#14161a" stroke-width="1.5"/></svg>data / request</span>
+    <span><svg width="28" height="8"><line x1="0" y1="4" x2="28" y2="4" stroke="#ff5b1f" stroke-width="2"/></svg>in-process Local API</span>
+    <span><svg width="28" height="8"><line x1="0" y1="4" x2="28" y2="4" stroke="#ff5b1f" stroke-width="1.5" stroke-dasharray="4 4"/></svg>live preview</span>
+  </div>
+
+  <div class="c" style="left:60px;top:96px;width:1190px;height:560px"><span class="k">Next.js app / App Router / one deploy</span></div>
+
+  <div class="b soft" id="fe" style="left:90px;top:130px;width:330px;height:494px">
+    <span class="k g">app/(frontend)</span>
+    <h4 style="margin-top:8px">Front-end routes</h4>
+    <div class="route" style="margin-top:10px">
+      layout.tsx<br>page.tsx<br>[slug]/page.tsx<br>insights/[slug]/page.tsx<br>sitemap.ts<br>next/preview/route.ts<br><span>// React Server Components,</span><br><span>// generateMetadata() for SEO</span>
+    </div>
+    <div style="margin-top:12px"><span class="tag">ISR / revalidateTag</span><span class="tag">draft mode</span><span class="tag s" id="lpt">live preview target</span></div>
+    <div id="feLocal" style="position:absolute;left:14px;right:14px;bottom:14px;border:1px solid var(--sig);border-radius:3px;padding:10px 12px;background:#fff">
+      <code style="font:11px/1.7 var(--mono)">const page = await payload.find({<br>&nbsp;&nbsp;collection: 'pages',<br>&nbsp;&nbsp;where: { slug: { equals } },<br>})</code>
+    </div>
+  </div>
+
+  <div class="c" id="payload" style="left:460px;top:130px;width:760px;height:494px;border-width:1.5px"><span class="k">app/(payload) / Payload</span></div>
+
+  <div class="b" id="admin" style="left:490px;top:162px;width:226px;height:104px"><h4>Admin panel</h4><p><code>/admin</code>, React,<br>generated from config</p></div>
+  <div class="b" id="rest" style="left:732px;top:162px;width:220px;height:104px"><h4>REST API</h4><p><code>/api/[collection]</code><br>auth, depth, where</p></div>
+  <div class="b" id="gql" style="left:968px;top:162px;width:224px;height:104px"><h4>GraphQL</h4><p><code>/api/graphql</code><br>schema from config</p></div>
+
+  <div class="b" id="col" style="left:490px;top:296px;width:160px;height:150px"><span class="k g">model</span><h4 style="margin-top:6px">Collections</h4><p>pages<br>articles<br>media, users</p></div>
+  <div class="b" id="glob" style="left:666px;top:296px;width:160px;height:150px"><span class="k g">model</span><h4 style="margin-top:6px">Globals</h4><p>header<br>footer<br>site settings</p></div>
+  <div class="b" id="acc" style="left:842px;top:296px;width:166px;height:150px"><span class="k g">rules</span><h4 style="margin-top:6px">Access control</h4><p>read, create,<br>update, delete<br>per field, per doc</p></div>
+  <div class="b" id="hooks" style="left:1024px;top:296px;width:168px;height:150px"><span class="k g">rules</span><h4 style="margin-top:6px">Hooks</h4><p>beforeChange<br>afterChange<br>afterRead</p></div>
+
+  <div class="b ink" id="local" style="left:490px;top:476px;width:702px;height:118px">
+    <span class="k" style="color:#ffa47f">core</span>
+    <h4 style="margin-top:6px;font-size:18px">Local API</h4>
+    <p>The same operations behind admin, REST and GraphQL, called directly in server code:<br><code>payload.find()</code> &nbsp;<code>payload.create()</code> &nbsp;<code>payload.update()</code> &nbsp;<code>payload.delete()</code></p>
+  </div>
+
+  <div class="c" style="left:1290px;top:96px;width:250px;height:560px;border-style:dashed;border-width:1.5px"><span class="k">Outside the app</span></div>
+  <div class="b" id="ed" style="left:1316px;top:140px;width:198px;height:88px"><h4>Editors</h4><p>browser, SSO or<br>Payload auth</p></div>
+  <div class="b" id="mob" style="left:1316px;top:268px;width:198px;height:88px"><h4>Mobile app</h4><p>REST with API key</p></div>
+  <div class="b" id="svc" style="left:1316px;top:396px;width:198px;height:88px"><h4>Other services</h4><p>GraphQL queries</p></div>
+  <div class="b" id="wh" style="left:1316px;top:524px;width:198px;height:88px"><h4>Webhook targets</h4><p>from afterChange</p></div>
+
+  <div class="b" id="db" style="left:425px;top:720px;width:270px;height:118px"><span class="k g">adapter</span><h4 style="margin-top:6px">Database</h4><p>Postgres (Drizzle, migrations)<br>or MongoDB (Mongoose)</p></div>
+  <div class="b" id="st" style="left:725px;top:720px;width:270px;height:118px"><span class="k g">adapter</span><h4 style="margin-top:6px">Storage</h4><p>S3-compatible object storage<br>or local disk for uploads</p></div>
+  <div class="b" id="em" style="left:1025px;top:720px;width:270px;height:118px"><span class="k g">adapter</span><h4 style="margin-top:6px">Email</h4><p>SMTP or API provider<br>auth and notifications</p></div>
+  <div class="k g" style="position:absolute;left:60px;top:772px;width:200px;line-height:1.7">Swappable<br>adapters</div>
+
+  <svg id="wires" width="1600" height="900"></svg>
+</div>
+<script src="_wires.js"></script>
+<script>
+document.fonts.ready.then(() => {
+  const K = '#14161a', S = '#ff5b1f';
+  wire('feLocal', 'local', { color: S, width: 2, too: 30 });
+  // bracket joining editors, mobile and services into the HTTP endpoints
+  const svg = document.getElementById('wires');
+  svg.insertAdjacentHTML('beforeend', `<path d="M1316 184 H1268 M1316 312 H1268 M1316 440 H1268 M1268 184 V440" fill="none" stroke="${K}" stroke-width="1.25"/>`);
+  svg.insertAdjacentHTML('beforeend', `<path d="M1268 214 H1196" fill="none" stroke="${K}" stroke-width="1.25" marker-end="url(#mk)"/><defs><marker id="mk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 1 L9 5 L0 9 Z" fill="${K}"/></marker></defs>`);
+  svg.insertAdjacentHTML('beforeend', `<rect x="1206" y="192" width="44" height="14" fill="#fff"/><text x="1228" y="203" text-anchor="middle" font-size="10" fill="${K}" letter-spacing=".08em">HTTPS</text>`);
+  wire('hooks', 'wh', { color: K, dash: '3 4', mid: 1260 });
+  { const t = document.getElementById('lpt').getBoundingClientRect();
+    svg.insertAdjacentHTML('beforeend', `<path d="M490 236 H440 V${t.top + t.height/2} H${t.right + 4}" fill="none" stroke="${S}" stroke-width="1.5" stroke-dasharray="4 4"/><circle cx="490" cy="236" r="3" fill="${S}"/><circle cx="${t.right + 4}" cy="${t.top + t.height/2}" r="3" fill="${S}"/>`); }
+  wire('local', 'db', { from: 'b', to: 't', color: K, both: true, fo: -281 });
+  wire('local', 'st', { from: 'b', to: 't', color: K, both: true, fo: 19 });
+  wire('local', 'em', { from: 'b', to: 't', color: K, fo: 319 });
+});
+</script>
+</body></html>
