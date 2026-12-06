@@ -4,12 +4,17 @@
 // notification emails, spam protection and the confirmation message live on the
 // form itself; submissions are managed under Forms > Submissions. After a
 // successful send the form is replaced by a thank-you panel.
+// Service pages: `service` preselects the form's service select (a ?service=
+// query overrides it), hidden source_page / utm_* fields are filled, and
+// `higglers:form-success` fires after a confirmed send. The first form section
+// on a page carries id="enquiry" so CTAs can link to #enquiry.
 import { Form } from "@emdash-cms/plugin-forms/ui";
 import "@emdash-cms/plugin-forms/styles";
 import type { BlockComponentProps } from "emdash/ui";
 import type { PageLayoutBlock } from "../../../emdash-env";
 import Eyebrow from "../site/Eyebrow.astro";
 import SectionShell from "../site/SectionShell.astro";
+import { formSectionCount } from "../../utils/blocks";
 
 type ContactFormValue = Extract<PageLayoutBlock, { _type: "form_section" }>;
 type Props = BlockComponentProps<ContactFormValue>;
@@ -17,10 +22,16 @@ type Props = BlockComponentProps<ContactFormValue>;
 const { value } = Astro.props;
 const formId = value.form || "contact-form";
 const successHeading = value.success_heading || "Thank you, {name}.";
+const service = (value as { service?: string | null }).service?.trim() || undefined;
+
+// id="enquiry" on the first form section of this request, enquiry-2, -3... after.
+const count = (formSectionCount.get(Astro.request) ?? 0) + 1;
+formSectionCount.set(Astro.request, count);
+const anchorId = count === 1 ? "enquiry" : `enquiry-${count}`;
 ---
 
 <SectionShell background={value.background} paddingTop={value.padding_top} paddingBottom={value.padding_bottom} image={value.background_image} overlay={value.image_overlay} imagePosition={value.image_position} textColor={value.text_color} width={(value as { width?: string | null }).width} headingAlign={(value as { heading_align?: string | null }).heading_align}>
-	<div class="contact-form" id="contact-form" data-contact-form data-heading={successHeading}>
+	<div class="contact-form" id={anchorId} data-contact-form data-heading={successHeading} data-service={service}>
 		{
 			(value.eyebrow || value.heading || value.description) && (
 				<header class="contact-form__head">
@@ -53,6 +64,8 @@ const successHeading = value.success_heading || "Thank you, {name}.";
 </SectionShell>
 
 <script>
+	import { announce, guardValidation, linkifyConsent, prefill } from "../../scripts/form-flow";
+
 	const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 	function initContactForms() {
@@ -68,6 +81,15 @@ const successHeading = value.success_heading || "Thank you, {name}.";
 			const status = wrap.querySelector<HTMLElement>("[data-form-status]");
 			if (!form || !status) return;
 			const headingTemplate = root.dataset.heading ?? "Thank you.";
+			prefill(form, { service: root.dataset.service });
+			guardValidation(form);
+			linkifyConsent(form);
+
+			// Remember the chosen service for the success event (the plugin resets the form).
+			let sentService: string | null = null;
+			form.addEventListener("submit", () => {
+				sentService = (new FormData(form).get("service") as string | null) || null;
+			}, true);
 
 			// The plugin resets the form on success, so remember the first name first.
 			let firstName = "";
@@ -108,6 +130,7 @@ const successHeading = value.success_heading || "Thank you, {name}.";
 
 			// Show the panel when the plugin reports success.
 			new MutationObserver(() => {
+				if (status.textContent?.trim()) form.removeAttribute("aria-busy");
 				if (!status.classList.contains("ec-form-status--success") || !status.textContent?.trim()) return;
 				doneMessage.textContent = status.textContent.trim();
 				doneHeading.textContent = headingTemplate
@@ -115,6 +138,7 @@ const successHeading = value.success_heading || "Thank you, {name}.";
 					.replace(/\s+([.,!])/g, "$1");
 				status.textContent = "";
 				status.className = "ec-form-status";
+				announce({ form: form.dataset.formId ?? "", service: sentService, resource_id: null });
 				swap(wrap, done, () => {
 					done.focus({ preventScroll: true });
 					done.scrollIntoView({ block: "nearest", behavior: reduced() ? "auto" : "smooth" });
@@ -132,6 +156,7 @@ const successHeading = value.success_heading || "Thank you, {name}.";
 
 <style>
 	.contact-form {
+		scroll-margin-top: calc(var(--site-header-h) + 1rem);
 		max-width: var(--section-max, 44rem);
 		margin: 0 auto;
 		padding: var(--pad-top, var(--section-pad-y)) var(--gutter) var(--pad-bottom, var(--section-pad-y));
@@ -238,6 +263,28 @@ const successHeading = value.success_heading || "Thank you, {name}.";
 		outline: none;
 		border-color: var(--color-accent);
 		box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 55%, transparent);
+	}
+
+	/* Two-up field rows only when the form is at least 32rem wide. */
+	.contact-form__formwrap {
+		container-type: inline-size;
+	}
+
+	@container (max-width: 32rem) {
+		.contact-form :global(.ec-form-field--half) {
+			width: 100%;
+		}
+	}
+
+	.contact-form :global(.ec-form-checkbox-label a) {
+		color: inherit;
+		text-decoration: underline;
+		text-underline-offset: 0.15em;
+	}
+
+	/* Hidden inputs (source_page, utm_*) take no space in the layout. */
+	.contact-form :global(.ec-form-field--hidden) {
+		display: none;
 	}
 
 	.contact-form :global(.ec-form textarea) {

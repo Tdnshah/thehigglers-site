@@ -1,0 +1,25 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<meta name="art-size" content="1200x630">
+<meta name="art-alt" content="The Higglers Company: Drupal, Payload CMS, DevOps and AI engineering.">
+<link rel="stylesheet" href="_base.css"><link rel="stylesheet" href="_og.css">
+<style>:root { --bg: #0b0b0c; --fg: #f2f1ee; --acc: #b9c6f2; --muted: #9a9a9f; --rule: rgba(242,241,238,.16); }
+.t { font-size: 96px; letter-spacing: -0.05em; max-width: 620px; }</style>
+</head><body><div class="canvas">
+  <div class="motif"><svg viewBox="0 0 520 630" id="m"></svg></div>
+  <div class="og">
+    <div><div class="lb">Digital engineering</div><div class="t">The Higglers Company</div><div class="s">Drupal, Payload CMS, DevOps and AI engineering.</div></div>
+    <div class="ft"><span class="url">thehigglers.com</span></div>
+  </div>
+</div>
+<script>
+document.fonts.ready.then(() => {
+  const m = document.getElementById('m'), P = '#b9c6f2';
+  const add = (h) => m.insertAdjacentHTML('beforeend', h);
+  const cx = 330, cy = 315;
+  [60, 110, 160, 210, 260].forEach((r, i) => add(`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${P}" stroke-opacity="${0.5 - i * 0.08}" ${i % 2 ? 'stroke-dasharray="2 6"' : ''}/>`));
+  add(`<circle cx="${cx}" cy="${cy}" r="34" fill="${P}"/>`);
+  const nodes = [[110, -40, '#2f7bc4'], [160, 200, '#ff5b1f'], [210, 110, '#2dd4bf'], [260, 250, '#a78bfa']];
+  nodes.forEach(([r, deg, c]) => { const a = deg * Math.PI / 180, x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r; add(`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="${P}" stroke-opacity=".25"/><circle cx="${x}" cy="${y}" r="9" fill="#0b0b0c" stroke="${c}" stroke-width="2.5"/><circle cx="${x}" cy="${y}" r="3.5" fill="${c}"/>`); });
+});
+</script></body></html>

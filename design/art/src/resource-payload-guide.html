@@ -1,0 +1,39 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<meta name="art-size" content="800x1000">
+<meta name="art-alt" content="Cover of The Higglers Company's Payload CMS implementation planning guide: a phased plan on black, from content model and access rules through editorial workflow and front end to migration and launch, with the decision points marked in orange.">
+<link rel="stylesheet" href="_base.css"><link rel="stylesheet" href="_cover.css">
+<style>:root { --bg: #0b0b0c; --fg: #f2f1ee; --acc: #ff5b1f; --muted: #9a9a9f; --rule: rgba(242,241,238,.16); }</style>
+</head><body><div class="canvas"><div class="cv">
+  <div class="top"><b>The Higglers Company</b><span class="type">Guide</span></div>
+  <h1 class="ttl">Payload CMS <em>implementation</em> planning guide</h1>
+  <p class="sub">Decisions to make before the first collection is written.</p>
+  <div class="art"><svg viewBox="0 0 680 440" preserveAspectRatio="xMidYMid meet" id="a"></svg></div>
+  <div class="bot"><span class="wm">thehigglers.com</span><span>Payload / Resource 03</span></div>
+</div></div>
+<script>
+document.fonts.ready.then(() => {
+  const a = document.getElementById('a'), O = '#ff5b1f', W = '#f2f1ee';
+  const add = (h) => a.insertAdjacentHTML('beforeend', h);
+  for (let i = 0; i <= 8; i++) { const x = i * 85; add(`<line x1="${x}" y1="0" x2="${x}" y2="400" stroke="rgba(242,241,238,.08)"/>`); if (i < 8) add(`<text x="${x + 6}" y="420" font-size="10" fill="#6f6f76">W${i + 1}</text>`); }
+  const rows = [
+    ['Content model', 'collections, globals, blocks', 0, 2.2],
+    ['Access rules', 'roles, field access', 1.2, 1.8],
+    ['Editorial workflow', 'drafts, versions, preview', 2.2, 2.4],
+    ['Front end', 'Next.js routes, Local API', 2.8, 3.6],
+    ['Migration', 'scripts, redirects', 4.2, 2.6],
+    ['Launch', 'go-live, handover', 6.6, 1.4],
+  ];
+  rows.forEach(([t, s, start, len], i) => {
+    const y = 12 + i * 64, x = start * 85, w = len * 85;
+    add(`<rect x="${x}" y="${y}" width="${w}" height="48" rx="4" fill="${i === 0 ? O : 'rgba(242,241,238,.06)'}" stroke="${i === 0 ? O : 'rgba(242,241,238,.35)'}"/>`);
+    add(`<text x="${x + 12}" y="${y + 21}" class="sans" font-size="14" font-weight="600" fill="${i === 0 ? '#0b0b0c' : W}">${t}</text>`);
+    add(`<text x="${x + 12}" y="${y + 38}" font-size="9.5" fill="${i === 0 ? '#3a1404' : '#9a9a9f'}">${s}</text>`);
+  });
+  [[2.2, 'model sign-off'], [4.2, 'preview review'], [6.6, 'go / no-go']].forEach(([w, l]) => {
+    const x = w * 85;
+    add(`<path d="M${x} 0 V400" stroke="${O}" stroke-width="1.2" stroke-dasharray="3 4"/>`);
+    add(`<rect x="${x - 6}" y="-6" width="12" height="12" transform="rotate(45 ${x} 0)" fill="${O}"/>`);
+  });
+});
+</script></body></html>

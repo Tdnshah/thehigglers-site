@@ -1,0 +1,259 @@
+---
+// "Process steps" block. timeline = vertical rail with numbered markers (on
+// wide screens the phase sits in its own left column); columns = horizontal
+// grid with a connector across the top.
+import type { BlockComponentProps } from "emdash/ui";
+import type { PageLayoutBlock } from "../../../emdash-env";
+import ServiceSection from "../site/ServiceSection.astro";
+import { pick } from "../../utils/blocks";
+
+type V = Extract<PageLayoutBlock, { _type: "process_steps" }>;
+type Props = BlockComponentProps<V>;
+
+const { value } = Astro.props;
+const style = pick(value.style, ["timeline", "columns"] as const, "timeline");
+const steps = (value.steps ?? []).filter((s) => s.title?.trim());
+const hasPhases = steps.some((s) => s.phase?.trim());
+// Columns style: choose a per-row count that never leaves a lone step on its own row.
+const n = steps.length;
+const colsWide = n <= 5 ? Math.max(n, 1) : n % 3 === 0 ? 3 : 4;
+const colsMid = colsWide % 3 === 0 ? 3 : colsWide === 1 ? 1 : 2;
+---
+
+{
+	(steps.length > 0 || value.heading) && (
+		<ServiceSection value={value} class="steps">
+			{steps.length > 0 && (
+				<ol
+					class:list={["steps__list", `steps__list--${style}`, hasPhases && "steps__list--phased"]}
+					data-cols-wide={style === "columns" ? colsWide : undefined}
+					data-cols-mid={style === "columns" ? colsMid : undefined}
+				>
+					{steps.map((s, i) => (
+						<li class="steps__item" data-reveal>
+							{s.phase && <p class="steps__phase">{s.phase}</p>}
+							<span class="steps__marker" aria-hidden="true">
+								{String(i + 1).padStart(2, "0")}
+							</span>
+							<div class="steps__content">
+								<h3>{s.title}</h3>
+								{s.description && <p class="steps__desc">{s.description}</p>}
+								{s.deliverable && (
+									<p class="steps__deliverable">
+										<span>Deliverable</span>
+										{s.deliverable}
+									</p>
+								)}
+							</div>
+						</li>
+					))}
+				</ol>
+			)}
+		</ServiceSection>
+	)
+}
+
+<style>
+	.steps__list {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.steps__marker {
+		position: relative;
+		z-index: 1;
+		display: grid;
+		place-items: center;
+		width: 2.75rem;
+		height: 2.75rem;
+		border-radius: 50%;
+		background: var(--section-bg, var(--color-paper));
+		border: 1.5px solid var(--accent-fg);
+		color: var(--accent-fg);
+		font-family: var(--font-mono);
+		font-size: 0.8rem;
+	}
+
+	.steps__phase {
+		margin: 0;
+		font-family: var(--font-mono);
+		font-size: var(--text-label);
+		letter-spacing: var(--tracking-label);
+		text-transform: uppercase;
+		line-height: 1.4;
+		color: var(--accent-fg);
+	}
+
+	.steps__content h3 {
+		margin: 0;
+		font-family: var(--font-display);
+		font-size: 1.25rem;
+		font-weight: 600;
+		line-height: 1.25;
+		letter-spacing: -0.015em;
+	}
+
+	.steps__desc {
+		margin: 0.5rem 0 0;
+		max-width: 40rem;
+		font-size: 1rem;
+		line-height: 1.55;
+		color: var(--section-fg-muted, var(--color-text-muted));
+	}
+
+	.steps__deliverable {
+		display: inline-flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0.25rem 0.6rem;
+		margin: 0.9rem 0 0;
+		padding: 0.45rem 0.8rem;
+		border-radius: 6px;
+		background: var(--accent-tint);
+		font-size: 0.9rem;
+		line-height: 1.4;
+	}
+
+	.steps__deliverable span {
+		font-family: var(--font-mono);
+		font-size: 0.68rem;
+		letter-spacing: var(--tracking-label);
+		text-transform: uppercase;
+		color: var(--accent-fg);
+	}
+
+	/* ---- Timeline: vertical rail ---- */
+	.steps__list--timeline {
+		display: grid;
+		gap: 0;
+		max-width: 60rem;
+	}
+
+	.steps__list--timeline .steps__item {
+		position: relative;
+		display: grid;
+		grid-template-columns: 2.75rem minmax(0, 1fr);
+		grid-template-areas:
+			"marker phase"
+			"marker content";
+		column-gap: 1.5rem;
+		row-gap: 0.35rem;
+		padding-bottom: 2.25rem;
+	}
+
+	.steps__list--timeline .steps__item:not(:has(.steps__phase)) {
+		grid-template-areas: "marker content";
+	}
+
+	.steps__list--timeline .steps__marker {
+		grid-area: marker;
+	}
+
+	.steps__list--timeline .steps__phase {
+		grid-area: phase;
+		padding-top: 0.2rem;
+	}
+
+	.steps__list--timeline .steps__content {
+		grid-area: content;
+	}
+
+	.steps__list--timeline .steps__item:not(:has(.steps__phase)) .steps__content {
+		padding-top: 0.55rem;
+	}
+
+	/* Connector between markers */
+	.steps__list--timeline .steps__item:not(:last-child)::before {
+		content: "";
+		position: absolute;
+		left: calc(1.375rem - 0.5px);
+		top: 2.75rem;
+		bottom: 0;
+		border-left: 1px solid color-mix(in srgb, var(--accent-fg) 45%, var(--section-line, var(--color-line)));
+	}
+
+	/* Wide: phase in its own left column, content on the right. */
+	@media (min-width: 900px) {
+		.steps__list--timeline.steps__list--phased .steps__item,
+		.steps__list--timeline.steps__list--phased .steps__item:not(:has(.steps__phase)) {
+			grid-template-columns: 11rem 2.75rem minmax(0, 1fr);
+			grid-template-areas: "phase marker content";
+			column-gap: 2rem;
+		}
+
+		.steps__list--timeline.steps__list--phased .steps__phase {
+			text-align: right;
+			padding-top: 0.85rem;
+		}
+
+		.steps__list--timeline.steps__list--phased .steps__content {
+			padding-top: 0.55rem;
+		}
+
+		.steps__list--timeline.steps__list--phased .steps__item:not(:last-child)::before {
+			left: calc(11rem + 2rem + 1.375rem - 0.5px);
+		}
+	}
+
+	/* ---- Columns: horizontal grid, connector across the top ---- */
+	.steps__list--columns {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+		gap: 2.5rem 1.75rem;
+	}
+
+	.steps__list--columns .steps__item {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		gap: 0.75rem;
+	}
+
+	.steps__list--columns .steps__marker {
+		order: -1;
+		margin-bottom: 0.5rem;
+	}
+
+	.steps__list--columns .steps__item:not(:last-child)::before {
+		content: "";
+		position: absolute;
+		top: 1.375rem;
+		left: 3.25rem;
+		right: -1.25rem;
+		border-top: 1px solid color-mix(in srgb, var(--accent-fg) 45%, var(--section-line, var(--color-line)));
+	}
+
+	/* Even rows: a fixed count per row, and no connector off the end of a row. */
+	@media (min-width: 641px) and (max-width: 1099px) {
+		.steps__list--columns[data-cols-mid="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+		.steps__list--columns[data-cols-mid="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+		.steps__list--columns[data-cols-mid="2"] .steps__item:nth-child(2n)::before,
+		.steps__list--columns[data-cols-mid="3"] .steps__item:nth-child(3n)::before {
+			display: none;
+		}
+	}
+
+	@media (min-width: 1100px) {
+		.steps__list--columns[data-cols-wide="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+		.steps__list--columns[data-cols-wide="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+		.steps__list--columns[data-cols-wide="4"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+		.steps__list--columns[data-cols-wide="5"] { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+		.steps__list--columns[data-cols-wide="3"] .steps__item:nth-child(3n)::before,
+		.steps__list--columns[data-cols-wide="4"] .steps__item:nth-child(4n)::before {
+			display: none;
+		}
+	}
+
+	@media (max-width: 640px) {
+		.steps__list--columns .steps__item::before {
+			display: none;
+		}
+	}
+
+	@media (max-width: 480px) {
+		.steps__list--timeline .steps__item {
+			column-gap: 1rem;
+		}
+	}
+</style>

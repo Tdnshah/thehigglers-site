@@ -18,8 +18,11 @@ import SiteHeader from "../components/site/SiteHeader.astro";
 import SiteFooter from "../components/site/SiteFooter.astro";
 import ConsentBanner from "../components/site/ConsentBanner.astro";
 import { GA_MEASUREMENT_ID } from "../utils/analytics";
+import { organizationJsonLd, jsonLdString } from "../utils/json-ld";
 
 interface Props {
+	/** Extra JSON-LD objects for this page (Service, FAQPage, BreadcrumbList...). */
+	jsonLd?: unknown[];
 	title: string;
 	pageTitle?: string | null;
 	description?: string | null;
@@ -32,9 +35,13 @@ interface Props {
 	preview?: boolean;
 }
 
-const { title, pageTitle, description, image, canonical, content, overlayHeader = false, preview = false } = Astro.props;
+const { jsonLd = [], title, pageTitle, description, image, canonical, content, overlayHeader = false, preview = false } = Astro.props;
 const { siteTitle, siteTagline, siteLogo } = resolveStarterSiteIdentity(await getSiteSettings());
-const fullTitle = title.includes(siteTitle) ? title : `${title} — ${siteTitle}`;
+// SEO titles are often saved as "Page | Site Name" and the SEO helper adds the
+// site name again; collapse any repeated "| Site Name" suffix to a single one.
+const escapedSite = siteTitle.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const dedupedTitle = title.replace(new RegExp(`(\\s*[|—–-]\\s*${escapedSite})+\\s*$`, "i"), "").trim();
+const fullTitle = dedupedTitle.includes(siteTitle) || dedupedTitle === "" ? title.trim() : `${dedupedTitle} | ${siteTitle}`;
 const pageDescription = description ?? siteTagline;
 
 const menu = await getMenu("primary");
@@ -64,10 +71,11 @@ const pageCtx = createPublicPageContext({
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<title>{fullTitle}</title>
-		{pageDescription && <meta name="description" content={pageDescription} />}
-		{canonical && <link rel="canonical" href={canonical} />}
+		{/* Description and canonical are emitted by <EmDashHead> from pageCtx; emitting them here too duplicated both tags on every page. */}
 		<link rel="alternate" type="application/rss+xml" title={`${siteTitle} RSS`} href="/rss.xml" />
 		<EmDashHead page={pageCtx} />
+		<script type="application/ld+json" set:html={jsonLdString(organizationJsonLd(Astro.url.origin, siteTitle))} />
+		{jsonLd.map((d) => <script type="application/ld+json" set:html={jsonLdString(d)} />)}
 		<Font cssVariable="--font-mono" preload />
 	</head>
 	<body>
@@ -101,7 +109,7 @@ const pageCtx = createPublicPageContext({
 						{ label: "Work", url: "/work" },
 						{ label: "Insights", url: "/posts" },
 						{ label: "About", url: "/about" },
-						{ label: "Contact", url: "/contact" },
+						{ label: "Contact", url: "/contact-us" },
 					],
 				},
 			]}

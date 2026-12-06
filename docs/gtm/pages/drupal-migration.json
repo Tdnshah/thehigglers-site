@@ -1,0 +1,483 @@
+{
+ "title": "Drupal Migration and Upgrade Services",
+ "seo": {
+  "title": "Drupal Migration Services: Drupal 7, 9, 10 to 11",
+  "description": "Upgrade Drupal 10 to 11, rebuild Drupal 7, or move a legacy CMS into Drupal. Audit first, protect content, URLs and SEO. Request a readiness audit."
+ },
+ "layout": [
+  {
+   "_type": "service_hero",
+   "_version": 1,
+   "variant": "technical",
+   "accent": "drupal",
+   "eyebrow": "Drupal migration and upgrades",
+   "headline": "Move to Drupal 11 with your content, URLs and search visibility intact.",
+   "subheadline": "We upgrade Drupal 8, 9 and 10 sites to Drupal 11, rebuild Drupal 7 platforms, and migrate legacy CMS or custom platforms into Drupal. Every engagement starts with an audit of your code, contrib modules, content and hosting, so the plan rests on evidence rather than assumptions.",
+   "audience": "For CTOs, digital leads, product owners and Drupal teams",
+   "primary_cta_label": "Request a readiness audit",
+   "primary_cta_href": "#enquiry",
+   "secondary_cta_label": "Get the Drupal 11 upgrade checklist",
+   "secondary_cta_href": "#drupal-11-upgrade-checklist",
+   "image": "art:drupal-migration-hero",
+   "image_caption": "Drupal 7 and Drupal 10 sources moving to Drupal 11 through audit, Upgrade Status, Migrate API, content mapping, redirects and QA gates.",
+   "highlights": [
+    {
+     "label": "Drupal 10 to 11 upgrades"
+    },
+    {
+     "label": "Drupal 7 rebuilds"
+    },
+    {
+     "label": "Drupal 8 and 9 staged upgrades"
+    },
+    {
+     "label": "Legacy platforms into Drupal"
+    },
+    {
+     "label": "Redirect and SEO plans"
+    }
+   ],
+   "proof_note": "Drupal 10 reaches end of life on 9 December 2026, per the drupal.org core release schedule (checked 6 December 2026)."
+  },
+  {
+   "_type": "proof_points",
+   "_version": 1,
+   "eyebrow": "The dates that shape your plan",
+   "heading": "Verified lifecycle facts, checked 6 December 2026",
+   "items": [
+    {
+     "value": "9 Dec 2026",
+     "label": "Drupal 10 end of life. 10.6.x is the last Drupal 10 minor.",
+     "note": "Source: drupal.org core release schedule. Security support for 10.6.x ends in the week of 7 December 2026 (UTC)."
+    },
+    {
+     "value": "21 Apr 2027",
+     "label": "Last day of security support for Drupal 11.4.x",
+     "note": "Source: drupal.org core release schedule. Drupal 11.3.x security support ends in the week of 7 December 2026 (UTC)."
+    },
+    {
+     "value": "Early Dec 2028",
+     "label": "Drupal 11 end of life",
+     "note": "Source: drupal.org core release schedule and PSA-2026-11-02."
+    },
+    {
+     "value": "5 Jan 2025",
+     "label": "Drupal 7 community security support ended",
+     "note": "Source: drupal.org Drupal 7 end of life page."
+    },
+    {
+     "value": "10.3 and PHP 8.3",
+     "label": "Minimum Drupal 10 minor and PHP version before upgrading to Drupal 11",
+     "note": "Source: drupal.org guide, How to upgrade from Drupal 10 to Drupal 11."
+    },
+    {
+     "value": "Week of 7 Dec 2026",
+     "label": "Drupal 12 release window, as stated on drupal.org",
+     "note": "Source: drupal.org core release schedule. The page text says the week of 7 December; its table lists 9 December 2026."
+    }
+   ]
+  },
+  {
+   "_type": "card_grid",
+   "_version": 2,
+   "eyebrow": "Find your path",
+   "heading": "Four starting points, four different projects",
+   "description": "The right approach depends on where you start. An upgrade and a rebuild carry very different risk, cost and timelines, so we name the path before we estimate it.",
+   "columns": "2",
+   "variant": "numbered",
+   "gap": "medium",
+   "hover": "lift",
+   "reveal": "fade-up",
+   "cards": [
+    {
+     "title": "Drupal 10 to Drupal 11: an upgrade",
+     "description": "Same platform, same content, same theme architecture. The work is updating core to 10.3 or later, clearing deprecated APIs in custom code, confirming contrib readiness and replacing core modules removed in Drupal 11. Target 11.4 or later: 11.3.x security support ends in the week of 7 December 2026 (UTC).",
+     "new_tab": false
+    },
+    {
+     "title": "Drupal 7 to Drupal 11: a rebuild with migration",
+     "description": "There is no in-place path from Drupal 7. You build a new Drupal 11 site, rebuild the theme in Twig, and move content with the Migrate API. Migrate into Drupal 11: Migrate Drupal and Migrate Drupal UI are removed in Drupal 12.0 and are not moving to contrib.",
+     "new_tab": false
+    },
+    {
+     "title": "Drupal 8 or 9 to Drupal 11: a staged upgrade",
+     "description": "Upgrades go one major version at a time. Drupal 8 and 9 sites move to Drupal 10 first, reach 10.3 or later, then move to Drupal 11. We plan both hops as one programme so you test once at each stage, not twice from scratch.",
+     "new_tab": false
+    },
+    {
+     "title": "Legacy CMS or custom platform into Drupal",
+     "description": "Content lives in another system: a legacy CMS, a bespoke application or a database with no CMS at all. We model the content in Drupal first, then write source plugins for the Migrate API so imports are repeatable, testable and reversible.",
+     "new_tab": false
+    }
+   ]
+  },
+  {
+   "_type": "problem_solution",
+   "_version": 1,
+   "eyebrow": "What worries buyers, and how we handle it",
+   "heading": "The usual objections are reasonable. Each has a plan.",
+   "description": "Most migration risk is known in advance. We surface it in the audit, then design the project around it.",
+   "items": [
+    {
+     "problem": "Search rankings and inbound links",
+     "impact": "Changed URLs without redirects return 404 errors. Links from other sites stop working and search engines have to rediscover your pages.",
+     "solution": "We export every live URL before work starts, keep aliases where possible with Pathauto patterns, and map the rest to 301 redirects with the Redirect module. We check the full list on staging and again after launch."
+    },
+    {
+     "problem": "Downtime on launch day",
+     "impact": "Public sites, portals and forms can't go dark for long. Long maintenance windows damage trust and revenue.",
+     "solution": "Upgrades run as a rehearsed deployment with a tested database backup and a written rollback. Rebuilds launch through a DNS or load balancer switch to a site that is already warm and verified."
+    },
+    {
+     "problem": "Long content freezes",
+     "impact": "Editors can't publish while content is copied, which stalls campaigns and news.",
+     "solution": "Migrations are scripted and repeatable. We run full trial imports, then a final delta import of recent changes, so the freeze shrinks to the cut-over window. We agree its length in writing."
+    },
+    {
+     "problem": "Custom modules nobody fully understands",
+     "impact": "Undocumented code is where upgrades stall. It may call APIs removed in Drupal 11 or depend on abandoned contrib.",
+     "solution": "Upgrade Status and Drupal Rector show what must change. Rector fixes the mechanical deprecations; engineers review every diff and rewrite the rest. Code that core or maintained contrib now covers is retired."
+    },
+    {
+     "problem": "Unpredictable cost and timeline",
+     "impact": "Budgets get approved on guesses, then grow once real blockers appear.",
+     "solution": "The fixed-scope readiness audit produces an evidence-based estimate, with assumptions and risks stated. You decide on the full project with the facts in front of you."
+    },
+    {
+     "problem": "Editor experience changes",
+     "impact": "Editors trained on CKEditor 4 or an old admin theme lose time and confidence after launch.",
+     "solution": "We map each text format to CKEditor 5, check custom editor plugins, set up Claro for editors, and run short hands-on sessions before launch."
+    }
+   ]
+  },
+  {
+   "_type": "architecture_section",
+   "_version": 1,
+   "eyebrow": "How we protect content and URLs",
+   "heading": "Content mapping, redirects and validation, decided before migration starts",
+   "description": "A migration is more than a database copy. Every content type, field, file and URL needs a destination and a check that proves it arrived intact.",
+   "image": "art:drupal-migration-process",
+   "image_caption": "Source content types and fields mapped to Drupal 11 destinations, with a URL redirect table and validation checks.",
+   "layout": "image_right",
+   "callouts": [
+    {
+     "title": "Content model mapping",
+     "description": "Each source content type, field, vocabulary and text format gets a documented destination. Gaps such as Field Collection to Paragraphs are decided here, not during import."
+    },
+    {
+     "title": "Repeatable Migrate API runs",
+     "description": "Migrations live in code, built on core Migrate with migrate_plus and Drush. We run, roll back and rerun them until record counts and spot checks match."
+    },
+    {
+     "title": "URL inventory and redirect table",
+     "description": "Every indexed and linked URL is exported, matched to its new path, and loaded as 301 redirects. Unmatched URLs are flagged for a decision, not left to 404."
+    },
+    {
+     "title": "Validation gates",
+     "description": "Counts per content type, file integrity, broken link scans, rendered page comparisons and editor sign-off. Cut-over waits until the gates pass."
+    }
+   ]
+  },
+  {
+   "_type": "process_steps",
+   "_version": 1,
+   "eyebrow": "How a migration runs",
+   "heading": "Six stages, with a decision at each gate",
+   "description": "Durations are estimates for a typical mid-sized site and depend on custom code, contrib readiness, integrations and how quickly decisions are made. We confirm them in writing after the audit.",
+   "style": "timeline",
+   "steps": [
+    {
+     "phase": "Week 1 (estimate)",
+     "title": "Readiness audit",
+     "description": "We review composer.json and composer.lock, run Upgrade Status, check PHP, database and Composer versions on your hosting, inventory custom modules and themes, and measure content volume and URL count.",
+     "deliverable": "Readiness report with risks, path and estimate"
+    },
+    {
+     "phase": "Week 1 to 2 (estimate)",
+     "title": "Plan",
+     "description": "We agree the target version, contrib replacements, content mapping, redirect approach, test plan, freeze window and rollback. Decisions are recorded so nobody relitigates them mid-project.",
+     "deliverable": "Migration plan and cut-over runbook draft"
+    },
+    {
+     "phase": "Weeks 2 to 6 for upgrades; longer for rebuilds (estimate)",
+     "title": "Migrate",
+     "description": "Upgrades: deprecation fixes, contrib updates and the core update on a branch. Rebuilds: new site, Twig theme and scripted Migrate API imports, run repeatedly against a copy of production data.",
+     "deliverable": "Upgraded or rebuilt site on staging"
+    },
+    {
+     "phase": "Throughout, final pass 1 to 2 weeks (estimate)",
+     "title": "QA gates",
+     "description": "Automated tests, record counts, redirect checks, accessibility and performance checks, and editor acceptance testing. Every gate has a named owner and a pass condition.",
+     "deliverable": "Signed-off QA report"
+    },
+    {
+     "phase": "1 to 2 days (estimate)",
+     "title": "Cut-over",
+     "description": "Content freeze, final delta import or database update, deployment, cache warm-up and smoke tests. A go or no-go call happens before anything changes on production.",
+     "deliverable": "Live Drupal 11 site and completed runbook"
+    },
+    {
+     "phase": "2 to 4 weeks after launch (estimate)",
+     "title": "Hypercare",
+     "description": "We watch logs, 404 reports, search console coverage and performance, fix issues fast and hand over documentation to your team or ongoing support.",
+     "deliverable": "Handover pack and post-launch report"
+    }
+   ]
+  },
+  {
+   "_type": "card_grid",
+   "_version": 2,
+   "eyebrow": "Deliverables",
+   "heading": "What you receive",
+   "description": "Every artefact is yours to keep, whether we continue with you or not.",
+   "columns": "3",
+   "variant": "icon",
+   "gap": "medium",
+   "hover": "lift",
+   "reveal": "fade-up",
+   "cards": [
+    {
+     "title": "Readiness report",
+     "description": "Upgrade Status results explained in plain language, contrib and custom code findings, hosting gaps, risks ranked by impact, and a labelled estimate.",
+     "new_tab": false
+    },
+    {
+     "title": "Contrib decision log",
+     "description": "Each module with a decided action: update, patch, replace or remove. Includes replacements for core modules removed in Drupal 11.",
+     "new_tab": false
+    },
+    {
+     "title": "Content and URL maps",
+     "description": "Field-level content mapping and a complete redirect table, reviewed with your team before import.",
+     "new_tab": false
+    },
+    {
+     "title": "Migration code",
+     "description": "Migrate API configuration and custom plugins in your repository, so imports can be rerun and audited.",
+     "new_tab": false
+    },
+    {
+     "title": "QA evidence",
+     "description": "Test results, record counts, redirect checks and editor sign-off, kept as the record of what was verified.",
+     "new_tab": false
+    },
+    {
+     "title": "Runbook and rollback plan",
+     "description": "Step-by-step cut-over with owners, timings, go or no-go criteria and a rehearsed restore.",
+     "new_tab": false
+    }
+   ]
+  },
+  {
+   "_type": "engagement_models",
+   "_version": 1,
+   "eyebrow": "Ways to work with us",
+   "heading": "Start small, commit when the facts are clear",
+   "description": "Most clients begin with the readiness audit. It is useful on its own, and it turns a guess into a costed plan. All durations are estimates.",
+   "models": [
+    {
+     "name": "Readiness audit",
+     "best_for": "Any Drupal 7, 8, 9 or 10 site that needs a costed, evidence-based plan before committing budget.",
+     "includes": "Upgrade Status and dependency analysis\nCustom code and contrib review\nHosting, PHP and database check\nContent and URL inventory\nRecommended path with a labelled estimate",
+     "commitment": "Fixed scope, about 5 working days (estimate)",
+     "cta_label": "Request an audit",
+     "cta_href": "#enquiry",
+     "featured": true
+    },
+    {
+     "name": "Upgrade project",
+     "best_for": "Drupal 10 sites moving to Drupal 11, or Drupal 8 and 9 sites taking the staged route.",
+     "includes": "Deprecation fixes with Drupal Rector and review\nContrib updates and replacements\nCore update and database updates\nQA gates and rehearsed deployment\nTwo weeks of hypercare",
+     "commitment": "Typically 1 to 6 weeks, depending on custom code (estimate)",
+     "cta_label": "Discuss an upgrade",
+     "cta_href": "#enquiry",
+     "featured": false
+    },
+    {
+     "name": "Rebuild and migration programme",
+     "best_for": "Drupal 7 platforms and legacy CMS or custom platforms moving into Drupal 11.",
+     "includes": "Content model and information architecture\nNew Twig theme and editor experience\nScripted Migrate API imports\nRedirect and SEO preservation plan\nPhased QA, cut-over and hypercare",
+     "commitment": "Typically 2 to 5 months, depending on scope (estimate)",
+     "cta_label": "Scope a rebuild",
+     "cta_href": "#enquiry",
+     "featured": false
+    },
+    {
+     "name": "Post-launch support",
+     "best_for": "Teams that want security updates, monitoring and the next minor upgrade handled after launch.",
+     "includes": "Security and minor release updates\nMonitoring and incident response\nPlanning for Drupal 11 minors and Drupal 12",
+     "commitment": "Monthly, after hypercare",
+     "cta_label": "See support plans",
+     "cta_href": "/drupal-support-maintenance",
+     "featured": false
+    }
+   ]
+  },
+  {
+   "_type": "case_studies",
+   "_version": 1,
+   "eyebrow": "Capability examples",
+   "heading": "Typical engagement shapes",
+   "description": "These describe how we approach common migration scenarios. They are capability examples, not client case studies.",
+   "items": [
+    {
+     "kind": "capability_example",
+     "sector": "Content-heavy organisation",
+     "title": "Drupal 10 to 11 upgrade with custom modules",
+     "challenge": "A Drupal 10.2 site with a dozen custom modules, several contrib modules without a Drupal 11 release, and the Book module in use.",
+     "approach": "Update to 10.6 first and switch Book to its contrib project. Run Upgrade Status and Rector, patch or replace blocked contrib, then upgrade core on a branch and rehearse the deployment twice.",
+     "outcome": "The site runs on a supported Drupal 11 minor, with every module decision documented and a deployment process the in-house team can repeat for future minors.",
+     "tags": "Drupal 11, Upgrade Status, Drupal Rector, Composer",
+     "href": ""
+    },
+    {
+     "kind": "capability_example",
+     "sector": "Multilingual publisher",
+     "title": "Drupal 7 rebuild with full content migration",
+     "challenge": "A Drupal 7 site with years of articles, Field Collections, custom text formats and thousands of indexed URLs.",
+     "approach": "Model content in Drupal 11 with Paragraphs and rebuild the theme in Twig. Script Migrate API imports, map every URL to a redirect, and run trial imports until counts and spot checks match.",
+     "outcome": "Content, files, translations and URLs move to a supported platform, with a redirect table and QA record that show what was verified.",
+     "tags": "Drupal 7, Migrate API, migrate_plus, Redirect, Pathauto",
+     "href": ""
+    },
+    {
+     "kind": "capability_example",
+     "sector": "Membership or public body",
+     "title": "Custom platform consolidated into Drupal",
+     "challenge": "Content spread across an ageing custom application and a legacy CMS, with no single editorial workflow.",
+     "approach": "Define one content model, write Migrate API source plugins for each system, de-duplicate during import, and launch in phases behind redirects.",
+     "outcome": "One Drupal platform with structured content, editorial workflows and a repeatable import process for any remaining sources.",
+     "tags": "Migrate API, source plugins, content modelling, workflows",
+     "href": ""
+    }
+   ]
+  },
+  {
+   "_type": "faq_section",
+   "_version": 1,
+   "heading": "Drupal migration questions",
+   "cta_label": "Ask us something else",
+   "cta_href": "#enquiry",
+   "items": [
+    {
+     "question": "When does Drupal 10 reach end of life?",
+     "answer": "The drupal.org core release schedule lists Drupal 10 end of life as 9 December 2026. Security support for 10.6.x, the last Drupal 10 minor, ends in the week of 7 December 2026 (UTC). After that, the Drupal Security Team no longer issues Drupal 10 security releases."
+    },
+    {
+     "question": "What happens if we stay on Drupal 10 after end of life?",
+     "answer": "The site keeps working, but core security issues found after the cut-off are not fixed for Drupal 10. Contrib maintainers will also move their releases to Drupal 11 and 12. Acquia states it does not guarantee Drupal 10 compatibility with its products after 9 December 2026. Compensating controls such as a web application firewall reduce exposure but do not replace patches."
+    },
+    {
+     "question": "Is there extended security support for Drupal 10?",
+     "answer": "As of 6 December 2026 we found no official Drupal 10 extended support programme on drupal.org. Drupal 7 had one, with vendors such as Tag1 Consulting and HeroDevs listed by the Drupal Association. If a Drupal 10 offering appears, treat it as a bridge to an upgrade, not a replacement for one."
+    },
+    {
+     "question": "Can we upgrade from Drupal 10 straight to Drupal 12?",
+     "answer": "No. Drupal upgrades go one major version at a time, and Upgrade Status states you cannot skip majors. Upgrade to Drupal 11 first. Drupal 12 also raises requirements, for example PHP 8.5 according to the drupal.org PHP requirements page."
+    },
+    {
+     "question": "Which Drupal 11 minor should we target?",
+     "answer": "Target 11.4 or later. Drupal 11.3.x security support ends in the week of 7 December 2026 (UTC), while 11.4.x is supported until 21 April 2027. PSA-2026-11-02 schedules 11.5 alongside Drupal 12.0, supported until August 2027. Plan regular minor updates from here, as support windows shorten from 2027."
+    },
+    {
+     "question": "How long does a migration take?",
+     "answer": "As an estimate, a Drupal 10 to 11 upgrade takes 1 to 6 weeks, mostly driven by custom code and contrib readiness. A Drupal 7 or legacy platform rebuild typically takes 2 to 5 months. The readiness audit replaces these ranges with a figure for your site."
+    },
+    {
+     "question": "How much does it cost?",
+     "answer": "Cost follows scope: custom modules, contrib blockers, content volume, languages, integrations and design work. We price the readiness audit as a fixed scope, then give a written estimate for the full project with assumptions stated. We don't quote blind, because the numbers would be guesses."
+    },
+    {
+     "question": "Will we lose search rankings or URLs?",
+     "answer": "Not if URLs are handled deliberately. We export every live URL, preserve aliases where possible with Pathauto, map the rest to 301 redirects with the Redirect module, and check them on staging and after launch. Upgrades within Drupal 10 to 11 usually keep URLs unchanged."
+    },
+    {
+     "question": "Will our custom modules and contrib work on Drupal 11?",
+     "answer": "Many will after updates. Upgrade Status lists what blocks each project, Drupal Rector fixes many deprecated API calls automatically, and we review every change. Actions UI, Activity Tracker, Book, Forum, Statistics and Tour left core in Drupal 11 and need their contrib projects if you use them."
+    },
+    {
+     "question": "How long will editors need to stop publishing?",
+     "answer": "For upgrades, usually only during the deployment window. For rebuilds, we run trial imports in advance and a final delta import at cut-over, so the freeze covers days rather than weeks. We agree the exact window in the plan."
+    }
+   ]
+  },
+  {
+   "_type": "lead_magnet",
+   "_version": 1,
+   "eyebrow": "Free resource",
+   "title": "Drupal 11 upgrade checklist",
+   "description": "A practical checklist for teams upgrading from Drupal 10 to Drupal 11, with the commands we use for pre-flight checks, code fixes, contrib triage, testing, deployment and rollback.",
+   "contents": "Pre-flight checks for PHP, database, Composer and Drush\nUpgrade Status and Drupal Rector commands\nContrib triage and removed core modules\nTheme, CKEditor 5 and configuration checks\nTesting, deployment and rollback steps\nPost-upgrade monitoring and next minors",
+   "cover_image": "art:resource-drupal-checklist",
+   "resource_id": "drupal-11-upgrade-checklist",
+   "file_url": "/resources/drupal-11-upgrade-checklist.pdf",
+   "form": "resource-request",
+   "button_label": "Send me the checklist"
+  },
+  {
+   "_type": "cta_band",
+   "_version": 1,
+   "style": "assessment",
+   "eyebrow": "Start with evidence",
+   "heading": "Request a Drupal upgrade readiness audit",
+   "description": "Share read access to your repository or your composer.json and composer.lock. We return a readiness report with blockers, risks, the recommended path and a labelled estimate.",
+   "primary_cta_label": "Request a readiness audit",
+   "primary_cta_href": "#enquiry",
+   "secondary_cta_label": "Read the Drupal 10 end of life guide",
+   "secondary_cta_href": "/posts/drupal-10-end-of-life-what-to-do",
+   "reassurance": "A senior engineer reads every enquiry and replies personally. We never ask for production credentials in the enquiry."
+  },
+  {
+   "_type": "card_grid",
+   "_version": 2,
+   "eyebrow": "Related resources",
+   "heading": "Further reading",
+   "description": "",
+   "columns": "1",
+   "variant": "link-row",
+   "gap": "medium",
+   "hover": "lift",
+   "reveal": "fade-up",
+   "cards": [
+    {
+     "title": "Drupal 10 end of life: what to do now",
+     "description": "The dates, the options and a practical plan for sites still on Drupal 10.",
+     "href": "/posts/drupal-10-end-of-life-what-to-do",
+     "cta_label": "Read the guide",
+     "new_tab": false
+    },
+    {
+     "title": "Drupal 10 to 11 upgrade checklist",
+     "description": "A step-by-step upgrade walkthrough built on the drupal.org guide.",
+     "href": "/posts/drupal-10-to-11-upgrade-checklist",
+     "cta_label": "Read the checklist",
+     "new_tab": false
+    },
+    {
+     "title": "Drupal 7 to 11: migrate or rebuild?",
+     "description": "A scoring approach for deciding how to move a Drupal 7 site, and what the Migrate API can and can't carry.",
+     "href": "/posts/drupal-7-to-11-migrate-or-rebuild",
+     "cta_label": "Read the article",
+     "new_tab": false
+    },
+    {
+     "title": "Drupal development",
+     "description": "New builds, custom modules and integrations on Drupal 11.",
+     "href": "/drupal-development",
+     "cta_label": "View service",
+     "new_tab": false
+    }
+   ]
+  },
+  {
+   "_type": "form_section",
+   "_version": 1,
+   "form": "project-enquiry",
+   "service": "drupal-migration",
+   "eyebrow": "Start a conversation",
+   "heading": "Tell us where your Drupal site is today.",
+   "description": "Your current Drupal version, hosting and rough size are enough to start. Please don't include passwords or keys. A senior engineer will reply with questions or next steps.",
+   "success_heading": "Thank you, {name}."
+  }
+ ]
+}

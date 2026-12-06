@@ -1,0 +1,656 @@
+{
+ "title": "Drupal Support and Maintenance",
+ "seo": {
+  "title": "Drupal Support and Maintenance | Security and SLAs",
+  "description": "Drupal support with a security advisory workflow, core and contrib updates, tested backups, monitoring and agreed SLAs. Take-overs welcome."
+ },
+ "layout": [
+  {
+   "_type": "service_hero",
+   "variant": "product",
+   "accent": "support",
+   "eyebrow": "Drupal support and maintenance",
+   "headline": "Keep your Drupal site secure, current and boring to run",
+   "subheadline": "We own the routine work that keeps Drupal healthy: security advisories, core and contrib updates, tested backups, monitoring and performance. Your team gets a named contact, an agreed SLA and a monthly report it can read.",
+   "audience": "For product owners, IT managers and engineering leads running live Drupal platforms",
+   "primary_cta_label": "Get a Drupal support proposal",
+   "primary_cta_href": "#enquiry",
+   "secondary_cta_label": "Download the maintenance checklist",
+   "secondary_cta_href": "#drupal-maintenance-checklist",
+   "image": "art:drupal-support-hero",
+   "image_caption": "A maintenance view: advisory queue, update status, uptime, Core Web Vitals, backups and the release calendar.",
+   "highlights": [
+    {
+     "label": "Security advisory workflow"
+    },
+    {
+     "label": "Core and contrib updates"
+    },
+    {
+     "label": "Restore-tested backups"
+    },
+    {
+     "label": "Monitoring"
+    },
+    {
+     "label": "Agreed SLAs"
+    }
+   ],
+   "proof_note": "Take-overs from other agencies welcome. Onboarding starts with a written health check."
+  },
+  {
+   "_type": "problem_solution",
+   "eyebrow": "Why support matters",
+   "heading": "Maintenance is more than installing updates",
+   "description": "Most Drupal support problems are not dramatic. They are small delays that add up until an update, an audit or an incident becomes expensive.",
+   "items": [
+    {
+     "problem": "Advisories land and nobody owns them",
+     "impact": "Contrib security releases can arrive any Wednesday. Without a named owner, a critical fix waits behind feature work.",
+     "solution": "Every advisory is triaged against your installed versions and configuration, then patched, tested and deployed on an agreed timeline."
+    },
+    {
+     "problem": "Updates are postponed until they hurt",
+     "impact": "Skipped minor releases pile up, and Drupal minors lose security support on a fixed schedule. A routine update turns into a project.",
+     "solution": "A monthly update cycle for core, contrib and PHP dependencies, deployed through staging with automated checks."
+    },
+    {
+     "problem": "Backups exist but have never been restored",
+     "impact": "Database dumps without files, or files without configuration, are only discovered missing during an incident.",
+     "solution": "Scheduled backups plus a documented restore test each quarter, with the time it took recorded."
+    },
+    {
+     "problem": "The site slowed down and nobody noticed",
+     "impact": "Cache misses, heavy views or a new module quietly degrade Core Web Vitals and editor experience.",
+     "solution": "Uptime, error and performance monitoring with thresholds, and a monthly look at trends, not only outages."
+    },
+    {
+     "problem": "Knowledge left with the last developer",
+     "impact": "Custom modules, deployment steps and hosting quirks live in one person's memory.",
+     "solution": "A runbook and platform documentation written during onboarding and kept current as part of the retainer."
+    }
+   ]
+  },
+  {
+   "_type": "proof_points",
+   "eyebrow": "The Drupal security rhythm",
+   "heading": "Support built around how Drupal actually releases fixes",
+   "items": [
+    {
+     "value": "Every Wednesday",
+     "label": "Security release window for contributed projects, 16:00 to 22:00 UTC",
+     "note": "Source: Drupal Security Team"
+    },
+    {
+     "value": "Monthly",
+     "label": "Core security window, usually the third Wednesday",
+     "note": "Highly critical issues can be released outside the window. Source: drupal.org"
+    },
+    {
+     "value": "Monday before",
+     "label": "Public service announcement for some critical or highly critical releases",
+     "note": "Source: Drupal Security Team policy"
+    },
+    {
+     "value": "5 levels",
+     "label": "Advisory risk levels, from Not Critical to Highly Critical",
+     "note": "Based on NIST NISTIR 7864. Source: drupal.org"
+    }
+   ]
+  },
+  {
+   "_type": "card_grid",
+   "eyebrow": "What is included",
+   "heading": "The work we take off your plate",
+   "description": "The scope of each plan is written down. Anything outside it is quoted before we start.",
+   "variant": "icon",
+   "columns": "3",
+   "cards": [
+    {
+     "title": "Security advisory response",
+     "description": "We track core and contrib advisories, check whether each affects your versions and configuration, then patch, test and deploy.",
+     "icon": "security"
+    },
+    {
+     "title": "Core and contrib updates",
+     "description": "Regular minor and patch updates through Composer, plus PHP and dependency updates, staged and tested before production.",
+     "icon": "evolve"
+    },
+    {
+     "title": "Backups and restore tests",
+     "description": "Database, files and configuration backed up on a schedule, with restore tests recorded so recovery is a known procedure.",
+     "icon": "data"
+    },
+    {
+     "title": "Monitoring and alerting",
+     "description": "Uptime, error logs, cron, queue health, certificate expiry and Core Web Vitals, with alerts routed to the right person.",
+     "icon": "support"
+    },
+    {
+     "title": "Performance care",
+     "description": "Cache hit rates, slow queries and page weight reviewed regularly. Regressions are investigated before they reach editors and users.",
+     "icon": "cloud"
+    },
+    {
+     "title": "Small changes and fixes",
+     "description": "A monthly hours allowance for bug fixes, content model tweaks and minor features, prioritised with you.",
+     "icon": "develop"
+    },
+    {
+     "title": "Accessibility checks",
+     "description": "Automated checks on key templates after releases, with issues logged against WCAG 2.2 AA and fixed within the allowance.",
+     "icon": "test"
+    },
+    {
+     "title": "Hosting and deployment",
+     "description": "Releases through your pipeline on Acquia, Pantheon, Upsun or your own servers, with a rollback plan for every deployment.",
+     "icon": "deploy"
+    },
+    {
+     "title": "Reporting and governance",
+     "description": "A monthly report of updates, advisories, incidents, hours used and recommendations, plus a quarterly review call.",
+     "icon": "define"
+    }
+   ]
+  },
+  {
+   "_type": "card_grid",
+   "eyebrow": "Security advisory workflow",
+   "heading": "What happens when an advisory is published",
+   "description": "The same five steps every time, written into your runbook so your team knows where each advisory stands.",
+   "variant": "numbered",
+   "columns": "3",
+   "background": "soft",
+   "cards": [
+    {
+     "title": "Watch",
+     "description": "We follow the core and contrib advisory feeds and public service announcements, and plan cover for the Wednesday release windows."
+    },
+    {
+     "title": "Triage",
+     "description": "Each advisory is checked against your installed versions, enabled modules, configuration and user roles. We record whether you are affected and why."
+    },
+    {
+     "title": "Patch and test",
+     "description": "The fix is applied through Composer on a branch, with automated checks and a smoke test of the affected features on staging."
+    },
+    {
+     "title": "Deploy",
+     "description": "Deployment to production follows the agreed timeline for the risk level, with monitoring watched closely afterwards."
+    },
+    {
+     "title": "Report",
+     "description": "You receive a short note: advisory, risk level, whether you were exposed, what changed and when. It also goes into the monthly report."
+    },
+    {
+     "title": "Unsupported code",
+     "description": "Modules without security coverage, or on alpha and beta releases, are flagged with a replacement or mitigation plan. Advisories only cover stable releases of opted-in projects."
+    }
+   ]
+  },
+  {
+   "_type": "process_steps",
+   "eyebrow": "Onboarding",
+   "heading": "Your first month with us",
+   "description": "Take-overs from in-house teams or other agencies follow the same path. Durations are estimates and depend on access and platform size.",
+   "style": "timeline",
+   "steps": [
+    {
+     "phase": "Week 1 (estimate)",
+     "title": "Access and inventory",
+     "description": "Repository, hosting, DNS, monitoring and third-party accounts transferred or shared. We list core, contrib and custom modules with versions and security coverage.",
+     "deliverable": "Access checklist and module inventory"
+    },
+    {
+     "phase": "Week 2 (estimate)",
+     "title": "Health check",
+     "description": "Pending updates, advisories, Upgrade Status scan, configuration drift, logs, cron, backups and a performance baseline.",
+     "deliverable": "Written health check with prioritised risks"
+    },
+    {
+     "phase": "Week 3 (estimate)",
+     "title": "Stabilise",
+     "description": "Outstanding security updates applied first. Then backups, monitoring and alerting set up or corrected.",
+     "deliverable": "Updated platform and first restore test"
+    },
+    {
+     "phase": "Week 4 (estimate)",
+     "title": "Runbook and rhythm",
+     "description": "Deployment, rollback and recovery documented. Update cadence, SLA, contacts and reporting format agreed.",
+     "deliverable": "Runbook and first monthly report"
+    }
+   ]
+  },
+  {
+   "_type": "audience_section",
+   "eyebrow": "Who this is for",
+   "heading": "Teams that need Drupal to stay healthy without a full-time hire",
+   "roles": [
+    {
+     "role": "Product owner or digital manager",
+     "concern": "Features stall because updates and incidents keep jumping the queue.",
+     "we_help": "Routine maintenance moves to a planned cycle, and your allowance covers small improvements as well as fixes."
+    },
+    {
+     "role": "IT or security manager",
+     "concern": "Proving that advisories are handled and backups work, for auditors and leadership.",
+     "we_help": "A written advisory log, recorded restore tests and a monthly report you can hand to an auditor."
+    },
+    {
+     "role": "Engineering lead with a small Drupal team",
+     "concern": "Your developers should build, not chase Composer conflicts and Wednesday releases.",
+     "we_help": "We cover security and update work, and act as senior Drupal backup when your team needs a second opinion."
+    },
+    {
+     "role": "Organisation whose agency has moved on",
+     "concern": "Nobody fully understands the platform any more.",
+     "we_help": "A structured take-over: inventory, health check and documentation before we change anything significant."
+    }
+   ]
+  },
+  {
+   "_type": "engagement_models",
+   "eyebrow": "Plans",
+   "heading": "Support that matches how you run Drupal",
+   "description": "Plan names describe scope, not fixed prices. We propose hours, response targets and cost after the health check. All durations and targets shown are estimates until agreed in your SLA.",
+   "models": [
+    {
+     "name": "Health check and take-over",
+     "best_for": "A new platform to us, or one you are unsure about.",
+     "includes": "Access and module inventory\nSecurity and update status\nBackup and restore check\nPrioritised written findings",
+     "commitment": "Fixed scope, about 2 weeks (estimate)",
+     "cta_label": "Book a Drupal health check",
+     "cta_href": "#enquiry",
+     "featured": false
+    },
+    {
+     "name": "Essential care",
+     "best_for": "Stable sites with few changes that need security and updates handled reliably.",
+     "includes": "Advisory triage and patching\nMonthly core and contrib updates\nBackups and quarterly restore test\nUptime monitoring and monthly report",
+     "commitment": "Monthly retainer, 3-month minimum (estimate)",
+     "cta_label": "Get an Essential care proposal",
+     "cta_href": "#enquiry",
+     "featured": false
+    },
+    {
+     "name": "Managed support",
+     "best_for": "Business-critical platforms with regular small changes and an internal team to coordinate with.",
+     "includes": "Everything in Essential care\nMonthly hours for fixes and small features\nPerformance and accessibility checks\nAgreed response targets by severity",
+     "commitment": "Monthly retainer, 6-month minimum (estimate)",
+     "cta_label": "Get a Drupal support proposal",
+     "cta_href": "#enquiry",
+     "featured": true
+    },
+    {
+     "name": "Dedicated capacity",
+     "best_for": "Larger platforms that need ongoing development and support from the same people.",
+     "includes": "Named engineers for a set number of days\nSupport and roadmap work in one backlog\nSprint planning and reviews\nQuarterly architecture review",
+     "commitment": "Monthly, minimum 3 months (estimate)",
+     "cta_label": "Discuss dedicated capacity",
+     "cta_href": "#enquiry",
+     "featured": false
+    }
+   ]
+  },
+  {
+   "_type": "tech_stack",
+   "eyebrow": "Tools",
+   "heading": "What we use to maintain Drupal",
+   "description": "We work with your existing tools where they do the job, and suggest open-source options where there are gaps.",
+   "groups": [
+    {
+     "label": "Updates",
+     "items": "Composer, Drush 13, Update Manager, Upgrade Status, drupal-rector, Renovate or Dependabot"
+    },
+    {
+     "label": "Security",
+     "items": "Drupal security advisories, PSAs, Security Review module, Composer audit, permission and role reviews"
+    },
+    {
+     "label": "Monitoring",
+     "items": "Uptime checks, Drupal watchdog and syslog, error tracking, cron and queue monitoring, certificate expiry"
+    },
+    {
+     "label": "Performance",
+     "items": "Dynamic Page Cache, BigPipe, Varnish, Redis, CDN, Core Web Vitals field and lab data"
+    },
+    {
+     "label": "Quality",
+     "items": "PHPUnit, PHPStan, PHP_CodeSniffer, Playwright smoke tests, axe accessibility checks"
+    },
+    {
+     "label": "Hosting",
+     "items": "Acquia, Pantheon, Upsun, AWS, Azure, Google Cloud, self-managed Linux servers"
+    }
+   ]
+  },
+  {
+   "_type": "case_studies",
+   "eyebrow": "Capability examples",
+   "heading": "What a typical support engagement looks like",
+   "description": "Illustrative examples of our method. They do not describe a specific client and contain no client results.",
+   "items": [
+    {
+     "kind": "capability_example",
+     "sector": "Any sector",
+     "title": "Taking over a site from a previous agency",
+     "challenge": "The previous agency has left. Documentation is thin, several modules are behind, and nobody is sure the backups restore.",
+     "approach": "Collect access, inventory modules and their security coverage, run a health check, apply outstanding security updates, test a restore and write the runbook.",
+     "outcome": "The engagement typically ends its first month with a documented platform, current security updates and a known recovery procedure.",
+     "tags": "Take-over, Health check, Runbook"
+    },
+    {
+     "kind": "capability_example",
+     "sector": "Organisation with a public login",
+     "title": "Responding to a contrib security advisory",
+     "challenge": "A critical advisory is published for an authentication module the site uses.",
+     "approach": "Confirm the installed version and configuration are affected, apply the fix on a branch, test login flows on staging, deploy and monitor. Our OpenID Connect advisory guide shows the method.",
+     "outcome": "Deliverable: a short advisory note with exposure, actions and timestamps (UTC), filed in the monthly report.",
+     "tags": "Security, Advisories, Authentication",
+     "href": "/posts/sa-contrib-2026-346-openid-connect-upgrade-guide"
+    },
+    {
+     "kind": "capability_example",
+     "sector": "Content-heavy site",
+     "title": "Finding why a site slowed down",
+     "challenge": "Pages have become slower since recent feature work, and editors report a sluggish admin.",
+     "approach": "Compare monitoring trends with recent releases, check cache hit rates and cache metadata, profile slow queries and views, then fix and verify.",
+     "outcome": "A typical result is a documented root cause, a fix through the normal release process and a monitoring threshold to catch it next time.",
+     "tags": "Performance, Caching, Monitoring"
+    }
+   ]
+  },
+  {
+   "_type": "rich_text",
+   "background": "soft",
+   "content": [
+    {
+     "_type": "block",
+     "style": "h2",
+     "children": [
+      {
+       "_type": "span",
+       "text": "How we approach Drupal support",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "style": "normal",
+     "children": [
+      {
+       "_type": "span",
+       "text": "We are a digital technology consulting and software engineering company based in India, supporting clients globally. We have delivered Drupal projects, and we treat support as engineering, not ticket handling.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "style": "normal",
+     "listItem": "bullet",
+     "level": 1,
+     "children": [
+      {
+       "_type": "span",
+       "text": "Security first, in writing.",
+       "marks": [
+        "strong"
+       ]
+      },
+      {
+       "_type": "span",
+       "text": " Every advisory that touches your site gets a recorded decision: affected or not, what we did, and when.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "style": "normal",
+     "listItem": "bullet",
+     "level": 1,
+     "children": [
+      {
+       "_type": "span",
+       "text": "No surprise work.",
+       "marks": [
+        "strong"
+       ]
+      },
+      {
+       "_type": "span",
+       "text": " The scope of your plan is written down. Anything outside it is estimated and approved before we start.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "style": "normal",
+     "listItem": "bullet",
+     "level": 1,
+     "children": [
+      {
+       "_type": "span",
+       "text": "Updates on a cadence.",
+       "marks": [
+        "strong"
+       ]
+      },
+      {
+       "_type": "span",
+       "text": " Small, regular updates are cheaper and safer than large catch-up releases.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "style": "normal",
+     "listItem": "bullet",
+     "level": 1,
+     "children": [
+      {
+       "_type": "span",
+       "text": "Documentation you keep.",
+       "marks": [
+        "strong"
+       ]
+      },
+      {
+       "_type": "span",
+       "text": " The runbook, module inventory and reports belong to you, and make it easy to bring work in-house or move to another provider.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "style": "normal",
+     "listItem": "bullet",
+     "level": 1,
+     "children": [
+      {
+       "_type": "span",
+       "text": "AI tooling, senior review.",
+       "marks": [
+        "strong"
+       ]
+      },
+      {
+       "_type": "span",
+       "text": " Engineers use Claude and coding agents for routine work such as changelog review and test scaffolding. A senior engineer reviews every change before it reaches production.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "style": "normal",
+     "listItem": "bullet",
+     "level": 1,
+     "children": [
+      {
+       "_type": "span",
+       "text": "Time zones stated.",
+       "marks": [
+        "strong"
+       ]
+      },
+      {
+       "_type": "span",
+       "text": " Response targets, release times and reports use explicit time zones, usually UTC plus yours.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "style": "normal",
+     "children": [
+      {
+       "_type": "span",
+       "text": "Planning a major upgrade rather than ongoing care? That is a separate project with its own plan: see ",
+       "marks": []
+      },
+      {
+       "_type": "span",
+       "text": "Drupal migration and upgrades",
+       "marks": [
+        "link0"
+       ]
+      },
+      {
+       "_type": "span",
+       "text": ".",
+       "marks": []
+      }
+     ],
+     "markDefs": [
+      {
+       "_type": "link",
+       "_key": "link0",
+       "href": "/drupal-migration"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "_type": "lead_magnet",
+   "eyebrow": "Free resource",
+   "title": "The Drupal maintenance checklist",
+   "description": "The weekly, monthly, quarterly and annual tasks that keep a Drupal site secure and stable. Use it to run maintenance in-house, or to check what your current provider covers.",
+   "contents": "Weekly, monthly, quarterly and annual task lists\nA security advisory workflow for Wednesday release windows\nCore, contrib and PHP update routine\nBackups and restore testing\nMonitoring, performance and accessibility checks\nGovernance: owners, access reviews and documentation",
+   "cover_image": "art:resource-drupal-maintenance",
+   "resource_id": "drupal-maintenance-checklist",
+   "file_url": "/resources/drupal-maintenance-checklist.pdf",
+   "form": "resource-request",
+   "button_label": "Get the checklist"
+  },
+  {
+   "_type": "faq_section",
+   "heading": "Drupal support questions we are asked",
+   "cta_label": "Ask about Drupal support",
+   "cta_href": "#enquiry",
+   "items": [
+    {
+     "question": "What is included in Drupal support?",
+     "answer": "Security advisory response, core and contrib updates, backups with restore tests, monitoring, performance and accessibility checks, a monthly hours allowance for fixes and small changes, and a monthly report. Each plan's scope is written into the agreement."
+    },
+    {
+     "question": "How much does Drupal maintenance cost per month?",
+     "answer": "It depends on platform size, number of custom modules, change volume and response targets. We propose a monthly figure after the health check, so the price reflects your site rather than a generic tier."
+    },
+    {
+     "question": "How quickly do you apply security updates?",
+     "answer": "Timelines are set by risk level and agreed in your SLA. Highly critical and critical advisories that affect you are treated as urgent and prioritised over all other work. Lower-risk advisories go into the next planned update."
+    },
+    {
+     "question": "Can you take over a site built by another agency?",
+     "answer": "Yes, it is one of the most common starting points. We begin with access, an inventory and a health check, and change nothing significant until we understand the platform."
+    },
+    {
+     "question": "Do you support sites on Acquia, Pantheon, Upsun or our own servers?",
+     "answer": "Yes. We work within your hosting platform's tools and deployment process. For self-managed servers, we agree who owns operating system patching, PHP versions and database maintenance."
+    },
+    {
+     "question": "Do you offer 24/7 support?",
+     "answer": "Response targets and support hours are agreed per plan. If you need out-of-hours cover for critical incidents, we scope it explicitly rather than implying it."
+    },
+    {
+     "question": "Are we locked into a long contract?",
+     "answer": "Plans have a short minimum term, then run monthly with a notice period. Your documentation and access stay with you, so leaving is straightforward."
+    },
+    {
+     "question": "Does support include upgrading to a new major version?",
+     "answer": "Minor updates within a major version are included. A major upgrade is scoped as a separate project, because it can involve contrib replacements and custom code changes."
+    },
+    {
+     "question": "What if our modules have no security coverage?",
+     "answer": "We flag every module without coverage or on a non-stable release, explain the risk and propose a replacement, a patch strategy or a mitigation."
+    },
+    {
+     "question": "Will you work with our in-house developers?",
+     "answer": "Yes. Many teams keep feature work in-house and hand us security, updates and on-call cover. We agree who owns what in the runbook."
+    }
+   ]
+  },
+  {
+   "_type": "card_grid",
+   "eyebrow": "Related",
+   "heading": "Related Drupal services and guides",
+   "variant": "link-row",
+   "columns": "1",
+   "cards": [
+    {
+     "title": "Drupal development",
+     "description": "Custom modules, integrations, architecture reviews and dedicated teams.",
+     "href": "/drupal-development",
+     "cta_label": "View service"
+    },
+    {
+     "title": "Drupal migration and upgrades",
+     "description": "Major-version upgrades and migrations to Drupal 11.",
+     "href": "/drupal-migration",
+     "cta_label": "View service"
+    },
+    {
+     "title": "Drupal 10 to 11 upgrade checklist",
+     "description": "Commands and fixes for a Drupal 10 to 11 upgrade.",
+     "href": "/posts/drupal-10-to-11-upgrade-checklist",
+     "cta_label": "Read the checklist"
+    },
+    {
+     "title": "SA-CONTRIB-2026-346: OpenID Connect upgrade guide",
+     "description": "How we assess and apply a contrib security advisory.",
+     "href": "/posts/sa-contrib-2026-346-openid-connect-upgrade-guide",
+     "cta_label": "Read the guide"
+    }
+   ]
+  },
+  {
+   "_type": "cta_band",
+   "style": "call",
+   "eyebrow": "Next step",
+   "heading": "Find out what your Drupal site needs",
+   "description": "Tell us about your platform and hosting. We will suggest a health check or a support plan, with the scope written down.",
+   "primary_cta_label": "Get a Drupal support proposal",
+   "primary_cta_href": "#enquiry",
+   "secondary_cta_label": "Book a Drupal health check",
+   "secondary_cta_href": "#enquiry",
+   "reassurance": "A senior engineer reads every enquiry and replies personally. No obligation."
+  },
+  {
+   "_type": "form_section",
+   "eyebrow": "Support enquiry",
+   "heading": "Tell us about the Drupal site you need supported",
+   "description": "Include your Drupal version, hosting and what is worrying you. A senior engineer will reply with questions or a proposal outline.",
+   "form": "project-enquiry",
+   "service": "drupal-support",
+   "success_heading": "Thank you, {name}."
+  }
+ ]
+}

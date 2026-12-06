@@ -1,0 +1,97 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<meta name="art-size" content="1200x900">
+<meta name="art-alt" content="A Payload CMS collection defined in TypeScript on the left, with access control, drafts and typed fields, and the admin edit screen it generates on the right. Each field in code links to its input in the admin, showing how Payload turns a code-first content model into an editor-ready interface.">
+<link rel="stylesheet" href="_base.css">
+<style>
+  :root { --w: 1200px; --h: 900px; --sig: #ff5b1f; }
+  body { background: #fff; }
+  .grid { position: absolute; inset: 0; background-image: linear-gradient(#efefed 1px, transparent 1px), linear-gradient(90deg, #efefed 1px, transparent 1px); background-size: 40px 40px; opacity: .8; }
+  .lbl { position: absolute; font: 10.5px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #14161a; }
+  .lbl b { color: var(--sig); font-weight: 400; }
+  .code { position: absolute; left: 48px; top: 100px; width: 548px; height: 690px; background: #0b0b0c; border-radius: 12px; overflow: hidden; box-shadow: 0 30px 60px -30px rgba(0,0,0,.5); }
+  .tabs { height: 40px; border-bottom: 1px solid #232327; display: flex; align-items: center; padding: 0 16px; gap: 18px; font: 11px var(--mono); color: #6f6f76; }
+  .tabs .on { color: #f2f1ee; position: relative; }
+  .tabs .on::after { content: ""; position: absolute; left: 0; right: 0; bottom: -14px; height: 2px; background: var(--sig); }
+  pre { font: 12.4px/1.82 var(--mono); color: #d9d8d4; padding: 16px 0; counter-reset: ln; }
+  pre span.l { display: block; padding-left: 52px; position: relative; white-space: pre; }
+  pre span.l::before { counter-increment: ln; content: counter(ln); position: absolute; left: 0; width: 34px; text-align: right; color: #45454b; }
+  pre span.l.hl { background: rgba(255,91,31,.08); box-shadow: inset 2px 0 0 var(--sig); }
+  .k { color: #9d9da6; } .s { color: #f4c9b6; } .p { color: #fff; } .c { color: #5d5d64; } .t { color: #ffa47f; }
+  .admin { position: absolute; left: 640px; top: 100px; width: 512px; height: 690px; background: #fff; border: 1px solid #d7d6d2; border-radius: 12px; overflow: hidden; box-shadow: 0 30px 60px -34px rgba(0,0,0,.28); }
+  .ahd { height: 40px; border-bottom: 1px solid #e7e6e2; display: flex; align-items: center; padding: 0 18px; font: 11px var(--mono); color: #75777e; gap: 8px; }
+  .ahd b { color: #14161a; font-weight: 400; }
+  .doc { padding: 18px 22px; }
+  .dochd { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+  .dochd h2 { font: 600 22px var(--sans); letter-spacing: -0.015em; }
+  .badge { font: 10px var(--mono); letter-spacing: .1em; border: 1px solid #14161a; border-radius: 99px; padding: 3px 9px; text-transform: uppercase; }
+  .actions { display: flex; gap: 8px; margin-bottom: 18px; }
+  .btn { font: 600 12px var(--sans); padding: 8px 14px; border-radius: 6px; border: 1px solid #14161a; }
+  .btn.pub { background: #14161a; color: #fff; }
+  .btn.pv { margin-left: auto; border-color: #d7d6d2; color: #50525a; font-weight: 500; display: inline-flex; gap: 6px; align-items: center; }
+  .btn.pv::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--sig); }
+  .f { margin-bottom: 12px; }
+  .f label { display: block; font: 500 12px var(--sans); color: #14161a; margin-bottom: 5px; }
+  .f label i { color: var(--sig); font-style: normal; }
+  .in { height: 34px; border: 1px solid #d7d6d2; border-radius: 6px; padding: 0 11px; display: flex; align-items: center; font: 13px var(--sans); color: #14161a; background: #fff; }
+  .in.mono { font: 12px var(--mono); color: #50525a; }
+  .in.focus { border-color: #14161a; box-shadow: 0 0 0 3px rgba(255,91,31,.18); }
+  .up { display: flex; gap: 12px; align-items: center; border: 1px dashed #c9c8c3; border-radius: 6px; padding: 8px; }
+  .thumb { width: 70px; height: 48px; border-radius: 4px; background: #14161a; position: relative; overflow: hidden; }
+  .thumb::before { content: ""; position: absolute; width: 46px; height: 46px; border-radius: 50%; background: var(--sig); right: -10px; top: -14px; }
+  .thumb::after { content: ""; position: absolute; left: 8px; bottom: 8px; width: 30px; height: 3px; background: #fff; box-shadow: 0 -7px 0 #fff; opacity: .9; }
+  .up div { font: 12px var(--sans); } .up small { display: block; font: 10.5px var(--mono); color: #75777e; margin-top: 2px; }
+  .rt { border: 1px solid #d7d6d2; border-radius: 6px; }
+  .tb { display: flex; gap: 4px; padding: 6px 8px; border-bottom: 1px solid #e7e6e2; }
+  .tb span { font: 600 11px var(--mono); width: 24px; height: 22px; display: grid; place-items: center; border-radius: 4px; color: #50525a; }
+  .tb span.on { background: #f1f0ed; color: #14161a; }
+  .rtb { padding: 10px 12px; }
+  .rtb .h { font: 600 13px var(--sans); margin-bottom: 6px; }
+  .rtb .ln { height: 6px; border-radius: 3px; background: #e4e3df; margin-bottom: 6px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  #wires { position: absolute; inset: 0; pointer-events: none; }
+  .note { position: absolute; left: 48px; bottom: 44px; right: 48px; display: flex; justify-content: space-between; font: 10.5px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #75777e; }
+</style></head>
+<body><div class="canvas">
+  <div class="grid"></div>
+  <div class="lbl" style="left:48px;top:62px">01 / <b>Code</b>: collection config</div>
+  <div class="lbl" style="left:640px;top:62px">02 / <b>Admin</b>: generated edit view</div>
+
+  <div class="code">
+    <div class="tabs"><span class="on">collections/Articles.ts</span><span>payload.config.ts</span><span>Media.ts</span></div>
+<pre><span class="l"><span class="k">import type</span> { <span class="t">CollectionConfig</span> } <span class="k">from</span> <span class="s">'payload'</span></span><span class="l"> </span><span class="l"><span class="k">export const</span> <span class="p">Articles</span>: <span class="t">CollectionConfig</span> = {</span><span class="l">  slug: <span class="s">'articles'</span>,</span><span class="l">  admin: { useAsTitle: <span class="s">'title'</span> },</span><span class="l">  access: {</span><span class="l">    read: () =&gt; <span class="k">true</span>,</span><span class="l">    update: ({ req: { user } }) =&gt; <span class="t">Boolean</span>(user),</span><span class="l">  },</span><span class="l">  versions: { drafts: <span class="k">true</span> },</span><span class="l">  hooks: { afterChange: [revalidatePage] },</span><span class="l">  fields: [</span><span class="l hl" id="c1">    { name: <span class="s">'title'</span>, type: <span class="s">'text'</span>, required: <span class="k">true</span> },</span><span class="l hl" id="c2">    { name: <span class="s">'slug'</span>, type: <span class="s">'text'</span>, unique: <span class="k">true</span> },</span><span class="l hl" id="c3">    { name: <span class="s">'hero'</span>, type: <span class="s">'upload'</span>, relationTo: <span class="s">'media'</span> },</span><span class="l hl" id="c4">    { name: <span class="s">'content'</span>, type: <span class="s">'richText'</span> },</span><span class="l hl" id="c5">    { name: <span class="s">'author'</span>, type: <span class="s">'relationship'</span>,</span><span class="l">      relationTo: <span class="s">'users'</span> },</span><span class="l hl" id="c6">    { name: <span class="s">'publishedAt'</span>, type: <span class="s">'date'</span> },</span><span class="l">  ],</span><span class="l">}</span><span class="l"> </span><span class="l"><span class="c">// Local API: typed, server side, no HTTP</span></span><span class="l"><span class="k">const</span> { docs } = <span class="k">await</span> payload.<span class="t">find</span>({</span><span class="l">  collection: <span class="s">'articles'</span>,</span><span class="l">  where: { _status: { equals: <span class="s">'published'</span> } },</span><span class="l">})</span></pre>
+  </div>
+
+  <div class="admin">
+    <div class="ahd">Collections / <b>Articles</b> / Sample article</div>
+    <div class="doc">
+      <div class="dochd"><h2>Sample article</h2><span class="badge">Draft</span></div>
+      <div class="actions"><span class="btn">Save draft</span><span class="btn pub">Publish changes</span><span class="btn pv">Live preview</span></div>
+      <div class="f" id="a1"><label>Title <i>*</i></label><div class="in focus">Planning a content model</div></div>
+      <div class="f" id="a2"><label>Slug</label><div class="in mono">planning-a-content-model</div></div>
+      <div class="f" id="a3"><label>Hero</label><div class="up"><span class="thumb"></span><div>sample-cover.webp<small>media / 1600 x 900</small></div></div></div>
+      <div class="f" id="a4"><label>Content</label><div class="rt"><div class="tb"><span class="on">H2</span><span>B</span><span>I</span><span>&lt;/&gt;</span><span>&#8226;</span><span>&#8599;</span></div><div class="rtb"><div class="h">Start with the editors</div><div class="ln" style="width:92%"></div><div class="ln" style="width:74%"></div></div></div></div>
+      <div>
+        <div class="f" id="a5"><label>Author</label><div class="in">Sample editor <span style="margin-left:auto;color:#75777e">&#9662;</span></div></div>
+        <div class="f" id="a6"><label>Published at</label><div class="in mono">2026-12-07 09:00</div></div>
+      </div>
+    </div>
+  </div>
+  <svg id="wires" width="1200" height="900"></svg>
+  <div class="note"><span>TypeScript config</span><span>one schema: types, admin, APIs</span><span>React admin UI</span></div>
+</div>
+<script>
+document.fonts.ready.then(() => {
+  const svg = document.getElementById('wires');
+  const S = '#ff5b1f';
+  for (let i = 1; i <= 6; i++) {
+    const c = document.getElementById('c' + i).getBoundingClientRect();
+    const a = document.getElementById('a' + i).querySelector('label').getBoundingClientRect();
+    const x1 = 596, y1 = c.top + c.height / 2, x2 = 640 + 1, y2 = a.top + a.height / 2;
+    const ax = 662;
+    svg.insertAdjacentHTML('beforeend', `<path d="M${x1} ${y1} C${x1 + 26} ${y1} ${x2 - 16} ${y2} ${x2 + 8} ${y2} L${a.left - 6} ${y2}" fill="none" stroke="${S}" stroke-width="1.25"/>
+      <circle cx="${x1}" cy="${y1}" r="3" fill="${S}"/><circle cx="${a.left - 6}" cy="${y2}" r="2.5" fill="${S}"/>`);
+  }
+});
+</script>
+</body></html>

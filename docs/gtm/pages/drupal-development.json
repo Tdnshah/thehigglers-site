@@ -1,0 +1,692 @@
+{
+ "title": "Drupal Development Services",
+ "seo": {
+  "title": "Drupal Development Services | Drupal 11 and Canvas",
+  "description": "Senior Drupal engineering: custom modules, integrations, Drupal CMS and Canvas, headless, Commerce and architecture reviews. Built to be maintained."
+ },
+ "layout": [
+  {
+   "_type": "service_hero",
+   "variant": "split",
+   "accent": "drupal",
+   "eyebrow": "Drupal development",
+   "headline": "Drupal platforms built to be extended, not worked around",
+   "subheadline": "We design, build and extend Drupal 11 platforms: content models, custom modules, integrations, Drupal CMS and Canvas, headless front ends and Commerce. Core and maintained contrib first, custom code only where it earns its place.",
+   "audience": "For CTOs, product owners, engineering leads and teams already running Drupal",
+   "primary_cta_label": "Request a Drupal architecture review",
+   "primary_cta_href": "#enquiry",
+   "secondary_cta_label": "Planning a Drupal 11 upgrade?",
+   "secondary_cta_href": "/drupal-migration",
+   "image": "art:drupal-hero",
+   "image_caption": "A Drupal platform in layers: content model, configuration in code, custom modules, theme and APIs.",
+   "highlights": [
+    {
+     "label": "Drupal 11"
+    },
+    {
+     "label": "Drupal CMS and Canvas"
+    },
+    {
+     "label": "Custom modules"
+    },
+    {
+     "label": "Headless and APIs"
+    },
+    {
+     "label": "Drupal Commerce"
+    }
+   ],
+   "proof_note": "A senior engineer reads every enquiry. Estimates are written, with assumptions stated."
+  },
+  {
+   "_type": "proof_points",
+   "eyebrow": "Where Drupal stands",
+   "heading": "The dates your roadmap should be planned around",
+   "background": "soft",
+   "items": [
+    {
+     "value": "Early Dec 2028",
+     "label": "Drupal 11 end of life",
+     "note": "Source: drupal.org core release schedule"
+    },
+    {
+     "value": "21 Apr 2027",
+     "label": "Security support ends for Drupal 11.4.x",
+     "note": "Plan minor updates, not only majors. Source: drupal.org"
+    },
+    {
+     "value": "Week of 7 Dec 2026",
+     "label": "Drupal 12 scheduled release",
+     "note": "Source: drupal.org core release schedule"
+    },
+    {
+     "value": "28 Jan 2026",
+     "label": "Drupal CMS 2.0 released, with Canvas as the default page builder",
+     "note": "Source: dri.es"
+    }
+   ]
+  },
+  {
+   "_type": "audience_section",
+   "eyebrow": "Who we work with",
+   "heading": "Built for the people who own the platform",
+   "description": "Drupal decisions touch budgets, editors, security and engineering at the same time. We talk to each role about what it actually needs.",
+   "roles": [
+    {
+     "role": "CTO or technical director",
+     "concern": "Is the platform sustainable for the next three to five years, and what will it cost to keep it there?",
+     "we_help": "An architecture view of your platform, a costed roadmap and clear trade-offs, written so you can take it to the board."
+    },
+    {
+     "role": "Product owner or digital lead",
+     "concern": "Editors work around the system, and new features take too long to ship.",
+     "we_help": "A content model and editorial experience that fits how your team publishes, delivered in reviewable increments."
+    },
+    {
+     "role": "Engineering or Drupal lead",
+     "concern": "Custom code nobody wants to touch, slow deployments and too few senior hands.",
+     "we_help": "Code review, refactoring plans, CI/CD and engineers who work inside your repository and conventions."
+    },
+    {
+     "role": "Project or programme manager",
+     "concern": "Scope that keeps moving and estimates that do not hold.",
+     "we_help": "Written scope, labelled estimates, a demo every iteration and early warning when an assumption changes."
+    }
+   ]
+  },
+  {
+   "_type": "card_grid",
+   "eyebrow": "Where engagements start",
+   "heading": "Six situations we are usually called into",
+   "description": "Most Drupal work begins with one of these. Each has a different first step, so we start there rather than with a generic proposal.",
+   "variant": "icon",
+   "columns": "3",
+   "cards": [
+    {
+     "title": "You need to upgrade",
+     "description": "Your site is on an older major version or an unsupported minor. Upgrades and migrations have their own page and process; we can also build the new features you have been holding back.",
+     "icon": "evolve",
+     "href": "/drupal-migration",
+     "cta_label": "Drupal migration and upgrades"
+    },
+    {
+     "title": "You need a Drupal partner",
+     "description": "A new build, a rebuild of a struggling platform, or a previous agency has moved on. We start with discovery and a written plan, then deliver in short iterations.",
+     "icon": "build"
+    },
+    {
+     "title": "Performance or security problems",
+     "description": "Slow pages, cache misses, failed audits or a backlog of advisories. We profile and fix root causes before recommending infrastructure spend.",
+     "icon": "security"
+    },
+    {
+     "title": "Your team needs capacity",
+     "description": "Your roadmap is larger than your team. Senior Drupal engineers join your sprints, follow your conventions and leave the code better documented.",
+     "icon": "develop"
+    },
+    {
+     "title": "You need ongoing support",
+     "description": "Security advisories, updates and small changes need a reliable owner. Our support and maintenance service covers that with an agreed SLA.",
+     "icon": "support",
+     "href": "/drupal-support-maintenance",
+     "cta_label": "Drupal support and maintenance"
+    },
+    {
+     "title": "You need architecture advice",
+     "description": "A big decision is coming: headless or not, Canvas or Layout Builder, multisite or separate sites, which hosting. A fixed-scope review gives you a written recommendation.",
+     "icon": "architect"
+    }
+   ]
+  },
+  {
+   "_type": "card_grid",
+   "eyebrow": "Capabilities",
+   "heading": "What we build on Drupal",
+   "description": "The full scope of Drupal engineering, from a single custom module to a multi-site platform with a dedicated team.",
+   "variant": "numbered",
+   "columns": "3",
+   "cards": [
+    {
+     "title": "Custom Drupal development",
+     "description": "Content types, fields, views, workflows and permissions modelled on how your organisation publishes. Built with core and maintained contrib first, so there is less custom code to carry."
+    },
+    {
+     "title": "Enterprise implementation",
+     "description": "Platforms with editorial workflows, SSO, granular roles, audit needs, multisite and multilingual content. Delivered with environments, CI/CD and documentation from the first sprint."
+    },
+    {
+     "title": "Drupal CMS and Canvas",
+     "description": "Drupal CMS site templates and recipes as a starting point, and Canvas for component-based page building. We check where Canvas fits your existing Layout Builder or Paragraphs content before recommending it."
+    },
+    {
+     "title": "Architecture consulting",
+     "description": "Content architecture, entity design, caching strategy, integration patterns, hosting and release process. Delivered as a written review with options, trade-offs and a sequenced plan."
+    },
+    {
+     "title": "Custom modules and integrations",
+     "description": "Services, plugins, event subscribers and queues written to Drupal coding standards. Integrations with CRM, identity providers, DAM, search, payments and internal APIs, with retries, logging and tests."
+    },
+    {
+     "title": "Theming and front end",
+     "description": "Twig themes built from Single Directory Components, design-system aligned, responsive and accessible. Components that editors can reuse without breaking the layout."
+    },
+    {
+     "title": "Drupal Commerce",
+     "description": "Product catalogues, checkout flows, payment gateways and order workflows on Commerce 3.x, which supports Drupal 10.3 and later and Drupal 11. Custom pricing and fulfilment logic where your business needs it."
+    },
+    {
+     "title": "Headless and decoupled Drupal",
+     "description": "Drupal as the content and editorial layer behind a JavaScript front end or mobile app. We recommend it when the benefits are clear, because it adds a second application to run."
+    },
+    {
+     "title": "API development",
+     "description": "Core JSON:API and REST, or the GraphQL module (5.x is the current branch) with a schema designed for your consumers. Authentication, caching and versioning planned up front."
+    },
+    {
+     "title": "Performance engineering",
+     "description": "Cache metadata done properly so Dynamic Page Cache, BigPipe, Varnish and your CDN can do their work. Query profiling, render-cache tuning and front-end performance against Core Web Vitals."
+    },
+    {
+     "title": "Security engineering",
+     "description": "Secure coding, permission reviews, dependency hygiene and hardening. Code paths that handle user input are reviewed against the Drupal security team's guidance."
+    },
+    {
+     "title": "Accessibility and QA",
+     "description": "Drupal core targets WCAG 2.2 AA; contrib and custom themes are where most gaps appear. We test custom work with automated checks, keyboard and screen reader passes, plus functional and regression tests."
+    },
+    {
+     "title": "Hosting and deployment support",
+     "description": "Composer builds, configuration management, Drush and CI/CD into Acquia, Pantheon, Upsun or your own cloud. Repeatable deployments with a rollback plan."
+    },
+    {
+     "title": "Dedicated engineering teams",
+     "description": "A senior-led team that works in your backlog for months, not weeks. Named engineers, shared rituals and a written handover whenever the engagement ends."
+    }
+   ]
+  },
+  {
+   "_type": "architecture_section",
+   "eyebrow": "Reference architecture",
+   "heading": "How we structure a Drupal platform that lasts",
+   "description": "Every platform is different, but the decisions that make Drupal easy or painful to run are the same. These are the ones we settle early and write down.",
+   "image": "art:drupal-architecture",
+   "image_caption": "Editors, Drupal core with contrib and custom modules, caching layers, search, database, integrations and CI/CD into environments.",
+   "layout": "image_full",
+   "background": "soft",
+   "callouts": [
+    {
+     "title": "Content model before pages",
+     "description": "Content types, fields, taxonomies and entity relationships are designed around reuse across channels. A clean model is what makes search, APIs, translation and later migrations straightforward."
+    },
+    {
+     "title": "Configuration lives in code",
+     "description": "Site configuration is exported to YAML and deployed through Git and Drush, never clicked into production. Environment-specific values and secrets stay out of the repository."
+    },
+    {
+     "title": "Core and contrib before custom",
+     "description": "We check core, then maintained contrib covered by the security advisory policy, before writing a module. Custom code is reserved for your genuine business logic."
+    },
+    {
+     "title": "Caching is designed, not added",
+     "description": "Correct cache tags, contexts and max-age let Drupal's page caches, BigPipe, Varnish and the CDN work together. Most Drupal performance problems we see start with missing cache metadata."
+    },
+    {
+     "title": "Integrations are isolated",
+     "description": "CRM, SSO, DAM and search integrations sit behind services and queues, with timeouts, retries and logging. One slow external system should not take the site down."
+    },
+    {
+     "title": "A pipeline from commit to production",
+     "description": "Composer builds, coding standards checks, PHPStan, automated tests and configuration import run in CI. Every environment is built the same way, so releases become routine."
+    }
+   ]
+  },
+  {
+   "_type": "process_steps",
+   "eyebrow": "Approach",
+   "heading": "How a Drupal engagement runs",
+   "description": "Durations are estimates for a mid-sized build and change with scope, integrations and how quickly decisions are made. We confirm them in writing after discovery.",
+   "style": "columns",
+   "steps": [
+    {
+     "phase": "Weeks 1 to 2 (estimate)",
+     "title": "Discover",
+     "description": "Workshops with editors, owners and engineers. We review the current platform, content, integrations, hosting and constraints.",
+     "deliverable": "Discovery summary and risks"
+    },
+    {
+     "phase": "Weeks 2 to 3 (estimate)",
+     "title": "Architect",
+     "description": "Content model, module choices, integration patterns, caching, hosting and release process agreed before build.",
+     "deliverable": "Architecture document and backlog"
+    },
+    {
+     "phase": "Iterations of 2 weeks",
+     "title": "Build",
+     "description": "Working software every iteration on a shared environment, with code review and automated checks on every merge request.",
+     "deliverable": "Demo and release notes per iteration"
+    },
+    {
+     "phase": "Before launch",
+     "title": "Assure",
+     "description": "Accessibility, performance, security and regression testing, plus content and editor sign-off.",
+     "deliverable": "Test report and launch checklist"
+    },
+    {
+     "phase": "Launch and after",
+     "title": "Launch and hand over",
+     "description": "Planned cut-over with monitoring and a rollback plan, then documentation and training, or a move into support.",
+     "deliverable": "Runbook, documentation and training"
+    }
+   ]
+  },
+  {
+   "_type": "tech_stack",
+   "eyebrow": "Ecosystem",
+   "heading": "The Drupal tooling we work with",
+   "description": "Mostly open source and maintained by the Drupal community. We choose tools for how well your team can run them after we leave.",
+   "groups": [
+    {
+     "label": "Core platform",
+     "items": "Drupal 11, Drupal CMS, PHP 8.3 and later, Symfony components, Composer, Drush 13"
+    },
+    {
+     "label": "Site building",
+     "items": "Canvas, Layout Builder, Paragraphs, Recipes, Single Directory Components, Twig, Views, Workflows, Content Moderation"
+    },
+    {
+     "label": "Content and language",
+     "items": "Media Library, CKEditor 5, Language, Content Translation, Configuration Translation, Interface Translation, Pathauto, Metatag"
+    },
+    {
+     "label": "APIs and integration",
+     "items": "JSON:API, REST, GraphQL module, OpenID Connect, SAML, Queue API, Migrate API"
+    },
+    {
+     "label": "Search and commerce",
+     "items": "Search API, Search API Solr, Elasticsearch connectors, Drupal Commerce 3.x"
+    },
+    {
+     "label": "AI in Drupal",
+     "items": "Drupal AI module, provider modules, AI Automators, vector search via Search API"
+    },
+    {
+     "label": "Quality and upgrades",
+     "items": "PHPUnit, PHPStan, PHP_CodeSniffer with Drupal standards, Upgrade Status, drupal-rector, Playwright, axe"
+    },
+    {
+     "label": "Performance and delivery",
+     "items": "Dynamic Page Cache, BigPipe, Varnish, Redis, CDN, GitHub Actions, GitLab CI, DDEV"
+    },
+    {
+     "label": "Hosting",
+     "items": "Acquia, Pantheon, Upsun, AWS, Azure, Google Cloud, self-managed Linux servers"
+    }
+   ]
+  },
+  {
+   "_type": "card_grid",
+   "eyebrow": "Scope and deliverables",
+   "heading": "What you receive, not only what we build",
+   "description": "Every engagement leaves you with assets your team can use without us.",
+   "variant": "text",
+   "columns": "3",
+   "cards": [
+    {
+     "title": "Architecture document",
+     "description": "Content model, module inventory, integration design, caching and hosting decisions, with the reasons behind each."
+    },
+    {
+     "title": "Repository you own",
+     "description": "Clean Git history, Composer-managed dependencies, configuration in code and no vendor lock-in."
+    },
+    {
+     "title": "Automated checks",
+     "description": "Coding standards, static analysis and tests running in CI on every change."
+    },
+    {
+     "title": "Environments and pipeline",
+     "description": "Local, development, staging and production built the same way, with documented deployments."
+    },
+    {
+     "title": "Quality reports",
+     "description": "Accessibility, performance and security test results recorded before launch, with known issues listed."
+    },
+    {
+     "title": "Runbook and training",
+     "description": "How to deploy, roll back, update and recover, plus editor guides for your content team."
+    }
+   ]
+  },
+  {
+   "_type": "rich_text",
+   "background": "soft",
+   "content": [
+    {
+     "_type": "block",
+     "style": "h2",
+     "children": [
+      {
+       "_type": "span",
+       "text": "Why teams choose The Higglers Company for Drupal",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "style": "normal",
+     "children": [
+      {
+       "_type": "span",
+       "text": "We are a digital technology consulting and software engineering company based in India, working with clients globally. We have delivered Drupal projects, and Drupal is the core of our practice. We would rather show you how we think than list claims, so here is what you can hold us to.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "style": "normal",
+     "listItem": "bullet",
+     "level": 1,
+     "children": [
+      {
+       "_type": "span",
+       "text": "Senior people do the engineering.",
+       "marks": [
+        "strong"
+       ]
+      },
+      {
+       "_type": "span",
+       "text": " The person who scopes the work stays close to it, reviews the code and answers your questions.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "style": "normal",
+     "listItem": "bullet",
+     "level": 1,
+     "children": [
+      {
+       "_type": "span",
+       "text": "Core and contrib first.",
+       "marks": [
+        "strong"
+       ]
+      },
+      {
+       "_type": "span",
+       "text": " We pick maintained modules covered by the security advisory policy before writing custom code. Less custom code means lower running costs.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "style": "normal",
+     "listItem": "bullet",
+     "level": 1,
+     "children": [
+      {
+       "_type": "span",
+       "text": "Written estimates with assumptions.",
+       "marks": [
+        "strong"
+       ]
+      },
+      {
+       "_type": "span",
+       "text": " Every estimate states what it includes, what it excludes and what would change it.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "style": "normal",
+     "listItem": "bullet",
+     "level": 1,
+     "children": [
+      {
+       "_type": "span",
+       "text": "Open source, no lock-in.",
+       "marks": [
+        "strong"
+       ]
+      },
+      {
+       "_type": "span",
+       "text": " You own the code, the content and the configuration. Any competent Drupal team can continue from where we stop.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "style": "normal",
+     "listItem": "bullet",
+     "level": 1,
+     "children": [
+      {
+       "_type": "span",
+       "text": "Overlap with your working day.",
+       "marks": [
+        "strong"
+       ]
+      },
+      {
+       "_type": "span",
+       "text": " We agree meeting windows across time zones at the start, and state dates and times with their time zone.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "style": "normal",
+     "children": [
+      {
+       "_type": "span",
+       "text": "What we will not do: recommend a rebuild before understanding your platform, or promise timelines that skip discovery, review and testing.",
+       "marks": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "_type": "engagement_models",
+   "eyebrow": "Engagement models",
+   "heading": "Four ways to work with us",
+   "description": "Durations are estimates. We confirm scope, duration and cost in writing before work starts.",
+   "models": [
+    {
+     "name": "Architecture review",
+     "best_for": "A decision is coming, or you have inherited a platform and need an honest view of it.",
+     "includes": "Codebase, configuration and module review\nPerformance and security observations\nOptions with trade-offs\nPrioritised, sequenced recommendations",
+     "commitment": "Fixed scope, 2 to 3 weeks (estimate)",
+     "cta_label": "Request a Drupal architecture review",
+     "cta_href": "#enquiry",
+     "featured": true
+    },
+    {
+     "name": "Project delivery",
+     "best_for": "A defined build, rebuild, feature set or integration with a clear outcome.",
+     "includes": "Discovery and architecture\nIterative build with demos\nTesting and launch\nHandover documentation",
+     "commitment": "Scoped per project, typically 2 to 6 months (estimate)",
+     "cta_label": "Plan a Drupal project",
+     "cta_href": "#enquiry",
+     "featured": false
+    },
+    {
+     "name": "Dedicated team",
+     "best_for": "An ongoing roadmap that needs more senior Drupal capacity than you have.",
+     "includes": "Named engineers in your sprints\nYour tools, backlog and conventions\nCode review and mentoring\nMonthly capacity review",
+     "commitment": "Monthly, minimum 3 months (estimate)",
+     "cta_label": "Discuss team capacity",
+     "cta_href": "#enquiry",
+     "featured": false
+    },
+    {
+     "name": "Support retainer",
+     "best_for": "A live platform that needs security updates, monitoring and small changes.",
+     "includes": "Security advisory response\nCore and contrib updates\nMonitoring and backups\nA monthly hours allowance",
+     "commitment": "Monthly retainer, see support plans",
+     "cta_label": "Compare support options",
+     "cta_href": "/drupal-support-maintenance",
+     "featured": false
+    }
+   ]
+  },
+  {
+   "_type": "case_studies",
+   "eyebrow": "Capability examples",
+   "heading": "What a typical engagement looks like",
+   "description": "Illustrative examples of how we approach common Drupal work. They describe our method, not a specific client, and contain no client results.",
+   "items": [
+    {
+     "kind": "capability_example",
+     "sector": "Membership organisation",
+     "title": "Connecting Drupal to a CRM without slowing the site",
+     "challenge": "Member data needs to flow between Drupal and a CRM. Synchronous API calls on page load make pages slow and fail when the CRM is unavailable.",
+     "approach": "Move synchronisation to the Queue API with retries and logging, cache member data with proper cache tags, and add contract tests against the CRM API.",
+     "outcome": "A typical result is pages that no longer depend on CRM availability, and failed syncs that are visible and retried instead of lost.",
+     "tags": "Custom modules, Integrations, Queue API, Caching"
+    },
+    {
+     "kind": "capability_example",
+     "sector": "Publisher or public body",
+     "title": "Giving editors component-based pages",
+     "challenge": "Editors rely on developers for every new landing page, while existing content uses Paragraphs.",
+     "approach": "Build a Single Directory Component library from the design system, assess Canvas against the existing Paragraphs content, and pilot it on a new page type before wider rollout.",
+     "outcome": "The engagement typically ends with editors building pages from approved components, and a written decision on where Canvas is and is not used.",
+     "tags": "Canvas, SDC, Theming, Editorial experience"
+    },
+    {
+     "kind": "capability_example",
+     "sector": "Organisation with several brands",
+     "title": "Architecture review before a multisite decision",
+     "challenge": "Several brand sites run on separate codebases with duplicated modules, and leadership wants to know whether to consolidate.",
+     "approach": "Review codebases, configuration and hosting. Compare multisite, a shared distribution with recipes, and separate sites against governance, release and cost needs.",
+     "outcome": "Deliverable: a written recommendation with trade-offs, a sequenced plan and an estimate range, labelled as an estimate.",
+     "tags": "Architecture, Multisite, Recipes, Governance"
+    }
+   ]
+  },
+  {
+   "_type": "faq_section",
+   "heading": "Questions buyers ask before hiring a Drupal team",
+   "cta_label": "Ask a Drupal engineer",
+   "cta_href": "#enquiry",
+   "items": [
+    {
+     "question": "How much does Drupal development cost?",
+     "answer": "Cost depends on the content model, integrations, design work, languages, accessibility level and hosting. We give a written estimate with assumptions after discovery, so you can compare options on equal terms. For an unclear scope, the fixed-scope architecture review is the cheaper first step."
+    },
+    {
+     "question": "Can you work on a site another agency built?",
+     "answer": "Yes. We start with a code and configuration review so we understand what exists before changing it. We ask for repository access, a database copy, hosting access and any documentation, and we flag risks in writing."
+    },
+    {
+     "question": "Will you push us into a rebuild?",
+     "answer": "No. Most platforms can be improved incrementally. We recommend a rebuild only when the review shows incremental work would cost more over time, and we show the reasoning."
+    },
+    {
+     "question": "Should we adopt Drupal CMS and Canvas?",
+     "answer": "For new builds, often yes: Drupal CMS 2.0 ships Canvas as its default page builder. For existing sites built on Layout Builder or Paragraphs, check migration paths first. We assess this per site rather than as a default."
+    },
+    {
+     "question": "Should our Drupal site go headless?",
+     "answer": "Only if you need the same content in several front ends, or a front-end team works best in a JavaScript framework. Headless means two applications to host, secure and maintain, and editors may lose in-context preview. We often recommend Drupal-rendered pages with APIs for the channels that need them."
+    },
+    {
+     "question": "Who owns the code and configuration?",
+     "answer": "You do. Work is committed to your repository, dependencies are managed with Composer and configuration is exported to code. There is no proprietary framework to licence."
+    },
+    {
+     "question": "How do you use AI in delivery, and is it safe?",
+     "answer": "Engineers use Claude and coding agents for routine work such as tests, deprecation fixes and documentation drafts. A senior Drupal engineer reviews every change, and we do not paste your secrets or production data into AI tools."
+    },
+    {
+     "question": "Can you work alongside our in-house developers?",
+     "answer": "Yes. We join your sprints, follow your coding standards and review process, and document what we build. Many teams use us for senior review and architecture while their developers own day-to-day work."
+    },
+    {
+     "question": "How do you handle time zones?",
+     "answer": "We are based in India and work with clients in other regions. We agree a daily overlap window and meeting times at the start, and share progress asynchronously in your tools."
+    },
+    {
+     "question": "What happens after launch?",
+     "answer": "You can take the platform in-house with our runbook and training, or move into a support retainer. Either way, the handover is written down, not left in someone's head."
+    }
+   ]
+  },
+  {
+   "_type": "card_grid",
+   "eyebrow": "Related",
+   "heading": "Go deeper on Drupal",
+   "variant": "link-row",
+   "columns": "1",
+   "cards": [
+    {
+     "title": "Drupal migration and upgrades",
+     "description": "Drupal 7, 9 and 10 to 11, and moves from other platforms to Drupal.",
+     "href": "/drupal-migration",
+     "cta_label": "View service"
+    },
+    {
+     "title": "Drupal support and maintenance",
+     "description": "Security advisories, updates, monitoring and dedicated capacity.",
+     "href": "/drupal-support-maintenance",
+     "cta_label": "View service"
+    },
+    {
+     "title": "Drupal 10 end of life: what to do",
+     "description": "Options and next steps for sites still on Drupal 10.",
+     "href": "/posts/drupal-10-end-of-life-what-to-do",
+     "cta_label": "Read the guide"
+    },
+    {
+     "title": "SA-CONTRIB-2026-346: OpenID Connect upgrade guide",
+     "description": "A worked example of handling a contrib security advisory.",
+     "href": "/posts/sa-contrib-2026-346-openid-connect-upgrade-guide",
+     "cta_label": "Read the guide"
+    }
+   ]
+  },
+  {
+   "_type": "newsletter_signup",
+   "eyebrow": "The Higglers Engineering Brief",
+   "heading": "Practical Drupal engineering notes, twice a month",
+   "description": "Short, sourced notes for people who run Drupal platforms. No hype, no sales sequences.",
+   "benefits": "Security advisories that matter, with what to do\nCore, Canvas and contrib changes worth knowing\nOne architecture or performance pattern per issue",
+   "form": "newsletter",
+   "button_label": "Subscribe to the brief",
+   "consent_text": "We use your email only to send the brief. Unsubscribe at any time from any email.",
+   "layout": "inline"
+  },
+  {
+   "_type": "cta_band",
+   "style": "assessment",
+   "eyebrow": "Start with a review",
+   "heading": "Not sure where your Drupal platform stands?",
+   "description": "A fixed-scope architecture review gives you a written view of your codebase, configuration, performance and security, with prioritised recommendations.",
+   "primary_cta_label": "Request a Drupal architecture review",
+   "primary_cta_href": "#enquiry",
+   "secondary_cta_label": "Read the Drupal 10 end of life guide",
+   "secondary_cta_href": "/posts/drupal-10-end-of-life-what-to-do",
+   "reassurance": "A senior engineer reads every enquiry and replies personally. No obligation."
+  },
+  {
+   "_type": "form_section",
+   "eyebrow": "Project enquiry",
+   "heading": "Tell us about your Drupal platform",
+   "description": "Share what you are building or what is not working. A senior Drupal engineer will reply with questions or a suggested next step. Rough notes are fine.",
+   "form": "project-enquiry",
+   "service": "drupal-development",
+   "success_heading": "Thank you, {name}."
+  }
+ ]
+}

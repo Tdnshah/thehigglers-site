@@ -1,0 +1,266 @@
+/*
+  Site theme for EmDash forms-plugin forms (.ec-form) inside the Newsletter
+  signup and Lead magnet blocks (wrapper: .hf). Mirrors FormSectionBlock.
+  Covers: labels, focus, loading (spinner + aria-busy), errors, missing form.
+*/
+.hf .ec-form {
+	--ec-form-gap: 1rem;
+	--ec-form-field-border: 1px solid var(--section-line, var(--color-line));
+	--ec-form-field-radius: 0.5rem;
+	--ec-form-field-padding: 0.75rem 0.95rem;
+	--ec-form-field-bg: var(--color-paper);
+	--ec-form-error-color: #b3261e;
+	--ec-form-required-color: #b3261e;
+	--ec-form-help-color: var(--section-fg-muted, var(--color-text-muted));
+	--ec-form-submit-bg: var(--accent-fg, var(--color-accent));
+	--ec-form-submit-color: var(--accent-on, var(--color-accent-ink));
+	--ec-form-submit-radius: 999px;
+	--ec-form-submit-padding: 0.85rem 1.5rem;
+	color: inherit;
+}
+
+.hf .ec-form-label {
+	font-family: var(--font-mono);
+	font-size: var(--text-label);
+	font-weight: 400;
+	letter-spacing: var(--tracking-label);
+	text-transform: uppercase;
+}
+
+.hf :is(.ec-form-input, .ec-form select, .ec-form textarea) {
+	color: var(--color-text);
+	transition:
+		border-color 0.15s ease,
+		box-shadow 0.15s ease;
+}
+
+.hf :is(.ec-form-input, .ec-form select, .ec-form textarea):hover {
+	border-color: var(--section-fg-muted, var(--color-text-muted));
+}
+
+.hf :is(.ec-form-input, .ec-form select, .ec-form textarea):focus {
+	outline: none;
+	border-color: var(--accent-fg, var(--color-accent));
+	box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-fg, var(--color-accent)) 35%, transparent);
+}
+
+.hf .ec-form-checkbox-label {
+	font-size: var(--text-small);
+	line-height: 1.5;
+}
+
+.hf .ec-form-checkbox-label input {
+	accent-color: var(--accent-fg);
+}
+
+.hf .ec-form-checkbox-label input:focus-visible {
+	outline: 2px solid var(--accent-fg);
+	outline-offset: 2px;
+}
+
+.hf .ec-form-submit {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.6rem;
+	font-family: var(--font-mono);
+	font-size: var(--text-label);
+	font-weight: 400;
+	letter-spacing: var(--tracking-label);
+	text-transform: uppercase;
+	cursor: pointer;
+	transition:
+		transform 0.2s ease,
+		opacity 0.2s ease;
+}
+
+.hf .ec-form-submit:hover {
+	transform: translateY(-1px);
+}
+
+.hf .ec-form-submit:focus-visible {
+	outline: 2px solid var(--accent-fg);
+	outline-offset: 3px;
+}
+
+/* Loading: the plugin disables the button while sending. */
+.hf .ec-form-submit:disabled {
+	cursor: progress;
+	opacity: 0.85;
+	transform: none;
+}
+
+.hf .ec-form-submit:disabled::before {
+	content: "";
+	width: 0.85em;
+	height: 0.85em;
+	border-radius: 50%;
+	border: 2px solid currentColor;
+	border-right-color: transparent;
+	animation: hf-spin 0.7s linear infinite;
+}
+
+.hf .ec-form[aria-busy="true"] :is(input, select, textarea) {
+	opacity: 0.7;
+}
+
+.hf .ec-form-error:not(:empty) {
+	display: block;
+	margin-top: 0.35rem;
+	font-size: var(--text-small);
+}
+
+.hf .ec-form-status--error {
+	padding: 0.75rem 1rem;
+	background: color-mix(in srgb, #b3261e 8%, transparent);
+	color: #b3261e;
+	border: 0;
+	border-left: 3px solid #b3261e;
+	border-radius: 0 0.4rem 0.4rem 0;
+}
+
+/* Missing form (slug not created yet): a calm, designed notice. */
+.hf__missing {
+	display: none;
+	padding: 1rem 1.25rem;
+	border: 1px dashed var(--section-line, var(--color-line));
+	border-radius: 0.6rem;
+	font-size: var(--text-small);
+	line-height: 1.5;
+	color: var(--section-fg-muted, var(--color-text-muted));
+}
+
+.hf__formwrap:not(:has(form)) + .hf__missing {
+	display: block;
+}
+
+.hf__missing a {
+	color: inherit;
+}
+
+/* Form <-> confirmation swap */
+.hf__stage {
+	overflow: hidden;
+	transition: height 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hf__formwrap {
+	padding: 4px;
+	margin: -4px;
+}
+
+.hf__formwrap,
+.hf__done {
+	transition:
+		opacity 0.28s ease,
+		transform 0.28s ease;
+}
+
+.hf__formwrap[hidden],
+.hf__done[hidden] {
+	display: none;
+}
+
+.hf .is-leaving {
+	opacity: 0;
+	transform: translateY(-8px);
+}
+
+.hf .is-entering {
+	opacity: 0;
+	transform: translateY(12px);
+}
+
+.hf__check-ring {
+	fill: var(--accent-fg);
+	transform-origin: center;
+	animation: hf-pop 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hf__check-tick {
+	fill: none;
+	stroke: var(--accent-on);
+	stroke-width: 3;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	stroke-dasharray: 34;
+	stroke-dashoffset: 34;
+	animation: hf-draw 0.45s 0.25s ease-out forwards;
+}
+
+@keyframes hf-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+@keyframes hf-pop {
+	from {
+		opacity: 0;
+		transform: scale(0.6);
+	}
+	to {
+		opacity: 1;
+		transform: scale(1);
+	}
+}
+
+@keyframes hf-draw {
+	to {
+		stroke-dashoffset: 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.hf__stage,
+	.hf__formwrap,
+	.hf__done,
+	.hf .ec-form-submit {
+		transition: none;
+	}
+
+	.hf__check-ring,
+	.hf__check-tick {
+		animation: none;
+		opacity: 1;
+		stroke-dashoffset: 0;
+	}
+
+	.hf .ec-form-submit:disabled::before {
+		animation-duration: 2s;
+	}
+}
+
+/* Hidden inputs (source_page, utm_*, resource_id) take no space. */
+.hf .ec-form-field--hidden {
+	display: none;
+}
+
+/* Two-up field rows only when the form column is at least 32rem wide. */
+.hf__formwrap {
+	container-type: inline-size;
+}
+
+@container (max-width: 32rem) {
+	.hf .ec-form-field--half {
+		width: 100%;
+	}
+}
+
+.hf .ec-form-input {
+	width: 100%;
+	min-width: 0;
+}
+
+/* Success panels appear only after a confirmed submit. */
+.hf [hidden] {
+	display: none !important;
+}
+
+.hf .ec-form-checkbox-label a,
+.contact-form .ec-form-checkbox-label a {
+	color: inherit;
+	text-decoration: underline;
+	text-underline-offset: 0.15em;
+}

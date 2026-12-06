@@ -1,0 +1,45 @@
+/* Shared base for The Higglers coded artwork. Tokens mirror src/styles/theme.css. */
+@font-face { font-family: "Geist"; src: url("../fonts/geist-var.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+@font-face { font-family: "Space Mono"; src: url("../fonts/space-mono-400.woff2") format("woff2"); font-weight: 400; font-display: block; }
+@font-face { font-family: "Space Mono"; src: url("../fonts/space-mono-700.woff2") format("woff2"); font-weight: 700; font-display: block; }
+
+:root {
+  --ink: #0b0b0c;
+  --ink-raised: #16161a;
+  --ink-2: #1f1f25;
+  --paper: #ffffff;
+  --soft: #f5f4f2;
+  --line: #e4e2dd;
+  --text: #14161a;
+  --muted: #5a5d66;
+  --on-ink: #f2f1ee;
+  --on-ink-muted: #9a9a9f;
+  --line-on-ink: rgba(242, 241, 238, 0.14);
+  --brand: #1a4a6e;
+  --peri: #b9c6f2;
+  --peri-ink: #1a1f3d;
+
+  /* practice accents */
+  --drupal: #0d4f8b;
+  --drupal-2: #2f7bc4;
+  --drupal-soft: #e8f0f8;
+  --payload-signal: #ff5b1f;
+  --devops: #2dd4bf;
+  --devops-2: #8be28b;
+  --ai: #6b46e5;
+  --ai-2: #a78bfa;
+  --ai-soft: #f1edfd;
+  --support: #2e7d5b;
+  --support-soft: #e8f3ed;
+
+  --sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --mono: "Space Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: var(--w); height: var(--h); overflow: hidden; }
+body { font-family: var(--sans); color: var(--text); background: var(--paper); -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; }
+.canvas { position: relative; width: var(--w); height: var(--h); overflow: hidden; }
+.mono { font-family: var(--mono); }
+.label { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; }
+svg text { font-family: var(--mono); }
+svg .sans { font-family: var(--sans); }

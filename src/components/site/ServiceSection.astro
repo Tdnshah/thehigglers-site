@@ -1,0 +1,102 @@
+---
+/**
+ * Frame shared by the service-page section blocks: SectionShell (Appearance
+ * settings) + the site container + an optional eyebrow / heading / description
+ * head. The block's own content goes in the default slot; an optional "aside"
+ * slot sits beside the head on wide screens (e.g. a CTA).
+ */
+import SectionShell from "./SectionShell.astro";
+import Eyebrow from "./Eyebrow.astro";
+import { shellProps, type AppearanceValue } from "../../utils/blocks";
+
+interface Props {
+	value: AppearanceValue & { eyebrow?: string | null; heading?: string | null; description?: string | null };
+	/** Extra class on the inner container (block-specific styles hook in here). */
+	class?: string;
+	/** Optional anchor id on the section. */
+	id?: string;
+}
+
+const { value, class: className, id } = Astro.props;
+const hasHead = Boolean(value.eyebrow || value.heading || value.description);
+const hasAside = Astro.slots.has("aside");
+---
+
+<SectionShell {...shellProps(value)}>
+	<section class:list={["svc", className]} id={id} aria-label={!value.heading ? value.eyebrow || undefined : undefined}>
+		{
+			(hasHead || hasAside) && (
+				<header class:list={["svc__head", hasAside && "svc__head--aside"]}>
+					<div class="svc__head-text">
+						{value.eyebrow && <Eyebrow tone="accent" class="svc__eyebrow">{value.eyebrow}</Eyebrow>}
+						{value.heading && <h2 class="svc__title">{value.heading}</h2>}
+						{value.description && <p class="svc__lede">{value.description}</p>}
+					</div>
+					{hasAside && <div class="svc__aside"><slot name="aside" /></div>}
+				</header>
+			)
+		}
+		<slot />
+	</section>
+</SectionShell>
+
+<style>
+	.svc {
+		max-width: var(--section-max, var(--content-max));
+		margin: 0 auto;
+		padding: var(--pad-top, var(--section-pad-y)) var(--gutter) var(--pad-bottom, var(--section-pad-y));
+		color: var(--color-text);
+	}
+
+	.svc__head {
+		max-width: 46rem;
+		margin: 0 0 clamp(2rem, 1.5rem + 2vw, 3.5rem);
+		text-align: var(--heading-align, left);
+	}
+
+	/* Centre/right alignment also moves the block of text, not just its lines. */
+	:global([style*="--heading-align:center"]) .svc__head {
+		margin-inline: auto;
+	}
+
+	:global([style*="--heading-align:right"]) .svc__head {
+		margin-left: auto;
+	}
+
+	.svc__head--aside {
+		max-width: none;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: 1.5rem 3rem;
+	}
+
+	.svc__head--aside .svc__head-text {
+		max-width: 46rem;
+	}
+
+	.svc__head :global(.svc__eyebrow) {
+		display: block;
+		margin-bottom: 1rem;
+		color: var(--accent-fg);
+	}
+
+	.svc__title {
+		margin: 0;
+		font-family: var(--font-display);
+		font-weight: 600;
+		font-size: var(--text-h2);
+		line-height: 1.12;
+		letter-spacing: -0.025em;
+		text-wrap: balance;
+	}
+
+	.svc__lede {
+		margin: 1rem 0 0;
+		font-size: var(--text-body);
+		line-height: var(--leading-normal);
+		color: var(--section-fg-muted, var(--color-text-muted));
+		text-wrap: pretty;
+	}
+</style>

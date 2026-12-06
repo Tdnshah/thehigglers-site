@@ -1,0 +1,388 @@
+---
+// "Lead magnet" block: a gated download. Cover + what is inside, then a
+// forms-plugin form (default "resource-request"). After a confirmed success the
+// download link appears, focus moves to it, and `higglers:form-success` fires
+// with the resource_id. The section id is the resource_id so CTAs can link to
+// #<resource_id>. Note: this is a soft gate (the file itself is public).
+import { Form } from "@emdash-cms/plugin-forms/ui";
+import "@emdash-cms/plugin-forms/styles";
+import "../../styles/forms-theme.css";
+import type { BlockComponentProps } from "emdash/ui";
+import { Image } from "emdash/ui";
+import type { PageLayoutBlock } from "../../../emdash-env";
+import Eyebrow from "../site/Eyebrow.astro";
+import SectionShell from "../site/SectionShell.astro";
+import { hasImage, lines, shellProps } from "../../utils/blocks";
+import { normalizeHref } from "../../utils/href";
+
+type V = Extract<PageLayoutBlock, { _type: "lead_magnet" }>;
+type Props = BlockComponentProps<V>;
+
+const { value } = Astro.props;
+const formId = value.form?.trim() || "resource-request";
+const resourceId = (value.resource_id ?? "").trim().toLowerCase().replace(/[^a-z0-9-]+/g, "-").replace(/^-+|-+$/g, "");
+const fileUrl = normalizeHref(value.file_url);
+const contents = lines(value.contents);
+const cover = hasImage(value.cover_image) ? value.cover_image : null;
+const title = value.title?.trim() || "";
+---
+
+<SectionShell {...shellProps(value)}>
+	<div class="lm-wrap">
+		<section
+			class:list={["lm", "hf", !cover && "lm--no-cover"]}
+			id={resourceId || undefined}
+			data-lead-magnet
+			data-form={formId}
+			data-resource={resourceId || undefined}
+			data-file={fileUrl}
+			data-button={value.button_label || undefined}
+			aria-label={title || "Free resource"}
+		>
+			{
+				cover && (
+					<figure class="lm__cover">
+						<Image image={cover} sizes="(min-width: 900px) 22rem, 70vw" />
+					</figure>
+				)
+			}
+
+			<div class="lm__main">
+				<div class="lm__text">
+					{value.eyebrow && <Eyebrow class="lm__eyebrow">{value.eyebrow}</Eyebrow>}
+					{title && <h2>{title}</h2>}
+					{value.description && <p class="lm__desc">{value.description}</p>}
+					{
+						contents.length > 0 && (
+							<div class="lm__contents">
+								<p class="lm__label">What is inside</p>
+								<ul>
+									{contents.map((c) => (
+										<li>{c}</li>
+									))}
+								</ul>
+							</div>
+						)
+					}
+				</div>
+
+				<div class="hf__stage lm__stage" data-stage>
+					<div class="hf__formwrap" data-formwrap>
+						<Form id={formId} />
+					</div>
+					<p class="hf__missing">This download is not available right now. Please <a href="/contact-us">contact us</a> and we will send it to you.</p>
+
+					<div class="lm__done hf__done" data-done hidden>
+						<svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true">
+							<circle cx="24" cy="24" r="22" class="hf__check-ring" />
+							<path d="M14 25.5l7 7L34.5 17" class="hf__check-tick" />
+						</svg>
+						<div class="lm__done-body">
+							<Eyebrow class="lm__done-eyebrow">Ready to download</Eyebrow>
+							<h3 data-done-heading>Thank you.</h3>
+							<p data-done-message role="status"></p>
+							{
+								fileUrl ? (
+									<a
+										class="lm__download"
+										data-download
+										href={fileUrl}
+										download
+										data-track="cta_click"
+										data-track-label={`lead_magnet:Download ${title || resourceId}`}
+									>
+										<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+											<path d="M10 3v10m0 0l-4-4m4 4l4-4M4 16h12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+										</svg>
+										<span>{/\.pdf($|\?)/i.test(fileUrl) ? "Download the PDF" : "Download"}</span>
+										{title && <span class="sr-only">: {title}</span>}
+									</a>
+								) : (
+									null
+								)
+							}
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+	</div>
+</SectionShell>
+
+<script>
+	import { announce, linkifyConsent, prefill, setSubmitLabel, swapPanels, watch } from "../../scripts/form-flow";
+
+	function init() {
+		document.querySelectorAll<HTMLElement>("[data-lead-magnet]").forEach((root) => {
+			if (root.dataset.bound) return;
+			const form = root.querySelector<HTMLFormElement>("form[data-ec-form]");
+			if (!form) return;
+			root.dataset.bound = "1";
+			const stage = root.querySelector<HTMLElement>("[data-stage]")!;
+			const wrap = root.querySelector<HTMLElement>("[data-formwrap]")!;
+			const done = root.querySelector<HTMLElement>("[data-done]")!;
+			const resourceId = root.dataset.resource ?? null;
+			setSubmitLabel(form, root.dataset.button);
+			linkifyConsent(form);
+			prefill(form, { resourceId });
+			watch(form, {
+				onSuccess(message, snap) {
+					root.querySelector("[data-done-heading]")!.textContent = snap.firstName ? `Thank you, ${snap.firstName}.` : "Thank you.";
+					root.querySelector("[data-done-message]")!.textContent = message;
+					const link = root.querySelector<HTMLElement>("[data-download]");
+					swapPanels(stage, wrap, done, () => {
+						const target = link ?? done;
+						if (!link) done.tabIndex = -1;
+						target.focus({ preventScroll: true });
+						target.scrollIntoView({ block: "nearest", behavior: "smooth" });
+					});
+					announce({ form: form.dataset.formId ?? root.dataset.form ?? "resource-request", service: null, resource_id: resourceId ?? snap.resourceId });
+				},
+			});
+		});
+	}
+	init();
+	document.addEventListener("astro:page-load", init);
+</script>
+
+<style>
+	/* Our display rules would otherwise beat the browser's [hidden] default. */
+	.lm__done[hidden] {
+		display: none;
+	}
+
+	.lm-wrap {
+		max-width: var(--section-max, var(--content-max));
+		margin: 0 auto;
+		padding: var(--pad-top, clamp(3rem, 2rem + 4vw, 6rem)) var(--gutter) var(--pad-bottom, clamp(3rem, 2rem + 4vw, 6rem));
+	}
+
+	/* Layout: cover | text | form on wide screens; cover + text beside the
+	   form on mid screens; stacked on small screens. Form column >= 24rem. */
+	.lm {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-areas: "cover" "text" "form";
+		gap: 2rem;
+		align-items: start;
+		padding: clamp(1.75rem, 1.25rem + 3vw, 3.5rem);
+		border: 1px solid var(--section-line, var(--color-line));
+		border-radius: calc(var(--radius-card) + 6px);
+		background: var(--color-paper);
+		color: var(--color-text);
+		scroll-margin-top: calc(var(--site-header-h) + 1rem);
+	}
+
+	.lm--no-cover {
+		grid-template-areas: "text" "form";
+	}
+
+	.lm__main {
+		display: contents;
+	}
+
+	.lm__cover {
+		grid-area: cover;
+	}
+
+	.lm__text {
+		grid-area: text;
+	}
+
+	.lm__stage {
+		grid-area: form;
+	}
+
+	@media (min-width: 900px) {
+		.lm {
+			grid-template-columns: minmax(0, 1fr) minmax(24rem, 1.1fr);
+			grid-template-areas: "cover form" "text form";
+			column-gap: clamp(2rem, 1rem + 3vw, 4rem);
+		}
+
+		.lm--no-cover {
+			grid-template-areas: "text form";
+		}
+
+		.lm__cover {
+			max-width: 15rem;
+		}
+	}
+
+	}
+
+	.lm__cover {
+		margin: 0;
+		position: sticky;
+		top: calc(var(--site-header-h) + 1.5rem);
+		padding: clamp(1rem, 0.5rem + 2vw, 2rem);
+		border-radius: var(--radius-card);
+		background: var(--accent-tint);
+	}
+
+	.lm__cover :global(img) {
+		display: block;
+		width: 100%;
+		max-width: 100%;
+		height: auto;
+		object-fit: contain;
+		border-radius: 4px;
+		box-shadow:
+			0 1px 2px rgba(20, 30, 60, 0.08),
+			0 24px 40px -20px rgba(20, 30, 60, 0.4);
+	}
+
+
+	.lm__text :global(.lm__eyebrow) {
+		display: block;
+		margin-bottom: 1rem;
+		color: var(--accent-fg);
+	}
+
+	.lm h2 {
+		margin: 0;
+		font-family: var(--font-display);
+		font-size: clamp(1.6rem, 1.25rem + 1.4vw, 2.4rem);
+		font-weight: 600;
+		line-height: 1.1;
+		letter-spacing: -0.03em;
+		text-wrap: balance;
+	}
+
+	.lm__desc {
+		margin: 1rem 0 0;
+		font-size: var(--text-body);
+		line-height: 1.55;
+		color: var(--section-fg-muted, var(--color-text-muted));
+	}
+
+	.lm__contents {
+		margin-top: 1.5rem;
+		padding-top: 1.25rem;
+		border-top: 1px solid var(--section-line, var(--color-line));
+	}
+
+	.lm__label {
+		margin: 0 0 0.75rem;
+		font-family: var(--font-mono);
+		font-size: var(--text-label);
+		letter-spacing: var(--tracking-label);
+		text-transform: uppercase;
+		color: var(--accent-fg);
+	}
+
+	.lm__contents ul {
+		display: grid;
+		gap: 0.5rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		counter-reset: lm;
+	}
+
+	.lm__contents li {
+		display: grid;
+		grid-template-columns: 2rem 1fr;
+		font-size: 0.98rem;
+		line-height: 1.5;
+		counter-increment: lm;
+	}
+
+	.lm__contents li::before {
+		content: counter(lm, decimal-leading-zero);
+		font-family: var(--font-mono);
+		font-size: var(--text-label);
+		color: var(--section-fg-muted, var(--color-text-muted));
+		padding-top: 0.2rem;
+	}
+
+	.lm__stage {
+		padding: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+		border-radius: var(--radius-card);
+		background: var(--color-paper-soft);
+	}
+
+	.lm__done {
+		display: grid;
+		grid-template-columns: auto 1fr;
+		gap: 1.1rem;
+		align-items: start;
+		outline: none;
+	}
+
+	.lm__done :global(.lm__done-eyebrow) {
+		color: var(--accent-fg);
+	}
+
+	.lm__done h3 {
+		margin: 0.6rem 0 0;
+		font-family: var(--font-display);
+		font-size: 1.5rem;
+		font-weight: 600;
+		letter-spacing: -0.02em;
+	}
+
+	.lm__done p {
+		margin: 0.5rem 0 0;
+		line-height: 1.55;
+		color: var(--section-fg-muted, var(--color-text-muted));
+	}
+
+	.lm__download {
+		display: inline-flex;
+		max-width: 100%;
+		white-space: nowrap;
+		align-items: center;
+		gap: 0.6rem;
+		margin-top: 1.25rem;
+		padding: 0.95rem 1.4rem;
+		border-radius: var(--radius-pill);
+		background: var(--accent-fg);
+		color: var(--accent-on);
+		font-family: var(--font-mono);
+		font-size: var(--text-label);
+		letter-spacing: var(--tracking-label);
+		text-transform: uppercase;
+		text-decoration: none;
+		transition: transform 0.2s ease;
+	}
+
+	.lm__download:hover {
+		transform: translateY(-2px);
+	}
+
+	.lm__download:focus-visible {
+		outline: 3px solid var(--accent-fg);
+		outline-offset: 3px;
+	}
+
+	@media (max-width: 899px) {
+		.lm__cover {
+			position: static;
+			max-width: 16rem;
+		}
+	}
+
+	/* Small screens: lighter nesting so the form fields keep their width. */
+	@media (max-width: 560px) {
+		.lm {
+			padding: 1.25rem;
+		}
+
+		.lm__stage {
+			padding: 1.1rem;
+		}
+	}
+
+	@media (max-width: 420px) {
+		.lm__done {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.lm__download {
+			transition: none;
+		}
+	}
+</style>

@@ -1,0 +1,114 @@
+---
+// "Audience" block: who the service is for. One card per role: their concern,
+// then how we help.
+import type { BlockComponentProps } from "emdash/ui";
+import type { PageLayoutBlock } from "../../../emdash-env";
+import ServiceSection from "../site/ServiceSection.astro";
+
+type V = Extract<PageLayoutBlock, { _type: "audience_section" }>;
+type Props = BlockComponentProps<V>;
+
+const { value } = Astro.props;
+const roles = (value.roles ?? []).filter((r) => r.role?.trim());
+const cols = roles.length === 4 ? 2 : Math.min(3, Math.max(1, roles.length));
+---
+
+{
+	(roles.length > 0 || value.heading) && (
+		<ServiceSection value={value} class="aud">
+			{roles.length > 0 && (
+				<ul class="aud__grid" style={`--cols:${cols}`}>
+					{roles.map((r) => (
+						<li class="aud__card" data-reveal>
+							<h3 class="aud__role">{r.role}</h3>
+							{r.concern && (
+								<div class="aud__part">
+									<p class="aud__label">Their concern</p>
+									<p class="aud__concern">{r.concern}</p>
+								</div>
+							)}
+							{r.we_help && (
+								<div class="aud__part aud__part--help">
+									<p class="aud__label">How we help</p>
+									<p>{r.we_help}</p>
+								</div>
+							)}
+						</li>
+					))}
+				</ul>
+			)}
+		</ServiceSection>
+	)
+}
+
+<style>
+	.aud__grid {
+		display: grid;
+		grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
+		gap: 1.25rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.aud__card {
+		display: flex;
+		flex-direction: column;
+		gap: 1.25rem;
+		padding: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+		border: 1px solid var(--section-line, var(--color-line));
+		border-top: 3px solid var(--accent-fg);
+		border-radius: 4px 4px var(--radius-card) var(--radius-card);
+		background: color-mix(in srgb, var(--color-paper) 60%, transparent);
+	}
+
+	.aud__role {
+		margin: 0;
+		font-family: var(--font-display);
+		font-size: 1.35rem;
+		font-weight: 600;
+		letter-spacing: -0.02em;
+		line-height: 1.2;
+	}
+
+	.aud__label {
+		margin: 0 0 0.4rem;
+		font-family: var(--font-mono);
+		font-size: var(--text-label);
+		letter-spacing: var(--tracking-label);
+		text-transform: uppercase;
+		color: var(--section-fg-muted, var(--color-text-muted));
+	}
+
+	.aud__part p:not(.aud__label) {
+		margin: 0;
+		font-size: 1rem;
+		line-height: 1.55;
+	}
+
+	.aud__concern {
+		color: var(--section-fg-muted, var(--color-text-muted));
+	}
+
+	.aud__part--help {
+		margin-top: auto;
+		padding-top: 1.25rem;
+		border-top: 1px dashed var(--section-line, var(--color-line));
+	}
+
+	.aud__part--help .aud__label {
+		color: var(--accent-fg);
+	}
+
+	@media (max-width: 900px) {
+		.aud__grid {
+			grid-template-columns: repeat(min(var(--cols, 3), 2), minmax(0, 1fr));
+		}
+	}
+
+	@media (max-width: 620px) {
+		.aud__grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

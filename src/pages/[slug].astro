@@ -3,13 +3,15 @@ import { getEmDashEntry, getSeoMeta, decodeSlug, getSiteSettings } from "emdash"
 import { Blocks } from "emdash/ui";
 import Base from "../layouts/Base.astro";
 import PageTitle from "../components/site/PageTitle.astro";
-import { blockComponents, startsWithHero } from "../utils/block-components";
+import { blockComponents, pageAccent, startsWithHero } from "../utils/block-components";
+import { labeledBlockComponents, showBlockLabels } from "../utils/block-components-labeled";
 import { resolveStarterSiteIdentity } from "../utils/site-identity";
+import { breadcrumbJsonLd, faqJsonLd, serviceJsonLd } from "../utils/json-ld";
 
 const slug = decodeSlug(Astro.params.slug);
 
 if (!slug) {
-	return Astro.redirect("/404");
+	return Astro.rewrite("/404"); // render the 404 page with a real 404 status (a 302 to /404 is a soft 404)
 }
 
 // The CMS home page is served at "/"; keep one canonical URL.
@@ -21,21 +23,55 @@ if (slug === "home") {
 const { entry: page, cacheHint, isPreview } = await getEmDashEntry("pages", slug);
 
 if (!page) {
-	return Astro.redirect("/404");
+	return Astro.rewrite("/404"); // render the 404 page with a real 404 status (a 302 to /404 is a soft 404)
 }
 
 if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 const { siteTitle } = resolveStarterSiteIdentity(await getSiteSettings());
 const heroFirst = startsWithHero(page.data.layout);
+// The service hero's practice colour tints the whole page (--service-accent).
+const accent = pageAccent(page.data.layout);
 
 const seo = getSeoMeta(page, {
 	siteTitle,
 	siteUrl: Astro.url.origin,
 	path: Astro.url.pathname.replace(/\/$/, ""),
 });
+
+// Structured data: breadcrumb on every page, FAQPage from any FAQ block, and a
+// Service entity on pages that carry the "service" marker in their SEO fields
+// (see slugs below). Nothing here is invented: it mirrors what the page shows.
+const path = Astro.url.pathname.replace(/\/$/, "");
+const SERVICE_SLUGS = new Set([
+	"drupal-development",
+	"drupal-migration",
+	"drupal-10-end-of-life",
+	"drupal-support-maintenance",
+	"headless-cms-development",
+	"payload-cms-development",
+	"ai-agents-automation",
+	"cloud-devops-consulting",
+	"devops-cloud-engineering",
+	"ai-engineering",
+]);
+const faqItems = (page.data.layout ?? [])
+	.filter((b) => b._type === "faq_section")
+	.flatMap((b) => ((b as { items?: { question?: string | null; answer?: string | null }[] }).items ?? []));
+const jsonLd = [
+	breadcrumbJsonLd(Astro.url.origin, [
+		{ name: "Home", path: "/" },
+		...(SERVICE_SLUGS.has(slug) ? [{ name: "Services", path: "/services" }] : []),
+		{ name: page.data.title, path },
+	]),
+	...(SERVICE_SLUGS.has(slug)
+		? [serviceJsonLd({ origin: Astro.url.origin, name: page.data.title, description: seo.description ?? "", path })]
+		: []),
+	faqJsonLd(faqItems),
+].filter(Boolean) as unknown[];
 ---
 
 <Base
+	jsonLd={jsonLd}
 	title={seo.title}
 	pageTitle={seo.ogTitle}
 	description={seo.description}
@@ -46,5 +82,14 @@ const seo = getSeoMeta(page, {
 >
 	{!heroFirst && <PageTitle title={page.data.title} edit={page.edit.title} settings={page.data} />}
 
-	<Blocks value={page.data.layout} components={blockComponents} />
+	<div class="page-accent" data-accent={accent}>
+		<Blocks value={page.data.layout} components={showBlockLabels(Astro.url, slug) ? labeledBlockComponents : blockComponents} />
+	</div>
 </Base>
+
+<style>
+	/* Wrapper only carries the accent tokens; it adds no box. */
+	.page-accent {
+		display: contents;
+	}
+</style>

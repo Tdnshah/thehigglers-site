@@ -1,0 +1,512 @@
+{
+ "title": "DevOps and Cloud Engineering",
+ "seo": {
+  "title": "DevOps Consulting and Cloud Engineering",
+  "description": "DevOps consulting for CI/CD, infrastructure as code, Kubernetes, observability, SRE and cloud cost optimisation. Assessment-led, built in your accounts."
+ },
+ "layout": [
+  {
+   "_type": "service_hero",
+   "variant": "dark",
+   "accent": "devops",
+   "eyebrow": "DevOps and cloud engineering",
+   "headline": "Release on a normal Tuesday. Recover in minutes. Know what your cloud costs.",
+   "subheadline": "We design and run delivery pipelines, infrastructure as code, Kubernetes platforms and observability for product teams. Every engagement starts with an assessment, and everything we build lives in your repositories and your cloud accounts.",
+   "audience": "For CTOs, platform engineers, DevOps leads and architects",
+   "primary_cta_label": "Request a DevOps assessment",
+   "primary_cta_href": "#enquiry",
+   "image": "art:devops-hero",
+   "image_caption": "Pipeline stages, clusters, environments and observability signals in one topology.",
+   "highlights": [
+    {
+     "label": "CI/CD and GitOps"
+    },
+    {
+     "label": "Infrastructure as code"
+    },
+    {
+     "label": "Kubernetes"
+    },
+    {
+     "label": "Observability and SRE"
+    },
+    {
+     "label": "Cloud cost optimisation"
+    }
+   ],
+   "proof_note": "Assessment first. No proprietary tooling, no lock-in to us.",
+   "secondary_cta_label": "Get the DevOps readiness checklist",
+   "secondary_cta_href": "#devops-readiness-checklist"
+  },
+  {
+   "_type": "problem_solution",
+   "eyebrow": "Where teams get stuck",
+   "heading": "Eight operational problems we are asked to fix",
+   "description": "Most teams don't lack tools. They lack a delivery system that makes the safe path the easy path. These are the problems that usually start the conversation.",
+   "items": [
+    {
+     "problem": "Deployments that fail or need babysitting",
+     "impact": "Releases depend on one person who knows the steps. Failures surface in production, rollbacks are improvised and teams start batching changes to avoid the pain.",
+     "solution": "A pipeline that builds once, tests automatically and promotes the same artefact through every environment. Health checks gate each stage and rollback is a single, rehearsed action."
+    },
+    {
+     "problem": "Manual releases and change windows",
+     "impact": "Every release needs a meeting, a checklist and a quiet weekend. Lead time grows, changes get bigger and each one carries more risk.",
+     "solution": "Trunk-based workflows, automated approvals where policy allows and GitOps reconciliation, so the repository is the record of what runs where."
+    },
+    {
+     "problem": "Infrastructure that doesn't scale with demand",
+     "impact": "Capacity is sized by guesswork. Traffic spikes cause outages, and quiet periods leave you paying for idle servers.",
+     "solution": "Load-tested autoscaling for containers and nodes, right-sized instance families and capacity plans tied to real usage data rather than estimates."
+    },
+    {
+     "problem": "Cloud spend nobody can explain",
+     "impact": "The invoice rises each quarter but no one can attribute it to a team, a product or a customer. Cost conversations turn into blame.",
+     "solution": "Tagging and allocation standards, cost dashboards per team, commitment planning and a short list of optimisations ranked by saving and effort."
+    },
+    {
+     "problem": "Poor observability",
+     "impact": "Incidents are reported by customers first. Engineers spend the first hour of each incident finding the right log rather than fixing the fault.",
+     "solution": "OpenTelemetry instrumentation, metrics, logs and traces correlated in one place, and alerts on symptoms users feel rather than on every CPU spike."
+    },
+    {
+     "problem": "Reliability that rests on heroics",
+     "impact": "The same incidents recur. On-call is exhausting, post-incident reviews produce actions that never ship and nobody agrees how reliable is reliable enough.",
+     "solution": "Service level objectives with error budgets, runbooks, blameless reviews with tracked actions and a sustainable on-call rota."
+    },
+    {
+     "problem": "Security and compliance gaps",
+     "impact": "Long-lived keys in CI, broad IAM roles, unscanned images and no record of what went into a build. Audits become a scramble.",
+     "solution": "Short-lived credentials through OIDC federation, least-privilege roles, image and dependency scanning, SBOMs, signed artefacts and centralised secrets."
+    },
+    {
+     "problem": "Engineers buried in infrastructure",
+     "impact": "Product developers write YAML, debug clusters and wait for tickets. Feature work slows and the platform knowledge sits with two people.",
+     "solution": "Golden paths and self-service templates on an internal developer platform, so teams can create and ship a service without becoming infrastructure specialists."
+    }
+   ]
+  },
+  {
+   "_type": "card_grid",
+   "_version": 2,
+   "eyebrow": "What we do",
+   "heading": "DevOps and cloud services",
+   "description": "Take one service for a specific problem or combine them into a programme. Each one ends with code, documentation and a team that can run it.",
+   "columns": "4",
+   "variant": "text",
+   "gap": "medium",
+   "background": "soft",
+   "cards": [
+    {
+     "title": "DevOps consulting",
+     "description": "Independent review of your delivery process, tooling and team practices, with a prioritised roadmap rather than a tool shopping list."
+    },
+    {
+     "title": "CI/CD design and implementation",
+     "description": "Pipelines in GitHub Actions or GitLab CI with caching, parallel tests, quality gates, environment promotion and audit trails."
+    },
+    {
+     "title": "Infrastructure as code",
+     "description": "Terraform, OpenTofu, Pulumi or CloudFormation with reusable modules, remote state, plan reviews in pull requests and drift detection."
+    },
+    {
+     "title": "Docker and containerisation",
+     "description": "Small, reproducible images with multi-stage builds, non-root users, pinned base images and a sensible tagging strategy."
+    },
+    {
+     "title": "Kubernetes implementation and management",
+     "description": "Managed clusters such as EKS, set up with sane defaults: namespaces, resource limits, network policies, autoscaling, upgrades and Gateway API ingress."
+    },
+    {
+     "title": "Cloud architecture",
+     "description": "Account structure, networking, identity, data stores and service choices designed against the six AWS Well-Architected pillars."
+    },
+    {
+     "title": "AWS infrastructure engineering",
+     "description": "Multi-account landing zones, VPC design, IAM, ECS or EKS, RDS and Aurora, S3, CloudFront and the guardrails that keep them consistent."
+    },
+    {
+     "title": "Deployment automation",
+     "description": "Blue-green, canary and rolling strategies, database migration handling and automated rollback, so a release is routine."
+    },
+    {
+     "title": "Monitoring and observability",
+     "description": "OpenTelemetry instrumentation, Prometheus metrics, Grafana dashboards, log aggregation, tracing and alert routing that people trust."
+    },
+    {
+     "title": "Reliability engineering and SRE",
+     "description": "SLOs and error budgets, incident process, runbooks, capacity planning and game days that test assumptions before customers do."
+    },
+    {
+     "title": "Infrastructure security",
+     "description": "Least-privilege IAM, OIDC for CI, secrets management, image scanning, SBOMs, artefact signing and policy as code."
+    },
+    {
+     "title": "Performance and cost optimisation",
+     "description": "Rightsizing, autoscaling tuning, storage lifecycle rules, commitment planning and unit cost reporting, mapped to the FinOps Framework."
+    },
+    {
+     "title": "Backup and disaster recovery",
+     "description": "Backups defined in code, cross-account copies, RPO and RTO agreed per service, and restore tests run on a schedule."
+    },
+    {
+     "title": "Environment management",
+     "description": "Consistent development, staging and production environments, ephemeral preview environments per pull request and controlled configuration."
+    },
+    {
+     "title": "Platform engineering",
+     "description": "Internal developer platforms with golden paths, service templates and self-service, built around how your developers already work."
+    },
+    {
+     "title": "Managed infrastructure support",
+     "description": "Ongoing patching, upgrades, monitoring, cost reviews and incident support under an agreed scope and response times."
+    }
+   ]
+  },
+  {
+   "_type": "architecture_section",
+   "eyebrow": "Reference pipeline",
+   "heading": "What a dependable delivery path looks like",
+   "description": "This is the shape we work towards, adapted to your stack and constraints. Not every team needs every stage on day one. The assessment decides the order.",
+   "image": "art:devops-pipeline",
+   "image_caption": "Reference CI/CD pipeline with infrastructure as code alongside and a monitoring feedback loop.",
+   "layout": "image_full",
+   "callouts": [
+    {
+     "title": "Commit and review",
+     "description": "Small changes on short-lived branches. Pull requests run linting, unit tests and an infrastructure plan, so reviewers see the impact before merge."
+    },
+    {
+     "title": "Build once",
+     "description": "One immutable artefact per commit, built in an ephemeral runner. The same image moves through every environment, so what you tested is what you ship."
+    },
+    {
+     "title": "Test and scan",
+     "description": "Integration tests, dependency and image scanning, and secret detection. Findings fail the build by policy, not by opinion."
+    },
+    {
+     "title": "Artefact and provenance",
+     "description": "Images are signed and stored with an SBOM and build provenance, aligned with the SLSA Build track, so you can trace any running container back to source."
+    },
+    {
+     "title": "Infrastructure as code alongside",
+     "description": "Infrastructure changes follow the same review, plan and apply flow as application code, with remote state and drift detection."
+    },
+    {
+     "title": "Staged deploys and approvals",
+     "description": "Automatic promotion to staging, then production through GitOps with Argo CD or Flux. Approvals apply only where risk or regulation calls for them."
+    },
+    {
+     "title": "Rollback and feedback",
+     "description": "Canary or blue-green releases watch SLO signals and roll back automatically. Deployment events feed the DORA metrics your team reviews each month."
+    }
+   ]
+  },
+  {
+   "_type": "tech_stack",
+   "eyebrow": "Tools",
+   "heading": "Technology we work with",
+   "description": "We pick tools for fit, licence and your team's existing skills. Where you already have a working choice, we build on it rather than replace it.",
+   "groups": [
+    {
+     "label": "Cloud platforms",
+     "items": "AWS, Google Cloud, Microsoft Azure"
+    },
+    {
+     "label": "Containers and orchestration",
+     "items": "Docker, Kubernetes, Amazon EKS, Amazon ECS, Helm, Kustomize, Gateway API, Karpenter"
+    },
+    {
+     "label": "Infrastructure as code",
+     "items": "Terraform, OpenTofu, Pulumi, AWS CloudFormation, AWS CDK, Ansible"
+    },
+    {
+     "label": "CI/CD and GitOps",
+     "items": "GitHub Actions, GitLab CI, Argo CD, Argo Rollouts, Flux"
+    },
+    {
+     "label": "Observability",
+     "items": "OpenTelemetry, Prometheus, Grafana, Loki, Tempo, Alertmanager, Amazon CloudWatch"
+    },
+    {
+     "label": "Security and supply chain",
+     "items": "Trivy, Syft, Sigstore Cosign, HashiCorp Vault, OpenBao, AWS Secrets Manager, External Secrets Operator, Kyverno, OPA"
+    },
+    {
+     "label": "Cost and FinOps",
+     "items": "AWS Cost Explorer, Cost and Usage Reports, OpenCost, FOCUS cost data, AWS Budgets"
+    },
+    {
+     "label": "Backup and recovery",
+     "items": "AWS Backup, Velero, database point-in-time recovery, cross-region replication"
+    }
+   ]
+  },
+  {
+   "_type": "process_steps",
+   "eyebrow": "How we work",
+   "heading": "Assessment first, then small, safe increments",
+   "description": "We don't start by rebuilding your platform. We measure where you are, agree what matters and change one thing at a time with a way back.",
+   "style": "timeline",
+   "steps": [
+    {
+     "phase": "Week 1",
+     "title": "Discovery and access",
+     "description": "Interviews with engineering, product and operations. Read-only access to cloud accounts, repositories and monitoring, agreed in writing.",
+     "deliverable": "Access plan and current-state map"
+    },
+    {
+     "phase": "Weeks 1 to 2",
+     "title": "Assessment",
+     "description": "We review pipelines, IaC coverage, environments, observability, security posture, recovery readiness and cost. We baseline the DORA metrics where data exists.",
+     "deliverable": "Assessment report with scored findings"
+    },
+    {
+     "phase": "Week 3",
+     "title": "Roadmap",
+     "description": "Findings ranked by risk, effort and value. You choose the order; we explain the trade-offs of each option, including doing nothing.",
+     "deliverable": "Prioritised roadmap and estimate"
+    },
+    {
+     "phase": "Weeks 4 onwards",
+     "title": "Foundations",
+     "description": "The changes everything else depends on: IaC for core infrastructure, a reference pipeline, identity and secrets, and baseline observability.",
+     "deliverable": "Working pipeline and IaC in your repositories"
+    },
+    {
+     "phase": "Iterative",
+     "title": "Incremental rollout",
+     "description": "Services move onto the new path one at a time, each with a rollback plan. Your engineers pair with ours on every change.",
+     "deliverable": "Migrated services and runbooks"
+    },
+    {
+     "phase": "Ongoing",
+     "title": "Handover or managed support",
+     "description": "Documentation, recorded walkthroughs and a supported handover period. If you prefer, we stay on under a managed support scope.",
+     "deliverable": "Operational handbook and support plan"
+    }
+   ]
+  },
+  {
+   "_type": "proof_points",
+   "eyebrow": "Industry evidence",
+   "heading": "What the research says about delivery and cloud operations",
+   "items": [
+    {
+     "value": "5",
+     "label": "DORA software delivery metrics: change lead time, deployment frequency, failed deployment recovery time, change fail rate and deployment rework rate",
+     "note": "Source: dora.dev. Rework rate added in the 2024 Accelerate State of DevOps report."
+    },
+    {
+     "value": "90%",
+     "label": "of organisations have adopted at least one internal platform",
+     "note": "Source: Google Cloud, 2025 DORA State of AI-assisted Software Development report, 24 September 2025"
+    },
+    {
+     "value": "85%",
+     "label": "of cloud decision-makers say managing cloud spend remains a top challenge",
+     "note": "Source: Flexera 2026 State of the Cloud Report, 18 March 2026, survey of 750+"
+    },
+    {
+     "value": "29%",
+     "label": "estimated wasted cloud spend, rising for the first time in five years",
+     "note": "Source: Flexera 2026 State of the Cloud Report"
+    },
+    {
+     "value": "54%",
+     "label": "cite understanding application dependencies as the biggest barrier to cloud migration",
+     "note": "Source: Flexera 2026 State of the Cloud Report"
+    },
+    {
+     "value": "March 2026",
+     "label": "Community Ingress NGINX controller retired, with no further releases or security fixes",
+     "note": "Source: kubernetes.io blog, 11 November 2025"
+    }
+   ]
+  },
+  {
+   "_type": "engagement_models",
+   "eyebrow": "Ways to engage",
+   "heading": "Engagement models",
+   "description": "Durations below are estimates for typical scopes. We confirm scope, timeline and price in writing after the first call.",
+   "models": [
+    {
+     "name": "DevOps assessment",
+     "best_for": "Teams that want an independent view of delivery, reliability, security and cost before committing to a programme.",
+     "includes": "Stakeholder interviews\nReview of pipelines, IaC, environments and observability\nSecurity, recovery and cost review\nDORA metrics baseline where data exists\nScored findings and a prioritised roadmap",
+     "commitment": "Fixed scope, 2 to 3 weeks (estimate)",
+     "cta_label": "Request a DevOps assessment",
+     "cta_href": "#enquiry",
+     "featured": true
+    },
+    {
+     "name": "Implementation project",
+     "best_for": "A defined outcome such as a new CI/CD pipeline, IaC for an existing estate, a Kubernetes migration or an observability stack.",
+     "includes": "Design document and agreed acceptance criteria\nImplementation in your repositories and accounts\nPairing with your engineers\nRunbooks and handover sessions",
+     "commitment": "Scoped per project, typically 4 to 12 weeks (estimate)",
+     "cta_label": "Discuss a project",
+     "cta_href": "#enquiry",
+     "featured": false
+    },
+    {
+     "name": "Platform engineering programme",
+     "best_for": "Organisations with several product teams that want golden paths, self-service environments and a shared platform roadmap.",
+     "includes": "Platform product discovery with developers\nGolden paths and service templates\nSelf-service environments and guardrails\nAdoption tracking and quarterly roadmap reviews",
+     "commitment": "Phased, 3 to 6 months per phase (estimate)",
+     "cta_label": "Plan a platform programme",
+     "cta_href": "#enquiry",
+     "featured": false
+    },
+    {
+     "name": "Managed infrastructure support",
+     "best_for": "Teams that want an experienced partner to keep infrastructure patched, monitored, costed and recoverable.",
+     "includes": "Patching, upgrades and certificate renewals\nMonitoring and alert response within agreed hours\nMonthly cost and reliability review\nScheduled restore tests",
+     "commitment": "Monthly, scope and response times agreed upfront (estimate)",
+     "cta_label": "Ask about support",
+     "cta_href": "#enquiry",
+     "featured": false
+    }
+   ]
+  },
+  {
+   "_type": "case_studies",
+   "eyebrow": "Capability examples",
+   "heading": "Typical engagement shapes",
+   "description": "These describe the kind of work we take on and how we approach it. They are illustrative, not reports of specific client results.",
+   "items": [
+    {
+     "kind": "capability_example",
+     "sector": "SaaS product team",
+     "title": "From manual releases to GitOps",
+     "challenge": "A product team deploys by SSH and a shared checklist. Releases happen fortnightly, out of hours, and rollbacks mean restoring a server snapshot.",
+     "approach": "Containerise the services, build one image per commit in GitHub Actions, and deploy to Kubernetes through Argo CD with canary analysis on error rate and latency.",
+     "outcome": "The engagement is designed to make releases a routine daytime event, with rollback by reverting a commit and DORA metrics tracked from the first week.",
+     "tags": "CI/CD, GitOps, Kubernetes, Argo CD"
+    },
+    {
+     "kind": "capability_example",
+     "sector": "Platform team",
+     "title": "Taking over an inherited Kubernetes cluster",
+     "challenge": "A cluster built by a former contractor runs production. It is two minor versions behind, uses the retired Ingress NGINX controller and nobody has the original setup scripts.",
+     "approach": "Capture the live state into Terraform or OpenTofu and Helm, add resource limits and network policies, plan the Gateway API migration and rehearse version upgrades on a copy.",
+     "outcome": "The aim is a cluster your team can rebuild from code, upgrade on a schedule and reason about without the original author.",
+     "tags": "Kubernetes, IaC, Gateway API, Upgrades"
+    },
+    {
+     "kind": "capability_example",
+     "sector": "Growing AWS estate",
+     "title": "Cloud cost review and allocation",
+     "challenge": "Monthly AWS spend has grown faster than usage. Costs sit in one account with partial tagging, so no team can see its own share.",
+     "approach": "Apply a tagging standard through policy, split workloads into accounts, report cost per team from Cost and Usage Reports and rank savings by effort.",
+     "outcome": "The output is a shared view of who spends what, a ranked list of savings with owners, and a monthly review rhythm the team keeps running.",
+     "tags": "FinOps, AWS, Tagging, Rightsizing"
+    },
+    {
+     "kind": "capability_example",
+     "sector": "Regulated service",
+     "title": "Proving disaster recovery works",
+     "challenge": "Backups exist but have never been restored end to end. Recovery objectives are undocumented and the recovery steps live in one engineer's head.",
+     "approach": "Agree RPO and RTO per service, define backups and cross-account copies in code, script the restore and run a timed recovery exercise.",
+     "outcome": "The result is a recovery plan backed by evidence from a real restore, with gaps recorded and owned rather than assumed away.",
+     "tags": "Backup, DR, RPO, RTO"
+    }
+   ]
+  },
+  {
+   "_type": "faq_section",
+   "_version": 1,
+   "heading": "Questions teams ask before engaging",
+   "items": [
+    {
+     "question": "Will this lock us into a cloud provider, or into you?",
+     "answer": "Neither, as far as we can help it. Everything lives in your repositories and your cloud accounts, using open tools such as OpenTofu, Kubernetes, OpenTelemetry and Argo CD where they fit. Some managed services do tie you to a provider. We name those trade-offs explicitly so you choose them knowingly."
+    },
+    {
+     "question": "How much does DevOps consulting cost?",
+     "answer": "It depends on scope, so we don't publish a rate card. The assessment is a fixed-scope, fixed-price engagement that we quote after a short call. Implementation and support are estimated from the assessment findings, and every estimate is in writing before work starts."
+    },
+    {
+     "question": "What access do you need, and how do you keep it safe?",
+     "answer": "We start read-only. Access is granted through your identity provider or IAM roles with named users, short-lived credentials and MFA. Write access is scoped to agreed environments and removed at the end of the engagement. We never ask for secrets to be sent over chat or email."
+    },
+    {
+     "question": "Do you provide on-call or 24/7 support?",
+     "answer": "Managed support covers agreed hours and response times by default. Out-of-hours cover is something we agree per engagement, based on your SLOs and what is realistic. We would rather help you build a sustainable rota than promise cover we can't staff well."
+    },
+    {
+     "question": "Can you work with our existing DevOps or platform team?",
+     "answer": "Yes, and that is the usual set-up. We pair on changes, follow your review process and conventions, and leave decisions with your team. The aim is that your engineers own the result, not that they depend on us."
+    },
+    {
+     "question": "Should we go multi-cloud?",
+     "answer": "Usually not for its own sake. Running across clouds multiplies tooling, skills and failure modes. It makes sense for specific reasons, such as regulation, data residency or a service only one provider offers. We help you design for portability where it matters and depth where it doesn't."
+    },
+    {
+     "question": "Do we actually need Kubernetes?",
+     "answer": "Not always. For a handful of services, a managed container service such as Amazon ECS or a platform service is often simpler to run. Kubernetes earns its operational cost when you have many services, several teams or portability needs. The assessment gives you a recommendation with reasons."
+    },
+    {
+     "question": "Terraform or OpenTofu?",
+     "answer": "HashiCorp moved Terraform to the Business Source Licence in August 2023, and OpenTofu was forked under the Linux Foundation with the MPL 2.0 licence. Both work well. We check your licence position, provider support and existing state, then recommend one. Migration between them is usually straightforward for common setups."
+    },
+    {
+     "question": "How do you measure whether it worked?",
+     "answer": "We baseline the DORA delivery metrics, SLO attainment and cost allocation during the assessment, then report against the same measures. We don't promise numbers upfront. We agree targets with you once we know where you are starting from."
+    },
+    {
+     "question": "What happens at handover?",
+     "answer": "You get the code, architecture decision records, runbooks and recorded walkthroughs, followed by a supported handover period. We run at least one incident drill or restore test with your team before we step back."
+    }
+   ]
+  },
+  {
+   "_type": "card_grid",
+   "_version": 2,
+   "eyebrow": "Further reading",
+   "heading": "From our blog",
+   "columns": "1",
+   "variant": "link-row",
+   "cards": [
+    {
+     "title": "Book review: is The Kubernetes Bible, 2nd edition, worth your time?",
+     "description": "Our take on a practical Kubernetes reference for engineers moving from containers to clusters.",
+     "href": "https://thehigglers.com/posts/book-review-is-the-kubernetes-bible-2nd-edition-worth-your-time",
+     "cta_label": "Read the review",
+     "new_tab": false
+    }
+   ]
+  },
+  {
+   "_type": "lead_magnet",
+   "eyebrow": "Free resource",
+   "title": "DevOps readiness checklist",
+   "description": "A self-scoring checklist across nine areas of delivery and cloud operations, including a cloud cost optimisation section. Use it to find your weakest area before you spend on tools.",
+   "contents": "Delivery pipeline and release practices\nInfrastructure as code and environments\nObservability and reliability\nSecurity, secrets and supply chain\nBackup and disaster recovery\nCloud cost optimisation\nTeam practices and a simple scoring scheme",
+   "cover_image": "art:resource-devops-checklist",
+   "resource_id": "devops-readiness-checklist",
+   "file_url": "/resources/devops-readiness-checklist.pdf",
+   "form": "resource-request",
+   "button_label": "Send me the checklist"
+  },
+  {
+   "_type": "cta_band",
+   "style": "assessment",
+   "eyebrow": "Start with evidence",
+   "heading": "Request a DevOps assessment",
+   "description": "In two to three weeks (estimate) you get a scored view of your delivery, reliability, security and cloud cost, plus a roadmap your team can act on with or without us.",
+   "primary_cta_label": "Request a DevOps assessment",
+   "primary_cta_href": "#enquiry",
+   "reassurance": "A senior engineer reads every enquiry and replies personally."
+  },
+  {
+   "_type": "form_section",
+   "_version": 1,
+   "form": "project-enquiry",
+   "service": "devops-cloud",
+   "eyebrow": "Get in touch",
+   "heading": "Tell us about your infrastructure",
+   "description": "Share where you run today, what hurts and what you want to change. A senior engineer reads every enquiry and replies with next steps, not a sales sequence.",
+   "success_heading": "Thank you, {name}."
+  }
+ ]
+}

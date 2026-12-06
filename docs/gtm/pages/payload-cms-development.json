@@ -1,0 +1,686 @@
+{
+ "title": "Payload CMS Development",
+ "seo": {
+  "title": "Payload CMS Development Services",
+  "description": "Payload CMS development for Next.js teams: content modelling, access control, admin customisation, migration, upgrades and ongoing support."
+ },
+ "layout": [
+  {
+   "_type": "service_hero",
+   "variant": "product",
+   "accent": "payload",
+   "eyebrow": "Payload CMS development",
+   "headline": "Payload CMS, built properly inside your Next.js application.",
+   "subheadline": "We design, build and support Payload 3 projects: content models editors understand, access rules you can audit and deployments your team can run. TypeScript throughout, and yours to own.",
+   "audience": "For product owners, tech leads and Next.js teams",
+   "primary_cta_label": "Discuss your Payload project",
+   "primary_cta_href": "#enquiry",
+   "secondary_cta_label": "Get the Payload implementation planning guide",
+   "secondary_cta_href": "#payload-implementation-guide",
+   "image": "art:payload-hero",
+   "image_caption": "A collection defined in TypeScript, and the admin edit view Payload generates from it.",
+   "highlights": [
+    {
+     "label": "Payload 3.x"
+    },
+    {
+     "label": "Next.js App Router"
+    },
+    {
+     "label": "TypeScript end to end"
+    },
+    {
+     "label": "Postgres, MongoDB or SQLite"
+    },
+    {
+     "label": "Self-hosted or serverless"
+    }
+   ],
+   "proof_note": "Senior engineers with delivered Payload projects. You keep the code, the data and the infrastructure."
+  },
+  {
+   "_type": "proof_points",
+   "eyebrow": "Payload at a glance",
+   "heading": "Facts worth knowing before you commit",
+   "background": "soft",
+   "items": [
+    {
+     "value": "MIT",
+     "label": "Open-source licence, no licence fee, self-hostable",
+     "note": "Source: LICENSE.md, payloadcms/payload on GitHub"
+    },
+    {
+     "value": "3.x",
+     "label": "Current stable release line, with 4.0 in public beta since October 2026",
+     "note": "Source: Payload GitHub releases and blog"
+    },
+    {
+     "value": "3",
+     "label": "Official database families: Postgres, MongoDB and SQLite",
+     "note": "Source: Payload database documentation"
+    },
+    {
+     "value": "Next.js",
+     "label": "Payload 3 installs directly into your Next.js app folder",
+     "note": "Source: Payload installation documentation"
+    }
+   ]
+  },
+  {
+   "_type": "audience_section",
+   "eyebrow": "Who this is for",
+   "heading": "Three kinds of team ask us about Payload",
+   "description": "The starting point changes the first step. We begin where you are, not with a standard proposal.",
+   "roles": [
+    {
+     "role": "Teams evaluating Payload",
+     "concern": "You like the code-first model, but need confidence it fits your content, editors and hosting before you commit budget.",
+     "we_help": "A short architecture and schema workshop: a draft content model, an access model, hosting options and a phased plan, with risks stated plainly."
+    },
+    {
+     "role": "Teams already running Payload",
+     "concern": "The project works, but access rules have grown tangled, migrations feel risky, pages are slow or the 2.x to 3.x upgrade keeps slipping.",
+     "we_help": "An audit with a prioritised fix list, then hands-on engineering alongside your developers until the platform is stable."
+    },
+    {
+     "role": "Product teams on Next.js",
+     "concern": "You need structured content, authentication and an admin panel inside the app you already ship, without running a separate content service.",
+     "we_help": "Payload added to your existing codebase, typed data access through the Local API, live preview for editors and a deployment that fits your pipeline."
+    }
+   ]
+  },
+  {
+   "_type": "problem_solution",
+   "eyebrow": "Where projects go wrong",
+   "heading": "Common Payload problems, and how we fix them",
+   "description": "Payload gives developers a lot of control. That control moves decisions onto your team, and most problems trace back to a handful of them.",
+   "items": [
+    {
+     "problem": "A content model shaped like page designs",
+     "impact": "Fields mirror one layout. Reusing content across pages, apps or locales becomes copy and paste, and every redesign means schema changes.",
+     "solution": "We model content around what it is, then compose pages from blocks. Collections, globals, relationships and blocks each get a clear job."
+    },
+    {
+     "problem": "Access control scattered across files",
+     "impact": "Rules live in dozens of collection and field functions. Nobody can say for certain who can read drafts or edit another team's content.",
+     "solution": "We agree an access matrix first, implement it as shared, tested functions, and check every Local API call, which skips access control by default."
+    },
+    {
+     "problem": "Schema changes that break production",
+     "impact": "On Postgres, development push mode and production migrations get mixed. Deployments fail, or data changes in ways nobody reviewed.",
+     "solution": "A migration discipline: push mode only on throwaway local databases, generated migrations reviewed in pull requests, and migrations run in CI before the build."
+    },
+    {
+     "problem": "Uploads lost or capped after deployment",
+     "impact": "Files written to an ephemeral filesystem disappear on redeploy, and serverless request limits block larger uploads.",
+     "solution": "A storage adapter such as S3, Azure, Google Cloud Storage or Vercel Blob from day one, with direct client uploads where request limits apply."
+    },
+    {
+     "problem": "Scheduled work that never runs",
+     "impact": "Scheduled publishing and background jobs are configured, but nothing executes them. Content goes live late or not at all.",
+     "solution": "A job runner matched to your hosting: a separate worker process on servers, or a cron-triggered endpoint on serverless platforms."
+    },
+    {
+     "problem": "An upgrade that keeps slipping",
+     "impact": "Projects on Payload 2.x fall behind on fixes, because the move into Next.js touches config, custom components and stored data.",
+     "solution": "A planned upgrade: code inventory, reserved field and rich text checks, a rehearsed data migration and a clear rollback point."
+    }
+   ]
+  },
+  {
+   "_type": "architecture_section",
+   "eyebrow": "Architecture",
+   "heading": "How a Payload application fits together",
+   "description": "Payload 3 runs inside your Next.js application. The admin panel, the APIs and your front end share one codebase and one deployment. That simplifies hosting, and it raises the stakes on structure.",
+   "image": "art:payload-architecture",
+   "image_caption": "Payload inside a Next.js app: config, access control and hooks around the Local API, REST and GraphQL, with database and storage adapters underneath.",
+   "layout": "image_full",
+   "background": "soft",
+   "callouts": [
+    {
+     "title": "Config as code",
+     "description": "Collections, globals, fields and blocks are TypeScript. Types are generated from the config, so front-end mistakes surface at compile time rather than in production."
+    },
+    {
+     "title": "Access control and hooks",
+     "description": "Access functions at collection and field level decide who can do what. Hooks run business logic before and after each operation, close to the data."
+    },
+    {
+     "title": "Three ways to read data",
+     "description": "Server components call the Local API directly, without an HTTP round trip. REST and GraphQL serve mobile apps, integrations and partners."
+    },
+    {
+     "title": "Database and storage adapters",
+     "description": "Postgres, MongoDB or SQLite through official adapters. Files go to object storage through a storage adapter, not the server disk."
+    },
+    {
+     "title": "Editorial workflow",
+     "description": "Versions, drafts, autosave and scheduled publishing, with live preview rendering your real front end inside the admin panel."
+    },
+    {
+     "title": "Background work",
+     "description": "The jobs queue handles imports, scheduled publishing and slow tasks outside the request, with a runner suited to your hosting."
+    }
+   ]
+  },
+  {
+   "_type": "card_grid",
+   "eyebrow": "What we do",
+   "heading": "Payload CMS services",
+   "description": "Take one area on its own, or combine them into a full build. Every piece is written in TypeScript, reviewed and documented.",
+   "variant": "text",
+   "columns": "3",
+   "cards": [
+    {
+     "title": "Payload implementation",
+     "description": "New Payload 3 projects from config to production: content model, admin, access, front end, hosting and handover."
+    },
+    {
+     "title": "Custom development",
+     "description": "Custom endpoints, hooks, integrations and business logic, tested and documented so your team can extend them."
+    },
+    {
+     "title": "Content modelling and schema architecture",
+     "description": "Collections, globals, relationships and blocks designed for reuse, localisation and change you have not planned yet."
+    },
+    {
+     "title": "Admin customisation",
+     "description": "Custom views, dashboards, list columns and field components, so the admin panel matches how your editors actually work."
+    },
+    {
+     "title": "Custom fields and blocks",
+     "description": "Purpose-built field components and Lexical rich text features, including blocks editors can place inside rich text."
+    },
+    {
+     "title": "Access control and authentication",
+     "description": "Role and attribute-based rules at collection and field level, auth-enabled collections for staff or customers, and API keys for services."
+    },
+    {
+     "title": "REST, GraphQL and Local API",
+     "description": "Data access designed per consumer: the Local API in server components, REST or GraphQL for apps, integrations and partners."
+    },
+    {
+     "title": "Next.js front-end integration",
+     "description": "App Router front ends with typed data, draft mode, live preview, caching and revalidation triggered by content changes."
+    },
+    {
+     "title": "Multi-site and multi-tenant",
+     "description": "Several brands, regions or clients on one Payload instance using the official multi-tenant plugin, with tenant isolation tested."
+    },
+    {
+     "title": "Content migration into Payload",
+     "description": "Scripted, repeatable imports from your current system: content mapping, rich text conversion, media, redirects and validation reports."
+    },
+    {
+     "title": "Ecommerce where it fits",
+     "description": "The official ecommerce plugin for products, variants, carts and orders with Stripe. It is in beta, so we assess fit before recommending it."
+    },
+    {
+     "title": "Performance and infrastructure",
+     "description": "Query and index tuning, connection pooling, caching, CI/CD and hosting on Vercel, containers or your own cloud."
+    },
+    {
+     "title": "Upgrades, including 2.x to 3.x",
+     "description": "Planned version upgrades with a rehearsed data migration, plus readiness work ahead of the 4.0 release."
+    },
+    {
+     "title": "Ongoing support",
+     "description": "Security and dependency updates, monitoring, fixes and small features from engineers who know your codebase."
+    }
+   ]
+  },
+  {
+   "_type": "rich_text",
+   "background": "soft",
+   "content": [
+    {
+     "_type": "block",
+     "style": "h2",
+     "children": [
+      {
+       "_type": "span",
+       "text": "When Payload is a good fit, and when to pause",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "style": "normal",
+     "children": [
+      {
+       "_type": "span",
+       "text": "Payload suits teams who want content, authentication and an admin panel inside an application they already build in TypeScript. It rewards engineering discipline, and it asks for that discipline in return.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "style": "h3",
+     "children": [
+      {
+       "_type": "span",
+       "text": "A good fit when",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "style": "normal",
+     "listItem": "bullet",
+     "level": 1,
+     "children": [
+      {
+       "_type": "span",
+       "text": "Your front end is, or will be, Next.js, and your team is comfortable in TypeScript.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "style": "normal",
+     "listItem": "bullet",
+     "level": 1,
+     "children": [
+      {
+       "_type": "span",
+       "text": "Your content has real structure: products, locations, courses, documentation, people or events.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "style": "normal",
+     "listItem": "bullet",
+     "level": 1,
+     "children": [
+      {
+       "_type": "span",
+       "text": "You want to self-host, keep data in your own database and avoid per-seat licence costs.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "style": "normal",
+     "listItem": "bullet",
+     "level": 1,
+     "children": [
+      {
+       "_type": "span",
+       "text": "You need custom workflows, roles or integrations that belong close to the data.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "style": "h3",
+     "children": [
+      {
+       "_type": "span",
+       "text": "Pause and plan when",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "style": "normal",
+     "listItem": "bullet",
+     "level": 1,
+     "children": [
+      {
+       "_type": "span",
+       "text": "Nobody on your side will own a Node.js application after launch.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "style": "normal",
+     "listItem": "bullet",
+     "level": 1,
+     "children": [
+      {
+       "_type": "span",
+       "text": "Editors expect a visual page builder on day one. It can be built with blocks and live preview, but it is scope.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "style": "normal",
+     "listItem": "bullet",
+     "level": 1,
+     "children": [
+      {
+       "_type": "span",
+       "text": "A core business process depends on a plugin that is still marked beta.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "style": "normal",
+     "listItem": "bullet",
+     "level": 1,
+     "children": [
+      {
+       "_type": "span",
+       "text": "Your hosting cannot run Node.js or reach a supported database.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "style": "normal",
+     "children": [
+      {
+       "_type": "span",
+       "text": "If the second list describes you, we will say so. Often the right answer is a smaller first release, or a support arrangement that covers the gap.",
+       "marks": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "_type": "process_steps",
+   "eyebrow": "How we work",
+   "heading": "How a Payload engagement runs",
+   "description": "Timings are estimates for a typical build. We engineer with AI-assisted tooling, which shortens build work, but discovery, your reviews and QA still take real time. We confirm the plan in writing after discovery.",
+   "style": "timeline",
+   "steps": [
+    {
+     "phase": "Week 1 (estimate)",
+     "title": "Discovery and architecture",
+     "description": "Sessions with product, editors and engineering. We map content, roles, integrations, environments and constraints.",
+     "deliverable": "Architecture brief and risk list"
+    },
+    {
+     "phase": "Week 2 (estimate)",
+     "title": "Content and access model",
+     "description": "Collections, globals, blocks and relationships drafted in code, plus an access matrix reviewed with your team.",
+     "deliverable": "Typed schema and access matrix"
+    },
+    {
+     "phase": "Weeks 3 to 8 (estimate)",
+     "title": "Build in short iterations",
+     "description": "Admin, front end, integrations and migration scripts built in two-week increments, each deployed to staging for your review.",
+     "deliverable": "Working software every two weeks"
+    },
+    {
+     "phase": "Alongside the build",
+     "title": "Migration rehearsals",
+     "description": "Repeatable import scripts run against copies of real content, with validation reports your editors can check.",
+     "deliverable": "Report for each rehearsal"
+    },
+    {
+     "phase": "Final 1 to 2 weeks (estimate)",
+     "title": "Hardening and launch",
+     "description": "Security review, performance and accessibility checks, backup and rollback plan, then a planned cutover.",
+     "deliverable": "Launch checklist and runbook"
+    },
+    {
+     "phase": "After launch",
+     "title": "Handover or support",
+     "description": "Documentation, editor training and a knowledge transfer session, then optional ongoing support.",
+     "deliverable": "Docs, training and support plan"
+    }
+   ]
+  },
+  {
+   "_type": "tech_stack",
+   "eyebrow": "Technology",
+   "heading": "The stack around a Payload project",
+   "description": "We stay close to Payload's official packages and documented patterns, and add third-party code only where it earns its place.",
+   "groups": [
+    {
+     "label": "Payload core",
+     "items": "Payload 3.x, Collections, Globals, Blocks, Lexical rich text, Versions and drafts, Live preview, Jobs queue, Localisation"
+    },
+    {
+     "label": "Application",
+     "items": "Next.js App Router, React Server Components, TypeScript, Node.js, Local API, REST API, GraphQL"
+    },
+    {
+     "label": "Data",
+     "items": "PostgreSQL, MongoDB, SQLite, Drizzle migrations, Connection pooling"
+    },
+    {
+     "label": "Storage and media",
+     "items": "Amazon S3, Azure Blob Storage, Google Cloud Storage, Vercel Blob, Cloudflare R2 via S3 API, sharp image sizes"
+    },
+    {
+     "label": "Official plugins",
+     "items": "Multi-tenant, Ecommerce (beta), Form builder, SEO, Nested docs, Redirects, Search, Import/export, Sentry, Stripe"
+    },
+    {
+     "label": "Delivery",
+     "items": "Git, GitHub Actions, Docker, Vercel, Container platforms, Automated tests, Preview environments"
+    }
+   ]
+  },
+  {
+   "_type": "card_grid",
+   "eyebrow": "Deliverables",
+   "heading": "What you receive",
+   "description": "Every engagement leaves assets your team can use without us.",
+   "variant": "numbered",
+   "columns": "3",
+   "cards": [
+    {
+     "title": "Code in your repository",
+     "description": "TypeScript in your own Git organisation from the first commit. No proprietary layers and no licence keys."
+    },
+    {
+     "title": "Architecture brief",
+     "description": "Content model, access matrix, data flows and hosting design, with the reasoning behind each decision."
+    },
+    {
+     "title": "Migration scripts and reports",
+     "description": "Repeatable import scripts, plus validation reports for each rehearsal and the final run."
+    },
+    {
+     "title": "Runbook",
+     "description": "How to deploy, run migrations, restore backups, rotate secrets and operate background jobs."
+    },
+    {
+     "title": "Editor guide and training",
+     "description": "Short, task-based documentation and a recorded walkthrough for your content team."
+    },
+    {
+     "title": "Tests and CI pipeline",
+     "description": "Automated tests for access rules and critical hooks, run on every pull request."
+    }
+   ]
+  },
+  {
+   "_type": "engagement_models",
+   "eyebrow": "Engagement models",
+   "heading": "Four ways to work with us",
+   "description": "Durations are estimates and depend on scope and decision speed. We confirm scope, timing and cost in writing before work starts.",
+   "models": [
+    {
+     "name": "Architecture and schema workshop",
+     "best_for": "Teams evaluating Payload, or planning a new build and wanting the foundations right.",
+     "includes": "Discovery sessions with product, editors and engineering\nDraft content model in TypeScript\nAccess matrix and authentication approach\nHosting, database and storage recommendation\nPhased plan with labelled estimates",
+     "commitment": "Fixed scope, 1 to 2 weeks (estimate)",
+     "cta_label": "Plan a workshop",
+     "cta_href": "#enquiry",
+     "featured": false
+    },
+    {
+     "name": "Project build",
+     "best_for": "New Payload applications, or adding Payload to an existing Next.js product.",
+     "includes": "Everything in the workshop\nIterative build with staging reviews\nContent migration and rehearsals\nLaunch, runbook and editor training\nStabilisation period after go-live",
+     "commitment": "Phased, typically 6 to 14 weeks (estimate, scope dependent)",
+     "cta_label": "Scope a build",
+     "cta_href": "#enquiry",
+     "featured": true
+    },
+    {
+     "name": "Rescue and audit",
+     "best_for": "Existing Payload projects with access, performance, migration or upgrade problems.",
+     "includes": "Code, schema and access control review\nDatabase, migration and deployment review\nPerformance profiling of key routes\nPrioritised fix list with effort ranges\nOptional hands-on remediation",
+     "commitment": "Fixed scope, 1 to 2 weeks (estimate)",
+     "cta_label": "Request an audit",
+     "cta_href": "#enquiry",
+     "featured": false
+    },
+    {
+     "name": "Support retainer",
+     "best_for": "Teams who want Payload specialists available after launch.",
+     "includes": "Security and dependency updates\nPayload minor and major upgrades\nMonitoring and incident response\nSmall features and editor requests\nMonthly summary of work done",
+     "commitment": "Monthly, reviewed each quarter",
+     "cta_label": "Discuss support",
+     "cta_href": "#enquiry",
+     "featured": false
+    }
+   ]
+  },
+  {
+   "_type": "case_studies",
+   "eyebrow": "Capability examples",
+   "heading": "Typical Payload engagement shapes",
+   "description": "These describe the kind of work we take on and how we approach it. They are illustrations, not client results.",
+   "items": [
+    {
+     "kind": "capability_example",
+     "sector": "Multi-brand organisations",
+     "title": "Several brands on one Payload instance",
+     "challenge": "Each brand needs its own editors, content and domain, while sharing one codebase and one component library.",
+     "approach": "The official multi-tenant plugin with a tested tenant access matrix, shared blocks, domain-to-tenant routing in Next.js and per-tenant live preview.",
+     "outcome": "Typical shape: one deployment to operate, editors scoped to their own brand, and new brands added through configuration rather than new code.",
+     "tags": "Multi-tenant, Access control, Next.js, Postgres"
+    },
+    {
+     "kind": "capability_example",
+     "sector": "Product and SaaS teams",
+     "title": "Payload added to an existing Next.js product",
+     "challenge": "Marketing pages, documentation and in-app copy are hard-coded, so every wording change needs a developer and a release.",
+     "approach": "Payload installed into the existing App Router project, content read through the Local API in server components, drafts and live preview for editors, revalidation on publish.",
+     "outcome": "Typical shape: content changes move out of the release cycle, while engineering keeps one codebase and one pipeline.",
+     "tags": "Next.js, Local API, Live preview, Drafts"
+    },
+    {
+     "kind": "capability_example",
+     "sector": "Organisations replatforming",
+     "title": "Legacy content migrated into Payload",
+     "challenge": "Years of content with inconsistent markup, embedded media and old URLs that still receive search traffic.",
+     "approach": "Content audit, a target model in Payload, scripted imports converting legacy HTML to Lexical, media moved to object storage, and redirects generated and verified.",
+     "outcome": "Typical shape: rehearsed, repeatable migration runs with validation reports, and a cutover planned around a short content freeze.",
+     "tags": "Migration, Lexical, Redirects, Object storage"
+    }
+   ]
+  },
+  {
+   "_type": "cta_band",
+   "style": "dark",
+   "eyebrow": "Talk to an engineer",
+   "heading": "Discuss a Payload CMS implementation",
+   "description": "Tell us where you are: evaluating, building or already in production. We will reply with questions, a suggested first step and an honest view on fit.",
+   "primary_cta_label": "Discuss your Payload project",
+   "primary_cta_href": "#enquiry",
+   "secondary_cta_label": "Get the Payload implementation planning guide",
+   "secondary_cta_href": "#payload-implementation-guide",
+   "reassurance": "A senior engineer reads every enquiry and replies personally."
+  },
+  {
+   "_type": "lead_magnet",
+   "eyebrow": "Free planning guide",
+   "title": "Payload CMS implementation planning guide",
+   "description": "A practical guide for product owners and tech leads planning a Payload project. Use it to brief your team, scope a build or pressure-test an existing plan.",
+   "contents": "Discovery questions to answer before you start\nContent model design principles and pitfalls\nHow to build an access matrix\nEnvironments, database and storage choices\nMigration planning and rehearsals\nEditor experience checklist\nLaunch checklist and ownership after launch",
+   "cover_image": "art:resource-payload-guide",
+   "resource_id": "payload-implementation-guide",
+   "file_url": "/resources/payload-implementation-guide.pdf",
+   "form": "resource-request",
+   "button_label": "Send me the guide"
+  },
+  {
+   "_type": "faq_section",
+   "heading": "Payload CMS questions we hear most",
+   "cta_label": "Ask us something else",
+   "cta_href": "#enquiry",
+   "items": [
+    {
+     "question": "Is Payload mature enough for a business-critical application?",
+     "answer": "Payload has been developed in the open since 2018 and is on its third major version, with frequent releases and security fixes. It joined Figma in June 2025, and Figma has stated its commitment to the open-source core. Maturity also depends on your choices, so we build on stable features and treat beta plugins as a deliberate, documented risk."
+    },
+    {
+     "question": "Is Payload free, and will it lock us in?",
+     "answer": "Payload is MIT licensed, so there is no licence fee and you can self-host. Your content sits in your own Postgres, MongoDB or SQLite database, and your schema is TypeScript in your repository. The main lock-in risk is custom code, which is why we keep it small, documented and tested."
+    },
+    {
+     "question": "Where should we host Payload?",
+     "answer": "Anywhere that runs Next.js: Vercel, containers on your cloud, or a managed Node.js platform. Payload Cloud has paused new project deployments since the Figma move, so we plan for self-hosting. Serverless suits many sites, while heavy background jobs and large uploads can favour containers."
+    },
+    {
+     "question": "Which database should we choose?",
+     "answer": "Postgres is our usual default for structured, relational content, with schema changes managed through reviewed migrations. MongoDB suits teams already running it and needs fewer schema migrations. SQLite fits small sites and local development. We decide in the workshop, based on your team, data and hosting."
+    },
+    {
+     "question": "How does Payload perform at scale?",
+     "answer": "Reading through the Local API removes an HTTP hop inside Next.js, which helps. Slow Payload sites usually trace back to deep relationship population, missing indexes, unpooled database connections on serverless or uncached pages. We design for those from the start, then measure real routes before launch."
+    },
+    {
+     "question": "Will our editors find the admin panel easy to use?",
+     "answer": "The admin panel is generated from your schema, so it is only as clear as the model behind it. Plain field labels, sensible grouping, conditional fields, live preview and a small set of well-designed blocks matter most. We test the admin with your editors during the build, not after it."
+    },
+    {
+     "question": "How hard is an upgrade from Payload 2.x to 3.x?",
+     "answer": "It is a project, not a version bump. Payload moves into your Next.js app, custom components become path-based, several config options change and existing databases need migrations. We inventory the codebase first, rehearse the data migration and give you an estimate for each area."
+    },
+    {
+     "question": "What about Payload 4.0?",
+     "answer": "Payload 4.0 entered public beta in October 2026, with a redesigned admin panel and a framework adapter pattern. We build new projects on the stable 3.x line and avoid deprecated features, such as the Slate editor, so the later move is smaller."
+    },
+    {
+     "question": "Can you take over a Payload project another team built?",
+     "answer": "Yes. We start with an audit of the code, schema, access rules, migrations and deployment, then agree a support plan. If the codebase needs stabilising first, we say so and estimate that work separately."
+    }
+   ]
+  },
+  {
+   "_type": "card_grid",
+   "eyebrow": "Related",
+   "heading": "Further reading",
+   "variant": "link-row",
+   "columns": "1",
+   "cards": [
+    {
+     "title": "When does a headless CMS make sense?",
+     "description": "A practical look at when separating content from the front end pays off, and when it does not.",
+     "href": "https://thehigglers.com/posts/when-does-a-headless-cms-make-sense",
+     "cta_label": "Read the article"
+    },
+    {
+     "title": "DevOps and cloud engineering",
+     "description": "Hosting, CI/CD and infrastructure for Node.js and Next.js applications, including Payload.",
+     "href": "/devops-cloud-engineering",
+     "cta_label": "View service"
+    }
+   ]
+  },
+  {
+   "_type": "form_section",
+   "eyebrow": "Start a conversation",
+   "heading": "Tell us about your Payload project",
+   "description": "Share where you are and what you need. A senior engineer will reply with questions and a suggested next step. We use your details only to respond to this enquiry.",
+   "form": "project-enquiry",
+   "service": "payload-cms",
+   "success_heading": "Thank you, {name}."
+  }
+ ]
+}

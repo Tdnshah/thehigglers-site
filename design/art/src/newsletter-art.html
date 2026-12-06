@@ -1,0 +1,46 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<meta name="art-size" content="1200x800">
+<meta name="art-alt" content="An abstract issue of The Higglers Engineering Brief: a single-column newsletter with five short items, each tagged by practice (Drupal, Payload, DevOps, AI and support) with a read time. It previews a concise monthly brief written for engineering and digital leads.">
+<link rel="stylesheet" href="_base.css">
+<style>
+  :root { --w: 1200px; --h: 800px; }
+  body { background: #f5f4f2; }
+  .panel { position: absolute; left: 520px; top: 0; right: 0; bottom: 0; background: #b9c6f2; }
+  .panel::after { content: ""; position: absolute; inset: 0; background-image: radial-gradient(circle, rgba(26,31,61,.16) 1px, transparent 1.3px); background-size: 22px 22px; }
+  .issue { position: absolute; left: 140px; top: 70px; width: 600px; height: 660px; background: #fff; border-radius: 14px; border: 1px solid #e4e2dd; box-shadow: 0 50px 80px -50px rgba(26,31,61,.45); padding: 36px 40px; z-index: 2; }
+  .mh { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 18px; border-bottom: 2px solid #14161a; }
+  .mh h1 { font: 600 28px/1.05 var(--sans); letter-spacing: -0.025em; }
+  .mh h1 span { display: block; font: 11px var(--mono); letter-spacing: .16em; text-transform: uppercase; color: #5a5d66; margin-bottom: 8px; }
+  .mh .meta { font: 11px/1.6 var(--mono); color: #5a5d66; text-align: right; letter-spacing: .06em; }
+  .item { display: grid; grid-template-columns: 40px 1fr auto; gap: 14px; padding: 15px 0; border-bottom: 1px solid #ecebe6; align-items: start; }
+  .item:last-child { border: 0; }
+  .num { font: 12px var(--mono); color: #9a9da4; padding-top: 3px; }
+  .tag { display: inline-flex; align-items: center; gap: 7px; font: 10px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #5a5d66; }
+  .tag i { width: 8px; height: 8px; border-radius: 2px; }
+  .item h3 { font: 600 17px/1.25 var(--sans); letter-spacing: -0.01em; margin: 6px 0 8px; color: #14161a; }
+  .bar { height: 5px; border-radius: 3px; background: #ecebe6; margin-bottom: 5px; }
+  .rt { font: 10.5px var(--mono); color: #9a9da4; padding-top: 3px; white-space: nowrap; }
+  .side { position: absolute; left: 800px; top: 120px; width: 330px; z-index: 2; color: #1a1f3d; }
+  .side .k { font: 11px var(--mono); letter-spacing: .16em; text-transform: uppercase; }
+  .side .big { font: 600 64px/0.95 var(--sans); letter-spacing: -0.04em; margin-top: 18px; }
+  .side ul { list-style: none; margin-top: 34px; border-top: 1px solid rgba(26,31,61,.25); }
+  .side li { font: 12px var(--mono); padding: 12px 0; border-bottom: 1px solid rgba(26,31,61,.25); display: flex; justify-content: space-between; letter-spacing: .04em; }
+  .side li b { font-weight: 700; }
+</style></head>
+<body><div class="canvas">
+  <div class="panel"></div>
+  <div class="issue">
+    <div class="mh"><h1><span>The Higglers</span>Engineering Brief</h1><div class="meta">Monthly<br>sample issue</div></div>
+    <div class="item"><span class="num">01</span><div><span class="tag"><i style="background:#0d4f8b"></i>Drupal</span><h3>Planning past Drupal 10 end of life</h3><div class="bar" style="width:92%"></div><div class="bar" style="width:64%"></div></div><span class="rt">4 min</span></div>
+    <div class="item"><span class="num">02</span><div><span class="tag"><i style="background:#ff5b1f"></i>Payload</span><h3>Field-level access control, explained</h3><div class="bar" style="width:86%"></div><div class="bar" style="width:52%"></div></div><span class="rt">3 min</span></div>
+    <div class="item"><span class="num">03</span><div><span class="tag"><i style="background:#2dd4bf"></i>DevOps</span><h3>Rollbacks you can actually trust</h3><div class="bar" style="width:90%"></div><div class="bar" style="width:70%"></div></div><span class="rt">5 min</span></div>
+    <div class="item"><span class="num">04</span><div><span class="tag"><i style="background:#6b46e5"></i>AI</span><h3>Evaluating an agent before launch</h3><div class="bar" style="width:80%"></div><div class="bar" style="width:58%"></div></div><span class="rt">6 min</span></div>
+    <div class="item"><span class="num">05</span><div><span class="tag"><i style="background:#2e7d5b"></i>Support</span><h3>A maintenance routine that scales</h3><div class="bar" style="width:88%"></div><div class="bar" style="width:46%"></div></div><span class="rt">3 min</span></div>
+  </div>
+  <div class="side">
+    <div class="k">Engineering brief</div>
+    <div class="big">Five items.<br>One read.</div>
+    <ul><li><span>Cadence</span><b>Monthly</b></li><li><span>Format</span><b>Short, practical</b></li><li><span>Topics</span><b>Drupal, Payload, DevOps, AI</b></li></ul>
+  </div>
+</div></body></html>
