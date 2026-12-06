@@ -1,0 +1,189 @@
+---
+// "Engagement models" block: up to four ways to work together; one can be
+// highlighted ("featured").
+import type { BlockComponentProps } from "emdash/ui";
+import type { PageLayoutBlock } from "../../../emdash-env";
+import Button from "../site/Button.astro";
+import ServiceSection from "../site/ServiceSection.astro";
+import { cta, lines } from "../../utils/blocks";
+
+type V = Extract<PageLayoutBlock, { _type: "engagement_models" }>;
+type Props = BlockComponentProps<V>;
+
+const { value } = Astro.props;
+const models = (value.models ?? [])
+	.filter((m) => m.name?.trim())
+	.map((m) => ({ ...m, includes: lines(m.includes), action: cta(m.cta_label, m.cta_href, "engagement_models") }));
+const cols = Math.min(4, Math.max(1, models.length));
+---
+
+{
+	(models.length > 0 || value.heading) && (
+		<ServiceSection value={value} class="eng">
+			{models.length > 0 && (
+				<ul class="eng__grid" style={`--cols:${cols}`} data-count={models.length}>
+					{models.map((m) => (
+						<li class:list={["eng__card", m.featured && "eng__card--featured"]} data-tone={m.featured ? "ink" : undefined} data-reveal>
+							{m.featured && <p class="eng__badge">Recommended</p>}
+							<h3>{m.name}</h3>
+							{m.best_for && (
+								<p class="eng__best">
+									<span>Best for</span>
+									{m.best_for}
+								</p>
+							)}
+							{m.includes.length > 0 && (
+								<ul class="eng__includes" aria-label={`${m.name}: what is included`}>
+									{m.includes.map((inc) => (
+										<li>
+											<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+												<path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+											</svg>
+											{inc}
+										</li>
+									))}
+								</ul>
+							)}
+							<div class="eng__foot">
+								{m.commitment && <p class="eng__commit">{m.commitment}</p>}
+								{m.action && (
+									<Button href={m.action.href} variant={m.featured ? "accent" : "ghost"} class="eng__cta" {...m.action.track}>
+										{m.action.label}
+									</Button>
+								)}
+							</div>
+						</li>
+					))}
+				</ul>
+			)}
+		</ServiceSection>
+	)
+}
+
+<style>
+	.eng__grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+		gap: 1.25rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		align-items: stretch;
+	}
+
+	/* Four models: two even rows instead of three plus an orphan. */
+	@media (min-width: 720px) {
+		.eng__grid[data-count="4"] {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	.eng__card {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		gap: 1rem;
+		padding: clamp(1.5rem, 1.2rem + 1vw, 2.25rem);
+		border: 1px solid var(--section-line, var(--color-line));
+		border-radius: var(--radius-card);
+		background: var(--color-paper);
+		color: var(--color-text);
+	}
+
+	.eng__card--featured {
+		background: var(--color-ink);
+		color: var(--color-text-on-ink);
+		border-color: color-mix(in srgb, var(--service-accent-bright) 55%, transparent);
+		box-shadow: 0 30px 60px -35px color-mix(in srgb, var(--service-accent) 60%, transparent);
+		--color-text: var(--color-text-on-ink);
+		--color-text-muted: var(--color-text-on-ink-muted);
+		--color-line: var(--color-line-on-ink);
+		--section-fg-muted: var(--color-text-on-ink-muted);
+		--section-line: var(--color-line-on-ink);
+	}
+
+	.eng__badge {
+		align-self: flex-start;
+		margin: 0;
+		padding: 0.3rem 0.65rem;
+		border-radius: var(--radius-pill);
+		background: var(--accent-fg);
+		color: var(--accent-on);
+		font-family: var(--font-mono);
+		font-size: 0.66rem;
+		letter-spacing: var(--tracking-label);
+		text-transform: uppercase;
+	}
+
+	.eng__card h3 {
+		margin: 0;
+		font-family: var(--font-display);
+		font-size: 1.45rem;
+		font-weight: 600;
+		letter-spacing: -0.02em;
+		line-height: 1.2;
+	}
+
+	.eng__best {
+		margin: 0;
+		font-size: 0.98rem;
+		line-height: 1.5;
+		color: var(--section-fg-muted, var(--color-text-muted));
+	}
+
+	.eng__best span,
+	.eng__commit {
+		display: block;
+		font-family: var(--font-mono);
+		font-size: var(--text-label);
+		letter-spacing: var(--tracking-label);
+		text-transform: uppercase;
+	}
+
+	.eng__best span {
+		margin-bottom: 0.3rem;
+		color: var(--accent-fg);
+	}
+
+	.eng__includes {
+		display: grid;
+		gap: 0.55rem;
+		margin: 0;
+		padding: 1rem 0 0;
+		list-style: none;
+		border-top: 1px solid var(--section-line, var(--color-line));
+	}
+
+	.eng__includes li {
+		display: grid;
+		grid-template-columns: 1rem 1fr;
+		gap: 0.6rem;
+		font-size: 0.95rem;
+		line-height: 1.45;
+	}
+
+	.eng__includes svg {
+		margin-top: 0.2rem;
+		color: var(--accent-fg);
+	}
+
+	.eng__foot {
+		display: grid;
+		gap: 1rem;
+		margin-top: auto;
+		padding-top: 1rem;
+	}
+
+	.eng__commit {
+		margin: 0;
+		line-height: 1.5;
+		color: var(--section-fg-muted, var(--color-text-muted));
+	}
+
+	.eng__foot :global(.eng__cta) {
+		justify-self: start;
+		/* One line whenever it fits; long labels wrap instead of overflowing on small screens. */
+		max-width: 100%;
+		text-wrap: balance;
+	}
+</style>

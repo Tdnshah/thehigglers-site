@@ -1,0 +1,128 @@
+---
+// "Proof points" block: verifiable facts (value, label, source note).
+import type { BlockComponentProps } from "emdash/ui";
+import type { PageLayoutBlock } from "../../../emdash-env";
+import ServiceSection from "../site/ServiceSection.astro";
+
+type V = Extract<PageLayoutBlock, { _type: "proof_points" }>;
+type Props = BlockComponentProps<V>;
+
+const { value } = Astro.props;
+const items = (value.items ?? []).filter((i) => i.value?.trim());
+const cols = items.length === 4 ? 4 : Math.min(3, Math.max(1, items.length));
+---
+
+{
+	items.length > 0 && (
+		<ServiceSection value={value} class="proof">
+			<ul class="proof__grid" style={`--cols:${cols}`} data-cols={cols}>
+				{items.map((p) => (
+					<li data-reveal>
+						<p class="proof__value" style={`--fit:${Math.min(15, Math.round(170 / Math.max(1, (p.value ?? "").trim().length)))}cqi`}>{p.value}</p>
+						{p.label && <p class="proof__label">{p.label}</p>}
+						{p.note && <p class="proof__note">{p.note}</p>}
+					</li>
+				))}
+			</ul>
+		</ServiceSection>
+	)
+}
+
+<style>
+	.proof__grid {
+		display: grid;
+		grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
+		align-items: stretch;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		border-top: 1px solid var(--section-line, var(--color-line));
+	}
+
+	.proof__grid li {
+		container-type: inline-size;
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+		padding: 1.75rem clamp(1rem, 0.5rem + 1.5vw, 2rem) 1.5rem 0;
+	}
+
+	.proof__grid li + li {
+		padding-left: clamp(1rem, 0.5rem + 1.5vw, 2rem);
+		border-left: 1px solid var(--section-line, var(--color-line));
+	}
+
+	.proof__value {
+		margin: 0;
+		font-family: var(--font-display);
+		/* Sized to its column so values stay on one line. */
+		font-size: clamp(1.4rem, var(--fit, 15cqi), 3.25rem);
+		white-space: nowrap;
+		font-weight: 600;
+		line-height: 1;
+		letter-spacing: -0.04em;
+		color: var(--accent-fg);
+		font-variant-numeric: tabular-nums;
+	}
+
+	.proof__label {
+		margin: 0;
+		font-size: 1rem;
+		line-height: 1.45;
+		font-weight: 500;
+	}
+
+	.proof__note {
+		margin: auto 0 0;
+		padding-top: 0.5rem;
+		font-family: var(--font-mono);
+		font-size: 0.68rem;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		line-height: 1.5;
+		color: var(--section-fg-muted, var(--color-text-muted));
+	}
+
+	/* More than one row (5 or 6 items): each row starts flush left, with a rule between rows. */
+	@media (min-width: 761px) {
+		.proof__grid[data-cols="3"] li:nth-child(3n + 1) {
+			padding-left: 0;
+			border-left: 0;
+		}
+
+		.proof__grid[data-cols="3"] li:nth-child(n + 4) {
+			border-top: 1px solid var(--section-line, var(--color-line));
+		}
+	}
+
+	@media (max-width: 760px) {
+		.proof__value {
+			white-space: normal;
+		}
+
+		.proof__grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.proof__grid li:nth-child(odd) {
+			padding-left: 0;
+			border-left: 0;
+		}
+
+		.proof__grid li {
+			border-bottom: 1px solid var(--section-line, var(--color-line));
+		}
+	}
+
+	@media (max-width: 420px) {
+		.proof__grid {
+			grid-template-columns: 1fr;
+		}
+
+		.proof__grid li,
+		.proof__grid li + li {
+			padding-left: 0;
+			border-left: 0;
+		}
+	}
+</style>

@@ -1,0 +1,156 @@
+[
+  {
+    "name": "ai-architecture",
+    "file": "design/art/out/ai-architecture.webp",
+    "width": 3200,
+    "height": 1800,
+    "alt": "RAG and agent reference architecture. Offline, source documents are parsed, chunked and embedded into a vector store with access metadata. Online, a request passes input guardrails, then an orchestrator that retrieves permission-filtered context, calls the LLM and invokes tools on internal systems, before output guardrails and a cited response. Every step writes to an audit log, feeds evaluation, and routes risky actions to human review. It shows a production AI system that is grounded, controlled and measurable."
+  },
+  {
+    "name": "ai-hero",
+    "file": "design/art/out/ai-hero.webp",
+    "width": 2400,
+    "height": 1800,
+    "alt": "An agent workflow graph: a user request goes to a model that retrieves from private knowledge, calls tools such as CRM search and ticket creation, and passes actions through a human review gate before responding with citations. An evaluation loop feeds results back to improve the system. It shows an AI agent designed with grounding, control and measurement built in."
+  },
+  {
+    "name": "devops-hero",
+    "file": "design/art/out/devops-hero.webp",
+    "width": 3200,
+    "height": 1800,
+    "alt": "Infrastructure topology on a dark background. A commit flows through build, test, scan and package stages, then deploys to dev, stage and production Kubernetes clusters, with an approval gate and a 10 percent canary in production. Terraform modules provision the infrastructure underneath, and metrics, logs and traces feed back from production. It shows a delivery platform where every change is automated, observable and reversible."
+  },
+  {
+    "name": "devops-pipeline",
+    "file": "design/art/out/devops-pipeline.webp",
+    "width": 3200,
+    "height": 1800,
+    "alt": "A CI/CD reference pipeline in four lanes. The application lane runs commit, build, tests, security scans and a signed artefact. The delivery lane promotes that same artefact through dev and stage, an approval gate and a production canary. The operate lane watches SLOs and triggers automatic rollback to the previous version. The infrastructure lane runs Terraform validate, plan, policy checks, approval, apply and drift detection alongside. It shows a delivery process that is fast, gated and reversible."
+  },
+  {
+    "name": "drupal-architecture",
+    "file": "design/art/out/drupal-architecture.webp",
+    "width": 3200,
+    "height": 1800,
+    "alt": "Drupal reference architecture: visitors reach Drupal through a CDN with WAF and a Varnish cache that is purged by cache tags, while editors work uncached in the admin. The Drupal 11 application (core, contrib, custom modules and theme) uses a database, Redis, Solr or OpenSearch and object storage, and connects to CRM, SSO, DAM and analytics. A CI/CD pipeline builds with Composer, tests, and promotes one artefact from dev to stage to production with drush deploy."
+  },
+  {
+    "name": "drupal-hero",
+    "file": "design/art/out/drupal-hero.webp",
+    "width": 2400,
+    "height": 1800,
+    "alt": "An exploded, layered view of a Drupal platform: configuration in code at the base, then the content model of entities and fields, custom modules, an API layer connecting to CRM, SSO and DAM systems, and the theme layer on top. It shows how a well-structured Drupal build separates concerns so each layer can change safely."
+  },
+  {
+    "name": "drupal-migration-hero",
+    "file": "design/art/out/drupal-migration-hero.webp",
+    "width": 3200,
+    "height": 1800,
+    "alt": "A route map of two migration paths to Drupal 11. From Drupal 7, the path runs through an audit, content mapping, the Migrate API and redirects. From Drupal 10, it runs through an audit, Upgrade Status, deprecated code fixes and a Composer core update. Both meet at a QA gate before launching on Drupal 11, showing that each starting point needs a different, planned route."
+  },
+  {
+    "name": "drupal-migration-process",
+    "file": "design/art/out/drupal-migration-process.webp",
+    "width": 3200,
+    "height": 1800,
+    "alt": "A content mapping diagram for a Drupal 7 to Drupal 11 migration. Source fields on the left map to destination fields on the right through Migrate API process plugins such as migration_lookup, sub_process, static_map and format_date. Below, a redirect table maps old URLs to new ones with 301 status, and a validation panel lists the checks run before sign-off. It shows that content, URLs and quality are all planned, not left to chance."
+  },
+  {
+    "name": "drupal-support-hero",
+    "file": "design/art/out/drupal-support-hero.webp",
+    "width": 2400,
+    "height": 1800,
+    "alt": "A Drupal maintenance dashboard for a sample site, showing a security advisory queue with triage status, core and contrib update status, 30-day uptime, Core Web Vitals within good thresholds, nightly backups with a tested restore, and a release calendar marking security release windows. It shows the routine care that keeps a Drupal site secure, fast and current."
+  },
+  {
+    "name": "newsletter-art",
+    "file": "design/art/out/newsletter-art.webp",
+    "width": 2400,
+    "height": 1600,
+    "alt": "An abstract issue of The Higglers Engineering Brief: a single-column newsletter with five short items, each tagged by practice (Drupal, Payload, DevOps, AI and support) with a read time. It previews a concise monthly brief written for engineering and digital leads."
+  },
+  {
+    "name": "og-ai",
+    "file": "design/art/out/og-ai.webp",
+    "width": 2400,
+    "height": 1260,
+    "alt": "AI engineering and agent development by The Higglers Company, shown with a violet agent graph linking knowledge, model, tools and human review."
+  },
+  {
+    "name": "og-default",
+    "file": "design/art/out/og-default.webp",
+    "width": 2400,
+    "height": 1260,
+    "alt": "The Higglers Company: Drupal, Payload CMS, DevOps and AI engineering."
+  },
+  {
+    "name": "og-devops",
+    "file": "design/art/out/og-devops.webp",
+    "width": 2400,
+    "height": 1260,
+    "alt": "DevOps and cloud engineering by The Higglers Company, shown with a teal and green delivery pipeline running from commit to production."
+  },
+  {
+    "name": "og-drupal",
+    "file": "design/art/out/og-drupal.webp",
+    "width": 2400,
+    "height": 1260,
+    "alt": "Drupal development, migration and support by The Higglers Company, shown with a layered platform motif of content model, modules, APIs and theme."
+  },
+  {
+    "name": "og-payload",
+    "file": "design/art/out/og-payload.webp",
+    "width": 2400,
+    "height": 1260,
+    "alt": "Payload CMS development by The Higglers Company, shown with a TypeScript collection config motif in black, white and a warm orange signal."
+  },
+  {
+    "name": "payload-architecture",
+    "file": "design/art/out/payload-architecture.webp",
+    "width": 3200,
+    "height": 1800,
+    "alt": "Payload CMS architecture inside a single Next.js App Router application. Front-end routes read content through Payload's Local API in server components; the admin panel, REST and GraphQL endpoints sit alongside. Collections, globals, access control and hooks define the model and its rules. Database adapters (Postgres or MongoDB), a storage adapter and an email adapter sit underneath, and live preview links the admin to the front end. It shows how one codebase serves editors, the site and external clients."
+  },
+  {
+    "name": "payload-hero",
+    "file": "design/art/out/payload-hero.webp",
+    "width": 2400,
+    "height": 1800,
+    "alt": "A Payload CMS collection defined in TypeScript on the left, with access control, drafts and typed fields, and the admin edit screen it generates on the right. Each field in code links to its input in the admin, showing how Payload turns a code-first content model into an editor-ready interface."
+  },
+  {
+    "name": "resource-ai-readiness",
+    "file": "design/art/out/resource-ai-readiness.webp",
+    "width": 1600,
+    "height": 2000,
+    "alt": "Cover of The Higglers Company's AI readiness assessment: a six-axis radar covering use cases, data, security, governance, skills and evaluation, with an illustrative readiness profile outlined in violet."
+  },
+  {
+    "name": "resource-devops-checklist",
+    "file": "design/art/out/resource-devops-checklist.webp",
+    "width": 1600,
+    "height": 2000,
+    "alt": "Cover of The Higglers Company's DevOps readiness checklist: a five-step maturity ladder on a dark background, rising from manual releases through scripted builds, continuous integration and continuous delivery to a self-service platform, with readiness areas marked along each step."
+  },
+  {
+    "name": "resource-drupal-checklist",
+    "file": "design/art/out/resource-drupal-checklist.webp",
+    "width": 1600,
+    "height": 2000,
+    "alt": "Cover of The Higglers Company's Drupal 10 to 11 upgrade checklist: a large 10 to 11 version mark beside a checklist covering Upgrade Status, PHP and database requirements, contrib compatibility, deprecated code, Composer and configuration, and QA with a rollback plan."
+  },
+  {
+    "name": "resource-drupal-maintenance",
+    "file": "design/art/out/resource-drupal-maintenance.webp",
+    "width": 1600,
+    "height": 2000,
+    "alt": "Cover of The Higglers Company's Drupal maintenance checklist: a twelve-month cadence grid showing weekly security checks, monthly updates, quarterly restore tests and performance reviews, and twice-yearly accessibility audits."
+  },
+  {
+    "name": "resource-payload-guide",
+    "file": "design/art/out/resource-payload-guide.webp",
+    "width": 1600,
+    "height": 2000,
+    "alt": "Cover of The Higglers Company's Payload CMS implementation planning guide: a phased plan on black, from content model and access rules through editorial workflow and front end to migration and launch, with the decision points marked in orange."
+  }
+]

@@ -1,0 +1,158 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<meta name="art-size" content="1200x900">
+<meta name="art-alt" content="A Drupal maintenance dashboard for a sample site, showing a security advisory queue with triage status, core and contrib update status, 30-day uptime, Core Web Vitals within good thresholds, nightly backups with a tested restore, and a release calendar marking security release windows. It shows the routine care that keeps a Drupal site secure, fast and current.">
+<link rel="stylesheet" href="_base.css">
+<style>
+  :root { --w: 1200px; --h: 900px; --g: #2e7d5b; --g2: #4fae86; --gs: #e8f3ed; }
+  body { background: linear-gradient(160deg, #eef5f1 0%, var(--soft) 55%); }
+  .win { position: absolute; left: 56px; top: 84px; width: 1088px; height: 732px; background: #fff; border-radius: 14px; border: 1px solid #dcdcd6; box-shadow: 0 40px 80px -40px rgba(20,40,30,.35), 0 2px 0 rgba(0,0,0,.02); overflow: hidden; display: grid; grid-template-columns: 196px 1fr; grid-template-rows: 44px 1fr; }
+  .bar { grid-column: 1 / -1; border-bottom: 1px solid var(--line); display: flex; align-items: center; padding: 0 16px; gap: 7px; background: #fbfbfa; }
+  .bar i { width: 10px; height: 10px; border-radius: 50%; background: #dedcd6; }
+  .bar .url { margin-left: 18px; font: 11px var(--mono); color: var(--muted); background: #f1f0ec; padding: 5px 12px; border-radius: 6px; }
+  .side { border-right: 1px solid var(--line); padding: 18px 14px; background: #fbfbfa; }
+  .side .site { font: 600 14px var(--sans); margin-bottom: 2px; }
+  .side .env { font: 10.5px var(--mono); color: var(--muted); margin-bottom: 22px; display: flex; align-items: center; gap: 6px; }
+  .side .env::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--g2); }
+  .nav { list-style: none; }
+  .nav li { font: 13px var(--sans); padding: 8px 10px; border-radius: 6px; color: #3c3f46; display: flex; justify-content: space-between; }
+  .nav li.on { background: var(--gs); color: var(--g); font-weight: 600; }
+  .nav li b { font: 10px var(--mono); background: #14161a; color: #fff; border-radius: 99px; padding: 2px 7px; font-weight: 400; }
+  .main { padding: 20px 22px; display: grid; grid-template-columns: 1fr 1fr 1fr; grid-template-rows: auto 210px 180px 1fr; gap: 14px; }
+  .hd { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: flex-end; }
+  .hd h1 { font: 600 22px var(--sans); letter-spacing: -0.015em; }
+  .hd .label { color: var(--g); display: block; margin-bottom: 6px; }
+  .pill { font: 11px var(--mono); padding: 6px 11px; border-radius: 99px; background: var(--gs); color: var(--g); display: inline-flex; align-items: center; gap: 7px; }
+  .pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--g); }
+  .card { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; position: relative; }
+  .card .label { color: var(--muted); font-size: 10px; display: flex; justify-content: space-between; }
+  .big { font: 600 30px/1 var(--sans); letter-spacing: -0.02em; margin-top: 12px; }
+  .big small { font: 12px var(--mono); color: var(--muted); letter-spacing: 0; margin-left: 4px; }
+  .sub { font: 11px var(--mono); color: var(--muted); margin-top: 6px; }
+  .uptime { display: flex; gap: 2px; margin-top: 18px; height: 30px; align-items: stretch; }
+  .uptime i { flex: 1; background: var(--g2); border-radius: 2px; opacity: .85; }
+  .uptime i.w { background: #e0b13d; }
+  .axis { display: flex; justify-content: space-between; font: 10px var(--mono); color: #9a9da4; margin-top: 6px; }
+  .cwv { display: grid; gap: 11px; margin-top: 14px; }
+  .m { display: grid; grid-template-columns: 38px 1fr 58px; align-items: center; gap: 10px; font: 11px var(--mono); }
+  .m b { font-weight: 700; color: var(--text); }
+  .m .tr { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--g2) 0 50%, #e9c46a 50% 80%, #e48a7a 80%); position: relative; opacity: .9; }
+  .m .tr::after { content: ""; position: absolute; top: -4px; width: 2px; height: 14px; background: #14161a; left: var(--v); border-radius: 1px; }
+  .m span { text-align: right; color: var(--text); }
+  .sa { grid-column: span 2; }
+  .row { display: grid; grid-template-columns: 1fr 118px 92px; align-items: center; padding: 9px 0; border-bottom: 1px solid #efeee9; font: 12.5px var(--sans); }
+  .row:last-child { border: 0; }
+  .row .mono { font-size: 11px; color: var(--muted); }
+  .sev { font: 10px var(--mono); padding: 3px 8px; border-radius: 4px; justify-self: start; }
+  .sev.h { background: #fbe9e4; color: #a3402a; } .sev.mo { background: #fdf3dc; color: #8a6412; } .sev.l { background: #eef0f3; color: #4d5561; }
+  .st { font: 10.5px var(--mono); justify-self: end; color: var(--g); }
+  .st.q { color: #8a6412; }
+  .upd .li { display: flex; justify-content: space-between; font: 12px var(--sans); padding: 8px 0; border-bottom: 1px solid #efeee9; }
+  .upd .li:last-child { border: 0; }
+  .upd .li span { font: 11px var(--mono); color: var(--muted); }
+  .ok { color: var(--g) !important; }
+  .cal { grid-column: span 2; }
+  .days { display: grid; grid-template-columns: repeat(14, 1fr); gap: 5px; margin-top: 14px; }
+  .d { height: 64px; border-radius: 6px; border: 1px solid #eceae4; padding: 6px; font: 10px var(--mono); color: #9a9da4; position: relative; }
+  .d.sec { border-color: var(--g); background: var(--gs); color: var(--g); }
+  .d.sec::after { content: "SEC"; position: absolute; left: 6px; bottom: 6px; font: 700 9px var(--mono); letter-spacing: .08em; }
+  .d.rel::after { content: "patch"; position: absolute; left: 6px; bottom: 6px; font: 9px var(--mono); color: #4d5561; }
+  .d.today { border-color: #14161a; color: #14161a; }
+  .dw { display: grid; grid-template-columns: repeat(14, 1fr); gap: 5px; margin-top: 8px; font: 9.5px var(--mono); color: #9a9da4; }
+  .bk .li { display: flex; align-items: center; gap: 10px; font: 12px var(--sans); padding: 7px 0; border-bottom: 1px solid #efeee9; }
+  .bk .li:last-child { border: 0; }
+  .bk .li i { width: 16px; height: 16px; border-radius: 50%; background: var(--g); flex: none; display: grid; place-items: center; }
+  .bk .li i::after { content: ""; width: 6px; height: 3px; border-left: 1.8px solid #fff; border-bottom: 1.8px solid #fff; transform: rotate(-45deg) translate(1px,-1px); }
+  .bk .li span { margin-left: auto; font: 10.5px var(--mono); color: var(--muted); }
+.lg { display: flex; gap: 22px; margin-top: 14px; font: 10.5px var(--mono); color: var(--muted); align-items: center; }
+  .lg span { display: inline-flex; gap: 7px; align-items: center; }
+  .lg i { width: 10px; height: 10px; border-radius: 3px; border: 1px solid #eceae4; }
+  .lg i.a { background: var(--gs); border-color: var(--g); } .lg i.c { border-color: #14161a; }
+</style></head>
+<body><div class="canvas">
+  <div class="win">
+    <div class="bar"><i></i><i></i><i></i><span class="url">support / sample-site / overview</span></div>
+    <aside class="side">
+      <div class="site">Sample site</div>
+      <div class="env">Drupal 11 / production</div>
+      <ul class="nav">
+        <li class="on">Overview</li>
+        <li>Security <b>2</b></li>
+        <li>Updates <b>3</b></li>
+        <li>Performance</li>
+        <li>Uptime</li>
+        <li>Backups</li>
+        <li>Releases</li>
+        <li>Reports</li>
+      </ul>
+    </aside>
+    <div class="main">
+      <div class="hd"><div><span class="label">Maintenance overview</span><h1>All systems healthy</h1></div><span class="pill">Last checked 08:00 UTC</span></div>
+
+      <div class="card sa">
+        <div class="label"><span>Security advisory queue</span><span>triage within 24 h</span></div>
+        <div style="margin-top:6px">
+          <div class="row"><div>Core security release<br><span class="mono">drupal/core 11.x</span></div><span class="sev h">Critical</span><span class="st">patched</span></div>
+          <div class="row"><div>Contrib advisory<br><span class="mono">sample_module 2.x</span></div><span class="sev mo">Mod. critical</span><span class="st q">in review</span></div>
+          <div class="row"><div>Contrib advisory<br><span class="mono">sample_widget 1.x</span></div><span class="sev l">Less critical</span><span class="st q">scheduled</span></div>
+        </div>
+      </div>
+      <div class="card upd">
+        <div class="label"><span>Update status</span></div>
+        <div style="margin-top:8px">
+          <div class="li">Drupal core<span class="ok">current</span></div>
+          <div class="li">Contrib modules<span>3 updates</span></div>
+          <div class="li">PHP runtime<span class="ok">8.3</span></div>
+          <div class="li">Composer audit<span class="ok">clean</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="label"><span>Uptime / 30 days</span></div>
+        <div class="big">99.9<small>%</small></div>
+        <div class="uptime" id="up"></div>
+        <div class="axis"><span>30 d</span><span>today</span></div>
+      </div>
+      <div class="card">
+        <div class="label"><span>Core Web Vitals / p75</span></div>
+        <div class="cwv">
+          <div class="m"><b>LCP</b><div class="tr" style="--v:38%"></div><span>1.9 s</span></div>
+          <div class="m"><b>INP</b><div class="tr" style="--v:35%"></div><span>140 ms</span></div>
+          <div class="m"><b>CLS</b><div class="tr" style="--v:15%"></div><span>0.03</span></div>
+        </div>
+        <div class="sub" style="margin-top:16px">all within "good"</div>
+      </div>
+      <div class="card bk">
+        <div class="label"><span>Backups</span></div>
+        <div style="margin-top:8px">
+          <div class="li"><i></i>Database, nightly<span>02:00 UTC</span></div>
+          <div class="li"><i></i>Files, nightly<span>02:30 UTC</span></div>
+          <div class="li"><i></i>Restore test<span>monthly</span></div>
+          <div class="li"><i></i>Off-site copy<span>30 days</span></div>
+        </div>
+      </div>
+
+      <div class="card cal" style="grid-column: span 3">
+        <div class="label"><span>Release calendar / next two weeks</span><span>security windows: Wednesdays</span></div>
+        <div class="dw" id="dw"></div>
+        <div class="days" id="days"></div>
+        <div class="lg"><span><i class="a"></i>security release window</span><span><i class="b"></i>planned patch deploy</span><span><i class="c"></i>today</span><span style="margin-left:auto">deploys go through stage first</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+document.fonts.ready.then(() => {
+  const up = document.getElementById('up');
+  for (let i = 0; i < 30; i++) up.insertAdjacentHTML('beforeend', `<i class="${i === 11 ? 'w' : ''}"></i>`);
+  const names = ['M','T','W','T','F','S','S'];
+  const dw = document.getElementById('dw'), days = document.getElementById('days');
+  for (let i = 0; i < 14; i++) {
+    dw.insertAdjacentHTML('beforeend', `<span>${names[i % 7]}</span>`);
+    const n = i + 7;
+    const cls = (i % 7 === 2) ? 'sec' : (i === 3 || i === 10 ? 'rel' : '') + (i === 0 ? ' today' : '');
+    days.insertAdjacentHTML('beforeend', `<div class="d ${cls}">${String(n).padStart(2, '0')}</div>`);
+  }
+});
+</script>
+</body></html>

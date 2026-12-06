@@ -1,0 +1,119 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<meta name="art-size" content="1600x900">
+<meta name="art-alt" content="A content mapping diagram for a Drupal 7 to Drupal 11 migration. Source fields on the left map to destination fields on the right through Migrate API process plugins such as migration_lookup, sub_process, static_map and format_date. Below, a redirect table maps old URLs to new ones with 301 status, and a validation panel lists the checks run before sign-off. It shows that content, URLs and quality are all planned, not left to chance.">
+<link rel="stylesheet" href="_base.css">
+<style>
+  :root { --w: 1600px; --h: 900px; }
+  body { background: #fff; }
+  .k { font: 10.5px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--drupal); }
+  .col { position: absolute; top: 96px; width: 360px; }
+  .col > .k { display: block; margin-bottom: 12px; }
+  .ct { border: 1px solid #c6d4e3; border-radius: 8px; margin-bottom: 14px; overflow: hidden; background: #fff; }
+  .ct h4 { display: flex; justify-content: space-between; align-items: baseline; font: 600 14px var(--sans); padding: 9px 14px; background: var(--drupal-soft); color: var(--drupal); border-bottom: 1px solid #c6d4e3; }
+  .ct h4 small { font: 10px var(--mono); color: #5d7591; letter-spacing: .06em; }
+  .dst .ct h4 { background: var(--drupal); color: #fff; border-color: var(--drupal); }
+  .dst .ct h4 small { color: #b8d1ea; }
+  .row { display: flex; justify-content: space-between; height: 29px; align-items: center; padding: 0 14px; font: 11.5px var(--mono); color: #2c3440; border-bottom: 1px solid #edf1f6; }
+  .row:last-child { border-bottom: 0; }
+  .row span { color: #8a94a3; font-size: 10.5px; }
+  .row.skip { color: #a3abb6; text-decoration: line-through; text-decoration-color: #c9a0a0; }
+  .plug { position: absolute; font: 10.5px var(--mono); padding: 4px 9px; border-radius: 99px; background: #fff; border: 1px solid #0d4f8b; color: var(--drupal); transform: translate(-50%, -50%); white-space: nowrap; z-index: 2; }
+  .plug.dark { background: #14161a; color: #fff; border-color: #14161a; }
+  .mid { position: absolute; left: 520px; top: 96px; width: 560px; text-align: center; }
+  .panel { position: absolute; top: 540px; height: 272px; border: 1px solid var(--line); border-radius: 10px; background: var(--soft); padding: 18px 20px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 12px; font: 11.5px var(--mono); }
+  th { text-align: left; font: 10px var(--mono); letter-spacing: .12em; color: var(--muted); padding: 0 0 8px; border-bottom: 1px solid #d9d6cf; font-weight: 400; }
+  td { padding: 8px 0; border-bottom: 1px solid #e8e5df; color: #2c3440; }
+  td.s { color: var(--drupal); font-weight: 700; }
+  .chk { display: grid; grid-template-columns: 22px 1fr auto; gap: 10px; align-items: center; padding: 10px 0; border-bottom: 1px solid #e8e5df; font: 12px var(--sans); }
+  .chk:last-child { border: 0; }
+  .chk i { width: 18px; height: 18px; border-radius: 50%; background: var(--drupal); display: grid; place-items: center; }
+  .chk i::after { content: ""; width: 7px; height: 4px; border-left: 2px solid #fff; border-bottom: 2px solid #fff; transform: rotate(-45deg) translate(1px,-1px); }
+  .chk i.pend { background: #fff; border: 2px solid #9fb6cf; }
+  .chk i.pend::after { display: none; }
+  .chk span { font: 11px var(--mono); color: var(--muted); }
+  #wires { position: absolute; inset: 0; z-index: 1; }
+  .ct, .col { z-index: 2; }
+</style></head>
+<body><div class="canvas">
+  <div class="k" style="position:absolute;left:60px;top:48px">Drupal migration / content mapping</div>
+
+  <div class="col src" style="left:60px">
+    <span class="k">Source: Drupal 7</span>
+    <div class="ct"><h4>article <small>node type</small></h4>
+      <div class="row" id="s1">title<span>text</span></div>
+      <div class="row" id="s2">body<span>text_with_summary</span></div>
+      <div class="row" id="s3">field_image<span>image</span></div>
+      <div class="row" id="s4">field_tags<span>taxonomy_term_ref</span></div>
+      <div class="row" id="s5">created<span>timestamp</span></div>
+      <div class="row skip" id="s6">field_legacy_flag<span>list_boolean</span></div>
+    </div>
+    <div class="ct"><h4>page <small>node type</small></h4>
+      <div class="row" id="s7">title<span>text</span></div>
+      <div class="row" id="s8">field_blocks<span>field_collection</span></div>
+      <div class="row" id="s9">path<span>url_alias</span></div>
+    </div>
+  </div>
+
+  <div class="col dst" style="left:1180px">
+    <span class="k">Destination: Drupal 11</span>
+    <div class="ct"><h4>article <small>node bundle</small></h4>
+      <div class="row" id="d1">title<span>string</span></div>
+      <div class="row" id="d3">field_media<span>entity_reference: media</span></div>
+      <div class="row" id="d4">field_topics<span>entity_reference: term</span></div>
+      <div class="row" id="d2">body<span>text_with_summary</span></div>
+      <div class="row" id="d5">created<span>created</span></div>
+      <div class="row" id="d6" style="color:#a3abb6">not migrated<span>retired</span></div>
+    </div>
+    <div class="ct"><h4>page <small>node bundle</small></h4>
+      <div class="row" id="d7">title<span>string</span></div>
+      <div class="row" id="d8">field_sections<span>paragraphs</span></div>
+      <div class="row" id="d9">path<span>path alias</span></div>
+    </div>
+  </div>
+
+  <div class="panel" style="left:60px;width:820px">
+    <div class="k">Redirect map / sample rows</div>
+    <table>
+      <tr><th style="width:44%">OLD PATH</th><th style="width:44%">NEW PATH</th><th>STATUS</th></tr>
+      <tr><td>/node/1042</td><td>/insights/sample-article</td><td class="s">301</td></tr>
+      <tr><td>/news/2019/sample-article</td><td>/insights/sample-article</td><td class="s">301</td></tr>
+      <tr><td>/taxonomy/term/18</td><td>/topics/sample-topic</td><td class="s">301</td></tr>
+      <tr><td>/sites/default/files/guide.pdf</td><td>/media/sample-guide</td><td class="s">301</td></tr>
+      <tr><td style="border:0">/about-us/history</td><td style="border:0">/about</td><td class="s" style="border:0">301</td></tr>
+    </table>
+  </div>
+
+  <div class="panel" style="left:920px;width:620px">
+    <div class="k">Validation before sign-off</div>
+    <div style="margin-top:8px">
+      <div class="chk"><i></i>Row counts match source per migration<span>migrate:status</span></div>
+      <div class="chk"><i></i>No orphaned files or broken media<span>file audit</span></div>
+      <div class="chk"><i></i>Every legacy URL resolves or redirects<span>crawl diff</span></div>
+      <div class="chk"><i></i>Spot checks signed off by content owners<span>sample QA</span></div>
+      <div class="chk"><i class="pend"></i>Delta migration and cutover rehearsal<span>planned</span></div>
+    </div>
+  </div>
+
+  <svg id="wires" width="1600" height="900"></svg>
+  <div id="plugs"></div>
+</div>
+<script src="_wires.js"></script>
+<script>
+document.fonts.ready.then(() => {
+  const C = '#0d4f8b';
+  const map = [['s1','d1','get'],['s2','d2','text format map'],['s3','d3','migration_lookup'],['s4','d4','sub_process'],['s5','d5','format_date'],['s7','d7','get'],['s8','d8','paragraphs migration'],['s9','d9','path alias + redirect']];
+  const canvas = document.querySelector('.canvas').getBoundingClientRect();
+  const svg = document.getElementById('wires');
+  const mid = (el) => { const r = document.getElementById(el).getBoundingClientRect(); return r; };
+  map.forEach(([a, b, p]) => {
+    const ra = mid(a), rb = mid(b);
+    const x1 = ra.right, y1 = ra.top + ra.height / 2, x2 = rb.left, y2 = rb.top + rb.height / 2;
+    svg.insertAdjacentHTML('beforeend', `<path d="M${x1} ${y1} H860 C960 ${y1} 960 ${y2} 1060 ${y2} H${x2 - 2}" fill="none" stroke="${C}" stroke-opacity=".75" stroke-width="1.25"/><circle cx="${x1}" cy="${y1}" r="2.5" fill="${C}"/><circle cx="${x2 - 3}" cy="${y2}" r="3" fill="${C}"/>`);
+    document.getElementById('plugs').insertAdjacentHTML('beforeend', `<div class="plug${p === 'get' ? '' : ' dark'}" style="left:${660}px;top:${y1}px">${p}</div>`);
+  });
+  wire('s6', 'd6', { color: '#b08a8a', dash: '3 5', label: 'skip_on_empty / dropped', lx: 660, lbg: '#fff' });
+});
+</script>
+</body></html>

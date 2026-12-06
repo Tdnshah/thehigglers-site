@@ -1,0 +1,99 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<meta name="art-size" content="1600x900">
+<meta name="art-alt" content="A route map of two migration paths to Drupal 11. From Drupal 7, the path runs through an audit, content mapping, the Migrate API and redirects. From Drupal 10, it runs through an audit, Upgrade Status, deprecated code fixes and a Composer core update. Both meet at a QA gate before launching on Drupal 11, showing that each starting point needs a different, planned route.">
+<link rel="stylesheet" href="_base.css">
+<style>
+  :root { --w: 1600px; --h: 900px; }
+  body { background: var(--soft); }
+  svg { position: absolute; inset: 0; }
+  .t-title { font-family: var(--sans); font-weight: 600; font-size: 19px; fill: var(--text); letter-spacing: -0.01em; }
+  .t-sub { font-family: var(--mono); font-size: 11.5px; fill: var(--muted); }
+  .t-k { font-family: var(--mono); font-size: 10.5px; letter-spacing: .14em; fill: var(--drupal); }
+</style></head>
+<body><div class="canvas">
+<svg id="s" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#0d4f8b" fill-opacity=".14"/></pattern>
+  </defs>
+  <rect width="1600" height="900" fill="url(#dots)"/>
+  <text x="60" y="70" class="t-k">DRUPAL MIGRATION / ROUTE TO DRUPAL 11</text>
+
+  <!-- phase scale -->
+  <g id="phases"></g>
+
+  <!-- lines -->
+  <path d="M200 290 H1120 C1190 290 1190 450 1260 450 H1440" fill="none" stroke="#0d4f8b" stroke-width="10" stroke-linecap="round"/>
+  <path d="M200 610 H1120 C1190 610 1190 450 1260 450" fill="none" stroke="#6fa3d6" stroke-width="10" stroke-linecap="round"/>
+  <g id="st"></g>
+</svg>
+</div>
+<script>
+document.fonts.ready.then(() => {
+const s = document.getElementById('st');
+const NS = 'http://www.w3.org/2000/svg';
+const add = (html, g = s) => g.insertAdjacentHTML('beforeend', html);
+
+// Sources
+function source(x, y, name, sub, color, above) {
+  add(`<rect x="${x - 150}" y="${y - 38}" width="150" height="76" rx="10" fill="${color}"/>
+  <text x="${x - 134}" y="${y - 8}" class="t-k" style="fill:#d6e6f6">SOURCE</text>
+  <text x="${x - 134}" y="${y + 18}" style="font: 600 22px Geist, sans-serif; fill:#fff">${name}</text>
+  <text x="${x - 134}" y="${y + (above ? -52 : 62)}" class="t-sub">${sub}</text>`);
+}
+source(210, 290, 'Drupal 7', 'end of life: 5 January 2025', '#0d4f8b', true);
+source(210, 610, 'Drupal 10', 'end of life: 9 December 2026', '#3f7fbf', false);
+
+function station(x, y, color, title, lines, above, num) {
+  const ty = above ? y - 112 : y + 52;
+  add(`<line x1="${x}" y1="${above ? y - 22 : y + 22}" x2="${x}" y2="${above ? y - 40 : y + 40}" stroke="${color}" stroke-width="1"/>
+  <circle cx="${x}" cy="${y}" r="13" fill="#fff" stroke="${color}" stroke-width="4"/>
+  <text x="${x - 12}" y="${ty}" class="t-k" style="fill:${color === '#6fa3d6' ? '#2f6da8' : color}">${num}</text>
+  <text x="${x - 12}" y="${ty + 24}" class="t-title">${title}</text>
+  ${lines.map((l, i) => `<text x="${x - 12}" y="${ty + 46 + i * 17}" class="t-sub">${l}</text>`).join('')}`);
+}
+const A = '#0d4f8b', B = '#6fa3d6';
+station(330, 290, A, 'Audit', ['modules, custom code,', 'content inventory'], true, '01');
+station(560, 290, A, 'Content mapping', ['types, fields, files,', 'users, taxonomy'], true, '02');
+station(800, 290, A, 'Migrate API', ['source, process,', 'destination plugins'], true, '03');
+station(1030, 290, A, 'Redirects', ['old paths to new,', '301 map'], true, '04');
+
+station(330, 610, B, 'Audit', ['contrib readiness,', 'hosting, PHP 8.3'], false, '01');
+station(560, 610, B, 'Upgrade Status', ['deprecated API', 'report per module'], false, '02');
+station(800, 610, B, 'Code fixes', ['drupal-rector,', 'patches, contrib bumps'], false, '03');
+station(1030, 610, B, 'Core update', ['composer require', 'drupal/core ^11'], false, '04');
+
+// QA gate (diamond)
+add(`<g transform="translate(1290 450)">
+  <rect x="-20" y="-20" width="40" height="40" transform="rotate(45)" fill="#fff" stroke="#14161a" stroke-width="3"/>
+  <path d="M-8 0 l5 6 l11 -12" fill="none" stroke="#14161a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="1258" y="530" class="t-k" style="fill:#14161a">GATE</text>
+<text x="1258" y="554" class="t-title">QA gate</text>
+<text x="1258" y="576" class="t-sub">content parity,</text>
+<text x="1258" y="593" class="t-sub">visual regression,</text>
+<text x="1258" y="610" class="t-sub">performance, a11y</text>`);
+
+// Terminus
+add(`<circle cx="1460" cy="450" r="44" fill="#14161a"/>
+<circle cx="1460" cy="450" r="58" fill="none" stroke="#14161a" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="1460" y="446" text-anchor="middle" style="font: 600 15px Geist, sans-serif; fill:#fff">Drupal</text>
+<text x="1460" y="466" text-anchor="middle" style="font: 600 19px Geist, sans-serif; fill:#fff">11</text>
+<text x="1460" y="356" text-anchor="middle" class="t-k" style="fill:#14161a">LAUNCH</text>
+<text x="1460" y="376" text-anchor="middle" class="t-sub">cutover plan</text>`);
+
+// middle annotation between lines
+add(`<text x="330" y="440" class="t-k">TWO STARTING POINTS</text>
+<text x="330" y="466" style="font: 500 15px Geist, sans-serif; fill:#5a5d66">Drupal 7 is a rebuild with a content migration.</text>
+<text x="330" y="488" style="font: 500 15px Geist, sans-serif; fill:#5a5d66">Drupal 10 is an in-place upgrade. Both end at one gate.</text>`);
+
+// phases
+const ph = document.getElementById('phases');
+const phases = [[330, 'DISCOVER'], [560, 'PREPARE'], [800, 'MIGRATE / UPGRADE'], [1030, 'HARDEN'], [1260, 'VERIFY'], [1440, 'LAUNCH']];
+add(`<line x1="60" y1="800" x2="1540" y2="800" stroke="#14161a" stroke-opacity=".25"/>`, ph);
+phases.forEach(([x, n], i) => add(`<line x1="${x}" y1="792" x2="${x}" y2="808" stroke="#14161a" stroke-opacity=".5"/>
+  <text x="${x + 10}" y="830" class="t-k" style="fill:#5a5d66">${String(i + 1).padStart(2, '0')} ${n}</text>`, ph));
+add(`<text x="60" y="830" class="t-k" style="fill:#5a5d66">PHASE</text>`, ph);
+});
+</script>
+</body></html>

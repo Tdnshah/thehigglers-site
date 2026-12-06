@@ -1,0 +1,66 @@
+---
+// DEV-ONLY review aid: renders a block with a small label naming its type and
+// key design settings, so reviewers can match what they see to the block in the
+// admin. Used only when import.meta.env.DEV (see src/utils/block-components-labeled.ts).
+import { blockComponents } from "../../utils/block-components";
+
+const { value, index } = Astro.props as { value: Record<string, unknown> & { _type: string }; index: number };
+const Inner = (blockComponents as Record<string, any>)[value._type];
+
+// The setting fields that change how a block looks, in a readable order.
+const SETTINGS = ["variant", "accent", "style", "layout", "columns", "background", "width"] as const;
+const settings = SETTINGS.filter((k) => typeof value[k] === "string" && value[k] !== "" && value[k] !== "default").map(
+	(k) => `${k}: ${value[k]}`,
+);
+---
+
+<div class="dev-block" data-dev-block={value._type}>
+	<p class:list={["dev-block__label", index === 0 && "dev-block__label--first"]} aria-hidden="true">
+		<span class="dev-block__index">#{index + 1}</span>
+		<strong>{value._type}</strong>
+		{settings.map((s) => <span class="dev-block__setting">{s}</span>)}
+	</p>
+	{Inner && <Inner {...Astro.props} />}
+</div>
+
+<style>
+	.dev-block {
+		position: relative;
+		outline: 1px dashed rgba(200, 30, 120, 0.45);
+		outline-offset: -1px;
+	}
+	.dev-block__label {
+		position: absolute;
+		top: 0.5rem;
+		left: 0.5rem;
+		z-index: 60;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.35rem;
+		align-items: center;
+		max-width: calc(100% - 1rem);
+		margin: 0;
+		padding: 0.3rem 0.6rem;
+		border-radius: 6px;
+		background: #c81e78;
+		color: #fff;
+		font-family: var(--font-mono, monospace);
+		font-size: 11px;
+		line-height: 1.3;
+		letter-spacing: 0.02em;
+		box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+		pointer-events: none;
+	}
+	/* The first hero sits under the fixed overlay header. */
+	.dev-block__label--first {
+		top: calc(var(--site-header-h, 5.25rem) + 0.75rem);
+	}
+	.dev-block__index {
+		opacity: 0.75;
+	}
+	.dev-block__setting {
+		padding: 0 0.35rem;
+		border-radius: 4px;
+		background: rgba(255, 255, 255, 0.18);
+	}
+</style>

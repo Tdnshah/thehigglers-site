@@ -1,0 +1,467 @@
+{
+ "title": "AI Engineering and AI Agent Development",
+ "seo": {
+  "title": "AI Engineering and AI Agent Development",
+  "description": "RAG, AI agents and LLM features built with evaluation, guardrails and cost control from day one. Scope a governed AI pilot with senior engineers."
+ },
+ "layout": [
+  {
+   "_type": "service_hero",
+   "_version": 1,
+   "variant": "editorial",
+   "accent": "ai",
+   "eyebrow": "AI engineering and agent development",
+   "headline": "AI that works on your data, under your rules, and keeps working after launch.",
+   "subheadline": "We design and build retrieval-augmented generation (RAG), AI agents and LLM features for real products and operations. Every build ships with an evaluation set, guardrails, cost limits and a human in the loop where it matters.",
+   "audience": "For CTOs, product owners, operations leads and risk teams",
+   "primary_cta_label": "Scope an AI pilot",
+   "primary_cta_href": "#enquiry",
+   "secondary_cta_label": "Take the AI readiness assessment",
+   "secondary_cta_href": "#ai-readiness-assessment",
+   "image": "art:ai-hero",
+   "image_caption": "An agent workflow: retrieval over private knowledge, model, tools, a human review gate and an evaluation loop.",
+   "highlights": [
+    {
+     "label": "RAG over private knowledge"
+    },
+    {
+     "label": "Agents with human review"
+    },
+    {
+     "label": "Evaluated before launch"
+    },
+    {
+     "label": "Model-neutral"
+    },
+    {
+     "label": "You own the code"
+    }
+   ],
+   "proof_note": "We use AI models and agents daily in our own engineering delivery, so we build with the same discipline we ask of clients."
+  },
+  {
+   "_type": "audience_section",
+   "_version": 1,
+   "eyebrow": "Who this is for",
+   "heading": "Four people sign off on an AI system. We plan for all of them.",
+   "description": "AI projects stall when one stakeholder's question goes unanswered until late. We bring each concern into scope from the first workshop.",
+   "roles": [
+    {
+     "role": "CTO or head of engineering",
+     "concern": "Will this fit our architecture, security model and budget, or become a fragile side project nobody can maintain?",
+     "we_help": "We design for your stack and hosting, keep model providers swappable, and hand over tested, documented code your team can run."
+    },
+    {
+     "role": "Product owner",
+     "concern": "Will users trust the answers, and can we prove the feature is worth its running cost?",
+     "we_help": "We agree success measures before building, test against real questions, and design the interface so users can see sources and correct errors."
+    },
+    {
+     "role": "Operations lead",
+     "concern": "Will this remove real work from my team, or add a new tool to babysit?",
+     "we_help": "We start from a specific workflow, measure the time it takes today, and keep people in control of the decisions that carry risk."
+    },
+    {
+     "role": "Compliance, legal or risk",
+     "concern": "Where does our data go, who can see it, and can we explain and audit what the system did?",
+     "we_help": "We document data flows, apply access controls at retrieval time, log prompts and actions for audit, and map controls to the frameworks you already use."
+    }
+   ]
+  },
+  {
+   "_type": "problem_solution",
+   "_version": 1,
+   "eyebrow": "Why AI pilots stall",
+   "heading": "The demo worked. Production is a different problem.",
+   "description": "A prototype can answer ten questions well. A production system has to answer the thousandth question safely, at a known cost, for the right user. These are the gaps we close.",
+   "items": [
+    {
+     "problem": "No agreed definition of good",
+     "impact": "Teams argue about quality from anecdotes. Nobody can say whether a prompt or model change made things better or worse.",
+     "solution": "We build an evaluation set from your real questions and documents before tuning anything, then track it on every change."
+    },
+    {
+     "problem": "Confident wrong answers",
+     "impact": "Users lose trust after a few fabricated answers, and the feature quietly stops being used.",
+     "solution": "We ground answers in retrieved sources, show citations, let the system say it does not know, and test for unsupported claims."
+    },
+    {
+     "problem": "Data exposure",
+     "impact": "A chatbot that can read every document can also reveal every document, including to people who should not see it.",
+     "solution": "We enforce your existing permissions at retrieval time, redact sensitive fields where needed, and test for prompt injection."
+    },
+    {
+     "problem": "Agents with too much reach",
+     "impact": "An agent with broad tool access can take actions nobody intended, at machine speed.",
+     "solution": "We give each agent the narrowest set of tools it needs, require approval for consequential actions, and log every call."
+    },
+    {
+     "problem": "Unpredictable running cost",
+     "impact": "Token spend grows with usage and long contexts, and the bill arrives before anyone has measured value.",
+     "solution": "We set budgets per feature, cache repeated context, route simple tasks to smaller models, and report cost per outcome."
+    }
+   ]
+  },
+  {
+   "_type": "card_grid",
+   "_version": 2,
+   "eyebrow": "What we build",
+   "heading": "AI engineering services, from first use case to production",
+   "description": "Each service can stand alone or form part of one programme. All of them follow the same rule: measure it, control it, then scale it.",
+   "columns": "3",
+   "variant": "numbered",
+   "gap": "medium",
+   "hover": "lift",
+   "reveal": "fade-up",
+   "cards": [
+    {
+     "title": "AI strategy and use-case scoping",
+     "description": "We rank candidate use cases by value, data readiness and risk, and recommend where to start and where not to use AI at all.",
+     "new_tab": false
+    },
+    {
+     "title": "RAG over private knowledge",
+     "description": "Search and answers over your documents, tickets, policies or product data, with hybrid search, reranking, permissions and cited sources.",
+     "new_tab": false
+    },
+    {
+     "title": "AI agents with tool use and MCP",
+     "description": "Agents that call your APIs and systems through function calling and Model Context Protocol (MCP) servers, with scoped permissions and approval steps.",
+     "new_tab": false
+    },
+    {
+     "title": "LLM features in existing products",
+     "description": "Summaries, drafting, classification, search and assistants added to your web or mobile product, behind feature flags and with fallbacks.",
+     "new_tab": false
+    },
+    {
+     "title": "Document processing and extraction",
+     "description": "Structured data pulled from contracts, forms, invoices and reports into your systems, with schema validation and review queues for low-confidence results.",
+     "new_tab": false
+    },
+    {
+     "title": "Evaluation and testing",
+     "description": "Offline evaluation sets, regression tests in CI, and carefully calibrated model-graded checks, so every change is measured before release.",
+     "new_tab": false
+    },
+    {
+     "title": "Guardrails and governance",
+     "description": "Input and output checks, prompt injection defences, human review gates and documentation mapped to frameworks such as the NIST AI RMF.",
+     "new_tab": false
+    },
+    {
+     "title": "AI observability and cost control",
+     "description": "Tracing of prompts, retrievals, tool calls, latency and spend, with budgets, alerts and dashboards your team can act on.",
+     "new_tab": false
+    },
+    {
+     "title": "Production hardening",
+     "description": "Rate limits, retries, timeouts, fallbacks between providers, secrets handling and load testing for an existing prototype that needs to go live.",
+     "new_tab": false
+    }
+   ]
+  },
+  {
+   "_type": "architecture_section",
+   "_version": 1,
+   "eyebrow": "Reference architecture",
+   "heading": "How a governed RAG and agent system fits together",
+   "description": "Most of the engineering in an AI system sits around the model, not inside it. This is the shape we start from and adapt to your stack, hosting and risk profile.",
+   "image": "art:ai-architecture",
+   "image_caption": "Ingestion, chunking, embeddings and a vector store feed retrieval. Guardrails wrap the model and its tool calls. Every step writes to an audit log and feeds evaluation.",
+   "layout": "image_full",
+   "callouts": [
+    {
+     "title": "Ingestion and chunking",
+     "description": "Documents are cleaned, split along their natural structure and tagged with source, date and access rules, so retrieval can respect permissions and freshness."
+    },
+    {
+     "title": "Hybrid retrieval and reranking",
+     "description": "Keyword and vector search run together, then a reranker orders the results. Anthropic reported that combining these techniques cut failed retrievals by 67% in its own tests."
+    },
+    {
+     "title": "Guardrails around the model",
+     "description": "Inputs are checked for injection and out-of-scope requests. Outputs are checked against sources, schemas and policy before a user or system sees them."
+    },
+    {
+     "title": "Scoped tools and approvals",
+     "description": "Agents reach systems through narrow tools or MCP servers. Read actions run freely; actions that change data or spend money wait for a person."
+    },
+    {
+     "title": "Audit log and evaluation loop",
+     "description": "Prompts, retrieved passages, tool calls, cost and user feedback are traced. Failures become new evaluation cases, so quality improves with use."
+    }
+   ]
+  },
+  {
+   "_type": "process_steps",
+   "_version": 1,
+   "eyebrow": "How we work",
+   "heading": "Discovery, pilot, evaluate, harden, scale",
+   "description": "Each stage ends with a decision. You can stop, change direction or continue with evidence in hand. Durations are estimates and depend on data access and review cycles.",
+   "style": "timeline",
+   "steps": [
+    {
+     "phase": "Week 1 to 2 (estimate)",
+     "title": "Discovery",
+     "description": "We map the workflow, users, data sources and risks, then agree success measures and the questions the system must answer.",
+     "deliverable": "Use-case brief, success measures, draft evaluation set"
+    },
+    {
+     "phase": "Week 2 to 6 (estimate)",
+     "title": "Pilot",
+     "description": "We build a working slice on a limited data set and user group, using your real content rather than samples.",
+     "deliverable": "Working pilot in your environment"
+    },
+    {
+     "phase": "Alongside the pilot",
+     "title": "Evaluate",
+     "description": "We run the evaluation set, review results with your subject experts and compare cost, latency and quality across model options.",
+     "deliverable": "Evaluation report and go or no-go recommendation"
+    },
+    {
+     "phase": "Typically 4 to 8 weeks (estimate)",
+     "title": "Harden",
+     "description": "We add permissions, guardrails, monitoring, fallbacks, load testing and documentation needed for production use.",
+     "deliverable": "Production release with runbook and audit trail"
+    },
+    {
+     "phase": "Ongoing",
+     "title": "Scale",
+     "description": "We widen access, add data sources or use cases, and keep the evaluation set growing as real usage reveals new cases.",
+     "deliverable": "Monthly quality and cost review"
+    }
+   ]
+  },
+  {
+   "_type": "tech_stack",
+   "_version": 1,
+   "eyebrow": "Technology",
+   "heading": "Model-neutral by design",
+   "description": "We choose models and tools per use case after testing them on your data. Names below are for reference only: the recommendation follows testing, not a preferred vendor.",
+   "groups": [
+    {
+     "label": "Hosted model providers",
+     "items": "Anthropic Claude, OpenAI, Google Gemini, Mistral, via Amazon Bedrock, Azure or Google Cloud Vertex AI where data residency requires"
+    },
+    {
+     "label": "Open-weight models",
+     "items": "Llama, Mistral, Qwen, Gemma, self-hosted with vLLM or Ollama"
+    },
+    {
+     "label": "Agent and integration",
+     "items": "Model Context Protocol (MCP), native tool use and function calling, LangGraph, LlamaIndex, provider agent SDKs"
+    },
+    {
+     "label": "Retrieval and vector stores",
+     "items": "PostgreSQL with pgvector, OpenSearch, Elasticsearch, Qdrant, Weaviate, Pinecone, rerankers"
+    },
+    {
+     "label": "Evaluation and observability",
+     "items": "Promptfoo, Ragas, Langfuse, OpenTelemetry, Arize Phoenix, custom evaluation harnesses in CI"
+    },
+    {
+     "label": "Application and delivery",
+     "items": "Python, TypeScript, Node.js, FastAPI, Next.js, Docker, GitHub Actions"
+    }
+   ]
+  },
+  {
+   "_type": "engagement_models",
+   "_version": 1,
+   "eyebrow": "Ways to engage",
+   "heading": "Start small, decide with evidence",
+   "description": "All durations are estimates and are confirmed in writing after discovery. Our engineers build with AI tooling themselves, which shortens build time; reviews, data access and testing still take real time.",
+   "models": [
+    {
+     "name": "Use-case discovery workshop",
+     "best_for": "Teams with several AI ideas and no agreed starting point.",
+     "includes": "Stakeholder workshops across product, engineering, operations and risk\nUse cases ranked by value, data readiness and risk\nData and architecture review\nRecommended pilot with success measures",
+     "commitment": "Fixed scope, 1 to 2 weeks (estimate)",
+     "cta_label": "Book a discovery workshop",
+     "cta_href": "#enquiry",
+     "featured": false
+    },
+    {
+     "name": "Pilot, fixed scope",
+     "best_for": "One defined use case that needs proof on real data before wider investment.",
+     "includes": "Working pilot in your environment\nEvaluation set built with your subject experts\nCost, latency and quality comparison across models\nGo or no-go report with a production plan",
+     "commitment": "Fixed scope, 4 to 6 weeks (estimate)",
+     "cta_label": "Scope an AI pilot",
+     "cta_href": "#enquiry",
+     "featured": true
+    },
+    {
+     "name": "Production build",
+     "best_for": "A validated use case that needs to run for real users with proper controls.",
+     "includes": "Permissions, guardrails and human review gates\nObservability, budgets and alerting\nRegression evaluation in CI\nRunbook, documentation and handover",
+     "commitment": "Typically 6 to 12 weeks (estimate)",
+     "cta_label": "Discuss a production build",
+     "cta_href": "#enquiry",
+     "featured": false
+    },
+    {
+     "name": "Ongoing AI operations",
+     "best_for": "Live AI features that need monitoring, model updates and steady improvement.",
+     "includes": "Monthly quality, cost and incident review\nModel and provider upgrade testing\nEvaluation set maintenance\nNew data sources and small enhancements",
+     "commitment": "Monthly retainer, scoped to usage",
+     "cta_label": "Ask about AI operations",
+     "cta_href": "#enquiry",
+     "featured": false
+    }
+   ]
+  },
+  {
+   "_type": "case_studies",
+   "_version": 1,
+   "eyebrow": "Capability examples",
+   "heading": "Typical engagement shapes",
+   "description": "These are illustrative examples of the work we do, not named client projects. Outcomes depend on your data, users and goals, so we describe what we measure rather than promise results.",
+   "items": [
+    {
+     "kind": "capability_example",
+     "sector": "Professional services",
+     "title": "Cited answers over an internal knowledge base",
+     "challenge": "Staff spend time searching policies, past proposals and guidance spread across several systems, and answers vary by who they ask.",
+     "approach": "RAG over the approved sources with hybrid search, reranking, permission-aware retrieval and inline citations. An evaluation set of real staff questions gates every release.",
+     "outcome": "Measured on answer accuracy against the evaluation set, citation correctness, time to answer and the share of questions the system correctly declines.",
+     "tags": "RAG, hybrid search, permissions, evaluation",
+     "href": "#enquiry"
+    },
+    {
+     "kind": "capability_example",
+     "sector": "Operations and support",
+     "title": "A support triage agent with human approval",
+     "challenge": "Incoming requests need classifying, enriching with account data and routing, and the queue grows faster than the team.",
+     "approach": "An agent with read-only tools for account lookup, an MCP server for the ticketing system and an approval step before any reply or status change is sent.",
+     "outcome": "Measured on routing accuracy, agent proposals accepted without edits, handling time and escalations caught by the review gate.",
+     "tags": "Agents, tool use, MCP, human in the loop",
+     "href": "#enquiry"
+    },
+    {
+     "kind": "capability_example",
+     "sector": "Finance and compliance",
+     "title": "Structured extraction from documents",
+     "challenge": "Key fields are typed by hand from contracts and forms in varied layouts, with errors found late.",
+     "approach": "Model-based extraction into a strict schema, validation rules, confidence thresholds and a review queue for anything uncertain.",
+     "outcome": "Measured on field-level accuracy against a labelled sample, the share sent to review and processing time per document.",
+     "tags": "Document processing, extraction, validation",
+     "href": "#enquiry"
+    }
+   ]
+  },
+  {
+   "_type": "proof_points",
+   "_version": 1,
+   "eyebrow": "Context",
+   "heading": "Why we build for governance from the start",
+   "items": [
+    {
+     "value": "Over 40%",
+     "label": "of agentic AI projects predicted to be cancelled by the end of 2027, citing cost, unclear value or weak risk controls",
+     "note": "Source: Gartner press release, 25 June 2025"
+    },
+    {
+     "value": "15%",
+     "label": "of IT application leaders considering, piloting or deploying fully autonomous AI agents",
+     "note": "Source: Gartner survey of 360 leaders, press release 30 September 2025"
+    },
+    {
+     "value": "LLM01",
+     "label": "Prompt injection remains the first entry in the OWASP Top 10 for LLM Applications",
+     "note": "Source: OWASP GenAI Security Project, 2026 edition, published August 2026"
+    },
+    {
+     "value": "2 Aug 2026",
+     "label": "EU AI Act general date of application, with later dates for some high-risk rules",
+     "note": "Source: European Commission, AI Act policy page"
+    }
+   ]
+  },
+  {
+   "_type": "faq_section",
+   "_version": 1,
+   "heading": "Common questions about AI engineering",
+   "cta_label": "Ask us something else",
+   "cta_href": "#enquiry",
+   "items": [
+    {
+     "question": "Will our data be used to train someone else's model?",
+     "answer": "Not if we design it that way, and we do. We use provider plans and settings that exclude your data from training, confirm retention terms in writing, and can deploy in your own cloud account or region. Where data cannot leave your environment, we use self-hosted open-weight models."
+    },
+    {
+     "question": "Which model should we use?",
+     "answer": "It depends on the task, data sensitivity, latency and budget. We test two or three candidates against your evaluation set and compare quality, cost and speed. We keep the provider behind an interface, so you can switch later without a rebuild."
+    },
+    {
+     "question": "How do you deal with hallucinations?",
+     "answer": "You cannot remove them entirely, so we design for them. We ground answers in retrieved sources, show citations, allow the system to decline, check outputs against sources and schemas, and track unsupported claims in the evaluation set. High-risk outputs go to a person first."
+    },
+    {
+     "question": "What does it cost to run?",
+     "answer": "Running cost depends on volume, context length and model choice. During the pilot we measure cost per task and project it to expected usage. Caching repeated context, routing simple tasks to smaller models and setting budgets keep it predictable."
+    },
+    {
+     "question": "How long until something is live?",
+     "answer": "As an estimate, a discovery workshop takes 1 to 2 weeks, a pilot 4 to 6 weeks and a production build 6 to 12 weeks. Access to data, security reviews and subject expert time usually set the pace more than coding does."
+    },
+    {
+     "question": "How do we know it is worth it?",
+     "answer": "We agree a baseline before building: time per task, error rate, volume handled or another measure that matters to you. The pilot reports against that baseline and the running cost, so the decision to scale rests on numbers, not impressions."
+    },
+    {
+     "question": "Who owns the code, prompts and evaluation sets?",
+     "answer": "You do. Code, prompts, evaluation sets, infrastructure definitions and documentation are delivered to your repositories. Model and provider accounts sit in your name wherever possible, so there is no lock-in to us."
+    },
+    {
+     "question": "How do you handle compliance, including the EU AI Act?",
+     "answer": "We document data flows, risks, controls and human oversight for each system, and map them to frameworks you use, such as the NIST AI RMF or ISO/IEC 42001. We support your legal team's classification under the EU AI Act; we do not give legal advice."
+    },
+    {
+     "question": "Can you work with our internal data and engineering team?",
+     "answer": "Yes, and we prefer to. Your data team knows the sources and their quirks. We pair on pipelines and evaluation, work in your repositories and leave your team able to run and extend the system."
+    },
+    {
+     "question": "Do you use AI in your own work?",
+     "answer": "Yes. Our engineers use AI models and agents daily for coding, review and testing, with the same human review we recommend to clients. That practice shapes how we design guardrails and evaluation for you."
+    }
+   ]
+  },
+  {
+   "_type": "lead_magnet",
+   "_version": 1,
+   "eyebrow": "Free resource",
+   "title": "AI readiness assessment",
+   "description": "A self-assessment for teams planning an AI pilot or agent. Score your readiness across seven areas in about 30 minutes and see what to fix before you build.",
+   "contents": "35 questions across use case, data, risk, evaluation, operations, cost and team\nA simple scoring guide with four readiness levels\nWhat to do next at each level\nRed flags that should pause a project\nSources for the frameworks referenced",
+   "cover_image": "art:resource-ai-readiness",
+   "resource_id": "ai-readiness-assessment",
+   "file_url": "/resources/ai-readiness-assessment.pdf",
+   "form": "resource-request",
+   "button_label": "Get the assessment"
+  },
+  {
+   "_type": "cta_band",
+   "_version": 1,
+   "style": "assessment",
+   "eyebrow": "Next step",
+   "heading": "Scope an AI pilot",
+   "description": "Tell us the workflow you want to improve and the data behind it. We will reply with questions, risks we see and a suggested pilot shape.",
+   "primary_cta_label": "Scope an AI pilot",
+   "primary_cta_href": "#enquiry",
+   "secondary_cta_label": "Read: what is a software factory?",
+   "secondary_cta_href": "/posts/what-is-a-software-factory",
+   "reassurance": "A senior engineer reads every enquiry and replies personally."
+  },
+  {
+   "_type": "form_section",
+   "_version": 1,
+   "form": "project-enquiry",
+   "service": "ai-engineering",
+   "eyebrow": "Start a conversation",
+   "heading": "Tell us about your AI use case",
+   "description": "Share the problem, the data involved and any constraints on hosting or compliance. Rough notes are fine. We will not share your details or use them for anything beyond replying.",
+   "success_heading": "Thank you, {name}."
+  }
+ ]
+}

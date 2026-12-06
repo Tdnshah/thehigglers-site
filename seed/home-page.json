@@ -9,7 +9,7 @@
 			"headline": "Open technology. Serious engineering. Business outcomes.",
 			"subheadline": "We design, build, and modernize digital platforms on open-source foundations, without the risk enterprises usually associate with 'open source.' Architecture, security, and long-term support included.",
 			"cta_label": "Start a conversation",
-			"cta_href": "/contact",
+			"cta_href": "/contact-us",
 			"side_text": "A global technology consultancy working across CMS, commerce, business applications, and custom software for enterprise, government, and education clients."
 		},
 		{
@@ -18,7 +18,7 @@
 			"_key": "01JHOMEPAGE0000000000000002",
 			"heading": "We begin by listening -- understanding your goals.",
 			"cta_label": "Work with us",
-			"cta_href": "/contact",
+			"cta_href": "/contact-us",
 			"steps": [
 				{
 					"icon": "discover",
@@ -58,7 +58,7 @@
 			"_key": "01JHOMEPAGE0000000000000003",
 			"heading": "Our work highlights a proven track record of delivering impactful results.",
 			"cta_label": "Work with us",
-			"cta_href": "/contact",
+			"cta_href": "/contact-us",
 			"see_all_label": "See all work",
 			"see_all_href": "/work",
 			"items": [
@@ -102,7 +102,7 @@
 			"_version": 1,
 			"_key": "01JHOMEPAGE0000000000000005",
 			"cta_label": "Get in touch",
-			"cta_href": "/contact",
+			"cta_href": "/contact-us",
 			"items": [
 				{
 					"question": "Why open source instead of proprietary platforms?",

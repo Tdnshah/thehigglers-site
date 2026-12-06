@@ -1,0 +1,32 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<meta name="art-size" content="800x1000">
+<meta name="art-alt" content="Cover of The Higglers Company's Drupal 10 to 11 upgrade checklist: a large 10 to 11 version mark beside a checklist covering Upgrade Status, PHP and database requirements, contrib compatibility, deprecated code, Composer and configuration, and QA with a rollback plan.">
+<link rel="stylesheet" href="_base.css"><link rel="stylesheet" href="_cover.css">
+<style>:root { --bg: #f5f4f2; --fg: #14161a; --acc: #0d4f8b; --muted: #5a5d66; --rule: #dcd9d2; }</style>
+</head><body><div class="canvas"><div class="cv">
+  <div class="top"><b>The Higglers Company</b><span class="type">Checklist</span></div>
+  <h1 class="ttl">Drupal 10 to 11 <em>upgrade</em> checklist</h1>
+  <p class="sub">What to check, in order, before you change a line of code.</p>
+  <div class="art"><svg viewBox="0 0 680 470" preserveAspectRatio="xMidYMid meet" id="a"></svg></div>
+  <div class="bot"><span class="wm">thehigglers.com</span><span>Drupal / Resource 01</span></div>
+</div></div>
+<script>
+document.fonts.ready.then(() => {
+  const a = document.getElementById('a'), B = '#0d4f8b';
+  const add = (h) => a.insertAdjacentHTML('beforeend', h);
+  // version mark
+  add(`<text x="680" y="190" text-anchor="end" class="sans" font-weight="700" font-size="200" letter-spacing="-12" fill="none" stroke="${B}" stroke-width="1.5">10</text>`);
+  add(`<text x="680" y="430" text-anchor="end" class="sans" font-weight="700" font-size="200" letter-spacing="-12" fill="${B}">11</text>`);
+  add(`<line x1="566" y1="214" x2="566" y2="262" stroke="${B}" stroke-width="2"/><path d="M558 254 l8 10 l8 -10" fill="none" stroke="${B}" stroke-width="2"/>`);
+  const items = ['Upgrade Status scan', 'PHP 8.3 and database versions', 'Contrib module compatibility', 'Deprecated API fixes', 'Composer and config sync', 'QA gate and rollback plan'];
+  items.forEach((t, i) => {
+    const y = 20 + i * 74, done = i < 3;
+    add(`<rect x="0" y="${y}" width="380" height="58" rx="8" fill="#fff" stroke="${done ? '#c6d4e3' : '#dcd9d2'}"/>`);
+    add(`<rect x="16" y="${y + 17}" width="24" height="24" rx="5" fill="${done ? B : '#fff'}" stroke="${B}" stroke-width="1.5"/>`);
+    if (done) add(`<path d="M22 ${y + 29} l5 5 l9 -10" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`);
+    add(`<text x="56" y="${y + 34}" class="sans" font-size="16" font-weight="500" fill="#14161a">${t}</text>`);
+    add(`<text x="364" y="${y + 34}" text-anchor="end" font-size="11" fill="#8a8d94">${String(i + 1).padStart(2, '0')}</text>`);
+  });
+});
+</script></body></html>

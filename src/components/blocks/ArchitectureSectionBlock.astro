@@ -1,0 +1,159 @@
+---
+// "Architecture" block: a diagram (shown whole, never cropped) with numbered
+// callouts beside it (image_left / image_right) or below it (image_full).
+import type { BlockComponentProps } from "emdash/ui";
+import { Image } from "emdash/ui";
+import type { PageLayoutBlock } from "../../../emdash-env";
+import ServiceSection from "../site/ServiceSection.astro";
+import { hasImage, pick } from "../../utils/blocks";
+
+type V = Extract<PageLayoutBlock, { _type: "architecture_section" }>;
+type Props = BlockComponentProps<V>;
+
+const { value } = Astro.props;
+const layout = pick(value.layout, ["image_full", "image_right", "image_left"] as const, "image_full");
+const callouts = (value.callouts ?? []).filter((c) => c.title?.trim());
+const image = hasImage(value.image) ? value.image : null;
+const caption = value.image_caption?.trim();
+const sideBySide = image && callouts.length > 0 && layout !== "image_full";
+---
+
+{
+	(image || callouts.length > 0 || value.heading) && (
+		<ServiceSection value={value} class={`arch arch--${sideBySide ? layout : "image_full"}`}>
+			<div class="arch__body">
+				{image && (
+					<figure class="arch__figure" data-reveal>
+						<div class="arch__plate">
+							<Image image={image} sizes={sideBySide ? "(min-width: 960px) 60vw, 92vw" : "(min-width: 1200px) 72rem, 92vw"} />
+						</div>
+						{caption && <figcaption>{caption}</figcaption>}
+					</figure>
+				)}
+				{callouts.length > 0 && (
+					<ol class="arch__callouts" style={`--n:${callouts.length}`}>
+						{callouts.map((c, i) => (
+							<li>
+								<span class="arch__n" aria-hidden="true">{i + 1}</span>
+								<div>
+									<h3>{c.title}</h3>
+									{c.description && <p>{c.description}</p>}
+								</div>
+							</li>
+						))}
+					</ol>
+				)}
+			</div>
+		</ServiceSection>
+	)
+}
+
+<style>
+	.arch__body {
+		display: grid;
+		gap: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+	}
+
+	/* Diagrams are detailed: full container width unless the screen is wide
+	   enough to keep the diagram large beside the callouts. Callouts below the
+	   diagram form a two-column numbered grid. */
+	@media (min-width: 720px) {
+		.arch__callouts {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			column-gap: 2.5rem;
+		}
+	}
+
+	@media (min-width: 1200px) {
+		:global(.arch--image_right) .arch__body {
+			grid-template-columns: minmax(0, 2.3fr) minmax(16rem, 1fr);
+			align-items: start;
+		}
+
+		:global(.arch--image_left) .arch__body {
+			grid-template-columns: minmax(16rem, 1fr) minmax(0, 2.3fr);
+			align-items: start;
+		}
+
+		:global(.arch--image_left) .arch__figure {
+			order: 2;
+		}
+
+		:global(:is(.arch--image_right, .arch--image_left)) .arch__callouts {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	.arch__figure {
+		margin: 0;
+	}
+
+	.arch__plate {
+		padding: clamp(0.75rem, 0.5rem + 1.2vw, 1.75rem);
+		border: 1px solid var(--section-line, var(--color-line));
+		border-radius: var(--radius-card);
+		background:
+			linear-gradient(color-mix(in srgb, var(--accent-fg) 6%, transparent) 1px, transparent 1px) 0 0 / 24px 24px,
+			linear-gradient(90deg, color-mix(in srgb, var(--accent-fg) 6%, transparent) 1px, transparent 1px) 0 0 / 24px 24px,
+			var(--color-paper);
+	}
+
+	.arch__plate :global(img) {
+		display: block;
+		width: 100%;
+		max-width: 100%;
+		height: auto;
+		object-fit: contain;
+	}
+
+	figcaption {
+		margin-top: 0.85rem;
+		font-family: var(--font-mono);
+		font-size: 0.7rem;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--section-fg-muted, var(--color-text-muted));
+	}
+
+	.arch__callouts {
+		display: grid;
+		gap: 0;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.arch__callouts li {
+		display: grid;
+		grid-template-columns: 2.25rem 1fr;
+		gap: 0.75rem;
+		padding: 1.1rem 0;
+		border-top: 1px solid var(--section-line, var(--color-line));
+	}
+
+	.arch__n {
+		display: grid;
+		place-items: center;
+		width: 1.75rem;
+		height: 1.75rem;
+		border-radius: 50%;
+		border: 1.5px solid var(--accent-fg);
+		color: var(--accent-fg);
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+	}
+
+	.arch__callouts h3 {
+		margin: 0.2rem 0 0;
+		font-size: 1.05rem;
+		font-weight: 600;
+		line-height: 1.3;
+	}
+
+	.arch__callouts p {
+		margin: 0.4rem 0 0;
+		font-size: 0.95rem;
+		line-height: 1.55;
+		color: var(--section-fg-muted, var(--color-text-muted));
+	}
+</style>

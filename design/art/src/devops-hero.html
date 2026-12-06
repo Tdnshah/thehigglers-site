@@ -1,0 +1,141 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<meta name="art-size" content="1600x900">
+<meta name="art-alt" content="Infrastructure topology on a dark background. A commit flows through build, test, scan and package stages, then deploys to dev, stage and production Kubernetes clusters, with an approval gate and a 10 percent canary in production. Terraform modules provision the infrastructure underneath, and metrics, logs and traces feed back from production. It shows a delivery platform where every change is automated, observable and reversible.">
+<link rel="stylesheet" href="_base.css">
+<style>
+  :root { --w: 1600px; --h: 900px; --t: #2dd4bf; --g: #8be28b; }
+  body { background: #0b0b0c; color: var(--on-ink); }
+  svg { position: absolute; inset: 0; }
+  text { font-family: var(--mono); }
+  .sans { font-family: var(--sans); }
+</style></head>
+<body><div class="canvas">
+<svg id="s" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <pattern id="g" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#f2f1ee" stroke-opacity=".045"/></pattern>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>
+    <radialGradient id="vig" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#14231f" stop-opacity=".9"/><stop offset="1" stop-color="#0b0b0c" stop-opacity="0"/></radialGradient>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 1L9 5L0 9Z" fill="#2dd4bf"/></marker>
+  </defs>
+  <rect width="1600" height="900" fill="url(#g)"/>
+  <rect width="1600" height="900" fill="url(#vig)"/>
+  <g id="root"></g>
+</svg>
+</div>
+<script>
+document.fonts.ready.then(() => {
+const R = document.getElementById('root');
+const T = '#2dd4bf', G = '#8be28b', M = '#9a9a9f', L = 'rgba(242,241,238,.14)', W = '#f2f1ee';
+const add = (h) => R.insertAdjacentHTML('beforeend', h);
+const sig = (d, o = {}) => add(`<path d="${d}" fill="none" stroke="${o.c || T}" stroke-width="${o.w || 2}" opacity=".55" filter="url(#glow)"/><path d="${d}" fill="none" stroke="${o.c || T}" stroke-width="${o.w || 1.6}" ${o.dash ? `stroke-dasharray="${o.dash}"` : ''} ${o.arrow ? 'marker-end="url(#ar)"' : ''}/>`);
+const label = (x, y, t, c = M, s = 10.5, a = 'start') => add(`<text x="${x}" y="${y}" font-size="${s}" fill="${c}" letter-spacing="1.4" text-anchor="${a}">${t}</text>`);
+
+label(60, 64, 'DEVOPS / PLATFORM TOPOLOGY', T);
+label(1540, 64, 'MAIN @ 7c1e9a2 / SAMPLE SERVICE', M, 10.5, 'end');
+
+// Pipeline
+const stages = [['commit', 'git push'], ['build', 'container image'], ['test', 'unit, integration'], ['scan', 'SAST, deps, image'], ['package', 'signed artefact'], ['deploy', 'GitOps sync']];
+const y0 = 150, x0 = 110, dx = 262;
+sig(`M${x0} ${y0} H${x0 + dx * 5}`);
+stages.forEach(([n, d], i) => {
+  const x = x0 + dx * i;
+  add(`<circle cx="${x}" cy="${y0}" r="16" fill="#0b0b0c" stroke="${i === 5 ? G : T}" stroke-width="2"/>
+       <circle cx="${x}" cy="${y0}" r="5" fill="${i === 5 ? G : T}"/>`);
+  add(`<text x="${x}" y="${y0 - 34}" text-anchor="middle" class="sans" font-size="16" font-weight="600" fill="${W}">${n}</text>`);
+  if (i === 5) label(x - 14, y0 + 40, d, M, 10.5, 'end'); else label(x, y0 + 40, d, M, 10.5, 'middle');
+  if (i < 5) label(x + dx / 2, y0 - 8, ['0:12', '1:48', '3:05', '1:10', '0:20'][i], '#5d6b68', 9.5, 'middle');
+});
+
+// Environments
+const envs = [
+  { n: 'dev', x: 60, w: 380, pods: 6, newp: 6, note: 'auto deploy on merge' },
+  { n: 'stage', x: 480, w: 380, pods: 8, newp: 8, note: 'smoke + e2e gate' },
+  { n: 'production', x: 900, w: 640, pods: 20, newp: 2, note: 'canary 10%, then progressive' }
+];
+const ey = 300, eh = 272;
+envs.forEach((e, i) => {
+  add(`<rect x="${e.x}" y="${ey}" width="${e.w}" height="${eh}" rx="14" fill="#111315" stroke="${i === 2 ? 'rgba(45,212,191,.45)' : L}"/>`);
+  add(`<text x="${e.x + 20}" y="${ey + 34}" class="sans" font-size="18" font-weight="600" fill="${W}">${e.n}</text>`);
+  label(e.x + 20, ey + 56, 'k8s cluster / ' + e.note, M, 10);
+  // node pools
+  const pools = i === 2 ? 2 : 1;
+  for (let p = 0; p < pools; p++) {
+    const px = e.x + 20 + p * 306, pw = i === 2 ? 290 : e.w - 40, py = ey + 78;
+    add(`<rect x="${px}" y="${py}" width="${pw}" height="140" rx="9" fill="none" stroke="${L}" stroke-dasharray="3 4"/>`);
+    label(px + 12, py + 20, i === 2 ? (p === 0 ? 'node pool a / zone 1' : 'node pool b / zone 2') : 'node pool', '#6d7270', 9.5);
+    const per = i === 2 ? 10 : e.pods;
+    const cols = 5;
+    for (let k = 0; k < per; k++) {
+      const cx = px + 14 + (k % cols) * ((pw - 28) / cols), cy = py + 36 + Math.floor(k / cols) * 52;
+      const isNew = i < 2 ? true : (p === 0 && k < 2);
+      const c = isNew ? G : T;
+      add(`<rect x="${cx}" y="${cy}" width="${(pw - 28) / cols - 10}" height="40" rx="6" fill="${isNew ? 'rgba(139,226,139,.12)' : 'rgba(45,212,191,.06)'}" stroke="${c}" stroke-opacity="${isNew ? .9 : .45}"/>`);
+      add(`<text x="${cx + 9}" y="${cy + 17}" font-size="9" fill="${isNew ? G : '#7fb9b0'}">${isNew ? 'v42' : 'v41'}</text><circle cx="${cx + (pw - 28) / cols - 20}" cy="${cy + 13}" r="3" fill="${c}"/>`);
+      add(`<rect x="${cx + 9}" y="${cy + 25}" width="${((pw - 28) / cols - 28) * (0.35 + ((k * 37) % 50) / 100)}" height="3" rx="1.5" fill="${c}" opacity=".6"/>`);
+    }
+  }
+  // footer row
+  label(e.x + 20, ey + eh - 22, i === 2 ? 'ingress + WAF / HPA / PDB / secrets via vault' : 'ingress / HPA / secrets', '#6d7270', 9.5);
+});
+// prod traffic split
+add(`<rect x="1404" y="${ey + 14}" width="116" height="26" rx="13" fill="rgba(139,226,139,.12)" stroke="${G}"/>`);
+label(1462, ey + 31, 'CANARY 10%', G, 10, 'middle');
+
+// deploy fan-out from deploy stage
+const dX = x0 + dx * 5;
+sig(`M${dX} ${y0 + 16} V${y0 + 70} H${250} V${ey}`, { arrow: true });
+sig(`M${dX} ${y0 + 70} H${670} V${ey}`, { arrow: true });
+sig(`M${dX} ${y0 + 70} H${1220} V${ey}`, { arrow: true, c: G });
+// approval gate on prod path
+add(`<g transform="translate(1220 ${y0 + 108})"><rect x="-11" y="-11" width="22" height="22" transform="rotate(45)" fill="#0b0b0c" stroke="${G}" stroke-width="2"/><path d="M-5 0 l3.5 4 l7 -8" fill="none" stroke="${G}" stroke-width="2"/></g>`);
+label(1240, y0 + 112, 'manual approval', G, 10);
+label(258, y0 + 112, 'auto', T, 10);
+label(678, y0 + 112, 'auto', T, 10);
+
+// IaC band
+add(`<rect x="60" y="630" width="800" height="216" rx="14" fill="none" stroke="${L}"/>`);
+label(80, 660, 'INFRASTRUCTURE AS CODE / TERRAFORM', T);
+const mods = [['network', 'VPC, subnets, NAT'], ['cluster', 'k8s, node pools'], ['database', 'managed Postgres'], ['edge', 'CDN, DNS, TLS']];
+mods.forEach(([n, d], i) => {
+  const x = 80 + i * 192;
+  add(`<rect x="${x}" y="680" width="176" height="78" rx="8" fill="#111315" stroke="${L}"/>`);
+  add(`<text x="${x + 14}" y="708" class="sans" font-size="14" font-weight="600" fill="${W}">module "${n}"</text>`);
+  label(x + 14, 730, d, M, 10);
+  label(x + 14, 746, 'state: remote, locked', '#5d6b68', 9);
+});
+add(`<text x="80" y="800" font-size="11.5" fill="${W}">$ terraform plan</text>`);
+add(`<text x="210" y="800" font-size="11.5" fill="${M}">Plan: 2 to add, 1 to change, 0 to destroy.</text>`);
+add(`<text x="80" y="822" font-size="11.5" fill="${G}">policy check passed / drift: none</text>`);
+
+// Observability panel
+const ox = 900, oy = 630;
+add(`<rect x="${ox}" y="${oy}" width="640" height="216" rx="14" fill="#111315" stroke="rgba(45,212,191,.45)"/>`);
+label(ox + 20, oy + 30, 'OBSERVABILITY / PRODUCTION', T);
+// metrics
+label(ox + 20, oy + 56, 'p95 latency', M, 9.5);
+let pts = []; for (let i = 0; i <= 40; i++) { const v = 40 + Math.sin(i / 3) * 6 + ((i * 17) % 9) - (i > 30 ? 4 : 0); pts.push(`${ox + 20 + i * 5.2},${oy + 130 - v}`); }
+add(`<polyline points="${pts.join(' ')}" fill="none" stroke="${T}" stroke-width="1.6"/>`);
+add(`<line x1="${ox + 20 + 30 * 5.2}" y1="${oy + 66}" x2="${ox + 20 + 30 * 5.2}" y2="${oy + 140}" stroke="${G}" stroke-dasharray="2 3"/>`);
+label(ox + 20 + 30 * 5.2 + 4, oy + 72, 'v42', G, 9);
+label(ox + 20, oy + 160, 'error rate 0.1% / SLO 99.9%', M, 9.5);
+label(ox + 20, oy + 178, 'auto rollback armed', G, 9.5);
+// logs
+const lx = ox + 260;
+label(lx, oy + 56, 'logs', M, 9.5);
+[['INFO', 'rollout v42 step 1/4', T], ['INFO', 'canary healthy 5m', T], ['WARN', 'pod restarted (oom)', '#e9c46a'], ['INFO', 'hpa scaled 8 -> 10', T]].forEach(([lv, m, c], i) => {
+  add(`<text x="${lx}" y="${oy + 80 + i * 20}" font-size="10" fill="${c}">${lv}</text><text x="${lx + 44}" y="${oy + 80 + i * 20}" font-size="10" fill="#c9c8c4">${m}</text>`);
+});
+// traces
+const tx = ox + 470;
+label(tx, oy + 56, 'trace / GET /api', M, 9.5);
+[[0, 140, 'ingress'], [10, 112, 'api'], [24, 62, 'db query'], [88, 42, 'cache']].forEach(([s, w, n], i) => {
+  add(`<rect x="${tx + s}" y="${oy + 68 + i * 24}" width="${w}" height="14" rx="3" fill="${i === 0 ? 'rgba(45,212,191,.25)' : 'rgba(45,212,191,.12)'}" stroke="${T}" stroke-opacity=".6"/>`);
+  add(`<text x="${tx + s + 6}" y="${oy + 79 + i * 24}" font-size="9" fill="#c9c8c4">${n}</text>`);
+});
+// feedback loop from observability back up to pipeline (right edge)
+sig(`M${ox + 640} ${oy + 100} H1568 V${y0} H${dX + 18}`, { dash: '5 5', arrow: true, c: G });
+add(`<text x="1576" y="470" font-size="9.5" fill="${G}" letter-spacing="1.4" transform="rotate(90 1576 470)" text-anchor="middle">FEEDBACK + ROLLBACK</text>`);
+});
+</script>
+</body></html>

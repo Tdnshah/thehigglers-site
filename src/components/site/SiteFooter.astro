@@ -42,7 +42,7 @@ const plainText = (blocks: any[] = []) =>
 const ctaHeading = ctaArea ? plainText(ctaArea.widgets.find((w) => w.type === "content")?.content) : "Let's build something worth remembering.";
 const ctaMenuName = ctaArea?.widgets.find((w) => w.type === "menu")?.menuName;
 const ctaMenu = ctaMenuName ? await getMenu(ctaMenuName) : null;
-const ctaButtons = ctaArea ? (ctaMenu?.items ?? []).map((i) => ({ label: i.label, url: sanitizeHref(i.url) })) : [{ label: "Start a conversation", url: "/contact" }];
+const ctaButtons = ctaArea ? (ctaMenu?.items ?? []).map((i) => ({ label: i.label, url: sanitizeHref(i.url) })) : [{ label: "Start a conversation", url: "/contact-us" }];
 const showCta = Boolean(ctaHeading) || ctaButtons.length > 0;
 
 // Main area: every widget placed in "footer" renders. No area at all = built-in default.

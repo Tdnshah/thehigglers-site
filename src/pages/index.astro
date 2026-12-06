@@ -1,7 +1,8 @@
 ---
-import { getEmDashCollection, getEmDashEntry, getSiteSettings } from "emdash";
+import { getEmDashCollection, getEmDashEntry, getSeoMeta, getSiteSettings } from "emdash";
 import { Blocks } from "emdash/ui";
 import { blockComponents, startsWithHero } from "../utils/block-components";
+import { labeledBlockComponents, showBlockLabels } from "../utils/block-components-labeled";
 import Base from "../layouts/Base.astro";
 import Hero from "../components/site/Hero.astro";
 import Eyebrow from "../components/site/Eyebrow.astro";
@@ -27,6 +28,16 @@ const { entry: homePage, cacheHint: homeCacheHint, isPreview } = await getEmDash
 const layout = homePage?.data.layout ?? [];
 const cmsDriven = layout.length > 0;
 if (Astro.cache?.enabled) Astro.cache.set(cmsDriven ? homeCacheHint : cacheHint);
+
+// Use the home page's own SEO fields (title, description) so the document has one
+// title and one description, and always declare the canonical URL (the www host
+// serves the same page, so the canonical tells Google which one to keep).
+const homeSeo = homePage
+	? getSeoMeta(homePage, { siteTitle, siteUrl: Astro.url.origin, path: "" })
+	: null;
+const homeTitle = homeSeo?.title || siteTitle;
+const homeDescription = homeSeo?.description || siteTagline;
+const homeCanonical = `${Astro.url.origin}/`;
 
 const postItems = posts.map((post) => ({
 	title: post.data.title,
@@ -138,14 +149,15 @@ const faqItems = [
 ---
 
 <Base
-	title={siteTitle}
-	description={siteTagline}
+	title={homeTitle}
+	description={homeDescription}
+	canonical={homeCanonical}
 	overlayHeader={cmsDriven ? startsWithHero(layout) : true}
 	content={cmsDriven && homePage ? { collection: "pages", id: homePage.data.id, slug: "home" } : undefined}
 	preview={isPreview}
 >
 {cmsDriven ? (
-	<Blocks value={layout} components={blockComponents} />
+	<Blocks value={layout} components={showBlockLabels(Astro.url) ? labeledBlockComponents : blockComponents} />
 ) : (
 <>
 	<Hero
@@ -154,7 +166,7 @@ const faqItems = [
 		title="Open technology. Serious engineering. Business outcomes."
 		description="We design, build, and modernize digital platforms on open-source foundations, without the risk enterprises usually associate with 'open source.' Architecture, security, and long-term support included."
 		ctaLabel="Start a conversation"
-		ctaHref="/contact"
+		ctaHref="/contact-us"
 		meta="A global technology consultancy working across CMS, commerce, business applications, and custom software for enterprise, government, and education clients."
 	/>
 
@@ -173,7 +185,7 @@ const faqItems = [
 	<GoalsIntro
 		heading="We begin by listening -- understanding your goals."
 		ctaLabel="Work with us"
-		ctaHref="/contact"
+		ctaHref="/contact-us"
 		items={[
 			{
 				title: "Discover",
@@ -205,14 +217,14 @@ const faqItems = [
 	<WorkHighlights
 		heading="Our work highlights a proven track record of delivering impactful results."
 		ctaLabel="Work with us"
-		ctaHref="/contact"
+		ctaHref="/contact-us"
 		seeAllHref="/work"
 		items={workItems}
 	/>
 
 	<Testimonials items={testimonialItems} />
 
-	<Faq items={faqItems} ctaLabel="Get in touch" ctaHref="/contact" />
+	<Faq items={faqItems} ctaLabel="Get in touch" ctaHref="/contact-us" />
 
 	<section class="section">
 		<div class="section__inner">
