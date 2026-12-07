@@ -58,6 +58,17 @@ async function call(method, path, body) {
 	return { ok: res.ok, status: res.status, json };
 }
 
+// The content API has no "liveData" on an item: `data` is the working copy. With no
+// pending draft (draftRevisionId empty) that IS the live version; with one, the live
+// version is the revision named by liveRevisionId.
+async function liveData(item) {
+	if (item.status !== "published") return null;
+	if (!item.draftRevisionId || item.draftRevisionId === item.liveRevisionId) return item.data ?? {};
+	const rev = await call("GET", `/revisions/${item.liveRevisionId}`);
+	if (!rev.ok) throw new Error(`Cannot read live revision ${item.liveRevisionId} of ${item.slug}: ${rev.status}`);
+	return rev.json?.data?.item?.data ?? {};
+}
+
 const COLLECTIONS = ["pages", "posts"];
 const MAP = {
 	show_title: "show_title",
@@ -89,7 +100,7 @@ for (const collection of COLLECTIONS) {
 			const item = full.json?.data?.item;
 			if (!item) continue;
 			const data = item.data ?? {};
-			const live = item.liveData ?? null;
+			const live = await liveData(item);
 			const hadPending = Boolean(item.draftRevisionId && item.draftRevisionId !== item.liveRevisionId);
 			const label = `${collection}/${item.slug} (${item.status}${hadPending ? ", has draft changes" : ""})`;
 
