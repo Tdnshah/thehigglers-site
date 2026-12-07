@@ -66,6 +66,9 @@ export default defineConfig({
       react(),
       emdash({
           database,
+          // Runs sandboxed plugins (e.g. registry installs such as Rank EmDash)
+          // in a separate workerd process and enables the Registry in the admin.
+          sandboxRunner: "@emdash-cms/sandbox-workerd/sandbox",
           storage: local({
               directory: process.env.UPLOADS_DIR ?? "./uploads",
               baseUrl: "/_emdash/api/media/file",
