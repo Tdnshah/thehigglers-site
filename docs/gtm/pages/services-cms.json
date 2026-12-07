@@ -1,0 +1,276 @@
+{
+ "title": "CMS and Digital Experience Services",
+ "path": "/services/cms",
+ "parent": "services",
+ "summary": "Drupal and Payload CMS engineering: builds, upgrades, support and headless delivery, matched to how your organisation publishes.",
+ "seo": {
+  "title": "CMS Development Services: Drupal and Payload CMS",
+  "description": "CMS engineering on Drupal and Payload CMS: builds, upgrades, support, white-label delivery for agencies and headless front ends where they fit."
+ },
+ "layout": [
+  {
+   "_type": "service_hero",
+   "variant": "minimal",
+   "accent": "brand",
+   "eyebrow": "CMS and digital experience",
+   "headline": "Content platforms your editors use and your engineers can run",
+   "subheadline": "We build, upgrade and support content platforms on Drupal and Payload CMS. Each has its own team, process and page below. Start with the one you run today, or tell us what you need and we will point you to the right place.",
+   "audience": "For digital leads, product owners, CTOs and agencies",
+   "primary_cta_label": "Explore Drupal services",
+   "primary_cta_href": "/services/cms/drupal",
+   "secondary_cta_label": "Explore Payload CMS",
+   "secondary_cta_href": "/services/cms/payload",
+   "highlights": [
+    {
+     "label": "Drupal"
+    },
+    {
+     "label": "Payload CMS"
+    },
+    {
+     "label": "Headless delivery"
+    },
+    {
+     "label": "White-label for agencies"
+    }
+   ],
+   "proof_note": "Based in India, working with clients globally. A senior engineer reads every enquiry."
+  },
+  {
+   "_type": "service_directory",
+   "eyebrow": "Platforms",
+   "heading": "CMS services",
+   "description": "Each platform page covers its services, process, engagement models and FAQ.",
+   "source": "children",
+   "variant": "feature",
+   "columns": "2",
+   "show_descriptions": true
+  },
+  {
+   "_type": "card_grid",
+   "eyebrow": "Where to start",
+   "heading": "Find the page that matches your situation",
+   "description": "These are the situations we hear most often. They are starting points, not a ranking of platforms: both are open source and both are good at what they were designed for.",
+   "variant": "text",
+   "columns": "2",
+   "background": "soft",
+   "cards": [
+    {
+     "title": "You already run Drupal",
+     "description": "You need an upgrade before a support deadline, new features, a performance or security fix, or a dependable team to keep the site current.",
+     "href": "/services/cms/drupal",
+     "cta_label": "Drupal services"
+    },
+    {
+     "title": "Many editors, languages and workflows",
+     "description": "Your organisation publishes a lot of structured content, with roles, approvals, translations and several sites to govern.",
+     "href": "/services/cms/drupal/development",
+     "cta_label": "Drupal development"
+    },
+    {
+     "title": "Your product team works in Next.js",
+     "description": "Developers want content, access rules and admin screens defined in TypeScript, inside the application they already ship.",
+     "href": "/services/cms/payload",
+     "cta_label": "Payload CMS development"
+    },
+    {
+     "title": "You are an agency short of Drupal capacity",
+     "description": "You sell Drupal work and need engineers who deliver under your brand, inside your tools, without contacting your clients.",
+     "href": "/services/cms/drupal/white-label",
+     "cta_label": "White-label Drupal"
+    }
+   ]
+  },
+  {
+   "_type": "rich_text",
+   "content": [
+    {
+     "_type": "block",
+     "style": "h2",
+     "children": [
+      {
+       "_type": "span",
+       "text": "Headless delivery, when it earns its place",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "style": "normal",
+     "children": [
+      {
+       "_type": "span",
+       "text": "Headless is a way of delivering content, not a separate product. Both Drupal and Payload can serve content through APIs to a JavaScript front end, a mobile app or several channels at once. We recommend it when the same content feeds more than one front end, or when your front-end team works best in a JavaScript framework.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "style": "normal",
+     "children": [
+      {
+       "_type": "span",
+       "text": "It also means more to host, secure and maintain, and editors can lose in-context preview. So we decide it per project, write down the trade-offs, and often recommend server-rendered pages with APIs only for the channels that need them.",
+       "marks": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "_type": "rich_text",
+   "background": "soft",
+   "content": [
+    {
+     "_type": "block",
+     "style": "h2",
+     "children": [
+      {
+       "_type": "span",
+       "text": "How we work on every CMS project",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "style": "normal",
+     "listItem": "bullet",
+     "level": 1,
+     "children": [
+      {
+       "_type": "span",
+       "text": "Senior people do the engineering.",
+       "marks": [
+        "strong"
+       ]
+      },
+      {
+       "_type": "span",
+       "text": " The person who scopes the work stays close to it and reviews the code.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "style": "normal",
+     "listItem": "bullet",
+     "level": 1,
+     "children": [
+      {
+       "_type": "span",
+       "text": "Core and maintained packages first.",
+       "marks": [
+        "strong"
+       ]
+      },
+      {
+       "_type": "span",
+       "text": " Less custom code means lower running costs and easier upgrades.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "style": "normal",
+     "listItem": "bullet",
+     "level": 1,
+     "children": [
+      {
+       "_type": "span",
+       "text": "Written estimates with assumptions.",
+       "marks": [
+        "strong"
+       ]
+      },
+      {
+       "_type": "span",
+       "text": " Every estimate says what it includes, what it excludes and what would change it.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "style": "normal",
+     "listItem": "bullet",
+     "level": 1,
+     "children": [
+      {
+       "_type": "span",
+       "text": "You own everything.",
+       "marks": [
+        "strong"
+       ]
+      },
+      {
+       "_type": "span",
+       "text": " Code, content and configuration live in your repository and accounts. Any competent team can continue from where we stop.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "style": "normal",
+     "listItem": "bullet",
+     "level": 1,
+     "children": [
+      {
+       "_type": "span",
+       "text": "AI with review.",
+       "marks": [
+        "strong"
+       ]
+      },
+      {
+       "_type": "span",
+       "text": " Engineers use AI tools for routine work such as tests and documentation drafts. A senior engineer reviews every change, and client secrets and production data stay out of those tools.",
+       "marks": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "_type": "faq_section",
+   "heading": "Questions about our CMS work",
+   "cta_label": "Ask a CMS engineer",
+   "cta_href": "/contact-us?service=other",
+   "items": [
+    {
+     "question": "We are not sure which platform suits us. Can you help?",
+     "answer": "Yes. Tell us how your team publishes, who edits content, what it connects to and who will run it. We will tell you which of our services fits, or say plainly if neither does."
+    },
+    {
+     "question": "Do you work on sites another team built?",
+     "answer": "Yes, on both platforms. We start with a review of the code, configuration and hosting so we understand what exists before changing it."
+    },
+    {
+     "question": "Can you work alongside our developers or our agency?",
+     "answer": "Yes. We join your sprints and follow your conventions. Agencies can also use our white-label Drupal service, where we deliver under the agency's brand."
+    },
+    {
+     "question": "Where is your team based?",
+     "answer": "In India. We work with clients in other regions and agree a daily overlap window and meeting times at the start of each engagement."
+    }
+   ]
+  },
+  {
+   "_type": "cta_band",
+   "style": "call",
+   "eyebrow": "Talk to an engineer",
+   "heading": "Tell us what you run and what you need",
+   "description": "A short note is enough: platform, version, hosting and the problem you want solved. We reply with questions or a suggested first step.",
+   "primary_cta_label": "Start a conversation",
+   "primary_cta_href": "/contact-us?service=other",
+   "secondary_cta_label": "Read about Drupal 10 end of life",
+   "secondary_cta_href": "/posts/drupal-10-end-of-life-what-to-do",
+   "reassurance": "A senior engineer reads every enquiry and replies personally. No obligation."
+  }
+ ]
+}

@@ -24,8 +24,10 @@ import ProofPointsBlock from "../components/blocks/ProofPointsBlock.astro";
 import CtaBandBlock from "../components/blocks/CtaBandBlock.astro";
 import NewsletterSignupBlock from "../components/blocks/NewsletterSignupBlock.astro";
 import LeadMagnetBlock from "../components/blocks/LeadMagnetBlock.astro";
+import PricingPlansBlock from "../components/blocks/PricingPlansBlock.astro";
+import ServiceDirectoryBlock from "../components/blocks/ServiceDirectoryBlock.astro";
 
-/** Page-layout block type -> renderer. Shared by `/` and `/[slug]`. */
+/** Page-layout block type -> renderer. Shared by `/` and `/[...path]`. */
 export const blockComponents = defineBlockComponents<PageLayoutBlock>({
 	hero_section: HeroSectionBlock,
 	logo_wall: LogoWallBlock,
@@ -51,6 +53,8 @@ export const blockComponents = defineBlockComponents<PageLayoutBlock>({
 	cta_band: CtaBandBlock,
 	newsletter_signup: NewsletterSignupBlock,
 	lead_magnet: LeadMagnetBlock,
+	pricing_plans: PricingPlansBlock,
+	service_directory: ServiceDirectoryBlock,
 });
 
 const HERO_TYPES = new Set(["hero_section", "service_hero"]);

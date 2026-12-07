@@ -1,0 +1,338 @@
+{
+ "title": "Services",
+ "path": "/services",
+ "seo": {
+  "title": "Open-Source Engineering Services: CMS, Commerce, AI and Data",
+  "description": "Drupal and Payload CMS, open-source commerce, AI engineering, DevOps, data and analytics, and hosting. Find the right service and a clear first step."
+ },
+ "layout": [
+  {
+   "_type": "service_hero",
+   "_version": 1,
+   "variant": "editorial",
+   "accent": "brand",
+   "eyebrow": "Services",
+   "headline": "Open-source engineering for the platforms *your business runs on*.",
+   "subheadline": "Content platforms, commerce, AI, DevOps, data and analytics, and hosting, delivered by the engineers who scope the work. Pick the area closest to your problem, or tell us what you need and we will suggest a first step.",
+   "audience": "For CTOs, product owners, digital leads and agencies",
+   "primary_cta_label": "Tell us what you need",
+   "primary_cta_href": "/contact-us?service=other",
+   "secondary_cta_label": "Read our engineering notes",
+   "secondary_cta_href": "/posts",
+   "image": "art:services-hero",
+   "image_caption": "Six practices on one engineering foundation: content, commerce, AI, delivery, data and hosting.",
+   "highlights": [
+    {
+     "label": "Fixed-scope first steps"
+    },
+    {
+     "label": "Platform-neutral advice"
+    },
+    {
+     "label": "You own the code"
+    },
+    {
+     "label": "Support after launch"
+    },
+    {
+     "label": "Based in India, working globally"
+    }
+   ],
+   "proof_note": "A senior engineer reads every enquiry and replies personally."
+  },
+  {
+   "_type": "service_directory",
+   "_version": 1,
+   "eyebrow": "What we do",
+   "heading": "Six practices, one engineering standard",
+   "description": "Each practice has its own specialists, page and starting offer. All of them follow the same rules: architecture before code, work in your repositories, documented handover.",
+   "source": "children",
+   "variant": "feature",
+   "columns": "3",
+   "show_descriptions": true
+  },
+  {
+   "_type": "service_directory",
+   "_version": 1,
+   "eyebrow": "All services",
+   "heading": "Go straight to a specific service",
+   "description": "Every service page explains who it is for, how the work runs and how to start.",
+   "source": "custom",
+   "variant": "link-row",
+   "columns": "3",
+   "show_descriptions": true,
+   "background": "soft",
+   "items": [
+    {
+     "title": "Drupal services",
+     "description": "Builds, upgrades, support and white-label delivery on Drupal.",
+     "href": "/services/cms/drupal",
+     "tags": "CMS"
+    },
+    {
+     "title": "Drupal development",
+     "description": "Drupal 11 builds, custom modules and integrations.",
+     "href": "/services/cms/drupal/development",
+     "tags": "CMS, Drupal"
+    },
+    {
+     "title": "Drupal migration and upgrades",
+     "description": "Drupal 7, 9 and 10 sites moved to a supported version.",
+     "href": "/services/cms/drupal/migration",
+     "tags": "CMS, Drupal"
+    },
+    {
+     "title": "Drupal support and maintenance",
+     "description": "Security updates, monitoring and small improvements on a monthly plan.",
+     "href": "/services/cms/drupal/support",
+     "tags": "CMS, Drupal"
+    },
+    {
+     "title": "White-label Drupal for agencies",
+     "description": "Unbranded Drupal engineering under NDA, delivered inside your process.",
+     "href": "/services/cms/drupal/white-label",
+     "tags": "CMS, Drupal, Agencies"
+    },
+    {
+     "title": "Payload CMS development",
+     "description": "Code-first content platforms on Payload and Next.js.",
+     "href": "/services/cms/payload",
+     "tags": "CMS"
+    },
+    {
+     "title": "Vendure development",
+     "description": "Headless commerce on Vendure, built and extended.",
+     "href": "/services/commerce/vendure",
+     "tags": "Commerce"
+    },
+    {
+     "title": "Medusa development",
+     "description": "Commerce builds and integrations on Medusa.js.",
+     "href": "/services/commerce/medusa",
+     "tags": "Commerce"
+    },
+    {
+     "title": "Magento development",
+     "description": "Magento stores built, upgraded and supported.",
+     "href": "/services/commerce/magento",
+     "tags": "Commerce"
+    },
+    {
+     "title": "AI engineering",
+     "description": "RAG, AI agents and LLM features with evaluation and guardrails.",
+     "href": "/services/ai",
+     "tags": "AI"
+    },
+    {
+     "title": "DevOps and cloud engineering",
+     "description": "CI/CD, infrastructure as code, Kubernetes and observability.",
+     "href": "/services/devops",
+     "tags": "DevOps"
+    },
+    {
+     "title": "Apache Superset",
+     "description": "Open-source dashboards, deployed and connected to your data.",
+     "href": "/services/data-analytics/apache-superset",
+     "tags": "Data and analytics"
+    },
+    {
+     "title": "Metabase",
+     "description": "Self-service reporting your team can run without SQL for every question.",
+     "href": "/services/data-analytics/metabase",
+     "tags": "Data and analytics"
+    },
+    {
+     "title": "Power BI",
+     "description": "Power BI reports, data models and the pipelines behind them.",
+     "href": "/services/data-analytics/power-bi",
+     "tags": "Data and analytics"
+    },
+    {
+     "title": "Looker and Looker Studio",
+     "description": "Looker models and Looker Studio reports on clean, governed data.",
+     "href": "/services/data-analytics/looker",
+     "tags": "Data and analytics"
+    },
+    {
+     "title": "Tableau",
+     "description": "Tableau dashboards, data sources and performance tuning.",
+     "href": "/services/data-analytics/tableau",
+     "tags": "Data and analytics"
+    },
+    {
+     "title": "Hosting plans",
+     "description": "Shared hosting, cloud VPS and storage plans you can order directly.",
+     "href": "/services/hosting",
+     "tags": "Hosting"
+    },
+    {
+     "title": "Managed hosting",
+     "description": "We run, patch and monitor the servers behind your platform.",
+     "href": "/services/hosting/managed",
+     "tags": "Hosting"
+    }
+   ]
+  },
+  {
+   "_type": "process_steps",
+   "_version": 1,
+   "eyebrow": "How engagements work",
+   "heading": "From first message to a platform you can run",
+   "description": "The shape is the same in every practice. Durations are estimates and are confirmed in writing once we understand the scope.",
+   "style": "columns",
+   "steps": [
+    {
+     "phase": "Step 1",
+     "title": "A short conversation",
+     "description": "Send a few lines about your platform and the problem. A senior engineer replies with questions, risks we see and a suggested first step.",
+     "deliverable": "Written reply with a suggested first step"
+    },
+    {
+     "phase": "Step 2, typically 1 to 2 weeks (estimate)",
+     "title": "A fixed-scope first step",
+     "description": "A review, discovery workshop or pilot with a fixed scope and fee, so you can judge our work before a larger commitment.",
+     "deliverable": "Written findings, options and an estimate"
+    },
+    {
+     "phase": "Step 3",
+     "title": "Delivery in short iterations",
+     "description": "We work in your repositories and tools, show progress regularly and flag scope or risk changes as soon as we see them.",
+     "deliverable": "Working software, reviewed as it lands"
+    },
+    {
+     "phase": "Step 4",
+     "title": "Handover, support or hosting",
+     "description": "Your team takes over with documentation and a runbook, or we stay on through a support plan or managed hosting.",
+     "deliverable": "Runbook, documentation and an agreed support plan"
+    }
+   ]
+  },
+  {
+   "_type": "engagement_models",
+   "_version": 1,
+   "eyebrow": "Ways to work with us",
+   "heading": "Pick the model that fits the work",
+   "description": "Each service page lists its own offers. These are the four shapes they follow. Our engineers build with AI tooling, which shortens build time; reviews, data access and testing still take real time.",
+   "models": [
+    {
+     "name": "Fixed-scope review",
+     "best_for": "Teams that need a clear, independent recommendation before committing budget.",
+     "includes": "Review of the platform, code or data setup\nRisks ranked by impact\nOptions with effort ranges\nA written report you keep, whoever does the work",
+     "commitment": "Fixed scope, typically 1 to 2 weeks (estimate)",
+     "cta_label": "Ask about a review",
+     "cta_href": "/contact-us?service=other",
+     "featured": false
+    },
+    {
+     "name": "Project delivery",
+     "best_for": "A defined build, migration or integration with a clear outcome.",
+     "includes": "Discovery and architecture\nDelivery in short iterations with regular demos\nTesting, launch and documented handover\nA written estimate before work starts",
+     "commitment": "Scoped after discovery, confirmed in writing",
+     "cta_label": "Discuss a project",
+     "cta_href": "/contact-us?service=other",
+     "featured": true
+    },
+    {
+     "name": "Dedicated engineers",
+     "best_for": "Product teams and agencies that need senior capacity inside their own process.",
+     "includes": "Engineers working in your tools, rituals and code review\nUnbranded delivery for agencies, under NDA\nCapacity adjusted with notice agreed upfront",
+     "commitment": "Monthly, terms agreed per engagement",
+     "cta_label": "White-label Drupal for agencies",
+     "cta_href": "/services/cms/drupal/white-label",
+     "featured": false
+    },
+    {
+     "name": "Support and hosting",
+     "best_for": "Live platforms that need updates, monitoring and someone accountable.",
+     "includes": "Security and dependency updates\nMonitoring, backups and incident response\nSmall improvements each month\nSelf-serve hosting plans or fully managed hosting",
+     "commitment": "Monthly plan",
+     "cta_label": "See hosting options",
+     "cta_href": "/services/hosting",
+     "featured": false
+    }
+   ]
+  },
+  {
+   "_type": "proof_points",
+   "_version": 1,
+   "eyebrow": "Track record",
+   "heading": "What we can show today",
+   "items": [
+    {
+     "value": "11+ years",
+     "label": "Founder's contribution record on drupal.org",
+     "note": "Source: drupal.org/u/tdnshah. Recheck before publishing."
+    },
+    {
+     "value": "7",
+     "label": "Drupal projects maintained by the founder",
+     "note": "Source: drupal.org/u/tdnshah. Recheck before publishing."
+    },
+    {
+     "value": "Nov 2022",
+     "label": "Organised Drupal 10 Global Porting Day",
+     "note": "Source: drupal.org/u/tdnshah"
+    },
+    {
+     "value": "This site",
+     "label": "Built and deployed by us on open source, with CI checks and automated deploys",
+     "note": "Capability example, not a client project"
+    }
+   ]
+  },
+  {
+   "_type": "faq_section",
+   "_version": 1,
+   "heading": "Questions about working with us",
+   "cta_label": "Ask us something else",
+   "cta_href": "/contact-us?service=other",
+   "items": [
+    {
+     "question": "I am not sure which service fits. Where should I start?",
+     "answer": "Send a short description of the platform and the problem through the contact form and choose \"Other\". We will reply with questions and a suggested first step. If the right first step is not with us, we will say so."
+    },
+    {
+     "question": "Can one engagement cover more than one practice?",
+     "answer": "Yes. A Drupal upgrade often includes CI/CD and hosting changes, and a commerce build often needs reporting. One lead engineer owns the plan and brings in specialists from other practices as needed."
+    },
+    {
+     "question": "Do you recommend a particular platform?",
+     "answer": "No. We recommend what fits your requirements, team and budget, and we explain why in writing. Sometimes that means keeping what you have and improving it."
+    },
+    {
+     "question": "How do you price work?",
+     "answer": "Most work starts with a fixed-scope first step at a fixed fee. After that you get a written estimate before any larger commitment. Hosting plans have published prices on the hosting page."
+    },
+    {
+     "question": "Where are you based, and which time zones do you cover?",
+     "answer": "The Higglers Company is based in India and works with clients globally. We agree overlap hours, meeting times and response expectations at the start of each engagement."
+    },
+    {
+     "question": "Do you work with agencies under their brand?",
+     "answer": "Yes, for Drupal. We provide dedicated developers, fixed-scope project delivery or ongoing support under your brand and under NDA, with no client contact unless you want it."
+    },
+    {
+     "question": "Who owns the code and accounts?",
+     "answer": "You do. Code, configuration, infrastructure definitions and documentation live in your repositories, and service accounts sit in your name wherever possible."
+    },
+    {
+     "question": "Can you take over a platform another team built?",
+     "answer": "Yes. We start with a short review of the code, infrastructure and access, fix urgent risks first and then agree a support or improvement plan."
+    }
+   ]
+  },
+  {
+   "_type": "cta_band",
+   "_version": 1,
+   "style": "call",
+   "eyebrow": "Next step",
+   "heading": "Tell us what you are trying to fix",
+   "description": "A few lines about the platform, the goal and any deadline is enough. We will reply with questions, the risks we see and a suggested first step.",
+   "primary_cta_label": "Start a conversation",
+   "primary_cta_href": "/contact-us?service=other",
+   "secondary_cta_label": "Read our engineering notes",
+   "secondary_cta_href": "/posts",
+   "reassurance": "A senior engineer reads every enquiry and replies personally."
+  }
+ ]
+}

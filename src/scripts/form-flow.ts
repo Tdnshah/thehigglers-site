@@ -4,7 +4,8 @@
  * and writes the result into `[data-form-status]`); nothing here submits data.
  *
  * - prefill(): fills hidden fields the form defines (source_page, utm_*,
- *   resource_id) and preselects a service. Only fields that exist on the form
+ *   resource_id), preselects a service and starts the requirements text from
+ *   ?plan= (pricing plan CTAs). Only fields that exist on the form
  *   are touched; the server validates every value as usual.
  * - watch(): reports a confirmed success (status class ec-form-status--success),
  *   moves focus to the first invalid field after a failed attempt, and marks
@@ -62,6 +63,19 @@ export function prefill(form: HTMLFormElement, opts: { service?: string | null; 
 		setField(form, "source_page", window.location.pathname);
 		for (const [k, v] of Object.entries(utmValues())) setField(form, k, v);
 		if (opts.resourceId) setField(form, "resource_id", opts.resourceId);
+
+		// ?plan= (from a pricing plan CTA) starts the requirements text, only when
+		// the visitor has not typed anything. Plain text, capped; it is just a
+		// prefilled answer the visitor can edit, never used for anything else.
+		const plan = (new URLSearchParams(window.location.search).get("plan") ?? "")
+			.replace(/[\u0000-\u001f\u007f<>]/g, " ")
+			.replace(/\s+/g, " ")
+			.trim()
+			.slice(0, 80);
+		const requirements = form.elements.namedItem("requirements");
+		if (plan && requirements instanceof HTMLTextAreaElement && !requirements.value.trim()) {
+			requirements.value = `Interested in plan: ${plan}`;
+		}
 
 		// ?service= wins over the block's preset; neither overrides a choice the
 		// visitor already made (the plugin restores in-progress answers).

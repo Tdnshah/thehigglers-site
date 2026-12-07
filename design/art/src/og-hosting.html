@@ -1,0 +1,32 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<meta name="art-size" content="1200x630">
+<meta name="art-alt" content="Web hosting by The Higglers Company, shown with a steel blue stack of server units for shared hosting, VPS, storage and managed hosting, each with a status light.">
+<link rel="stylesheet" href="_base.css"><link rel="stylesheet" href="_og.css">
+<style>:root { --bg: #1c2a3d; --fg: #ffffff; --acc: #a9bfdc; --muted: #b3c2d6; --rule: rgba(255,255,255,.18); }
+body { background: linear-gradient(135deg, #3d5a80 0%, #1c2a3d 72%); }
+.motif { width: 500px; }</style>
+</head><body><div class="canvas">
+  <div class="motif"><svg viewBox="0 0 500 630" id="m"></svg></div>
+  <div class="og">
+    <div><div class="lb">Web hosting</div><div class="t">Hosting with clear specs</div><div class="s">Shared hosting, VPS and storage, or managed hosting run by our engineers.</div></div>
+    <div class="ft"><span class="wm">The Higglers Company</span><span class="url">thehigglers.com</span></div>
+  </div>
+</div>
+<script>
+document.fonts.ready.then(() => {
+  const m = document.getElementById('m'), S = '#a9bfdc';
+  const add = (h) => m.insertAdjacentHTML('beforeend', h);
+  const units = [['managed', 'we run it'], ['vps', 'root access'], ['shared', 'control panel'], ['storage', 'backups, media']];
+  const x = 120, w = 300;
+  add(`<rect x="${x - 18}" y="100" width="${w + 36}" height="430" rx="10" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.3)"/>`);
+  units.forEach(([u, d], i) => {
+    const y = 120 + i * 106, top = i === 0;
+    add(`<rect x="${x}" y="${y}" width="${w}" height="86" rx="6" fill="${top ? '#ffffff' : 'rgba(255,255,255,.07)'}" stroke="${top ? '#ffffff' : 'rgba(255,255,255,.45)'}"/>`);
+    add(`<text x="${x + 22}" y="${y + 38}" font-size="13" fill="${top ? '#1c2a3d' : '#e8eef6'}" letter-spacing="1.4">${u.toUpperCase()}</text>`);
+    add(`<text x="${x + 22}" y="${y + 60}" font-size="11" fill="${top ? '#3d5a80' : '#b3c2d6'}" letter-spacing=".4">${d}</text>`);
+    for (let j = 0; j < 6; j++) add(`<rect x="${x + 172 + j * 14}" y="${y + 30}" width="6" height="26" rx="2" fill="${top ? '#3d5a80' : 'rgba(255,255,255,.28)'}"/>`);
+    add(`<circle cx="${x + w - 24}" cy="${y + 43}" r="5" fill="${top ? '#3d5a80' : S}"/>`);
+  });
+});
+</script></body></html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<meta name="art-size" content="800x1000">
+<meta name="art-alt" content="Cover of The Higglers Company's commerce replatforming checklist: data moves from an old platform to a new one in labelled lanes for catalogue, customers, order history, URLs and redirects, integrations, and payments and tax, ending at a cutover gate with a rollback path.">
+<link rel="stylesheet" href="_base.css"><link rel="stylesheet" href="_cover.css">
+<style>:root { --bg: #f7f3ec; --fg: #14161a; --acc: #9a4a00; --muted: #5a5d66; --rule: #e0d6c6; }</style>
+</head><body><div class="canvas"><div class="cv">
+  <div class="top"><b>The Higglers Company</b><span class="type">Checklist</span></div>
+  <h1 class="ttl">Commerce <em>replatforming</em> checklist</h1>
+  <p class="sub">What to move, map and test before an online store changes platform.</p>
+  <div class="art"><svg viewBox="0 0 680 470" preserveAspectRatio="xMidYMid meet" id="a"></svg></div>
+  <div class="bot"><span class="wm">thehigglers.com</span><span>Commerce / Resource 06</span></div>
+</div></div>
+<script>
+document.fonts.ready.then(() => {
+  const a = document.getElementById('a'), A = '#9a4a00', AB = '#f5a524', AS = '#fbf2e6', T = '#14161a', M = '#5a5d66';
+  const add = (h) => a.insertAdjacentHTML('beforeend', h);
+  // platforms
+  add(`<rect x="0" y="20" width="128" height="430" rx="8" fill="#fff" stroke="#cfc6b6" stroke-dasharray="4 4"/>`);
+  add(`<text x="64" y="50" text-anchor="middle" font-size="10" fill="${M}" letter-spacing="1.4">CURRENT</text><text x="64" y="70" text-anchor="middle" class="sans" font-weight="600" font-size="15" fill="${M}">platform</text>`);
+  add(`<rect x="552" y="20" width="128" height="430" rx="8" fill="${T}"/>`);
+  add(`<text x="616" y="50" text-anchor="middle" font-size="10" fill="${AB}" letter-spacing="1.4">NEW</text><text x="616" y="70" text-anchor="middle" class="sans" font-weight="600" font-size="15" fill="#fff">platform</text>`);
+  const lanes = ['Catalogue and variants', 'Customers and accounts', 'Order history', 'URLs and redirects', 'Integrations', 'Payments and tax'];
+  lanes.forEach((t, i) => {
+    const y = 104 + i * 52, done = i < 4;
+    add(`<rect x="22" y="${y + 6}" width="84" height="12" rx="3" fill="#ece5d8"/>`);
+    add(`<rect x="574" y="${y + 6}" width="84" height="12" rx="3" fill="${done ? AB : '#2a2b30'}"/>`);
+    add(`<path d="M128 ${y + 12} H150" stroke="${A}" stroke-width="1.4"/><path d="M530 ${y + 12} H552" stroke="${A}" stroke-width="1.4" ${done ? '' : 'stroke-dasharray="3 3"'}/>`);
+    add(`<rect x="150" y="${y - 8}" width="380" height="40" rx="6" fill="${done ? '#fff' : AS}" stroke="${done ? A : '#e0d6c6'}"/>`);
+    add(`<rect x="164" y="${y + 3}" width="18" height="18" rx="4" fill="${done ? A : '#fff'}" stroke="${A}" stroke-width="1.4"/>`);
+    if (done) add(`<path d="M168 ${y + 12} l4 4 l7 -8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`);
+    add(`<text x="196" y="${y + 17}" class="sans" font-size="15" font-weight="500" fill="${T}">${t}</text>`);
+    add(`<text x="516" y="${y + 17}" text-anchor="end" font-size="10" fill="#8a8d94">${String(i + 1).padStart(2, '0')}</text>`);
+  });
+  // cutover gate
+  add(`<rect x="150" y="420" width="380" height="30" rx="15" fill="${AB}"/>`);
+  add(`<text x="340" y="439" text-anchor="middle" font-size="10.5" fill="${T}" letter-spacing="1.4">CUTOVER GATE, ROLLBACK READY</text>`);
+});
+</script></body></html>

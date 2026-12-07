@@ -1,0 +1,124 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<meta name="art-size" content="1200x900">
+<meta name="art-alt" content="Looker's semantic layer as code. On the left, a version-controlled LookML project on a feature branch, with a model file and view files for orders, customers and products, and a view that declares a primary key, a time dimension group and a revenue measure. In the centre, an Explore joins orders to customers and products with many-to-one relationships. A pull request runs LookML validation and a content check before merge. Along the bottom, the same model feeds self-serve Explores, dashboards, embedded analytics and conversational assistants. It shows business meaning defined once, reviewed like code and reused everywhere.">
+<link rel="stylesheet" href="_base.css">
+<style>
+  :root { --w: 1200px; --h: 900px; }
+  body { background: #fff; }
+  .rules { position: absolute; inset: 0; background-image: linear-gradient(90deg, rgba(11,107,143,.07) 1px, transparent 1px); background-size: 60px 100%; }
+  svg { position: absolute; inset: 0; }
+</style></head>
+<body><div class="canvas">
+<div class="rules"></div>
+<svg width="1200" height="900" viewBox="0 0 1200 900"><g id="g"></g></svg>
+</div>
+<script src="_kit.js"></script>
+<script>
+document.fonts.ready.then(() => {
+  const k = kit('g'), D = '#0b6b8f', DB = '#5fd0f0', DS = '#e5f3f8', T = '#14161a', M = '#5a5d66', LN = '#e4e2dd', INK = '#0b0b0c', CM = '#8f9196';
+  k.t(60, 60, 'LOOKER / MODEL AS CODE, ONE SEMANTIC LAYER', { c: D, ls: 1.6, s: 11 });
+  k.t(1140, 60, 'VERSION-CONTROLLED BUSINESS LOGIC', { c: M, a: 'end', ls: 1.6, s: 11 });
+
+  // editor (dark)
+  k.r(60, 96, 560, 470, { f: INK, rx: 10 });
+  k.r(60, 96, 560, 40, { f: '#16161a', rx: 10 }); k.r(60, 126, 560, 10, { f: '#16161a' });
+  k.t(80, 121, 'branch: feature/net-revenue', { s: 10, c: DB, ls: .2 });
+  k.t(600, 121, 'LookML project', { s: 10, c: CM, a: 'end', ls: .2 });
+  // file tree
+  k.p('M230 136 V566', { s: 'rgba(242,241,238,.1)' });
+  const files = [['models/', 0, 0], ['ecommerce.model', 1, 0], ['views/', 0, 0], ['orders.view', 1, 1], ['customers.view', 1, 0], ['products.view', 1, 0], ['dashboards/', 0, 0], ['sales.dashboard', 1, 0]];
+  files.forEach(([n, ind, on], i) => {
+    const y = 166 + i * 28;
+    if (on) k.r(64, y - 16, 166, 24, { f: 'rgba(95,208,240,.12)', rx: 4 });
+    k.t(80 + ind * 16, y, n, { s: 10.5, c: on ? DB : ind ? '#d6d6d8' : CM, ls: 0 });
+  });
+  // code
+  const code = [
+    [['view: ', DB], ['orders {', '#f2f1ee']],
+    [['  sql_table_name: ', DB], ['marts.orders ;;', '#f2f1ee']],
+    [['', '']],
+    [['  dimension: ', DB], ['order_id {', '#f2f1ee']],
+    [['    primary_key: ', CM], ['yes', '#f5d98a']],
+    [['  }', '#f2f1ee']],
+    [['  dimension_group: ', DB], ['created {', '#f2f1ee']],
+    [['    type: ', CM], ['time', '#f5d98a']],
+    [['  }', '#f2f1ee']],
+    [['  measure: ', DB], ['net_revenue {', '#f2f1ee']],
+    [['    type: ', CM], ['sum', '#f5d98a']],
+    [['    sql: ', CM], ['${amount} - ${refunds} ;;', '#f2f1ee']],
+    [['    value_format_name: ', CM], ['usd', '#f5d98a']],
+    [['  }', '#f2f1ee']],
+    [['}', '#f2f1ee']],
+  ];
+  code.forEach((parts, i) => {
+    const y = 166 + i * 25;
+    k.t(254, y, String(i + 1).padStart(2, ' '), { s: 9.5, c: '#55575d', ls: 0 });
+    k.raw(`<text x="284" y="${y}" font-size="11" xml:space="preserve">${parts.map(([t, c]) => `<tspan fill="${c}">${t.replace(/</g, '&lt;')}</tspan>`).join('')}</text>`);
+  });
+  k.r(276, 383, 336, 70, { f: 'rgba(95,208,240,.08)', s: 'rgba(95,208,240,.35)', rx: 4 });
+
+  // pull request card
+  k.r(660, 96, 480, 150, { f: '#fff', s: T, rx: 8 });
+  k.t(680, 124, 'PULL REQUEST', { s: 9.5, c: D, ls: 1.4 });
+  k.t(680, 150, 'Add net revenue measure', { sans: 1, s: 16, c: T });
+  [['LookML validation', 'no errors'], ['Content validator', 'no broken tiles'], ['Data tests', 'assertions pass'], ['Review', 'one approval']].forEach(([a, b], i) => {
+    const x = 680 + (i % 2) * 230, y = 184 + Math.floor(i / 2) * 32;
+    k.c(x + 7, y - 4, 7, { f: D });
+    k.p(`M${x + 3.5} ${y - 4} l2.5 2.5 l4.5 -5`, { s: '#fff', sw: 1.5 });
+    k.t(x + 22, y, a, { sans: 1, w: 500, s: 12, c: T });
+    k.t(x + 22, y + 14, b, { s: 9, c: M, ls: 0 });
+  });
+
+  // explore graph
+  k.r(660, 270, 480, 296, { f: DS, s: D, rx: 8 });
+  k.t(680, 298, 'EXPLORE', { s: 9.5, c: D, ls: 1.4 });
+  k.t(680, 322, 'orders, with joins', { sans: 1, s: 16, c: T });
+  const node = (x, y, n, f, sub) => {
+    k.r(x, y, 150, 56, { f: f ? D : '#fff', s: D, rx: 6 });
+    k.t(x + 14, y + 24, n, { sans: 1, s: 14, c: f ? '#fff' : T });
+    k.t(x + 14, y + 42, sub, { s: 9, c: f ? '#d3eef5' : M, ls: 0 });
+  };
+  node(690, 410, 'orders', 1, 'base view');
+  node(960, 356, 'customers', 0, 'customer_id');
+  node(960, 470, 'products', 0, 'product_id');
+  k.p('M840 430 C900 430 900 384 958 384', { s: D, sw: 1.5, arrow: 1 });
+  k.p('M840 446 C900 446 900 498 958 498', { s: D, sw: 1.5, arrow: 1 });
+  k.r(846, 384, 80, 16, { f: DS, rx: 3 }); k.t(886, 396, 'many_to_one', { s: 9, c: D, ls: 0, a: 'middle' });
+  k.r(846, 470, 80, 16, { f: DS, rx: 3 }); k.t(886, 482, 'many_to_one', { s: 9, c: D, ls: 0, a: 'middle' });
+  k.t(680, 548, 'Joins and relationships declared once, not per report.', { s: 9.5, c: M, ls: .1 });
+
+  // arrows from code to explore
+  k.p('M620 420 H656', { s: D, sw: 1.5, arrow: 1 });
+  k.p('M900 246 V266', { s: D, sw: 1.5, arrow: 1 });
+
+  // consumers
+  k.t(60, 620, 'ONE MODEL, MANY WAYS TO USE IT', { s: 10, c: D, ls: 1.4 });
+  k.p('M60 632 H1140', { s: LN });
+  const cons = [['Explores', 'self-serve questions'], ['Dashboards', 'scheduled, shared'], ['Embedded', 'inside your product'], ['Assistants', 'questions in plain language']];
+  cons.forEach(([a, b], i) => {
+    const x = 60 + i * 275, y = 650, w = 255;
+    k.r(x, y, w, 170, { f: '#fff', s: i === 0 ? D : '#cfccc4', rx: 8 });
+    k.t(x + 18, y + 30, a, { sans: 1, s: 15, c: T });
+    k.t(x + 18, y + 48, b, { s: 9.5, c: M, ls: .1 });
+    const bx = x + 18, by = y + 66;
+    if (i === 0) {
+      ['net_revenue', 'created_month', 'customer_segment'].forEach((f, j) => { k.r(bx, by + j * 28, 22, 22, { f: j < 2 ? D : '#fff', s: D, rx: 4 }); k.t(bx + 32, by + 15 + j * 28, f, { s: 10, c: T, ls: 0 }); });
+    } else if (i === 1) {
+      [30, 42, 38, 54, 50, 64, 72].forEach((h, j) => k.r(bx + j * 30, by + 84 - h, 20, h, { f: j === 6 ? D : '#9fcbd6', rx: 2 }));
+    } else if (i === 2) {
+      k.r(bx, by, 219, 84, { f: '#f5f4f2', s: LN, rx: 5 });
+      k.r(bx + 10, by + 10, 50, 64, { f: '#fff', s: LN, rx: 3 });
+      k.r(bx + 70, by + 10, 139, 64, { f: '#fff', s: D, rx: 3, dash: '4 3' });
+      k.p(`M${bx + 80} ${by + 60} L${bx + 110} ${by + 46} L${bx + 140} ${by + 50} L${bx + 170} ${by + 30} L${bx + 199} ${by + 24}`, { s: D, sw: 1.75 });
+    } else {
+      k.r(bx, by, 190, 32, { f: '#f5f4f2', rx: 16 });
+      k.t(bx + 14, by + 20, 'Net revenue by segment?', { s: 9.5, c: T, ls: 0 });
+      k.r(bx + 30, by + 44, 189, 40, { f: DS, s: D, rx: 8 });
+      k.t(bx + 44, by + 61, 'uses measure', { s: 9, c: M, ls: 0 });
+      k.t(bx + 44, by + 76, 'orders.net_revenue', { s: 9.5, c: D, ls: 0, w: 700 });
+    }
+  });
+  k.t(60, 862, 'Write the definition once in LookML, review it like code, and every tool reads the same answer.', { s: 10.5, c: M, ls: .3 });
+});
+</script></body></html>

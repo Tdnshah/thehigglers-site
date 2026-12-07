@@ -1,0 +1,308 @@
+---
+/**
+ * "Service directory" block: lists pages from the service hierarchy, so hubs
+ * stay correct when editors add a child page (source = children | siblings),
+ * or a hand-picked list (source = custom). Card text is the page's summary,
+ * falling back to its SEO description. Nothing renders when there is nothing
+ * to list. Also used by the page route for the automatic "related services".
+ */
+import ServiceSection from "../site/ServiceSection.astro";
+import { csv, pick, type AppearanceValue } from "../../utils/blocks";
+import { normalizeHref } from "../../utils/href";
+import { currentPageSlug, getPageTree } from "../../utils/page-tree";
+
+interface DirectoryValue extends AppearanceValue {
+	_type?: string;
+	_key?: string;
+	eyebrow?: string | null;
+	heading?: string | null;
+	description?: string | null;
+	anchor?: string | null;
+	source?: string | null;
+	items?: { title?: string | null; description?: string | null; href?: string | null; tags?: string | null }[] | null;
+	show_descriptions?: boolean | null;
+	variant?: string | null;
+	columns?: string | null;
+}
+
+interface Props {
+	value: DirectoryValue;
+}
+
+const { value } = Astro.props;
+const source = pick(value.source, ["children", "siblings", "custom"] as const, "children");
+const variant = pick(value.variant, ["cards", "link-row", "feature"] as const, "cards");
+const columns = pick(value.columns, ["2", "3", "4"] as const, "3");
+const showDescriptions = value.show_descriptions !== false;
+const anchor = (value.anchor ?? "").trim().toLowerCase().replace(/[^a-z0-9-]+/g, "-").replace(/^-+|-+$/g, "") || undefined;
+
+interface Item {
+	title: string;
+	/** Short label (the page's nav_label) shown above the title when it differs. */
+	label: string;
+	description: string;
+	href: string | undefined;
+	tags: string[];
+}
+
+let items: Item[] = [];
+if (source === "custom") {
+	items = (value.items ?? [])
+		.filter((i) => i.title?.trim())
+		.map((i) => ({ title: i.title!.trim(), label: "", description: (i.description ?? "").trim(), href: normalizeHref(i.href), tags: csv(i.tags) }));
+} else {
+	const slug = currentPageSlug.get(Astro.request);
+	if (slug) {
+		const tree = await getPageTree(Astro.locals);
+		const pages = source === "children" ? tree.children(slug) : tree.siblings(slug);
+		items = pages.map((p) => ({ title: p.title, label: p.label !== p.title ? p.label : "", description: p.summary, href: p.path, tags: [] }));
+	}
+}
+
+const HeadingTag = value.heading ? "h3" : "h2";
+const label = (title: string) => ({ "data-track": "cta_click", "data-track-label": `service_directory:${title}` });
+---
+
+{
+	items.length > 0 && (
+		<ServiceSection value={value} class="sd" id={anchor}>
+			<ul class:list={["sd__list", `sd__list--${variant}`]} style={`--cols:${columns}`} data-count={items.length}>
+				{items.map((item, i) => (
+					<li class="sd__item" data-reveal>
+						{item.href ? (
+							<a class="sd__card" href={item.href} {...label(item.title)}>
+								{variant === "feature" && <span class="sd__index" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>}
+								<span class="sd__text">
+									{item.label && <span class="sd__label">{item.label}</span>}
+									<HeadingTag class="sd__title">{item.title}</HeadingTag>
+									{showDescriptions && item.description && <span class="sd__desc">{item.description}</span>}
+									{item.tags.length > 0 && (
+										<span class="sd__tags">
+											{item.tags.map((t) => (
+												<span class="sd__tag">{t}</span>
+											))}
+										</span>
+									)}
+								</span>
+								<svg class="sd__arrow" viewBox="0 0 12 12" width="14" height="14" aria-hidden="true">
+									<path d="M2 10L10 2M10 2H4M10 2V8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+								</svg>
+							</a>
+						) : (
+							<div class="sd__card sd__card--static">
+								{variant === "feature" && <span class="sd__index" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>}
+								<span class="sd__text">
+									{item.label && <span class="sd__label">{item.label}</span>}
+									<HeadingTag class="sd__title">{item.title}</HeadingTag>
+									{showDescriptions && item.description && <span class="sd__desc">{item.description}</span>}
+									{item.tags.length > 0 && (
+										<span class="sd__tags">
+											{item.tags.map((t) => (
+												<span class="sd__tag">{t}</span>
+											))}
+										</span>
+									)}
+								</span>
+							</div>
+						)}
+					</li>
+				))}
+			</ul>
+		</ServiceSection>
+	)
+}
+
+<style>
+	.sd__list {
+		display: grid;
+		gap: 1.25rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+	}
+
+	@media (min-width: 900px) {
+		.sd__list--cards,
+		.sd__list--feature {
+			grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+		}
+
+		/* Fewer items than columns: keep them at the chosen width instead of stretching. */
+		.sd__list--cards[data-count="1"],
+		.sd__list--feature[data-count="1"] {
+			grid-template-columns: minmax(0, calc((100% - (var(--cols) - 1) * 1.25rem) / var(--cols)));
+		}
+	}
+
+	.sd__item {
+		display: flex;
+		min-width: 0;
+	}
+
+	.sd__card {
+		position: relative;
+		display: flex;
+		flex: 1;
+		gap: 1rem;
+		padding: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+		border: 1px solid var(--section-line, var(--color-line));
+		border-radius: var(--radius-card);
+		background: var(--color-paper);
+		color: var(--color-text);
+		text-decoration: none;
+		transition:
+			border-color 0.2s ease,
+			transform 0.2s ease,
+			box-shadow 0.2s ease;
+	}
+
+	.sd__list--cards .sd__card,
+	.sd__list--feature .sd__card {
+		flex-direction: column;
+	}
+
+	a.sd__card:hover {
+		border-color: var(--accent-fg);
+		transform: translateY(-2px);
+		box-shadow: 0 18px 40px -28px color-mix(in srgb, var(--accent-fg) 60%, transparent);
+	}
+
+	a.sd__card:focus-visible {
+		outline: 2px solid var(--accent-fg);
+		outline-offset: 3px;
+	}
+
+	.sd__text {
+		display: grid;
+		gap: 0.5rem;
+		min-width: 0;
+	}
+
+	.sd__label {
+		font-family: var(--font-mono);
+		font-size: var(--text-label);
+		letter-spacing: var(--tracking-label);
+		text-transform: uppercase;
+		color: var(--accent-fg);
+	}
+
+	.sd__title {
+		margin: 0;
+		font-family: var(--font-display);
+		font-size: 1.2rem;
+		font-weight: 600;
+		letter-spacing: -0.015em;
+		line-height: 1.25;
+	}
+
+	.sd__desc {
+		font-size: 0.97rem;
+		line-height: 1.55;
+		color: var(--section-fg-muted, var(--color-text-muted));
+	}
+
+	.sd__tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.35rem;
+		margin-top: 0.25rem;
+	}
+
+	.sd__tag {
+		padding: 0.2rem 0.55rem;
+		border-radius: var(--radius-pill);
+		background: var(--accent-tint);
+		color: var(--accent-fg);
+		font-family: var(--font-mono);
+		font-size: 0.68rem;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+	}
+
+	.sd__arrow {
+		flex-shrink: 0;
+		margin-top: auto;
+		color: var(--accent-fg);
+		transition: transform 0.2s ease;
+	}
+
+	a.sd__card:hover .sd__arrow {
+		transform: translate(2px, -2px);
+	}
+
+	/* ---------- link-row: compact rows, two columns on desktop ---------- */
+	.sd__list--link-row {
+		gap: 0;
+		grid-template-columns: 1fr;
+		border-top: 1px solid var(--section-line, var(--color-line));
+	}
+
+	@media (min-width: 900px) {
+		.sd__list--link-row:not([data-count="1"]) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			column-gap: 2.5rem;
+		}
+	}
+
+	.sd__list--link-row .sd__card {
+		align-items: center;
+		justify-content: space-between;
+		padding: 1.1rem 0.25rem;
+		border: 0;
+		border-bottom: 1px solid var(--section-line, var(--color-line));
+		border-radius: 0;
+		background: transparent;
+	}
+
+	.sd__list--link-row a.sd__card:hover {
+		transform: none;
+		box-shadow: none;
+	}
+
+	.sd__list--link-row a.sd__card:hover .sd__title {
+		color: var(--accent-fg);
+	}
+
+	.sd__list--link-row .sd__title {
+		font-size: 1.05rem;
+	}
+
+	.sd__list--link-row .sd__desc {
+		font-size: 0.92rem;
+	}
+
+	.sd__list--link-row .sd__arrow {
+		margin-top: 0;
+	}
+
+	/* ---------- feature: larger cards with an index number ---------- */
+	.sd__list--feature .sd__card {
+		gap: 1.25rem;
+		padding: clamp(1.5rem, 1.2rem + 1.5vw, 2.5rem);
+		min-height: 14rem;
+	}
+
+	.sd__index {
+		font-family: var(--font-mono);
+		font-size: var(--text-label);
+		letter-spacing: var(--tracking-label);
+		color: var(--accent-fg);
+	}
+
+	.sd__list--feature .sd__title {
+		font-size: clamp(1.3rem, 1.15rem + 0.6vw, 1.6rem);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.sd__card,
+		.sd__arrow {
+			transition: none;
+		}
+
+		a.sd__card:hover,
+		a.sd__card:hover .sd__arrow {
+			transform: none;
+		}
+	}
+</style>

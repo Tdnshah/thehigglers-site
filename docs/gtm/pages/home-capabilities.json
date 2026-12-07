@@ -1,0 +1,80 @@
+{
+ "page": "home",
+ "replaces": "The card_grid block whose eyebrow is \"Technology capabilities\" (first card_grid on the homepage). Merge into the existing block: keep its _key and its design values (background accent, paddings, heading alignment) and replace eyebrow, heading, description and cards. Icons: keep the current card icons if set; the values below are suggestions for empty icons.",
+ "block": {
+  "_type": "card_grid",
+  "_version": 2,
+  "eyebrow": "Technology capabilities",
+  "heading": "Open technologies. End-to-end engineering.",
+  "description": "From the platforms your customers use to the infrastructure and data behind them, we build, integrate and improve the systems your business depends on.",
+  "heading_align": "center",
+  "columns": "3",
+  "variant": "icon",
+  "gap": "large",
+  "hover": "lift",
+  "reveal": "fade-up",
+  "background": "accent",
+  "cards": [
+   {
+    "title": "CMS & Digital Experience",
+    "description": "Drupal and Payload CMS platforms, from new builds and upgrades to support and white-label delivery for agencies.",
+    "tags": "Drupal, Payload CMS, Headless CMS",
+    "icon": "build",
+    "href": "/services/cms",
+    "cta_label": "Explore CMS services",
+    "new_tab": false,
+    "card_background": "soft"
+   },
+   {
+    "title": "Commerce Platforms",
+    "description": "Headless and traditional commerce on open-source platforms, with the integrations your operations rely on.",
+    "tags": "Vendure, Medusa.js, Magento",
+    "icon": "integrate",
+    "href": "/services/commerce",
+    "cta_label": "Explore commerce",
+    "new_tab": false,
+    "card_background": "soft"
+   },
+   {
+    "title": "AI Engineering",
+    "description": "RAG, AI agents and LLM features built on your data, with evaluation, guardrails and cost control from day one.",
+    "tags": "AI Agents, RAG, APIs, Automation",
+    "icon": "develop",
+    "href": "/services/ai",
+    "cta_label": "Explore AI engineering",
+    "new_tab": false,
+    "card_background": "soft"
+   },
+   {
+    "title": "Cloud & DevOps",
+    "description": "Delivery pipelines, infrastructure as code and observability that make releases repeatable and costs clear.",
+    "tags": "Docker, CI/CD, Kubernetes, Cloud Infrastructure",
+    "icon": "deploy",
+    "href": "/services/devops",
+    "cta_label": "Explore DevOps",
+    "new_tab": false,
+    "card_background": "soft"
+   },
+   {
+    "title": "Data & Analytics",
+    "description": "Dashboards and reporting on open-source or commercial BI tools, with the data pipelines that keep them accurate.",
+    "tags": "Apache Superset, Metabase, Power BI, Looker, Tableau",
+    "icon": "data",
+    "href": "/services/data-analytics",
+    "cta_label": "Explore data and analytics",
+    "new_tab": false,
+    "card_background": "soft"
+   },
+   {
+    "title": "Web Hosting & Cloud VPS",
+    "description": "Hosting plans you can order directly, or fully managed hosting where we run, patch and monitor the servers for you.",
+    "tags": "Shared hosting, Cloud VPS, Managed hosting, Object storage",
+    "icon": "cloud",
+    "href": "/services/hosting",
+    "cta_label": "See hosting plans",
+    "new_tab": false,
+    "card_background": "soft"
+   }
+  ]
+ }
+}

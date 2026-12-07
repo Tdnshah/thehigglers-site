@@ -1,5 +1,7 @@
 {
  "title": "Drupal Migration and Upgrade Services",
+ "path": "/services/cms/drupal/migration",
+ "parent": "services-drupal",
  "seo": {
   "title": "Drupal Migration Services: Drupal 7, 9, 10 to 11",
   "description": "Upgrade Drupal 10 to 11, rebuild Drupal 7, or move a legacy CMS into Drupal. Audit first, protect content, URLs and SEO. Request a readiness audit."
@@ -308,7 +310,7 @@
      "includes": "Security and minor release updates\nMonitoring and incident response\nPlanning for Drupal 11 minors and Drupal 12",
      "commitment": "Monthly, after hypercare",
      "cta_label": "See support plans",
-     "cta_href": "/drupal-support-maintenance",
+     "cta_href": "/services/cms/drupal/support",
      "featured": false
     }
    ]
@@ -463,7 +465,7 @@
     {
      "title": "Drupal development",
      "description": "New builds, custom modules and integrations on Drupal 11.",
-     "href": "/drupal-development",
+     "href": "/services/cms/drupal/development",
      "cta_label": "View service",
      "new_tab": false
     }

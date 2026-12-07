@@ -1,0 +1,90 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<meta name="art-size" content="1600x900">
+<meta name="art-alt" content="Headless commerce reference architecture. Channels, a web storefront, mobile app, marketplace feeds and in-store point of sale, reach the platform through a CDN and a storefront API layer that combines commerce, content and search. The commerce engine holds catalogue and pricing, cart and checkout, orders and returns, customers and accounts, inventory and promotions, with an admin, background workers, a database, cache and queue. Around it sit payments, tax, shipping, ERP, PIM, CRM, search and a CMS. Order and stock events flow to a warehouse for reporting, with monitoring and CI/CD underneath. It shows a store designed as connected, replaceable parts.">
+<link rel="stylesheet" href="_base.css">
+<style>
+  :root { --w: 1600px; --h: 900px; --a: #9a4d00; --ab: #f5a524; --as: #fbf1e4; }
+  body { background: #fff; }
+  .ticks { position: absolute; inset: 0; background-image: radial-gradient(circle, #d8d4cc 1px, transparent 1.3px); background-size: 40px 40px; background-position: 20px 20px; opacity: .7; }
+  .k { font: 10.5px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--a); }
+  .k.g { color: #5a5d66; }
+  .c { position: absolute; border: 1.5px solid #14161a; border-radius: 6px; }
+  .c > .k { position: absolute; top: -9px; left: 16px; background: #fff; padding: 0 8px; }
+  .c.d { border-style: dashed; }
+  .b { position: absolute; border: 1px solid #14161a; border-radius: 5px; background: #fff; padding: 11px 13px; }
+  .b h4 { font: 600 14.5px var(--sans); letter-spacing: -0.005em; color: #14161a; }
+  .b p { font: 10.5px/1.55 var(--mono); color: #50525a; margin-top: 4px; }
+  .b.acc { background: var(--as); border-color: var(--a); }
+  .b.ink { background: #0b0b0c; border-color: #0b0b0c; }
+  .b.ink h4 { color: #fff; } .b.ink p { color: #c9c9cc; } .b.ink .k { color: var(--ab); }
+  .b.soft { background: #f5f4f2; border-color: #cfccc4; }
+  #wires { position: absolute; inset: 0; color: #14161a; }
+</style></head>
+<body><div class="canvas">
+  <div class="ticks"></div>
+  <div class="k" style="position:absolute;left:60px;top:44px">Headless commerce / reference architecture</div>
+  <div class="k g" style="position:absolute;right:60px;top:44px">Engine: Vendure, Medusa or Magento</div>
+
+  <div class="c d" style="left:60px;top:90px;width:220px;height:560px"><span class="k">Channels</span></div>
+  <div class="b" id="web" style="left:80px;top:118px;width:180px;height:100px"><h4>Web storefront</h4><p>server-rendered,<br>cached at the edge</p></div>
+  <div class="b" id="app" style="left:80px;top:248px;width:180px;height:100px"><h4>Mobile app</h4><p>same APIs,<br>native checkout</p></div>
+  <div class="b" id="mkt" style="left:80px;top:378px;width:180px;height:100px"><h4>Marketplaces</h4><p>product feeds,<br>order import</p></div>
+  <div class="b" id="pos" style="left:80px;top:508px;width:180px;height:116px"><h4>In-store POS</h4><p>shared stock,<br>one customer record</p></div>
+
+  <div class="b soft" id="cdn" style="left:330px;top:118px;width:200px;height:100px"><span class="k g">edge</span><h4 style="margin-top:6px">CDN and WAF</h4><p>pages, assets, bot rules</p></div>
+  <div class="b ink" id="bff" style="left:330px;top:290px;width:200px;height:224px"><span class="k">storefront API</span><h4 style="margin-top:8px;font-size:16px">API layer</h4><p>one call for the page:<br>commerce + content<br>+ search results.<br><br>sessions, auth,<br>rate limits, caching<br>per response</p></div>
+
+  <div class="c" style="left:580px;top:90px;width:520px;height:560px"><span class="k">Commerce engine</span></div>
+  <div class="b acc" id="cat" style="left:604px;top:118px;width:228px;height:88px"><h4>Catalogue and pricing</h4><p>variants, price lists,<br>channels, currencies</p></div>
+  <div class="b acc" id="cart" style="left:848px;top:118px;width:228px;height:88px"><h4>Cart and checkout</h4><p>shipping and tax at<br>checkout, payments</p></div>
+  <div class="b acc" id="ord" style="left:604px;top:222px;width:228px;height:88px"><h4>Orders and returns</h4><p>state machine, refunds,<br>exchanges</p></div>
+  <div class="b acc" id="cus" style="left:848px;top:222px;width:228px;height:88px"><h4>Customers and accounts</h4><p>B2B groups, addresses,<br>order history</p></div>
+  <div class="b acc" id="inv" style="left:604px;top:326px;width:228px;height:88px"><h4>Inventory</h4><p>stock per location,<br>reservations</p></div>
+  <div class="b acc" id="promo" style="left:848px;top:326px;width:228px;height:88px"><h4>Promotions</h4><p>rules, coupons,<br>price overrides</p></div>
+  <div class="b" id="adm" style="left:604px;top:432px;width:228px;height:84px"><h4>Admin</h4><p>staff roles, audit trail</p></div>
+  <div class="b" id="wk" style="left:848px;top:432px;width:228px;height:84px"><h4>Workers and jobs</h4><p>imports, emails, indexing</p></div>
+  <div class="b soft" id="db" style="left:604px;top:540px;width:148px;height:84px"><h4>Database</h4><p>SQL, migrations</p></div>
+  <div class="b soft" id="cache" style="left:766px;top:540px;width:148px;height:84px"><h4>Cache</h4><p>sessions, carts</p></div>
+  <div class="b soft" id="q" style="left:928px;top:540px;width:148px;height:84px"><h4>Queue</h4><p>jobs, retries</p></div>
+
+  <div class="c d" style="left:1150px;top:90px;width:390px;height:560px"><span class="k">Connected systems</span></div>
+  <div class="b" id="pay" style="left:1170px;top:118px;width:170px;height:82px"><h4>Payments</h4><p>authorise, capture</p></div>
+  <div class="b" id="tax" style="left:1350px;top:118px;width:170px;height:82px"><h4>Tax</h4><p>rates, exemptions</p></div>
+  <div class="b" id="ship" style="left:1170px;top:218px;width:170px;height:82px"><h4>Shipping, 3PL</h4><p>rates, labels</p></div>
+  <div class="b" id="erp" style="left:1350px;top:218px;width:170px;height:82px"><h4>ERP</h4><p>orders, stock, invoices</p></div>
+  <div class="b" id="pim" style="left:1170px;top:318px;width:170px;height:82px"><h4>PIM</h4><p>product data, media</p></div>
+  <div class="b" id="crm" style="left:1350px;top:318px;width:170px;height:82px"><h4>CRM, email</h4><p>segments, journeys</p></div>
+  <div class="b" id="srch" style="left:1170px;top:418px;width:170px;height:82px"><h4>Search</h4><p>facets, relevance</p></div>
+  <div class="b" id="cms" style="left:1350px;top:418px;width:170px;height:82px"><h4>CMS</h4><p>content, campaigns</p></div>
+  <div class="k g" style="position:absolute;left:1170px;top:528px;width:350px;line-height:1.8;letter-spacing:.08em;text-transform:none;font-size:11px">Each system sits behind an adapter or<br>plugin, so it can be replaced without<br>rebuilding the store.</div>
+
+  <div class="b" id="ev" style="left:580px;top:716px;width:250px;height:96px"><span class="k">events</span><h4 style="margin-top:6px">Webhooks and events</h4><p>order.placed, stock.changed</p></div>
+  <div class="b" id="dw" style="left:870px;top:716px;width:230px;height:96px"><span class="k g">data</span><h4 style="margin-top:6px">Warehouse and BI</h4><p>sales, margin, cohorts</p></div>
+  <div class="b soft" id="obs" style="left:1150px;top:716px;width:180px;height:96px"><span class="k g">operate</span><h4 style="margin-top:6px">Monitoring</h4><p>checkout SLOs, alerts</p></div>
+  <div class="b soft" id="ci" style="left:1360px;top:716px;width:180px;height:96px"><span class="k g">deliver</span><h4 style="margin-top:6px">CI/CD</h4><p>tests, staged deploys</p></div>
+  <div class="k g" style="position:absolute;left:60px;top:740px;width:400px;line-height:1.8;font-size:11px;letter-spacing:.08em;text-transform:none">Orders and stock changes leave as events,<br>so reporting and other systems never<br>query the live store directly.</div>
+
+  <svg id="wires" width="1600" height="900"></svg>
+</div>
+<script src="_wires.js"></script>
+<script>
+document.fonts.ready.then(() => {
+  const K = '#14161a', A = '#9a4d00';
+  wire('web', 'cdn', { color: K });
+  ['app', 'mkt', 'pos'].forEach((n) => wire(n, 'bff', { color: K, mid: 300 }));
+  wire('cdn', 'bff', { from: 'b', to: 't', color: K });
+  const svg = document.getElementById('wires');
+  // API layer to engine
+  svg.insertAdjacentHTML('beforeend', `<path d="M530 400 H556 M556 162 V400" stroke="${A}" stroke-width="2" fill="none"/><circle cx="530" cy="400" r="3" fill="${A}"/>`);
+  wire({ getBoundingClientRect: () => ({ left: 556, top: 162, width: 0, height: 0 }) }, 'cat', { color: A, width: 2, noDots: true });
+  wire({ getBoundingClientRect: () => ({ left: 556, top: 266, width: 0, height: 0 }) }, 'ord', { color: A, width: 2, noDots: true });
+  wire({ getBoundingClientRect: () => ({ left: 556, top: 370, width: 0, height: 0 }) }, 'inv', { color: A, width: 2, noDots: true });
+  // engine to connected systems bracket
+  svg.insertAdjacentHTML('beforeend', `<path d="M1100 160 H1150 M1100 260 H1150 M1100 360 H1150 M1100 460 H1150" stroke="${K}" stroke-width="1.25" fill="none"/>`);
+  [160, 260, 360, 460].forEach((y) => svg.insertAdjacentHTML('beforeend', `<circle cx="1100" cy="${y}" r="2.5" fill="${K}"/><circle cx="1150" cy="${y}" r="2.5" fill="${K}"/>`));
+  wire('q', 'ev', { from: 'b', to: 't', color: A, width: 1.5, too: 80, dash: '4 4' });
+  wire('ev', 'dw', { color: A, width: 1.5 });
+});
+</script>
+</body></html>

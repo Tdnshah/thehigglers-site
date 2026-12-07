@@ -12,11 +12,13 @@
 //   numbered    big index number, for steps / process
 //   link-row    compact row with an arrow, for dense lists
 //   editorial   the blog listing card: image, meta, title, read time
+//   image-overlay  tall photo filling the card, text on a dark gradient at the
+//               bottom (falls back to an accent surface when there is no photo)
 import { Image } from "emdash/ui";
 import type { ImageValue } from "emdash";
 import { STEP_ICONS, isStepIcon } from "../../utils/step-icons";
 
-export type CardVariant = "image-top" | "image-left" | "icon" | "text" | "highlight" | "numbered" | "link-row" | "editorial";
+export type CardVariant = "image-top" | "image-left" | "icon" | "text" | "highlight" | "numbered" | "link-row" | "editorial" | "image-overlay";
 
 interface Props {
 	variant?: CardVariant;
@@ -68,15 +70,19 @@ const {
 
 const Heading = headingLevel;
 const hasImage = Boolean(image && (image.src || image.id));
-const hasMedia = variant === "image-top" || variant === "image-left" || variant === "editorial";
+const isOverlay = variant === "image-overlay";
+const hasMedia = variant === "image-top" || variant === "image-left" || variant === "editorial" || isOverlay;
 const hasIconImage = Boolean(iconImage && (iconImage.src || iconImage.id));
 const showIcon = variant === "icon" && (hasIconImage || isStepIcon(icon));
-const cardTone = ["white", "soft", "dark", "accent"].includes(tone ?? "") ? tone : variant === "highlight" ? "dark" : "default";
+const toneOverride = ["white", "soft", "dark", "accent"].includes(tone ?? "") ? tone : null;
+// Overlay cards with a photo always use light text on the gradient (tone is
+// ignored there); without a photo they fall back to a solid surface.
+const cardTone = isOverlay ? (hasImage ? "photo" : (toneOverride ?? "accent")) : (toneOverride ?? (variant === "highlight" ? "dark" : "default"));
 const target = newTab ? "_blank" : undefined;
 const rel = newTab ? "noopener noreferrer" : undefined;
 ---
 
-<article class:list={["card", `card--${variant}`, featured && "card--featured", fit === "cover" ? "card--fit-cover" : "card--fit-contain"]} data-tone={cardTone} data-linked={href ? "" : undefined}>
+<article class:list={["card", `card--${variant}`, featured && "card--featured", fit === "cover" || isOverlay ? "card--fit-cover" : "card--fit-contain"]} data-tone={cardTone} data-linked={href ? "" : undefined}>
 	{
 		hasMedia && (hasImage || variant === "editorial") && (
 			<div class="card__media">
@@ -124,6 +130,8 @@ const rel = newTab ? "noopener noreferrer" : undefined;
 		<Heading class="card__title">
 			{href ? <a class="card__link" href={href} target={target} rel={rel}>{title}</a> : title}
 		</Heading>
+
+		{isOverlay && description && <span class="card__rule" aria-hidden="true" />}
 
 		{description && <p class="card__text">{description}</p>}
 
@@ -651,6 +659,75 @@ const rel = newTab ? "noopener noreferrer" : undefined;
 		}
 	}
 
+	/* ---- image-overlay: photo fills a tall card, text on a bottom gradient ---- */
+	.card--image-overlay {
+		justify-content: flex-end;
+		min-height: 22rem;
+		aspect-ratio: 3 / 4;
+	}
+
+	.card--image-overlay .card__media {
+		position: absolute;
+		inset: 0;
+		z-index: -2;
+	}
+
+	/* Photo: light text on a gradient that is at least 72% ink behind every
+	   line of text (the body's top padding is where it fades out), so text
+	   keeps AA contrast over any photo. */
+	.card[data-tone="photo"] {
+		--card-bg: var(--color-ink);
+		--card-fg: var(--color-text-on-ink);
+		--card-muted: color-mix(in srgb, var(--color-text-on-ink) 86%, transparent);
+		--card-line: rgba(242, 241, 238, 0.4);
+		--card-eyebrow: var(--color-accent);
+		--card-hover-line: var(--color-accent);
+		/* No border: the photo runs to the card's rounded edge. */
+		border-width: 0;
+	}
+
+	.card--image-overlay .card__body {
+		flex: 0 0 auto;
+		align-self: stretch;
+		gap: 0.6rem;
+		padding: 1.5rem;
+	}
+
+	.card[data-tone="photo"] .card__body {
+		padding-top: 6rem;
+		background: linear-gradient(to top, rgba(11, 11, 12, 0.9) 0%, rgba(11, 11, 12, 0.74) calc(100% - 6rem), rgba(11, 11, 12, 0) 100%);
+	}
+
+	.card--image-overlay .card__title {
+		font-size: clamp(1.3rem, 1.15rem + 0.5vw, 1.6rem);
+		overflow-wrap: anywhere;
+	}
+
+	.card__rule {
+		display: block;
+		align-self: stretch;
+		height: 1px;
+		background: var(--card-line);
+		transform-origin: left;
+		transition: background 0.3s ease;
+	}
+
+	.card--image-overlay:hover .card__rule {
+		background: var(--card-hover-line);
+	}
+
+	.card--image-overlay .card__text {
+		display: -webkit-box;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 4;
+		line-clamp: 4;
+		overflow: hidden;
+	}
+
+	.card--image-overlay .card__cta {
+		margin-top: 0.25rem;
+	}
+
 	@media (prefers-reduced-motion: reduce) {
 		.card,
 		.card__media :global(img),
@@ -659,7 +736,8 @@ const rel = newTab ? "noopener noreferrer" : undefined;
 		.card__cta-label,
 		.card--link-row .card__body,
 		.card--highlight::after,
-		.card--numbered::before {
+		.card--numbered::before,
+		.card__rule {
 			transition: none;
 		}
 

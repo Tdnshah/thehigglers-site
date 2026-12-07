@@ -1,0 +1,381 @@
+{
+ "title": "Apache Superset Consulting and Embedded Analytics",
+ "path": "/services/data-analytics/apache-superset",
+ "parent": "services-data-analytics",
+ "summary": "Self-hosted Apache Superset set up, tuned and embedded in your product, with per-tenant row-level security, SSO and upgrades handled.",
+ "seo": {
+  "title": "Apache Superset Consulting and Embedded Dashboards",
+  "description": "Apache Superset consulting: production deployment, embedded dashboards with guest tokens and row-level security, performance tuning and upgrades."
+ },
+ "layout": [
+  {
+   "_type": "service_hero",
+   "variant": "technical",
+   "accent": "data",
+   "eyebrow": "Apache Superset consulting",
+   "headline": "Open-source analytics inside your product, without per-viewer licences.",
+   "subheadline": "We deploy, tune and embed Apache Superset for product and engineering teams. Customer-facing dashboards with per-tenant data isolation, internal BI on your warehouse, and a production setup your team can upgrade with confidence.",
+   "audience": "For CTOs, product managers, platform engineers and data leads",
+   "primary_cta_label": "Scope a Superset project",
+   "primary_cta_href": "#enquiry",
+   "secondary_cta_label": "Get the BI requirements template",
+   "secondary_cta_href": "#bi-dashboard-requirements-template",
+   "image": "art:superset-hero",
+   "image_caption": "A host application requesting a guest token, applying tenant filters and rendering an embedded dashboard.",
+   "highlights": [
+    { "label": "Embedded SDK and guest tokens" },
+    { "label": "Per-tenant row-level security" },
+    { "label": "Production on Kubernetes or VMs" },
+    { "label": "Caching and async queries" },
+    { "label": "Major version upgrades" }
+   ],
+   "proof_note": "Apache License 2.0. Runs in your infrastructure, under your control."
+  },
+  {
+   "_type": "audience_section",
+   "_version": 1,
+   "eyebrow": "Who this is for",
+   "heading": "Built for teams who ship software, not just reports",
+   "description": "Superset suits organisations that want to own their analytics stack. These are the people who usually bring us in, and what they need to hear.",
+   "roles": [
+    {
+     "role": "CTO or head of engineering",
+     "concern": "Customers want analytics in the product, but commercial embedded BI priced per viewer gets expensive as we grow.",
+     "we_help": "We embed Superset with the official SDK and guest tokens, so viewers authenticate through your application and you run the platform on your own infrastructure."
+    },
+    {
+     "role": "Product manager",
+     "concern": "Embedded dashboards must look like our product, load quickly and never show one customer another's data.",
+     "we_help": "We theme the embedded views, design tenant isolation through row-level security rules in each token, and test isolation explicitly before launch."
+    },
+    {
+     "role": "Platform or DevOps engineer",
+     "concern": "Someone installed Superset once. Now it is slow, unpatched and nobody wants to touch the upgrade.",
+     "we_help": "We move it to a reproducible deployment with Helm or containers, a proper metadata database, Redis and Celery workers, monitoring and a rehearsed upgrade path."
+    },
+    {
+     "role": "Data lead",
+     "concern": "Analysts build charts on raw tables and every team calculates the same metric differently.",
+     "we_help": "We set up curated datasets with shared metrics, connect them to tested models in your warehouse and agree who owns each definition."
+    }
+   ]
+  },
+  {
+   "_type": "problem_solution",
+   "eyebrow": "Problems we fix",
+   "heading": "Where Superset projects get stuck",
+   "description": "Superset is capable, but it gives you building blocks rather than a finished product. These are the gaps we close most often.",
+   "items": [
+    {
+     "problem": "Dashboards that time out",
+     "impact": "Charts query large tables live on every load. Users wait, refresh, and the database slows down for everyone else.",
+     "solution": "Result caching in Redis, asynchronous queries through Celery workers, pre-aggregated tables in the warehouse and query limits tuned to your data volumes."
+    },
+    {
+     "problem": "Embedding that is not safe enough for customers",
+     "impact": "Iframes with shared logins, or guest tokens without row filters, risk one tenant seeing another tenant's data.",
+     "solution": "Guest tokens issued only by your backend through a dedicated service account, row-level security clauses per tenant in every token, allowed domains set per dashboard and automated isolation tests."
+    },
+    {
+     "problem": "A fragile self-hosted install",
+     "impact": "A single container with a SQLite metadata store, default secrets and no backups. One bad restart and the dashboards are gone.",
+     "solution": "A production layout with a managed PostgreSQL metadata database, strong secret keys, separate web and worker processes, backups and health checks, defined in code."
+    },
+    {
+     "problem": "Upgrades nobody dares to run",
+     "impact": "You stay several major versions behind, missing security fixes and features, because the last upgrade broke custom settings.",
+     "solution": "A staging copy with production metadata, a written upgrade runbook, checks for configuration changes between versions and a rollback plan."
+    },
+    {
+     "problem": "Login and permissions that don't match your organisation",
+     "impact": "Local accounts multiply, leavers keep access and roles are granted by hand.",
+     "solution": "Single sign-on through OAuth, OIDC or LDAP, roles mapped from your identity provider and a permission model your admins can reason about."
+    },
+    {
+     "problem": "Metrics defined in twenty places",
+     "impact": "Two dashboards show different revenue for the same month, and trust in the whole tool drops.",
+     "solution": "Shared metrics on curated datasets, backed by tested warehouse models, with definitions documented next to the chart."
+    }
+   ]
+  },
+  {
+   "_type": "card_grid",
+   "_version": 2,
+   "eyebrow": "What we do",
+   "heading": "Apache Superset services",
+   "columns": "3",
+   "variant": "numbered",
+   "gap": "medium",
+   "background": "soft",
+   "cards": [
+    {
+     "title": "Production deployment",
+     "description": "Superset on Kubernetes with the official Helm chart, or on containers and virtual machines, with metadata database, cache, workers and secrets set up properly."
+    },
+    {
+     "title": "Embedded analytics development",
+     "description": "Dashboards embedded in your web application with the embedded SDK, backend-issued guest tokens, theming and per-tenant row-level security."
+    },
+    {
+     "title": "Performance tuning",
+     "description": "Caching, async queries, warehouse pre-aggregation and query review, measured against the dashboards your users open most."
+    },
+    {
+     "title": "Data modelling and datasets",
+     "description": "Curated datasets and shared metrics on top of tested models, often built in dbt, so charts start from clean data."
+    },
+    {
+     "title": "Security and SSO",
+     "description": "OAuth, OIDC or LDAP sign-in, role design, row-level security rules and a review of configuration against the security documentation."
+    },
+    {
+     "title": "Upgrades and support",
+     "description": "Major version upgrades on a staging copy first, then ongoing patching, monitoring and help for your analysts under an agreed scope."
+    }
+   ]
+  },
+  {
+   "_type": "architecture_section",
+   "eyebrow": "Reference architecture",
+   "heading": "How embedded Superset fits into your product",
+   "description": "Your application stays in charge of identity. Superset never sees your customers' passwords and only returns data that the token allows.",
+   "image": "art:data-architecture",
+   "image_caption": "Data flows from sources through modelled warehouse tables to Superset, which serves dashboards embedded in the host application.",
+   "layout": "image_right",
+   "callouts": [
+    {
+     "title": "User signs in to your app",
+     "description": "Your application authenticates the user as it does today and knows which tenant they belong to."
+    },
+    {
+     "title": "Backend requests a guest token",
+     "description": "Your server calls the Superset guest token endpoint with a service account, naming the dashboard and the row-level security clause for that tenant."
+    },
+    {
+     "title": "Frontend embeds the dashboard",
+     "description": "The embedded SDK renders the dashboard in your page with the token. The browser never holds a Superset login."
+    },
+    {
+     "title": "Superset queries the warehouse",
+     "description": "Queries carry the tenant filter, hit cached results where possible and run on modelled tables rather than raw production data."
+    },
+    {
+     "title": "Isolation is tested, not assumed",
+     "description": "Automated tests request tokens for different tenants and assert that each one sees only its own rows."
+    }
+   ]
+  },
+  {
+   "_type": "tech_stack",
+   "eyebrow": "Stack",
+   "heading": "What we pair Superset with",
+   "description": "We work with what you already run. These are the components that most often sit around a production Superset.",
+   "groups": [
+    { "label": "Warehouses and engines", "items": "PostgreSQL, ClickHouse, BigQuery, Snowflake, Amazon Redshift, Trino, Apache Druid, MySQL" },
+    { "label": "Modelling and pipelines", "items": "dbt, Airbyte, dlt, Apache Airflow, Dagster" },
+    { "label": "Superset runtime", "items": "Helm, Docker, Kubernetes, PostgreSQL metadata database, Redis, Celery" },
+    { "label": "Identity", "items": "OAuth 2.0, OpenID Connect, LDAP, Keycloak, Microsoft Entra ID, Google Workspace" },
+    { "label": "Embedding", "items": "Superset embedded SDK, guest tokens, row-level security, React, Next.js" },
+    { "label": "Operations", "items": "Prometheus, Grafana, OpenTelemetry, automated backups" }
+   ]
+  },
+  {
+   "_type": "process_steps",
+   "eyebrow": "How an embedding project runs",
+   "heading": "From first call to customer-facing dashboards",
+   "description": "Durations are estimates for a typical first embedded use case. We confirm them after the requirements sprint.",
+   "style": "columns",
+   "steps": [
+    {
+     "phase": "Week 1",
+     "title": "Requirements and tenancy design",
+     "description": "Agree the dashboards, metrics, tenants and access rules using our requirements template. Decide how tenant identity maps to row filters.",
+     "deliverable": "Signed-off requirements and tenancy design"
+    },
+    {
+     "phase": "Weeks 2 to 3",
+     "title": "Platform and data",
+     "description": "Deploy Superset in your infrastructure, connect the warehouse and build the datasets and metrics the dashboards need.",
+     "deliverable": "Production-ready Superset in your account"
+    },
+    {
+     "phase": "Weeks 3 to 5",
+     "title": "Dashboards and embedding",
+     "description": "Build the dashboards, wire up the guest token endpoint in your backend, theme the views and add isolation tests.",
+     "deliverable": "Embedded dashboards in staging"
+    },
+    {
+     "phase": "Week 6",
+     "title": "Launch and handover",
+     "description": "Load test, security review, runbooks for upgrades and incidents, and a walkthrough with your engineers.",
+     "deliverable": "Live feature and operations handbook"
+    }
+   ]
+  },
+  {
+   "_type": "engagement_models",
+   "eyebrow": "Ways to engage",
+   "heading": "Engagement models",
+   "description": "All durations are estimates. Scope, timeline and price are confirmed in writing after the first call.",
+   "models": [
+    {
+     "name": "Superset health check",
+     "best_for": "Teams already running Superset that is slow, unpatched or hard to upgrade.",
+     "includes": "Review of deployment, configuration and security settings\nPerformance review of the busiest dashboards\nUpgrade path to the current release\nScored findings and a prioritised plan",
+     "commitment": "Fixed scope, about 1 to 2 weeks (estimate)",
+     "cta_label": "Request a health check",
+     "cta_href": "#enquiry",
+     "featured": false
+    },
+    {
+     "name": "Embedded analytics build",
+     "best_for": "Product teams adding customer-facing dashboards to a SaaS or web application.",
+     "includes": "Requirements and tenancy design\nProduction deployment in your infrastructure\nDatasets, metrics and dashboards\nGuest token integration and isolation tests\nHandover and runbooks",
+     "commitment": "Scoped per project, typically 4 to 8 weeks (estimate)",
+     "cta_label": "Scope an embedding project",
+     "cta_href": "#enquiry",
+     "featured": true
+    },
+    {
+     "name": "Managed Superset support",
+     "best_for": "Teams who want Superset kept current and monitored without building in-house expertise.",
+     "includes": "Patching and version upgrades\nMonitoring, backups and restore tests\nHelp with datasets and dashboards\nMonthly usage and performance review",
+     "commitment": "Monthly, scope and response times agreed upfront (estimate)",
+     "cta_label": "Ask about support",
+     "cta_href": "#enquiry",
+     "featured": false
+    }
+   ]
+  },
+  {
+   "_type": "case_studies",
+   "eyebrow": "Capability examples",
+   "heading": "Typical Superset engagements",
+   "description": "These describe the kind of work we take on and how we approach it. They are illustrative, not reports of specific client results.",
+   "items": [
+    {
+     "kind": "capability_example",
+     "sector": "B2B SaaS",
+     "title": "Customer-facing analytics with tenant isolation",
+     "challenge": "A SaaS product exports CSV reports because customers ask for dashboards. Per-viewer pricing from commercial embedded tools does not fit the margin.",
+     "approach": "Deploy Superset alongside the product, model usage data in the warehouse, embed dashboards through backend-issued guest tokens with a tenant row filter, and add automated isolation tests to CI.",
+     "outcome": "The design aim is dashboards inside the product that each customer sees only for their own account, running on infrastructure the team already operates.",
+     "tags": "Embedded SDK, Guest tokens, Row-level security"
+    },
+    {
+     "kind": "capability_example",
+     "sector": "Internal analytics",
+     "title": "Rescuing a slow, unpatched install",
+     "challenge": "Superset runs in one container several major versions behind. The main dashboard takes minutes to load and nobody knows the original configuration.",
+     "approach": "Capture configuration in code, move metadata to managed PostgreSQL, add Redis caching and Celery workers, pre-aggregate the heaviest queries and rehearse the upgrade on a staging copy.",
+     "outcome": "The result is a deployment the team can rebuild and upgrade from code, with load times measured before and after on the same dashboards.",
+     "tags": "Helm, Performance, Upgrades"
+    },
+    {
+     "kind": "capability_example",
+     "sector": "Public or non-profit programme",
+     "title": "Open-source reporting across partner organisations",
+     "challenge": "A programme needs shared dashboards for many partner organisations without buying a licence for every viewer, and each partner may only see its own data.",
+     "approach": "Single sign-on through the programme's identity provider, roles mapped per partner, row-level security rules per organisation and curated datasets with documented indicators.",
+     "outcome": "The aim is one shared platform where indicator definitions are agreed once and access follows each person's organisation automatically.",
+     "tags": "SSO, Roles, Data governance"
+    }
+   ]
+  },
+  {
+   "_type": "proof_points",
+   "eyebrow": "Facts worth knowing",
+   "heading": "Apache Superset at a glance",
+   "items": [
+    {
+     "value": "Apache 2.0",
+     "label": "Licence. Free to use, modify and embed, including in commercial products",
+     "note": "Source: apache/superset on GitHub"
+    },
+    {
+     "value": "2021",
+     "label": "Superset became a top-level project of the Apache Software Foundation",
+     "note": "Source: Apache Software Foundation announcement, 21 January 2021"
+    },
+    {
+     "value": "6.1.0",
+     "label": "Latest stable release, with 7.0.0 in release candidates focused on security and access-control fixes",
+     "note": "Source: GitHub releases, checked 7 December 2026. Recheck before publishing."
+    }
+   ]
+  },
+  {
+   "_type": "faq_section",
+   "_version": 1,
+   "heading": "Questions about Superset projects",
+   "items": [
+    {
+     "question": "Is Apache Superset really free to embed in a commercial product?",
+     "answer": "Superset is released under the Apache License 2.0, which allows commercial use, modification and distribution. Your costs are the infrastructure to run it and the engineering to set it up and maintain it. Have your counsel review any licence question that matters to your business."
+    },
+    {
+     "question": "Should we self-host or use a managed service?",
+     "answer": "Preset, founded by Superset's original creator, offers managed Superset. Self-hosting gives you full control over data location, versions and cost, and suits teams that already run containers. We set up and support self-hosted Superset; if a managed service fits better, we will say so."
+    },
+    {
+     "question": "How do you keep one customer from seeing another's data?",
+     "answer": "Your backend issues a guest token for each user with a row-level security clause for their tenant, and only a service account with the right permission can request tokens. We add automated tests that request tokens for different tenants and check the results, and we re-run them after every upgrade."
+    },
+    {
+     "question": "Can Superset handle large data volumes?",
+     "answer": "Superset sends queries to your database, so speed depends mostly on the warehouse and the model behind each chart. Columnar engines such as ClickHouse, BigQuery or Snowflake, pre-aggregated tables and caching make the biggest difference."
+    },
+    {
+     "question": "How hard are Superset upgrades?",
+     "answer": "Major versions can change configuration, permissions and visual behaviour. We upgrade a staging copy with your real metadata first, check embedded views and access rules, and only then plan the production change with a rollback path."
+    },
+    {
+     "question": "Can we add natural-language or AI features?",
+     "answer": "We can connect AI assistants to curated datasets with documented metrics, so questions are answered from governed definitions rather than raw tables. We scope this after the core dashboards are stable, together with our AI engineering team."
+    },
+    {
+     "question": "Do you host Superset for us?",
+     "answer": "We deploy it in your cloud account by default so you own it. If you would rather we run it, we can discuss managed hosting as a separate service."
+    },
+    {
+     "question": "What do you need from us to start?",
+     "answer": "A short call, read-only access to the current setup if there is one, and the person who owns the data. The requirements template on this page is a good way to prepare."
+    }
+   ]
+  },
+  {
+   "_type": "lead_magnet",
+   "eyebrow": "Free resource",
+   "title": "BI dashboard requirements template",
+   "description": "A tool-neutral template for agreeing what a dashboard must answer before anyone builds it. Use it with your stakeholders in one or two working sessions.",
+   "contents": "Stakeholders and the decisions each dashboard supports\nMetric definitions with owners, formulas and edge cases\nData sources, freshness and refresh schedule\nAccess rules and row-level security, including embedded tenants\nPerformance targets and acceptance criteria\nA sign-off checklist",
+   "cover_image": "art:resource-data",
+   "resource_id": "bi-dashboard-requirements-template",
+   "file_url": "/resources/bi-dashboard-requirements-template.pdf",
+   "form": "resource-request",
+   "button_label": "Send me the template"
+  },
+  {
+   "_type": "cta_band",
+   "style": "assessment",
+   "eyebrow": "Next step",
+   "heading": "Put analytics inside your product",
+   "description": "Tell us what your customers need to see and where the data lives. We will reply with questions, risks we see and a suggested first step.",
+   "primary_cta_label": "Scope a Superset project",
+   "primary_cta_href": "#enquiry",
+   "secondary_cta_label": "All data and analytics services",
+   "secondary_cta_href": "/services/data-analytics",
+   "reassurance": "A senior engineer reads every enquiry and replies personally."
+  },
+  {
+   "_type": "form_section",
+   "_version": 1,
+   "form": "project-enquiry",
+   "service": "data-analytics",
+   "eyebrow": "Get in touch",
+   "heading": "Tell us about your Superset project",
+   "description": "Share whether Superset is running today, what you want to embed or fix, and where your data lives. Rough notes are fine.",
+   "success_heading": "Thank you, {name}."
+  }
+ ]
+}

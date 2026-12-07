@@ -62,7 +62,7 @@
 
 /*
   Service accents (one per practice). Set by the service hero's "Practice
-  colour" (data-accent on the hero and on the page wrapper in [slug].astro).
+  colour" (data-accent on the hero and on the page wrapper in [...path].astro).
   Hexes follow the artwork (design/art); payload and devops are darkened for
   text on light surfaces (payload signal #ff5b1f and devops #2dd4bf stay on ink).
   --service-accent        text, rules and fills on light surfaces (AA: >= 4.5:1 on white, paper-soft and its own tint; white text on it >= 5:1)
@@ -105,6 +105,27 @@
 	--service-accent: #2e7d5b;
 	--service-accent-soft: #f1f8f4;
 	--service-accent-bright: #8fd49b;
+}
+
+/* Commerce: warm amber. 6.3:1 on white, 5.7:1 on paper-soft and its tint; bright 9.6:1 on ink. */
+[data-accent="commerce"] {
+	--service-accent: #9a4a00;
+	--service-accent-soft: #fbf2e6;
+	--service-accent-bright: #f5a524;
+}
+
+/* Data and analytics: cerulean, kept clear of the devops teal. 6.0:1 on white, 5.3:1 on its tint; bright 11:1 on ink. */
+[data-accent="data"] {
+	--service-accent: #0b6b8f;
+	--service-accent-soft: #e5f3f8;
+	--service-accent-bright: #5fd0f0;
+}
+
+/* Hosting: steel blue. 7.1:1 on white, 6.2:1 on its tint; bright 10.5:1 on ink. */
+[data-accent="hosting"] {
+	--service-accent: #3d5a80;
+	--service-accent-soft: #edf1f6;
+	--service-accent-bright: #a9bfdc;
 }
 
 /* Declared where the accent is set so var() resolves against that accent. */

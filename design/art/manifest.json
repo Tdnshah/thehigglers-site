@@ -14,6 +14,34 @@
     "alt": "An agent workflow graph: a user request goes to a model that retrieves from private knowledge, calls tools such as CRM search and ticket creation, and passes actions through a human review gate before responding with citations. An evaluation loop feeds results back to improve the system. It shows an AI agent designed with grounding, control and measurement built in."
   },
   {
+    "name": "commerce-architecture",
+    "file": "design/art/out/commerce-architecture.webp",
+    "width": 3200,
+    "height": 1800,
+    "alt": "Headless commerce reference architecture. Channels, a web storefront, mobile app, marketplace feeds and in-store point of sale, reach the platform through a CDN and a storefront API layer that combines commerce, content and search. The commerce engine holds catalogue and pricing, cart and checkout, orders and returns, customers and accounts, inventory and promotions, with an admin, background workers, a database, cache and queue. Around it sit payments, tax, shipping, ERP, PIM, CRM, search and a CMS. Order and stock events flow to a warehouse for reporting, with monitoring and CI/CD underneath. It shows a store designed as connected, replaceable parts."
+  },
+  {
+    "name": "commerce-hero",
+    "file": "design/art/out/commerce-hero.webp",
+    "width": 3200,
+    "height": 1800,
+    "alt": "A commerce build from shelf to doorstep. On the left, a product page wireframe with variants, stock by location and an add to cart button. In the centre, the order lifecycle runs from cart and checkout through payment authorisation, order placed, picking, shipping and delivery, each step emitting an event. On the right, the commerce core exchanges data with the systems around it: ERP, PIM, payments, tax, shipping, search, CMS and analytics. It shows that a store is the storefront, the order flow and the integrations working as one."
+  },
+  {
+    "name": "data-architecture",
+    "file": "design/art/out/data-architecture.webp",
+    "width": 3200,
+    "height": 1800,
+    "alt": "Reference architecture from operational data to decisions. Operational sources such as application databases, SaaS tools, files and event streams are ingested by batch loads, change data capture and streaming into a cloud warehouse. Inside the warehouse, transformation models move data through raw, staging and mart layers with tests and documentation. A semantic layer defines metrics, joins and access rules once, and it feeds dashboards, embedded analytics, AI assistants, spreadsheets and alerts. Underneath runs a shared foundation of orchestration, data quality tests, lineage and catalogue, access control and cost monitoring. It shows that a dashboard is the last step of a pipeline, not the first."
+  },
+  {
+    "name": "data-hero",
+    "file": "design/art/out/data-hero.webp",
+    "width": 3200,
+    "height": 1800,
+    "alt": "From scattered sources to one trusted dashboard. Data from an application database, CRM, ERP, payments, spreadsheets and product events is loaded into a warehouse with raw, staging and mart layers, then passed through a semantic layer where metrics such as revenue, active customers and churn are defined once. On the right, a dashboard built on those metrics shows KPI tiles, a revenue trend, revenue by channel and a ranked table, using sample data. It shows analytics where every chart answers to the same definitions."
+  },
+  {
     "name": "devops-hero",
     "file": "design/art/out/devops-hero.webp",
     "width": 3200,
@@ -63,6 +91,48 @@
     "alt": "A Drupal maintenance dashboard for a sample site, showing a security advisory queue with triage status, core and contrib update status, 30-day uptime, Core Web Vitals within good thresholds, nightly backups with a tested restore, and a release calendar marking security release windows. It shows the routine care that keeps a Drupal site secure, fast and current."
   },
   {
+    "name": "hosting-hero",
+    "file": "design/art/out/hosting-hero.webp",
+    "width": 3200,
+    "height": 1800,
+    "alt": "Four ways to host, compared by who runs each layer of the stack. Each column stacks the same layers, from data centre and hardware up through the operating system, the web stack, the application and the content. With shared hosting, we run everything up to the web stack and you manage your site through a control panel. With a VPS, we run the data centre and virtualisation, and you get root access to manage the operating system and everything above it. With storage, we run the storage service and you manage buckets and files for backups and media. With managed hosting, shown on top, our engineers also run the operating system and web stack with patching, monitoring, tested backups and incident response, and application ownership is agreed in a runbook. It helps visitors choose a plan type by responsibility, not by price."
+  },
+  {
+    "name": "looker-hero",
+    "file": "design/art/out/looker-hero.webp",
+    "width": 2400,
+    "height": 1800,
+    "alt": "Looker's semantic layer as code. On the left, a version-controlled LookML project on a feature branch, with a model file and view files for orders, customers and products, and a view that declares a primary key, a time dimension group and a revenue measure. In the centre, an Explore joins orders to customers and products with many-to-one relationships. A pull request runs LookML validation and a content check before merge. Along the bottom, the same model feeds self-serve Explores, dashboards, embedded analytics and conversational assistants. It shows business meaning defined once, reviewed like code and reused everywhere."
+  },
+  {
+    "name": "magento-hero",
+    "file": "design/art/out/magento-hero.webp",
+    "width": 2400,
+    "height": 1800,
+    "alt": "A Magento platform on a dark background. Shopper requests pass a CDN and the Varnish full page cache, and only cache misses reach the PHP application. Inside, a theme inherits from parent themes and modules extend the core through plugins and observers, including a custom ERP module. On the right, indexers run on schedule through cron and report their status. Underneath sit MySQL, Redis for cache and sessions, OpenSearch for catalogue search and a message queue for asynchronous work. It shows the parts that decide whether a Magento store stays fast and upgradeable."
+  },
+  {
+    "name": "managed-hosting-hero",
+    "file": "design/art/out/managed-hosting-hero.webp",
+    "width": 2400,
+    "height": 1800,
+    "alt": "A managed hosting stack on a dark slate background. In the centre, the layers of one application server: the application, such as Drupal, Node.js or PHP, on a web server and runtime, with a cache and a database, on a hardened operating system. Around it sit the services an engineering team runs: monitoring of uptime, resources, logs and certificates with alerts; a planned patch cycle; off-server backups with a recorded restore test; and access control. Alerts route to an on-call engineer, and an incident moves from alert to acknowledgement, fix and written report. A monthly report lists patches, incidents and restore tests. It shows hosting where the servers are somebody's job."
+  },
+  {
+    "name": "medusa-hero",
+    "file": "design/art/out/medusa-hero.webp",
+    "width": 2400,
+    "height": 1800,
+    "alt": "Medusa as composable commerce. An example order workflow runs five steps, validate cart, reserve inventory, authorise payment, create order and emit an event, with dashed compensation paths that release inventory and cancel the payment if a later step fails. Below, independent commerce modules such as product, pricing, cart, order, inventory, payment and fulfilment, plus a custom loyalty module, are joined by module links. Store and admin API routes serve the storefront and the Medusa Admin. It shows how business logic is built from reliable, reversible steps on top of swappable modules."
+  },
+  {
+    "name": "metabase-hero",
+    "file": "design/art/out/metabase-hero.webp",
+    "width": 2400,
+    "height": 1800,
+    "alt": "Metabase from curated data to embedded analytics. A model of customers carries friendly column names, descriptions and semantic types. A question is built on it step by step: start from the model, filter to one plan, summarise by count per signup month and visualise as a line. Below, a host product window shows that dashboard embedded in its own interface, and a side panel explains signed embedding: the server signs a token with locked parameters, so each customer sees only their own data. It shows self-serve questions for staff and safe analytics inside a product for customers."
+  },
+  {
     "name": "newsletter-art",
     "file": "design/art/out/newsletter-art.webp",
     "width": 2400,
@@ -75,6 +145,20 @@
     "width": 2400,
     "height": 1260,
     "alt": "AI engineering and agent development by The Higglers Company, shown with a violet agent graph linking knowledge, model, tools and human review."
+  },
+  {
+    "name": "og-commerce",
+    "file": "design/art/out/og-commerce.webp",
+    "width": 2400,
+    "height": 1260,
+    "alt": "Open-source commerce engineering by The Higglers Company, shown with an amber order lifecycle running from cart and checkout through payment, order placed and shipping to delivery."
+  },
+  {
+    "name": "og-data",
+    "file": "design/art/out/og-data.webp",
+    "width": 2400,
+    "height": 1260,
+    "alt": "Data and analytics engineering by The Higglers Company, shown with several data sources converging through one metric definition into a set of dashboard charts."
   },
   {
     "name": "og-default",
@@ -98,11 +182,32 @@
     "alt": "Drupal development, migration and support by The Higglers Company, shown with a layered platform motif of content model, modules, APIs and theme."
   },
   {
+    "name": "og-hosting",
+    "file": "design/art/out/og-hosting.webp",
+    "width": 2400,
+    "height": 1260,
+    "alt": "Web hosting by The Higglers Company, shown with a steel blue stack of server units for shared hosting, VPS, storage and managed hosting, each with a status light."
+  },
+  {
     "name": "og-payload",
     "file": "design/art/out/og-payload.webp",
     "width": 2400,
     "height": 1260,
     "alt": "Payload CMS development by The Higglers Company, shown with a TypeScript collection config motif in black, white and a warm orange signal."
+  },
+  {
+    "name": "og-services",
+    "file": "design/art/out/og-services.webp",
+    "width": 2400,
+    "height": 1260,
+    "alt": "Services from The Higglers Company: six practices, content management, commerce, data and analytics, AI, DevOps and hosting, drawn as coloured nodes around one shared engineering core."
+  },
+  {
+    "name": "og-white-label",
+    "file": "design/art/out/og-white-label.webp",
+    "width": 2400,
+    "height": 1260,
+    "alt": "White-label Drupal development for agencies by The Higglers Company, shown as two layered panels: the agency's branded delivery in front and the Drupal engineering team working behind it."
   },
   {
     "name": "payload-architecture",
@@ -119,11 +224,32 @@
     "alt": "A Payload CMS collection defined in TypeScript on the left, with access control, drafts and typed fields, and the admin edit screen it generates on the right. Each field in code links to its input in the admin, showing how Payload turns a code-first content model into an editor-ready interface."
   },
   {
+    "name": "power-bi-hero",
+    "file": "design/art/out/power-bi-hero.webp",
+    "width": 2400,
+    "height": 1800,
+    "alt": "A Power BI solution built around its semantic model. On the left, an on-premises database reaches the cloud through a data gateway, alongside cloud databases and files, on a scheduled refresh. In the centre, a star schema joins a Sales fact table to Date, Product, Customer and Store dimensions with one-to-many relationships, with DAX measures for total sales and year-on-year growth and a row-level security rule. On the right, reports built on that one model move through development, test and production workspaces and reach users as an app. It shows a single governed model feeding every report."
+  },
+  {
     "name": "resource-ai-readiness",
     "file": "design/art/out/resource-ai-readiness.webp",
     "width": 1600,
     "height": 2000,
     "alt": "Cover of The Higglers Company's AI readiness assessment: a six-axis radar covering use cases, data, security, governance, skills and evaluation, with an illustrative readiness profile outlined in violet."
+  },
+  {
+    "name": "resource-commerce",
+    "file": "design/art/out/resource-commerce.webp",
+    "width": 1600,
+    "height": 2000,
+    "alt": "Cover of The Higglers Company's commerce replatforming checklist: data moves from an old platform to a new one in labelled lanes for catalogue, customers, order history, URLs and redirects, integrations, and payments and tax, ending at a cutover gate with a rollback path."
+  },
+  {
+    "name": "resource-data",
+    "file": "design/art/out/resource-data.webp",
+    "width": 1600,
+    "height": 2000,
+    "alt": "Cover of The Higglers Company's BI dashboard requirements template: a blank dashboard wireframe with each panel annotated with the requirement it needs, such as the business question, metric definition, owner, data source, refresh schedule and who may see it."
   },
   {
     "name": "resource-devops-checklist",
@@ -152,5 +278,54 @@
     "width": 1600,
     "height": 2000,
     "alt": "Cover of The Higglers Company's Payload CMS implementation planning guide: a phased plan on black, from content model and access rules through editorial workflow and front end to migration and launch, with the decision points marked in orange."
+  },
+  {
+    "name": "resource-white-label",
+    "file": "design/art/out/resource-white-label.webp",
+    "width": 1600,
+    "height": 2000,
+    "alt": "Cover of The Higglers Company's white-label Drupal partner guide on deep blue: three columns for the client, the agency and the engineering partner, with the agency in the middle owning the relationship, and the guide's stages listed beneath: shortlist, contract, onboard, pilot, deliver and hand over."
+  },
+  {
+    "name": "services-hero",
+    "file": "design/art/out/services-hero.webp",
+    "width": 3200,
+    "height": 1800,
+    "alt": "Six practices on one engineering foundation, drawn on a dark background. Six columns, each in its own colour and with a small diagram of its work: content platforms on Drupal and Payload CMS, commerce on Vendure, Medusa and Magento, AI engineering with retrieval and agents, DevOps with pipelines and infrastructure as code, data and analytics from warehouse to dashboards, and hosting from shared plans to managed servers. All six stand on a shared base of rules: open source, architecture before code, work in your repositories, tested and reviewed, and a documented handover. It shows different specialists working to one standard."
+  },
+  {
+    "name": "superset-hero",
+    "file": "design/art/out/superset-hero.webp",
+    "width": 2400,
+    "height": 1800,
+    "alt": "The Apache Superset path from query to dashboard, drawn as three stepped panels on a dark background. In SQL Lab, a query groups weekly revenue by region from the orders mart and returns a result grid. That query is saved as a semantic dataset with typed columns, a calculated column and reusable metrics such as revenue and orders, marked as certified. Charts built on the dataset are arranged in a dashboard with a big number, a weekly trend, revenue by region and native filters for region and period. It shows how ad hoc SQL becomes governed, reusable dashboards."
+  },
+  {
+    "name": "tableau-hero",
+    "file": "design/art/out/tableau-hero.webp",
+    "width": 2400,
+    "height": 1800,
+    "alt": "A Tableau estate before and after governance. On the left, workbook sprawl: many workbooks with near-identical names each connect separately to the same warehouse tables, producing a tangle of duplicate connections and numbers that disagree. On the right, the same estate organised into governed projects for finance, sales and operations, each with certified and sandbox areas, where every workbook draws on a small set of certified, published data sources with documented fields, refreshed on staggered schedules. It shows analysts keeping their freedom while the data underneath becomes shared and trusted."
+  },
+  {
+    "name": "vendure-hero",
+    "file": "design/art/out/vendure-hero.webp",
+    "width": 2400,
+    "height": 1800,
+    "alt": "A Vendure commerce server drawn as a NestJS application exposing two GraphQL APIs: a storefront queries the Shop API for the active order, and the admin dashboard manages products and orders through the Admin API. Inside the server, core commerce services sit beside a row of plugins that extend the schema, entities and services, including a custom plugin. A job queue hands search indexing, emails and imports to a separate worker, and both share a SQL database. It shows how Vendure is extended through plugins rather than forked."
+  },
+  {
+    "name": "white-label-hero",
+    "file": "design/art/out/white-label-hero.webp",
+    "width": 2400,
+    "height": 1800,
+    "alt": "Two layers of one white-label Drupal delivery. Above the line, the client sees only the agency: an agency-branded sprint report and the agency's staging site. Below the line, on deep blue, the engineering partner works inside the agency's own tools: tickets in the agency's tracker, a merge request in the agency's repository waiting for the agency lead's review, and updates in the agency's chat channel. It shows that the agency keeps the brand and the client relationship while the Drupal work happens behind it, under NDA."
+  },
+  {
+    "name": "white-label-process",
+    "file": "design/art/out/white-label-process.webp",
+    "width": 3200,
+    "height": 1800,
+    "alt": "The white-label delivery model as three swimlanes: client, agency and engineering partner. The client sends a request to the agency. The agency's project lead scopes it and creates a ticket in the agency's tracker. Our engineers pick up the ticket, commit to a branch in the agency's repository and open a merge request, which the agency reviews. The approved change is deployed to the agency's staging site, the agency demos it to the client, and the client signs it off. The client and the partner never talk directly unless the agency asks, and the whole engagement sits on an NDA, non-solicitation terms and code the agency owns."
   }
 ]

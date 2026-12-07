@@ -1,5 +1,7 @@
 {
  "title": "AI Engineering and AI Agent Development",
+ "path": "/services/ai",
+ "parent": "services",
  "seo": {
   "title": "AI Engineering and AI Agent Development",
   "description": "RAG, AI agents and LLM features built with evaluation, guardrails and cost control from day one. Scope a governed AI pilot with senior engineers."

@@ -1,0 +1,157 @@
+{
+ "title": "Commerce Engineering",
+ "path": "/services/commerce",
+ "parent": "services",
+ "summary": "Open-source commerce engineering on Vendure, Medusa.js and Magento: builds, upgrades, integrations and support, with code you own.",
+ "seo": {
+  "title": "Headless and Open-Source Commerce Development",
+  "description": "Commerce engineering on Vendure, Medusa.js and Magento: new builds, upgrades, ERP and payment integrations, and support. Code and data stay yours."
+ },
+ "layout": [
+  {
+   "_type": "service_hero",
+   "variant": "minimal",
+   "accent": "commerce",
+   "eyebrow": "Commerce engineering",
+   "headline": "Open-source commerce, engineered around how you actually sell",
+   "subheadline": "We build, upgrade and support commerce platforms on Vendure, Medusa.js and Magento. Catalogue, pricing, checkout and integrations are designed around your business rules, and the code stays in your repository.",
+   "audience": "For CTOs, heads of ecommerce and product teams running or planning a commerce platform",
+   "primary_cta_label": "Discuss your commerce platform",
+   "primary_cta_href": "/contact-us?service=commerce",
+   "secondary_cta_label": "Get the replatforming checklist",
+   "secondary_cta_href": "#commerce-replatforming-checklist",
+   "image": "art:commerce-hero",
+   "image_caption": "A commerce backend at the centre: catalogue, pricing, orders and payments, connected to storefronts, ERP and search.",
+   "highlights": [
+    { "label": "Vendure" },
+    { "label": "Medusa.js" },
+    { "label": "Magento and Adobe Commerce" },
+    { "label": "ERP, PIM and payments" },
+    { "label": "Headless storefronts" }
+   ],
+   "proof_note": "A senior engineer reads every enquiry. Estimates are written, with assumptions stated."
+  },
+  {
+   "_type": "service_directory",
+   "eyebrow": "Platforms",
+   "heading": "Commerce services by platform",
+   "description": "Each platform has its own page, written for the teams who run it. Start with the one you use or are evaluating.",
+   "source": "children",
+   "variant": "feature",
+   "columns": "3",
+   "show_descriptions": true
+  },
+  {
+   "_type": "card_grid",
+   "eyebrow": "Why The Higglers Company",
+   "heading": "What you can expect from us",
+   "description": "We are a senior engineering team based in India, working with clients globally. These are the commitments behind every commerce engagement.",
+   "variant": "text",
+   "columns": "2",
+   "background": "soft",
+   "cards": [
+    {
+     "title": "The people who scope it build it",
+     "description": "Senior engineers run discovery, write the estimate and do the work. No hand-off from a sales team to people you have not met."
+    },
+    {
+     "title": "You own the code and the data",
+     "description": "Code in your repository, infrastructure in your cloud account, data in your database. Documented so another team could take over."
+    },
+    {
+     "title": "Integrations treated as the core of the job",
+     "description": "ERP, PIM, payments, tax, search and fulfilment are where commerce projects slip. We design them first, with retries, idempotency and monitoring."
+    },
+    {
+     "title": "Estimates you can plan around",
+     "description": "Every estimate is written, labelled as an estimate and lists its assumptions. We use AI-assisted engineering, with human review on every change."
+    }
+   ]
+  },
+  {
+   "_type": "process_steps",
+   "eyebrow": "Approach",
+   "heading": "How a commerce engagement starts",
+   "description": "Whatever the platform, the first steps are the same. Timings are estimates.",
+   "style": "columns",
+   "steps": [
+    {
+     "phase": "Step 1",
+     "title": "Scoping call",
+     "description": "Thirty minutes with a senior engineer on your platform, catalogue, integrations and deadlines.",
+     "deliverable": "A suggested next step, in writing"
+    },
+    {
+     "phase": "Step 2 (1 to 2 weeks, estimate)",
+     "title": "Fixed-scope review",
+     "description": "We read the codebase or the requirements, map integrations and data, and test the risky parts.",
+     "deliverable": "Written report with options and estimates"
+    },
+    {
+     "phase": "Step 3",
+     "title": "Delivery in increments",
+     "description": "Build, upgrade or migration in short increments, each deployed to staging for your review.",
+     "deliverable": "Working software every increment"
+    },
+    {
+     "phase": "Step 4",
+     "title": "Launch and support",
+     "description": "Cutover plan, monitoring, handover documentation and an optional support retainer.",
+     "deliverable": "Runbook and support plan"
+    }
+   ]
+  },
+  {
+   "_type": "faq_section",
+   "heading": "Commerce questions",
+   "cta_label": "Ask us something else",
+   "cta_href": "/contact-us?service=commerce",
+   "items": [
+    {
+     "question": "Which commerce platforms do you work with?",
+     "answer": "Vendure, Medusa.js, and Magento (Magento Open Source and Adobe Commerce). We also integrate commerce with content platforms such as Drupal and Payload, and with ERP, PIM, payment and search services."
+    },
+    {
+     "question": "Can you help us choose a platform?",
+     "answer": "Yes. We start from your requirements, team and constraints, not from a preferred product. The replatforming checklist on this page is the same one we use in discovery."
+    },
+    {
+     "question": "Do you only build new stores?",
+     "answer": "No. Much of our commerce work is on platforms already in production: upgrades, performance, integrations, security patching and support."
+    },
+    {
+     "question": "Where is your team based?",
+     "answer": "The Higglers Company is based in India and works with clients globally. We agree working-hour overlap, communication channels and reporting at the start of each engagement."
+    },
+    {
+     "question": "How much does a commerce project cost?",
+     "answer": "It depends on catalogue complexity, integrations and data migration more than on page count. A fixed-scope review gives you a written estimate with its assumptions before you commit to a build."
+    }
+   ]
+  },
+  {
+   "_type": "lead_magnet",
+   "eyebrow": "Free checklist",
+   "title": "Ecommerce replatforming checklist",
+   "description": "A platform-neutral checklist for teams planning a move, a rebuild or a major upgrade. Use it to brief stakeholders and pressure-test a plan before you commit budget.",
+   "contents": "Business case and success measures\nRequirements: catalogue, pricing, checkout, B2B\nIntegration inventory: ERP, PIM, payments, tax, search\nData migration: customers, orders, products, URLs\nSEO and redirects\nPerformance, security and PCI scope\nCutover, rollback and hypercare",
+   "cover_image": "art:resource-commerce",
+   "resource_id": "commerce-replatforming-checklist",
+   "file_url": "/resources/commerce-replatforming-checklist.pdf",
+   "form": "resource-request",
+   "button_label": "Send me the checklist"
+  },
+  {
+   "_type": "cta_band",
+   "style": "call",
+   "eyebrow": "Talk to an engineer",
+   "heading": "Tell us about your commerce platform",
+   "description": "Share what you run, what is in your way and when it matters. We reply with questions and a suggested first step.",
+   "primary_cta_label": "Start a conversation",
+   "primary_cta_href": "/contact-us?service=commerce",
+   "secondary_cta_label": "See DevOps and cloud engineering",
+   "secondary_cta_href": "/services/devops",
+   "reassurance": "A senior engineer reads every enquiry and replies personally."
+  }
+ ]
+}

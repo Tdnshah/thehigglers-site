@@ -328,6 +328,11 @@
 									"dark"
 								]
 							}
+						},
+						{
+							"slug": "anchor",
+							"label": "Section ID (for links like #drupal-services)",
+							"type": "string"
 						}
 					]
 				}
@@ -1164,7 +1169,8 @@
 											"highlight",
 											"numbered",
 											"link-row",
-											"editorial"
+											"editorial",
+											"image-overlay"
 										]
 									},
 									{
@@ -1271,8 +1277,33 @@
 							}
 						},
 						{
+							"slug": "layout",
+							"label": "Design: Layout (grid = rows of cards, slider = one row that scrolls sideways)",
+							"type": "select",
+							"defaultValue": "grid",
+							"validation": {
+								"options": [
+									"grid",
+									"slider"
+								]
+							}
+						},
+						{
+							"slug": "slider_arrows",
+							"label": "Design: Slider arrow position (slider layout only)",
+							"type": "select",
+							"defaultValue": "below-left",
+							"validation": {
+								"options": [
+									"below-left",
+									"below-right",
+									"beside-heading"
+								]
+							}
+						},
+						{
 							"slug": "columns",
-							"label": "Design: Columns (cards per row on desktop)",
+							"label": "Design: Columns (cards per row on desktop; slider = cards in view)",
 							"type": "select",
 							"defaultValue": "3",
 							"validation": {
@@ -1286,7 +1317,7 @@
 						},
 						{
 							"slug": "variant",
-							"label": "Design: Default card layout",
+							"label": "Design: Default card layout (image-overlay = photo with text over it)",
 							"type": "select",
 							"defaultValue": "image-top",
 							"validation": {
@@ -1298,7 +1329,8 @@
 									"highlight",
 									"numbered",
 									"link-row",
-									"editorial"
+									"editorial",
+									"image-overlay"
 								]
 							}
 						},
@@ -2978,7 +3010,7 @@
 						},
 						{
 							"slug": "accent",
-							"label": "Design: Practice colour",
+							"label": "Design: Practice colour (white-label uses drupal)",
 							"type": "select",
 							"defaultValue": "brand",
 							"validation": {
@@ -2988,7 +3020,10 @@
 									"payload",
 									"devops",
 									"ai",
-									"support"
+									"support",
+									"commerce",
+									"data",
+									"hosting"
 								]
 							}
 						},
@@ -5049,6 +5084,488 @@
 					]
 				}
 			]
+		},
+		{
+			"slug": "pricing_plans",
+			"label": "Pricing plans",
+			"category": "Service pages",
+			"icon": "tag",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "eyebrow",
+							"label": "Eyebrow (small label above the heading)",
+							"type": "string"
+						},
+						{
+							"slug": "heading",
+							"label": "Section heading",
+							"type": "string"
+						},
+						{
+							"slug": "description",
+							"label": "Section description (optional)",
+							"type": "text"
+						},
+						{
+							"slug": "anchor",
+							"label": "Section ID (for links like #plans)",
+							"type": "string"
+						},
+						{
+							"slug": "plans",
+							"label": "Plans (with more than one group, visitors switch groups with tabs)",
+							"type": "repeater",
+							"validation": {
+								"minItems": 0,
+								"maxItems": 12,
+								"subFields": [
+									{
+										"slug": "group",
+										"label": "Group (optional, e.g. Shared hosting, VPS)",
+										"type": "string"
+									},
+									{
+										"slug": "name",
+										"label": "Plan name",
+										"type": "string",
+										"required": true
+									},
+									{
+										"slug": "tagline",
+										"label": "Tagline (optional)",
+										"type": "string"
+									},
+									{
+										"slug": "price",
+										"label": "Price (e.g. USD 12)",
+										"type": "string"
+									},
+									{
+										"slug": "period",
+										"label": "Period (e.g. /month)",
+										"type": "string"
+									},
+									{
+										"slug": "price_note",
+										"label": "Price note (e.g. billed yearly)",
+										"type": "string"
+									},
+									{
+										"slug": "features",
+										"label": "Included (one per line)",
+										"type": "text"
+									},
+									{
+										"slug": "excluded",
+										"label": "Not included (one per line, optional)",
+										"type": "text"
+									},
+									{
+										"slug": "badge",
+										"label": "Badge (optional, e.g. Most popular)",
+										"type": "string"
+									},
+									{
+										"slug": "featured",
+										"label": "Highlight this plan",
+										"type": "boolean"
+									},
+									{
+										"slug": "cta_label",
+										"label": "Button label (optional)",
+										"type": "string"
+									},
+									{
+										"slug": "cta_href",
+										"label": "Button link (optional)",
+										"type": "string"
+									},
+									{
+										"slug": "new_tab",
+										"label": "Open the link in a new tab",
+										"type": "boolean"
+									}
+								]
+							}
+						},
+						{
+							"slug": "note",
+							"label": "Small print under the plans (e.g. Prices in USD, billed monthly, excluding taxes.)",
+							"type": "string"
+						},
+						{
+							"slug": "layout",
+							"label": "Design: Layout (cards = full cards, compact = tighter cards)",
+							"type": "select",
+							"defaultValue": "cards",
+							"validation": {
+								"options": [
+									"cards",
+									"compact"
+								]
+							}
+						},
+						{
+							"slug": "columns",
+							"label": "Design: Plans per row on desktop",
+							"type": "select",
+							"defaultValue": "3",
+							"validation": {
+								"options": [
+									"2",
+									"3",
+									"4"
+								]
+							}
+						},
+						{
+							"slug": "width",
+							"label": "Design: Width (contained = narrow, wide = site container, full = edge to edge)",
+							"type": "select",
+							"defaultValue": "wide",
+							"validation": {
+								"options": [
+									"contained",
+									"wide",
+									"full"
+								]
+							}
+						},
+						{
+							"slug": "heading_align",
+							"label": "Design: Heading alignment",
+							"type": "select",
+							"defaultValue": "left",
+							"validation": {
+								"options": [
+									"left",
+									"center",
+									"right"
+								]
+							}
+						},
+						{
+							"slug": "background",
+							"label": "Design: Background colour (default = the section's own look)",
+							"type": "select",
+							"defaultValue": "default",
+							"validation": {
+								"options": [
+									"default",
+									"white",
+									"soft",
+									"dark",
+									"accent"
+								]
+							}
+						},
+						{
+							"slug": "padding_top",
+							"label": "Design: Padding top (default = built-in spacing)",
+							"type": "select",
+							"defaultValue": "default",
+							"validation": {
+								"options": [
+									"default",
+									"none",
+									"small",
+									"medium",
+									"large"
+								]
+							}
+						},
+						{
+							"slug": "padding_bottom",
+							"label": "Design: Padding bottom (default = built-in spacing)",
+							"type": "select",
+							"defaultValue": "default",
+							"validation": {
+								"options": [
+									"default",
+									"none",
+									"small",
+									"medium",
+									"large"
+								]
+							}
+						},
+						{
+							"slug": "background_image",
+							"label": "Design: Background image (optional, shown behind the section)",
+							"type": "image"
+						},
+						{
+							"slug": "image_overlay",
+							"label": "Design: Image overlay (dark = light text, light = dark text; none can make text hard to read)",
+							"type": "select",
+							"defaultValue": "dark",
+							"validation": {
+								"options": [
+									"dark",
+									"light",
+									"none"
+								]
+							}
+						},
+						{
+							"slug": "image_position",
+							"label": "Design: Image position",
+							"type": "select",
+							"defaultValue": "center",
+							"validation": {
+								"options": [
+									"center",
+									"top",
+									"bottom"
+								]
+							}
+						},
+						{
+							"slug": "text_color",
+							"label": "Design: Text colour (default = automatic; override if a background image makes text hard to read)",
+							"type": "select",
+							"defaultValue": "default",
+							"validation": {
+								"options": [
+									"default",
+									"light",
+									"dark"
+								]
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "service_directory",
+			"label": "Service directory",
+			"category": "Service pages",
+			"icon": "tree-structure",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "eyebrow",
+							"label": "Eyebrow (small label above the heading)",
+							"type": "string"
+						},
+						{
+							"slug": "heading",
+							"label": "Section heading",
+							"type": "string"
+						},
+						{
+							"slug": "description",
+							"label": "Section description (optional)",
+							"type": "text"
+						},
+						{
+							"slug": "anchor",
+							"label": "Section ID (for links like #drupal-services)",
+							"type": "string"
+						},
+						{
+							"slug": "source",
+							"label": "Show (children = pages under this page, siblings = pages next to it, custom = the items below)",
+							"type": "select",
+							"defaultValue": "children",
+							"validation": {
+								"options": [
+									"children",
+									"siblings",
+									"custom"
+								]
+							}
+						},
+						{
+							"slug": "items",
+							"label": "Custom items (only used when Show is custom)",
+							"type": "repeater",
+							"validation": {
+								"minItems": 0,
+								"maxItems": 24,
+								"subFields": [
+									{
+										"slug": "title",
+										"label": "Title",
+										"type": "string",
+										"required": true
+									},
+									{
+										"slug": "description",
+										"label": "Description (optional)",
+										"type": "text"
+									},
+									{
+										"slug": "href",
+										"label": "Link (/services/... or https://...)",
+										"type": "string"
+									},
+									{
+										"slug": "tags",
+										"label": "Tags (optional, comma separated)",
+										"type": "string"
+									}
+								]
+							}
+						},
+						{
+							"slug": "show_descriptions",
+							"label": "Show descriptions",
+							"type": "boolean",
+							"defaultValue": true
+						},
+						{
+							"slug": "variant",
+							"label": "Design: Style (cards = grid, link-row = compact list, feature = large cards)",
+							"type": "select",
+							"defaultValue": "cards",
+							"validation": {
+								"options": [
+									"cards",
+									"link-row",
+									"feature"
+								]
+							}
+						},
+						{
+							"slug": "columns",
+							"label": "Design: Cards per row on desktop",
+							"type": "select",
+							"defaultValue": "3",
+							"validation": {
+								"options": [
+									"2",
+									"3",
+									"4"
+								]
+							}
+						},
+						{
+							"slug": "width",
+							"label": "Design: Width (contained = narrow, wide = site container, full = edge to edge)",
+							"type": "select",
+							"defaultValue": "wide",
+							"validation": {
+								"options": [
+									"contained",
+									"wide",
+									"full"
+								]
+							}
+						},
+						{
+							"slug": "heading_align",
+							"label": "Design: Heading alignment",
+							"type": "select",
+							"defaultValue": "left",
+							"validation": {
+								"options": [
+									"left",
+									"center",
+									"right"
+								]
+							}
+						},
+						{
+							"slug": "background",
+							"label": "Design: Background colour (default = the section's own look)",
+							"type": "select",
+							"defaultValue": "default",
+							"validation": {
+								"options": [
+									"default",
+									"white",
+									"soft",
+									"dark",
+									"accent"
+								]
+							}
+						},
+						{
+							"slug": "padding_top",
+							"label": "Design: Padding top (default = built-in spacing)",
+							"type": "select",
+							"defaultValue": "default",
+							"validation": {
+								"options": [
+									"default",
+									"none",
+									"small",
+									"medium",
+									"large"
+								]
+							}
+						},
+						{
+							"slug": "padding_bottom",
+							"label": "Design: Padding bottom (default = built-in spacing)",
+							"type": "select",
+							"defaultValue": "default",
+							"validation": {
+								"options": [
+									"default",
+									"none",
+									"small",
+									"medium",
+									"large"
+								]
+							}
+						},
+						{
+							"slug": "background_image",
+							"label": "Design: Background image (optional, shown behind the section)",
+							"type": "image"
+						},
+						{
+							"slug": "image_overlay",
+							"label": "Design: Image overlay (dark = light text, light = dark text; none can make text hard to read)",
+							"type": "select",
+							"defaultValue": "dark",
+							"validation": {
+								"options": [
+									"dark",
+									"light",
+									"none"
+								]
+							}
+						},
+						{
+							"slug": "image_position",
+							"label": "Design: Image position",
+							"type": "select",
+							"defaultValue": "center",
+							"validation": {
+								"options": [
+									"center",
+									"top",
+									"bottom"
+								]
+							}
+						},
+						{
+							"slug": "text_color",
+							"label": "Design: Text colour (default = automatic; override if a background image makes text hard to read)",
+							"type": "select",
+							"defaultValue": "default",
+							"validation": {
+								"options": [
+									"default",
+									"light",
+									"dark"
+								]
+							}
+						}
+					]
+				}
+			]
 		}
 	],
 	"collections": [
@@ -5447,6 +5964,35 @@
 					"type": "image"
 				},
 				{
+					"slug": "parent",
+					"label": "Parent page (optional: the address is built under it, e.g. /services/cms/drupal)",
+					"type": "reference",
+					"validation": {
+						"targetCollection": "pages"
+					}
+				},
+				{
+					"slug": "path_segment",
+					"label": "URL segment (last part of the address, e.g. migration; lowercase, numbers and hyphens; empty = the slug)",
+					"type": "string"
+				},
+				{
+					"slug": "nav_label",
+					"label": "Short label for menus and breadcrumbs (optional, e.g. Migration; empty = the title)",
+					"type": "string"
+				},
+				{
+					"slug": "summary",
+					"label": "Summary (one or two sentences for service cards, menus and related links; empty = the SEO description)",
+					"type": "text",
+					"searchable": true
+				},
+				{
+					"slug": "sort_order",
+					"label": "Order among sibling pages (lower first; empty = 0, then by title)",
+					"type": "integer"
+				},
+				{
 					"slug": "layout",
 					"label": "Layout",
 					"type": "blocks",
@@ -5475,7 +6021,9 @@
 							"proof_points",
 							"cta_band",
 							"newsletter_signup",
-							"lead_magnet"
+							"lead_magnet",
+							"pricing_plans",
+							"service_directory"
 						],
 						"maxItems": 30
 					}
@@ -5514,6 +6062,136 @@
 					"type": "custom",
 					"label": "Home",
 					"url": "/"
+				},
+				{
+					"type": "custom",
+					"label": "Services",
+					"url": "/services",
+					"children": [
+						{
+							"type": "custom",
+							"label": "CMS",
+							"url": "/services/cms",
+							"children": [
+								{
+									"type": "custom",
+									"label": "Drupal",
+									"url": "/services/cms/drupal"
+								},
+								{
+									"type": "custom",
+									"label": "Drupal development",
+									"url": "/services/cms/drupal/development"
+								},
+								{
+									"type": "custom",
+									"label": "Drupal migration",
+									"url": "/services/cms/drupal/migration"
+								},
+								{
+									"type": "custom",
+									"label": "Drupal support",
+									"url": "/services/cms/drupal/support"
+								},
+								{
+									"type": "custom",
+									"label": "White-label Drupal",
+									"url": "/services/cms/drupal/white-label"
+								},
+								{
+									"type": "custom",
+									"label": "Payload CMS",
+									"url": "/services/cms/payload"
+								}
+							]
+						},
+						{
+							"type": "custom",
+							"label": "Commerce",
+							"url": "/services/commerce",
+							"children": [
+								{
+									"type": "custom",
+									"label": "Vendure",
+									"url": "/services/commerce/vendure"
+								},
+								{
+									"type": "custom",
+									"label": "Medusa",
+									"url": "/services/commerce/medusa"
+								},
+								{
+									"type": "custom",
+									"label": "Magento",
+									"url": "/services/commerce/magento"
+								}
+							]
+						},
+						{
+							"type": "custom",
+							"label": "AI engineering",
+							"url": "/services/ai"
+						},
+						{
+							"type": "custom",
+							"label": "DevOps and cloud",
+							"url": "/services/devops"
+						},
+						{
+							"type": "custom",
+							"label": "Data and analytics",
+							"url": "/services/data-analytics",
+							"children": [
+								{
+									"type": "custom",
+									"label": "Apache Superset",
+									"url": "/services/data-analytics/apache-superset"
+								},
+								{
+									"type": "custom",
+									"label": "Metabase",
+									"url": "/services/data-analytics/metabase"
+								},
+								{
+									"type": "custom",
+									"label": "Power BI",
+									"url": "/services/data-analytics/power-bi"
+								},
+								{
+									"type": "custom",
+									"label": "Looker",
+									"url": "/services/data-analytics/looker"
+								},
+								{
+									"type": "custom",
+									"label": "Tableau",
+									"url": "/services/data-analytics/tableau"
+								}
+							]
+						},
+						{
+							"type": "custom",
+							"label": "Hosting",
+							"url": "/services/hosting",
+							"children": [
+								{
+									"type": "custom",
+									"label": "Hosting plans",
+									"url": "/services/hosting"
+								},
+								{
+									"type": "custom",
+									"label": "Managed hosting",
+									"url": "/services/hosting/managed"
+								}
+							]
+						},
+						{
+							"type": "custom",
+							"label": "All services",
+							"url": "/services"
+						}
+					]
 				},
 				{
 					"type": "custom",
@@ -5579,6 +6257,80 @@
 					"url": "/contact-us"
 				}
 			]
+		},
+		{
+			"name": "footer-services",
+			"label": "Footer: Services",
+			"items": [
+				{
+					"type": "custom",
+					"label": "CMS",
+					"url": "/services/cms"
+				},
+				{
+					"type": "custom",
+					"label": "Drupal",
+					"url": "/services/cms/drupal"
+				},
+				{
+					"type": "custom",
+					"label": "White-label Drupal",
+					"url": "/services/cms/drupal/white-label"
+				},
+				{
+					"type": "custom",
+					"label": "Payload CMS",
+					"url": "/services/cms/payload"
+				},
+				{
+					"type": "custom",
+					"label": "Commerce",
+					"url": "/services/commerce"
+				},
+				{
+					"type": "custom",
+					"label": "AI engineering",
+					"url": "/services/ai"
+				},
+				{
+					"type": "custom",
+					"label": "DevOps and cloud",
+					"url": "/services/devops"
+				},
+				{
+					"type": "custom",
+					"label": "Data and analytics",
+					"url": "/services/data-analytics"
+				},
+				{
+					"type": "custom",
+					"label": "Hosting",
+					"url": "/services/hosting"
+				}
+			]
+		}
+	],
+	"redirects": [
+		{
+			"source": "/services/ai-software",
+			"destination": "/services/ai",
+			"type": 301,
+			"enabled": true,
+			"groupName": "Services hierarchy"
+		},
+		{
+			"source": "/services/cloud-devops",
+			"destination": "/services/devops",
+			"type": 301,
+			"enabled": true,
+			"groupName": "Services hierarchy"
+		},
+		{
+			"source": "/services/webhosting",
+			"destination": "/services/hosting",
+			"type": 301,
+			"enabled": true,
+			"groupName": "Services hierarchy"
 		}
 	],
 	"widgetAreas": [

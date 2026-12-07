@@ -1,0 +1,75 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<meta name="art-size" content="1600x900">
+<meta name="art-alt" content="Four ways to host, compared by who runs each layer of the stack. Each column stacks the same layers, from data centre and hardware up through the operating system, the web stack, the application and the content. With shared hosting, we run everything up to the web stack and you manage your site through a control panel. With a VPS, we run the data centre and virtualisation, and you get root access to manage the operating system and everything above it. With storage, we run the storage service and you manage buckets and files for backups and media. With managed hosting, shown on top, our engineers also run the operating system and web stack with patching, monitoring, tested backups and incident response, and application ownership is agreed in a runbook. It helps visitors choose a plan type by responsibility, not by price.">
+<link rel="stylesheet" href="_base.css">
+<style>
+  :root { --w: 1600px; --h: 900px; }
+  body { background: #edf1f6; }
+  .grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(61,90,128,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(61,90,128,.08) 1px, transparent 1px); background-size: 32px 32px; }
+  svg { position: absolute; inset: 0; }
+</style></head>
+<body><div class="canvas">
+<div class="grid"></div>
+<svg width="1600" height="900" viewBox="0 0 1600 900"><g id="g"></g></svg>
+</div>
+<script src="_kit.js"></script>
+<script>
+document.fonts.ready.then(() => {
+  const k = kit('g'), H = '#3d5a80', HB = '#a9bfdc', HS = '#edf1f6', HD = '#1c2a3d', T = '#14161a', M = '#5a5d66';
+  k.t(60, 60, 'WEB HOSTING / WHO RUNS WHAT', { c: H, ls: 1.6, s: 11 });
+  // legend
+  k.r(1238, 48, 16, 16, { f: H, rx: 3 }); k.t(1262, 60, 'WE RUN IT', { s: 10, c: T, ls: 1.2 });
+  k.r(1372, 48, 16, 16, { f: '#fff', s: H, rx: 3, dash: '3 3' }); k.t(1396, 60, 'YOU RUN IT', { s: 10, c: T, ls: 1.2 });
+
+  // columns: [name, for, layers (top->bottom) with owner: 1 we, 0 you, 2 shared], chips
+  const cols = [
+    ['Shared hosting', 'brochure sites, blogs, small CMS', [['Content and files', 0], ['Your site', 0], ['Web stack', 1], ['Operating system', 1], ['Server hardware', 1], ['Data centre, network', 1]], ['control panel', 'SSL', 'backups']],
+    ['VPS', 'teams that want root access', [['Content and files', 0], ['Applications', 0], ['Web stack', 0], ['Operating system', 0], ['Virtualisation', 1], ['Data centre, network', 1]], ['root access', 'your choice of software']],
+    ['Storage', 'backups, archives, media', [['Your files', 0], ['Buckets, access keys', 0], ['Storage service', 1], ['Storage hardware', 1], ['Server hardware', 1], ['Data centre, network', 1]], ['data storage', 'object storage']],
+  ];
+  const cw = 330, gap = 30, x0 = 60, top = 180, lh = 62;
+  const drawCol = (x, c, dark) => {
+    const [name, who, layers, chips] = c;
+    k.r(x, 100, cw, 690, { f: dark ? HD : '#fff', s: dark ? HD : '#c9d4e3', rx: 10 });
+    k.t(x + 22, 136, name, { sans: 1, s: 20, c: dark ? '#fff' : T });
+    k.t(x + 22, 158, who, { s: 9.5, c: dark ? '#b3c2d6' : M, ls: .1 });
+    layers.forEach(([n, own], i) => {
+      const y = top + 10 + i * lh;
+      const f = own === 1 ? (dark ? HB : H) : own === 2 ? (dark ? 'rgba(169,191,220,.25)' : '#d5deea') : (dark ? 'transparent' : '#fff');
+      k.r(x + 22, y, cw - 44, lh - 12, { f, s: dark ? HB : H, rx: 6, dash: own === 0 ? '4 4' : '' });
+      const tc = own === 1 ? (dark ? HD : '#fff') : (dark ? '#fff' : T);
+      k.t(x + 40, y + 30, n, { sans: 1, w: 500, s: 13.5, c: tc });
+      k.t(x + cw - 40, y + 30, own === 1 ? 'we run' : own === 2 ? 'agreed' : 'you run', { s: 9, c: own === 1 ? (dark ? HD : '#dce5f0') : (dark ? HB : H), a: 'end', ls: 1 });
+    });
+    // split marker
+    const firstWe = layers.findIndex((l) => l[1] === 1);
+    const sy = top + 10 + firstWe * lh - 6;
+    k.p(`M${x + 12} ${sy} H${x + cw - 12}`, { s: dark ? HB : H, sw: 1.5 });
+    k.t(x + 22, 588, 'INCLUDES', { s: 9, c: dark ? HB : H, ls: 1.2 });
+    let cx = x + 22, cy = 600;
+    chips.forEach((ch) => {
+      const w = ch.length * 6.6 + 22;
+      if (cx + w > x + cw - 20) { cx = x + 22; cy += 32; }
+      k.r(cx, cy, w, 24, { f: dark ? 'rgba(169,191,220,.14)' : HS, s: dark ? 'rgba(169,191,220,.5)' : '#c9d4e3', rx: 12 });
+      k.t(cx + w / 2, cy + 16, ch, { s: 9.5, c: dark ? '#fff' : T, a: 'middle', ls: 0 });
+      cx += w + 8;
+    });
+  };
+  cols.forEach((c, i) => drawCol(x0 + i * (cw + gap), c, false));
+  // managed
+  const mx = x0 + 3 * (cw + gap);
+  drawCol(mx, ['Managed hosting', 'business applications that must stay up', [['Content', 0], ['Application', 2], ['Web stack, runtime', 1], ['Operating system', 1], ['Servers or cloud', 1], ['Data centre, network', 1]], ['patching', 'monitoring', 'restore-tested backups', 'incident response']], true);
+  k.r(mx + 200, 84, 112, 24, { f: HB, rx: 12 });
+  k.t(mx + 256, 100, 'ON TOP', { s: 9.5, c: HD, a: 'middle', ls: 1.4 });
+
+  // bottom footnotes in each column
+  [['Move up a plan type later;', 'we help with the move.'], ['You manage the OS and', 'everything above it.'], ['Pairs with any plan', 'for off-server copies.'], ['Who owns the application', 'is written in the runbook.']].forEach(([a, b], i) => {
+    const x = x0 + i * (cw + gap) + 22, dark = i === 3;
+    k.p(`M${x} 720 H${x + cw - 44}`, { s: dark ? 'rgba(169,191,220,.3)' : '#dce3ec' });
+    k.t(x, 746, a, { s: 10, c: dark ? '#dce5f0' : M, ls: .1 });
+    k.t(x, 764, b, { s: 10, c: dark ? '#dce5f0' : M, ls: .1 });
+  });
+  k.t(60, 852, 'Choose by who should run each layer: from a control panel for one site to engineers who run the whole stack.', { s: 10.5, c: M, ls: .3 });
+});
+</script></body></html>

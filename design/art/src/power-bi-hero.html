@@ -1,0 +1,110 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<meta name="art-size" content="1200x900">
+<meta name="art-alt" content="A Power BI solution built around its semantic model. On the left, an on-premises database reaches the cloud through a data gateway, alongside cloud databases and files, on a scheduled refresh. In the centre, a star schema joins a Sales fact table to Date, Product, Customer and Store dimensions with one-to-many relationships, with DAX measures for total sales and year-on-year growth and a row-level security rule. On the right, reports built on that one model move through development, test and production workspaces and reach users as an app. It shows a single governed model feeding every report.">
+<link rel="stylesheet" href="_base.css">
+<style>
+  :root { --w: 1200px; --h: 900px; }
+  body { background: var(--soft); }
+  .dots { position: absolute; inset: 0; background-image: radial-gradient(circle, rgba(10,108,133,.18) 1px, transparent 1.2px); background-size: 24px 24px; }
+  svg { position: absolute; inset: 0; }
+</style></head>
+<body><div class="canvas">
+<div class="dots"></div>
+<svg width="1200" height="900" viewBox="0 0 1200 900"><g id="g"></g></svg>
+</div>
+<script src="_kit.js"></script>
+<script>
+document.fonts.ready.then(() => {
+  const k = kit('g'), D = '#0a6c85', DB = '#4fd1e8', DS = '#e4f3f8', T = '#14161a', M = '#5a5d66', LN = '#dcd9d2';
+  k.t(60, 60, 'POWER BI / SEMANTIC MODEL, REPORTS, WORKSPACES', { c: D, ls: 1.6, s: 11 });
+  k.t(1140, 60, 'ONE MODEL, MANY REPORTS', { c: M, a: 'end', ls: 1.6, s: 11 });
+
+  // sources + gateway
+  k.t(60, 116, 'SOURCES', { s: 10, c: D, ls: 1.4 });
+  k.r(60, 132, 220, 84, { f: '#fff', s: T, rx: 6 });
+  k.t(78, 164, 'On-premises SQL', { sans: 1, s: 15, c: T });
+  k.t(78, 186, 'finance, inventory', { s: 10, c: M, ls: .2 });
+  k.p('M60 252 H280', { s: T, sw: 1, dash: '2 4' });
+  k.t(64, 244, 'NETWORK BOUNDARY', { s: 8.5, c: M, ls: 1.2 });
+  k.r(60, 268, 220, 84, { f: D, rx: 6 });
+  k.t(78, 300, 'Data gateway', { sans: 1, s: 15, c: '#fff' });
+  k.t(78, 322, 'outbound only, no inbound', { s: 9.5, c: '#d3eef5', ls: .2 });
+  k.p('M240 216 V264', { s: T, sw: 1.5, arrow: 1 });
+  k.r(60, 380, 220, 84, { f: '#fff', s: T, rx: 6 });
+  k.t(78, 412, 'Cloud databases', { sans: 1, s: 15, c: T });
+  k.t(78, 434, 'CRM, files, APIs', { s: 10, c: M, ls: .2 });
+  k.r(60, 492, 220, 64, { f: '#fff', s: LN, rx: 6, dash: '4 4' });
+  k.t(78, 518, 'SCHEDULED REFRESH', { s: 9, c: D, ls: 1.2 });
+  k.t(78, 538, '06:00, 12:00, 18:00', { s: 10.5, c: T, ls: 0 });
+  k.p('M280 310 H330 V300 H346', { s: D, sw: 1.5, arrow: 1 });
+  k.p('M280 422 H330 V340 H346', { s: D, sw: 1.5, arrow: 1 });
+
+  // semantic model
+  k.r(350, 96, 490, 620, { f: '#fff', s: T, rx: 10 });
+  k.t(372, 126, 'SEMANTIC MODEL', { s: 10, c: D, ls: 1.4 });
+  k.t(372, 152, 'Star schema', { sans: 1, s: 19, c: T });
+  const tbl = (x, y, name, cols, fact) => {
+    const h = 38 + cols.length * 20;
+    k.r(x, y, 150, h, { f: fact ? T : '#fff', s: T, rx: 5 });
+    k.r(x, y, 150, 30, { f: fact ? T : DS, s: T, rx: 5 }); if (!fact) k.r(x + 1, y + 20, 148, 10, { f: DS });
+    k.p(`M${x} ${y + 30} H${x + 150}`, { s: fact ? '#3a3d44' : T });
+    k.t(x + 12, y + 20, name, { sans: 1, s: 13, c: fact ? '#fff' : D });
+    cols.forEach((c, i) => k.t(x + 12, y + 48 + i * 20, c, { s: 10, c: fact ? '#c9c9cc' : M, ls: 0 }));
+    return [x, y, 150, h];
+  };
+  const F = tbl(520, 300, 'Sales', ['DateKey', 'ProductKey', 'CustomerKey', 'StoreKey', 'Amount', 'Quantity'], 1);
+  const Dd = tbl(362, 178, 'Date', ['DateKey', 'Year', 'Month']);
+  const P = tbl(678, 178, 'Product', ['ProductKey', 'Category', 'Brand']);
+  const C = tbl(362, 468, 'Customer', ['CustomerKey', 'Segment', 'Country']);
+  const S = tbl(678, 468, 'Store', ['StoreKey', 'Region', 'Manager']);
+  const rel = (a, b, ax, ay, bx, by) => {
+    k.p(`M${ax} ${ay} L${bx} ${by}`, { s: D, sw: 1.5 });
+    k.c(ax, ay, 3, { f: D }); k.c(bx, by, 3, { f: D });
+  };
+  // dims bottom/top edges to fact corners
+  rel(0, 0, 437, 276, 540, 300); k.t(446, 292, '1', { s: 10, c: D, ls: 0, w: 700 }); k.t(530, 294, '*', { s: 12, c: D, ls: 0, w: 700 });
+  rel(0, 0, 753, 276, 650, 300); k.t(740, 292, '1', { s: 10, c: D, ls: 0, w: 700 }); k.t(656, 294, '*', { s: 12, c: D, ls: 0, w: 700 });
+  rel(0, 0, 437, 468, 540, 458); k.t(446, 458, '1', { s: 10, c: D, ls: 0, w: 700 }); k.t(530, 474, '*', { s: 12, c: D, ls: 0, w: 700 });
+  rel(0, 0, 753, 468, 650, 458); k.t(740, 458, '1', { s: 10, c: D, ls: 0, w: 700 }); k.t(654, 474, '*', { s: 12, c: D, ls: 0, w: 700 });
+
+  // DAX + RLS
+  k.r(370, 582, 450, 122, { f: '#f5f4f2', s: LN, rx: 6 });
+  k.t(386, 602, 'MEASURES (DAX)', { s: 9, c: D, ls: 1.2 });
+  k.raw(`<text x="386" y="622" font-size="10.5" fill="${T}">Total Sales <tspan fill="${M}">=</tspan> SUM <tspan fill="${M}">(</tspan> Sales[Amount] <tspan fill="${M}">)</tspan></text>`);
+  k.raw(`<text x="386" y="640" font-size="10.5" fill="${T}">Sales YoY % <tspan fill="${M}">=</tspan> DIVIDE <tspan fill="${M}">(</tspan> [Total Sales] <tspan fill="${M}">-</tspan> [LY], [LY] <tspan fill="${M}">)</tspan></text>`);
+  k.p('M386 652 H804', { s: LN });
+  k.t(386, 672, 'ROW-LEVEL SECURITY', { s: 9, c: D, ls: 1.2 });
+  k.raw(`<text x="386" y="692" font-size="10.5" fill="${T}">Store[Manager] <tspan fill="${M}">=</tspan> USERPRINCIPALNAME<tspan fill="${M}">()</tspan></text>`);
+
+  // workspaces
+  k.t(880, 116, 'WORKSPACES', { s: 10, c: D, ls: 1.4 });
+  const ws = [['Development', 'build, review'], ['Test', 'sign-off with users'], ['Production', 'certified content']];
+  ws.forEach(([n, s], i) => {
+    const y = 132 + i * 118, prod = i === 2;
+    k.r(880, y, 260, 92, { f: prod ? T : '#fff', s: T, rx: 6 });
+    k.t(898, y + 30, n, { sans: 1, s: 15, c: prod ? '#fff' : T });
+    k.t(898, y + 50, s, { s: 10, c: prod ? '#c9c9cc' : M, ls: .2 });
+    [0, 1, 2].forEach((j) => { k.r(898 + j * 76, y + 62, 66, 18, { f: prod ? '#1f1f25' : '#f5f4f2', s: prod ? '#3a3d44' : LN, rx: 3 }); k.r(904 + j * 76, y + 68, 20 + j * 8, 6, { f: prod ? DB : D, rx: 2 }); });
+    if (i < 2) k.p(`M1010 ${y + 94} V${y + 114}`, { s: D, sw: 1.5, arrow: 1 });
+  });
+  k.t(1024, 238, 'deploy', { s: 9, c: D, ls: .4 });
+  k.t(1024, 356, 'deploy', { s: 9, c: D, ls: .4 });
+  k.p('M840 300 H876', { s: D, sw: 1.5, arrow: 1 });
+
+  // report page + app
+  k.r(880, 500, 260, 216, { f: '#fff', s: T, rx: 6 });
+  k.t(898, 526, 'REPORT, PAGE 1 OF 4', { s: 9, c: M, ls: 1 });
+  [['Sales', '4.8M'], ['YoY', '+7%']].forEach(([a, b], i) => { k.r(898 + i * 116, 540, 106, 54, { f: DS, rx: 4 }); k.t(908 + i * 116, 558, a.toUpperCase(), { s: 8.5, c: D, ls: 1 }); k.t(908 + i * 116, 584, b, { sans: 1, s: 18, c: T }); });
+  [50, 64, 44, 72, 80, 58, 90].forEach((h, i) => k.r(902 + i * 32, 700 - h, 20, h, { f: i === 6 ? D : '#9fcbd6', rx: 2 }));
+  k.p('M1010 450 V496', { s: D, sw: 1.5, arrow: 1 });
+
+  k.r(60, 760, 1080, 60, { f: '#fff', s: LN, rx: 6 });
+  [['App', 'audience: sales leadership'], ['Sensitivity label', 'Confidential'], ['Endorsement', 'Certified'], ['Refresh', 'last success 06:02']].forEach(([a, b], i) => {
+    const x = 84 + i * 266;
+    k.t(x, 784, a.toUpperCase(), { s: 9, c: D, ls: 1.2 });
+    k.t(x, 806, b, { s: 11, c: T, ls: 0 });
+  });
+  k.t(60, 862, 'Model once, secure once, then publish as many reports as the business needs.', { s: 10.5, c: M, ls: .3 });
+});
+</script></body></html>

@@ -1,0 +1,516 @@
+{
+ "title": "Managed Hosting",
+ "path": "/services/hosting/managed",
+ "parent": "services-hosting",
+ "summary": "We set up, patch, monitor, back up and look after the servers your Drupal, Node.js or PHP application runs on, under an agreed SLA.",
+ "seo": {
+  "title": "Managed Hosting for Drupal, Node.js and PHP Applications",
+  "description": "Managed hosting for Drupal, Payload, Next.js, Node.js and PHP apps: patching, monitoring, tested backups, incident response and a clear scope."
+ },
+ "layout": [
+  {
+   "_type": "service_hero",
+   "variant": "split",
+   "accent": "hosting",
+   "eyebrow": "Managed hosting",
+   "headline": "Your application stays up. We look after the servers under it.",
+   "subheadline": "We host and run the infrastructure for your Drupal, Payload, Next.js, Node.js or PHP application: setup, patching, monitoring, tested backups and incident response, with a written scope and an agreed SLA.",
+   "audience": "For product owners, agencies and IT managers running business applications",
+   "primary_cta_label": "Get a managed hosting proposal",
+   "primary_cta_href": "#enquiry",
+   "secondary_cta_label": "See self-serve plans",
+   "secondary_cta_href": "/services/hosting",
+   "image": "art:managed-hosting-hero",
+   "image_caption": "A managed stack: application, web server, database and cache, with monitoring, backups and alerts around it.",
+   "highlights": [
+    { "label": "Patching and hardening" },
+    { "label": "24/7 monitoring [confirm]" },
+    { "label": "Restore-tested backups" },
+    { "label": "Incident response" },
+    { "label": "Migration included [confirm]" }
+   ],
+   "proof_note": "Engineering team based in India, working with clients globally. Response targets are agreed per plan, with time zones stated."
+  },
+  {
+   "_type": "problem_solution",
+   "eyebrow": "Why teams move to managed hosting",
+   "heading": "The server is nobody's job until it fails",
+   "description": "Most hosting trouble is not a dramatic outage. It is unpatched packages, a full disk, an expired certificate or a backup nobody has tried to restore.",
+   "items": [
+    {
+     "problem": "Patches wait until someone has time",
+     "impact": "Operating system, PHP, Node.js and database updates fall behind, and each one gets riskier to apply.",
+     "solution": "A planned patch cycle for the operating system and web stack, with urgent security fixes applied out of cycle."
+    },
+    {
+     "problem": "Customers notice the outage first",
+     "impact": "No uptime checks, no alerts on disk, memory or certificate expiry, so problems are found by users.",
+     "solution": "Uptime, resource, log and certificate monitoring with alerts routed to an engineer, and agreed response targets."
+    },
+    {
+     "problem": "Backups have never been restored",
+     "impact": "During an incident you find the database dump is missing files, or the files are missing the database.",
+     "solution": "Scheduled, off-server backups of databases and files, with a recorded restore test on a regular cycle."
+    },
+    {
+     "problem": "Shared hosting has been outgrown",
+     "impact": "Slow pages, resource limits and no control over PHP or Node.js versions, caching or workers.",
+     "solution": "A right-sized server or cloud setup with caching, the runtime versions you need and room to scale."
+    },
+    {
+     "problem": "The person who set up the server has left",
+     "impact": "Access, deployment steps and configuration live in one person's memory.",
+     "solution": "A documented take-over: access, inventory, hardening and a runbook you keep."
+    }
+   ]
+  },
+  {
+   "_type": "audience_section",
+   "eyebrow": "Who this is for",
+   "heading": "Teams that need hosting to be reliable, not a side task",
+   "roles": [
+    {
+     "role": "Product owner",
+     "concern": "Your developers keep getting pulled into server problems instead of shipping features.",
+     "we_help": "Infrastructure work moves to us, with a monthly report on uptime, patches, incidents and what is coming next."
+    },
+    {
+     "role": "Agency",
+     "concern": "You build client sites but do not want to run servers or carry on-call for them.",
+     "we_help": "We host and manage your client applications, unbranded if you prefer, and you keep the client relationship [white-label terms: owner to confirm]."
+    },
+    {
+     "role": "IT manager",
+     "concern": "You need evidence that patches are applied, backups work and access is controlled.",
+     "we_help": "A patch log, recorded restore tests, access reviews and incident reports you can show an auditor."
+    },
+    {
+     "role": "Engineering lead",
+     "concern": "Your small team is strong on the application and thin on operations.",
+     "we_help": "We run the platform and pipeline your team deploys to, and agree in the runbook who owns what."
+    }
+   ]
+  },
+  {
+   "_type": "card_grid",
+   "eyebrow": "What we manage",
+   "heading": "The work we take off your team",
+   "description": "Every item below is written into your scope with its frequency and response target.",
+   "variant": "icon",
+   "columns": "3",
+   "cards": [
+    {
+     "title": "Setup and hardening",
+     "description": "Server or cloud provisioning, firewall, SSH key access, least-privilege accounts and a hardened web stack.",
+     "icon": "architect"
+    },
+    {
+     "title": "Patching",
+     "description": "Operating system, web server, PHP or Node.js runtime and database updates on a planned cycle, tested before production where staging exists.",
+     "icon": "evolve"
+    },
+    {
+     "title": "Monitoring and alerts",
+     "description": "Uptime, CPU, memory, disk, logs, queues, cron and certificate expiry, with alerts to an on-duty engineer.",
+     "icon": "support"
+    },
+    {
+     "title": "Backups and recovery",
+     "description": "Databases and files backed up off-server, kept for an agreed period, with restore tests recorded.",
+     "icon": "data"
+    },
+    {
+     "title": "Security",
+     "description": "Firewall and access rules, malware and intrusion checks, security advisories for the stack, and log retention.",
+     "icon": "security"
+    },
+    {
+     "title": "Performance and capacity",
+     "description": "Caching (Redis, Varnish or CDN where it helps), right-sizing and capacity reviews before traffic peaks.",
+     "icon": "cloud"
+    },
+    {
+     "title": "Deployments",
+     "description": "Releases through your pipeline or one we set up, with a rollback plan for each deployment.",
+     "icon": "deploy"
+    },
+    {
+     "title": "Incident response",
+     "description": "We acknowledge, diagnose and fix infrastructure incidents, keep you updated and write a short review afterwards.",
+     "icon": "test"
+    },
+    {
+     "title": "Reporting",
+     "description": "A monthly report: uptime, patches, backups, incidents, resource trends and recommendations.",
+     "icon": "define"
+    }
+   ]
+  },
+  {
+   "_type": "rich_text",
+   "background": "soft",
+   "content": [
+    {
+     "_type": "block",
+     "style": "h2",
+     "children": [ { "_type": "span", "text": "Scope: what is included, optional and excluded", "marks": [] } ]
+    },
+    {
+     "_type": "block",
+     "style": "normal",
+     "children": [ { "_type": "span", "text": "The line between hosting and application work is where most hosting disputes start, so we write it down. Your proposal confirms each item.", "marks": [] } ]
+    },
+    {
+     "_type": "block",
+     "style": "h3",
+     "children": [ { "_type": "span", "text": "Included", "marks": [] } ]
+    },
+    { "_type": "block", "style": "normal", "listItem": "bullet", "level": 1, "children": [ { "_type": "span", "text": "Hosting infrastructure on [our servers / your cloud account]", "marks": [] } ] },
+    { "_type": "block", "style": "normal", "listItem": "bullet", "level": 1, "children": [ { "_type": "span", "text": "Operating system, web server, runtime (PHP or Node.js) and database patching", "marks": [] } ] },
+    { "_type": "block", "style": "normal", "listItem": "bullet", "level": 1, "children": [ { "_type": "span", "text": "Monitoring, alerting and infrastructure incident response", "marks": [] } ] },
+    { "_type": "block", "style": "normal", "listItem": "bullet", "level": 1, "children": [ { "_type": "span", "text": "Backups, retention and scheduled restore tests", "marks": [] } ] },
+    { "_type": "block", "style": "normal", "listItem": "bullet", "level": 1, "children": [ { "_type": "span", "text": "SSL certificates, firewall and access management", "marks": [] } ] },
+    { "_type": "block", "style": "normal", "listItem": "bullet", "level": 1, "children": [ { "_type": "span", "text": "Migration in from your current host [confirm: included or quoted]", "marks": [] } ] },
+    { "_type": "block", "style": "normal", "listItem": "bullet", "level": 1, "children": [ { "_type": "span", "text": "Monthly report and runbook", "marks": [] } ] },
+    {
+     "_type": "block",
+     "style": "h3",
+     "children": [ { "_type": "span", "text": "Optional (quoted separately)", "marks": [] } ]
+    },
+    { "_type": "block", "style": "normal", "listItem": "bullet", "level": 1, "children": [ { "_type": "span", "text": "Staging and development environments", "marks": [] } ] },
+    { "_type": "block", "style": "normal", "listItem": "bullet", "level": 1, "children": [ { "_type": "span", "text": "CDN and web application firewall", "marks": [] } ] },
+    { "_type": "block", "style": "normal", "listItem": "bullet", "level": 1, "children": [ { "_type": "span", "text": "Out-of-hours on-call cover for critical incidents", "marks": [] } ] },
+    { "_type": "block", "style": "normal", "listItem": "bullet", "level": 1, "children": [ { "_type": "span", "text": "Application updates, for example Drupal core and contrib (through Drupal support)", "marks": [] } ] },
+    { "_type": "block", "style": "normal", "listItem": "bullet", "level": 1, "children": [ { "_type": "span", "text": "High availability, failover or a second region", "marks": [] } ] },
+    { "_type": "block", "style": "normal", "listItem": "bullet", "level": 1, "children": [ { "_type": "span", "text": "Compliance evidence packs for audits", "marks": [] } ] },
+    {
+     "_type": "block",
+     "style": "h3",
+     "children": [ { "_type": "span", "text": "Excluded", "marks": [] } ]
+    },
+    { "_type": "block", "style": "normal", "listItem": "bullet", "level": 1, "children": [ { "_type": "span", "text": "Application code changes, bug fixes and new features (available as a separate engagement)", "marks": [] } ] },
+    { "_type": "block", "style": "normal", "listItem": "bullet", "level": 1, "children": [ { "_type": "span", "text": "Content editing and website administration", "marks": [] } ] },
+    { "_type": "block", "style": "normal", "listItem": "bullet", "level": 1, "children": [ { "_type": "span", "text": "Outages of third-party services your application depends on", "marks": [] } ] },
+    { "_type": "block", "style": "normal", "listItem": "bullet", "level": 1, "children": [ { "_type": "span", "text": "Issues caused by changes deployed outside the agreed process", "marks": [] } ] },
+    { "_type": "block", "style": "normal", "listItem": "bullet", "level": 1, "children": [ { "_type": "span", "text": "Email hosting [confirm: excluded or offered as an add-on]", "marks": [] } ] }
+   ]
+  },
+  {
+   "_type": "process_steps",
+   "eyebrow": "Onboarding and migration",
+   "heading": "How we move your application in",
+   "description": "The same path whether you come from shared hosting, another provider or your own servers. Durations are estimates and depend on application size and access.",
+   "style": "timeline",
+   "steps": [
+    {
+     "phase": "Days 1 to 3 (estimate)",
+     "title": "Discovery and access",
+     "description": "We review the application, runtime versions, database, traffic, integrations, DNS and email, and collect access to the current host and repository.",
+     "deliverable": "Inventory and migration plan"
+    },
+    {
+     "phase": "Days 3 to 7 (estimate)",
+     "title": "Build the new environment",
+     "description": "Server or cloud setup, hardening, runtime and database configuration, caching, SSL, monitoring and backups, defined as code where practical.",
+     "deliverable": "Hardened environment with monitoring"
+    },
+    {
+     "phase": "Week 2 (estimate)",
+     "title": "Rehearsal migration",
+     "description": "We copy code, files and data, run the application on the new environment and test key journeys with you. DNS time-to-live is lowered ahead of cutover.",
+     "deliverable": "Tested copy and cutover checklist"
+    },
+    {
+     "phase": "Cutover day (estimate)",
+     "title": "Go live",
+     "description": "Final data sync and DNS switch at an agreed time, with a rollback plan to the old host if a check fails. We watch monitoring closely afterwards.",
+     "deliverable": "Live on the new environment"
+    },
+    {
+     "phase": "First month",
+     "title": "Runbook and rhythm",
+     "description": "First restore test, patch schedule, alert routing, contacts and reporting agreed. The old host is decommissioned once you approve.",
+     "deliverable": "Runbook and first monthly report"
+    }
+   ]
+  },
+  {
+   "_type": "card_grid",
+   "eyebrow": "Operations",
+   "heading": "Monitoring, security and backups in practice",
+   "variant": "text",
+   "columns": "3",
+   "cards": [
+    {
+     "title": "Monitoring",
+     "description": "External uptime checks from [_] locations every [_] minutes [owner to set]. Resource, log, cron, queue and certificate checks with thresholds. Alerts go to an on-duty engineer during [support hours with time zone]."
+    },
+    {
+     "title": "Security",
+     "description": "Key-based access only, firewall rules per service, automatic security updates where safe, malware and intrusion checks, and quarterly access reviews. Logs kept for at least 180 days, in line with CERT-In directions for India [confirm]."
+    },
+    {
+     "title": "Backups",
+     "description": "Databases and files backed up [frequency], kept [_] days, stored in a separate location from the server. A restore test every [month / quarter], with the time taken recorded in your report."
+    }
+   ]
+  },
+  {
+   "_type": "card_grid",
+   "eyebrow": "Incident response",
+   "heading": "What happens when something breaks",
+   "description": "Written into your runbook, so you know who is doing what and when you will hear from us.",
+   "variant": "numbered",
+   "columns": "3",
+   "background": "soft",
+   "cards": [
+    {
+     "title": "Detect",
+     "description": "An alert or your report opens an incident with a severity level."
+    },
+    {
+     "title": "Acknowledge",
+     "description": "An engineer acknowledges within the response target for that severity and tells you who is on it."
+    },
+    {
+     "title": "Restore service",
+     "description": "We restore service first: restart, scale, fail over or roll back. Then we find the cause."
+    },
+    {
+     "title": "Keep you informed",
+     "description": "Updates at an agreed interval until resolved, with times in UTC and your time zone."
+    },
+    {
+     "title": "Review",
+     "description": "For major incidents, a short written review: what happened, impact, root cause and what changes to prevent it."
+    },
+    {
+     "title": "Report",
+     "description": "Every incident appears in the monthly report with its timeline and follow-up actions."
+    }
+   ]
+  },
+  {
+   "_type": "card_grid",
+   "eyebrow": "Service levels",
+   "heading": "Response targets and availability",
+   "description": "Targets below are set per plan and confirmed in your SLA. [Owner to set every bracketed value before publishing, or remove the figures and say targets are agreed per plan.]",
+   "variant": "text",
+   "columns": "4",
+   "cards": [
+    {
+     "title": "Critical",
+     "eyebrow": "Severity 1",
+     "description": "Application down or data at risk.",
+     "meta": "Response: [__] minutes, [24/7 or support hours]"
+    },
+    {
+     "title": "High",
+     "eyebrow": "Severity 2",
+     "description": "Major feature or performance badly degraded.",
+     "meta": "Response: [__] hours"
+    },
+    {
+     "title": "Normal",
+     "eyebrow": "Severity 3",
+     "description": "Minor issue with a workaround.",
+     "meta": "Response: [__] working hours"
+    },
+    {
+     "title": "Availability",
+     "eyebrow": "Monthly",
+     "description": "Infrastructure availability, measured by external monitoring. Credits as set out in the SLA terms [link].",
+     "meta": "Target: [__]% [SLO or SLA with credits]"
+    }
+   ]
+  },
+  {
+   "_type": "engagement_models",
+   "eyebrow": "Engagement models",
+   "heading": "Choose how much we run",
+   "description": "Names describe scope, not fixed prices. We propose infrastructure, response targets and a monthly fee after discovery. Durations and terms shown are estimates until agreed.",
+   "models": [
+    {
+     "name": "Migration and take-over",
+     "best_for": "Moving an application from shared hosting, another provider or your own servers.",
+     "includes": "Discovery and migration plan\nNew hardened environment\nRehearsal and cutover with rollback\nRunbook",
+     "commitment": "Fixed scope, about 1 to 2 weeks (estimate)",
+     "cta_label": "Plan a migration",
+     "cta_href": "#enquiry",
+     "featured": false
+    },
+    {
+     "name": "Managed hosting",
+     "best_for": "Business applications that need patching, monitoring, backups and incident response handled.",
+     "includes": "Hosting on [our infrastructure / your cloud account]\nPatching and hardening\nMonitoring and incident response\nBackups with restore tests\nMonthly report",
+     "commitment": "Monthly, [_]-month minimum (estimate)",
+     "cta_label": "Get a managed hosting proposal",
+     "cta_href": "#enquiry",
+     "featured": true
+    },
+    {
+     "name": "Managed hosting and application support",
+     "best_for": "Drupal or other CMS platforms where you want one team for the servers and the application.",
+     "includes": "Everything in Managed hosting\nApplication security updates\nMonthly hours for fixes and small changes\nOne backlog and one report",
+     "commitment": "Monthly, [_]-month minimum (estimate)",
+     "cta_label": "Discuss hosting and support",
+     "cta_href": "#enquiry",
+     "featured": false
+    },
+    {
+     "name": "Agency hosting",
+     "best_for": "Agencies that want their client applications hosted and managed, unbranded if needed.",
+     "includes": "Several client applications under one agreement\nUnbranded reports [confirm]\nAgreed contact model with your clients\nPer-application scope",
+     "commitment": "Monthly, priced per application (estimate)",
+     "cta_label": "Talk about agency hosting",
+     "cta_href": "#enquiry",
+     "featured": false
+    }
+   ]
+  },
+  {
+   "_type": "tech_stack",
+   "eyebrow": "What we host",
+   "heading": "Applications and infrastructure we manage",
+   "description": "We work with the stack you have where it does the job, and suggest open-source options where there are gaps.",
+   "groups": [
+    { "label": "Applications", "items": "Drupal, Payload CMS, Next.js, Node.js applications, PHP applications" },
+    { "label": "Web and runtime", "items": "Nginx, Apache, PHP-FPM, Node.js, Docker" },
+    { "label": "Data and cache", "items": "MySQL, MariaDB, PostgreSQL, Redis, Varnish" },
+    { "label": "Infrastructure", "items": "[Our servers in (location)], AWS, Google Cloud, Microsoft Azure, Linux servers" },
+    { "label": "Operations", "items": "Terraform or OpenTofu, Ansible, GitHub Actions, GitLab CI, Prometheus, Grafana" }
+   ]
+  },
+  {
+   "_type": "case_studies",
+   "eyebrow": "Capability examples",
+   "heading": "What a typical managed hosting engagement looks like",
+   "description": "Illustrative examples of our method. They do not describe a specific client and contain no client results.",
+   "items": [
+    {
+     "kind": "capability_example",
+     "sector": "Membership organisation",
+     "title": "Moving a Drupal site off shared hosting",
+     "challenge": "A Drupal site has outgrown shared hosting: slow pages at peak times, no control over the PHP version and backups nobody has tested.",
+     "approach": "Inventory the site, build a hardened server with PHP-FPM, Redis and a database tuned for Drupal, rehearse the migration, cut over with a rollback plan and run the first restore test.",
+     "outcome": "The engagement typically ends with the site on a right-sized server, monitored, backed up off-server and documented in a runbook.",
+     "tags": "Drupal, Migration, Backups"
+    },
+    {
+     "kind": "capability_example",
+     "sector": "Digital agency",
+     "title": "Hosting several client applications for an agency",
+     "challenge": "An agency builds Next.js and PHP sites for clients but has no one to patch servers or answer alerts at night.",
+     "approach": "Standardise environments, set up monitoring and alert routing, agree severity levels and who speaks to the end client, and report per application.",
+     "outcome": "Deliverable: one runbook and one monthly report per client application, with incidents and patches logged.",
+     "tags": "Agencies, Next.js, PHP"
+    },
+    {
+     "kind": "capability_example",
+     "sector": "Product company",
+     "title": "Running a Payload and Next.js application",
+     "challenge": "A product team ships quickly but the server, database and backups were set up once and never revisited.",
+     "approach": "Containerise the application, add a deployment pipeline with rollback, move backups off-server, add uptime and resource alerts and schedule database patching.",
+     "outcome": "A typical result is repeatable deployments, tested backups and alerts that reach an engineer before users notice.",
+     "tags": "Payload, Next.js, Node.js"
+    }
+   ]
+  },
+  {
+   "_type": "faq_section",
+   "heading": "Managed hosting questions",
+   "cta_label": "Ask about managed hosting",
+   "cta_href": "#enquiry",
+   "items": [
+    {
+     "question": "What is managed hosting?",
+     "answer": "Hosting where our engineers set up, patch, monitor, back up and secure the servers your application runs on, and respond to incidents. You focus on the application; we run the platform under an agreed scope and SLA."
+    },
+    {
+     "question": "Do you host on your own servers or in our cloud account?",
+     "answer": "Either. We can host on our infrastructure in [location], or manage servers in your AWS, Google Cloud or Azure account so you keep ownership and billing."
+    },
+    {
+     "question": "Which applications do you manage?",
+     "answer": "Drupal, Payload CMS, Next.js and other Node.js applications, and PHP applications. If your stack is different, tell us; we will say plainly whether we are the right fit."
+    },
+    {
+     "question": "How much does managed hosting cost?",
+     "answer": "It depends on infrastructure size, number of environments, response targets and support hours. We propose a monthly fee after discovery. [Owner: add a starting price here once set.]"
+    },
+    {
+     "question": "Will migration cause downtime?",
+     "answer": "We rehearse the migration first and lower DNS time-to-live in advance, so cutover is usually short. For applications that take constant writes, we agree a brief content freeze or maintenance window with you."
+    },
+    {
+     "question": "Do you offer 24/7 support?",
+     "answer": "Support hours and response targets are agreed per plan. Out-of-hours cover for critical incidents is available [confirm], and we scope it explicitly rather than implying it."
+    },
+    {
+     "question": "Do you update our Drupal or application code?",
+     "answer": "Managed hosting covers the infrastructure. Application updates, such as Drupal core and contrib security releases, are covered by our Drupal support plans or a combined plan."
+    },
+    {
+     "question": "Where is our data stored?",
+     "answer": "In the data centre or cloud region we agree in your proposal, stated in writing. Backups are stored in a separate location [confirm]. We can sign a data processing agreement [confirm]."
+    },
+    {
+     "question": "Are we locked in?",
+     "answer": "No. After the minimum term, plans run monthly with a notice period. You keep your code, data, backups and runbook, so moving away is straightforward."
+    },
+    {
+     "question": "Can agencies resell or white-label it?",
+     "answer": "Yes. We can work unbranded and only contact your clients if you want us to. [Owner to confirm white-label terms.]"
+    }
+   ]
+  },
+  {
+   "_type": "card_grid",
+   "eyebrow": "Related",
+   "heading": "Related services",
+   "variant": "link-row",
+   "columns": "1",
+   "cards": [
+    {
+     "title": "Hosting plans",
+     "description": "Shared hosting, VPS and storage plans.",
+     "href": "/services/hosting",
+     "cta_label": "Compare plans"
+    },
+    {
+     "title": "DevOps and cloud engineering",
+     "description": "CI/CD, infrastructure as code, Kubernetes and observability in your cloud accounts.",
+     "href": "/services/devops",
+     "cta_label": "View service"
+    },
+    {
+     "title": "Drupal support and maintenance",
+     "description": "Security advisories, core and contrib updates and agreed SLAs for Drupal.",
+     "href": "/services/cms/drupal/support",
+     "cta_label": "View service"
+    }
+   ]
+  },
+  {
+   "_type": "cta_band",
+   "style": "call",
+   "eyebrow": "Next step",
+   "heading": "Tell us what you need hosted",
+   "description": "Share your application, current hosting, traffic and what worries you. We will reply with questions or a proposal outline with the scope written down.",
+   "primary_cta_label": "Get a managed hosting proposal",
+   "primary_cta_href": "#enquiry",
+   "secondary_cta_label": "Compare hosting plans",
+   "secondary_cta_href": "/services/hosting",
+   "reassurance": "A senior engineer reads every enquiry and replies personally. No obligation."
+  },
+  {
+   "_type": "form_section",
+   "eyebrow": "Managed hosting enquiry",
+   "heading": "Tell us about the application you need hosted",
+   "description": "Include the stack (for example Drupal 11, Next.js or Laravel), where it is hosted now, rough traffic and any support hours you need. A senior engineer will reply.",
+   "form": "project-enquiry",
+   "service": "hosting",
+   "success_heading": "Thank you, {name}."
+  }
+ ]
+}

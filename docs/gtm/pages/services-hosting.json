@@ -1,0 +1,318 @@
+{
+ "title": "Web Hosting",
+ "path": "/services/hosting",
+ "parent": "services",
+ "summary": "Shared hosting, VPS and storage plans with backups and SSL, plus managed hosting where we run your application for you.",
+ "seo": {
+  "title": "Web Hosting Plans: Shared Hosting, VPS and Storage",
+  "description": "Shared hosting, VPS and object storage plans with backups, SSL and human support, plus managed hosting for Drupal, Node.js and PHP applications."
+ },
+ "layout": [
+  {
+   "_type": "service_hero",
+   "variant": "editorial",
+   "accent": "hosting",
+   "eyebrow": "Web hosting",
+   "headline": "Hosting plans with the specs written down and engineers behind them",
+   "subheadline": "Shared hosting for small sites, VPS for teams that want root access, and storage for backups and media. Or hand the whole stack to us with managed hosting.",
+   "audience": "For site owners, developers, agencies and IT teams",
+   "primary_cta_label": "Compare plans",
+   "primary_cta_href": "#plans",
+   "secondary_cta_label": "Explore managed hosting",
+   "secondary_cta_href": "/services/hosting/managed",
+   "image": "art:hosting-hero",
+   "image_caption": "Three ways to host: shared hosting, virtual private servers and storage, with managed hosting on top.",
+   "highlights": [
+    {
+     "label": "Shared hosting"
+    },
+    {
+     "label": "VPS"
+    },
+    {
+     "label": "Data and object storage"
+    },
+    {
+     "label": "Daily backups [confirm]"
+    },
+    {
+     "label": "Free SSL"
+    }
+   ],
+   "proof_note": "Data centre: [location, owner to confirm]. Prices in [currency], [taxes included or excluded]."
+  },
+  {
+   "_type": "card_grid",
+   "eyebrow": "Choose a plan type",
+   "heading": "Which kind of hosting do you need?",
+   "description": "Start with the job your site or application has to do. You can move up a plan type later; we help with the move.",
+   "variant": "icon",
+   "columns": "4",
+   "cards": [
+    {
+     "title": "Shared hosting",
+     "description": "For brochure sites, blogs, landing pages and small CMS sites. We run the server; you manage your site through a control panel.",
+     "icon": "launch",
+     "href": "#plans",
+     "cta_label": "See shared plans"
+    },
+    {
+     "title": "VPS",
+     "description": "For developers and teams that need their own resources, root access and a choice of software. You manage the operating system and applications.",
+     "icon": "cloud",
+     "href": "#plans",
+     "cta_label": "See VPS plans"
+    },
+    {
+     "title": "Storage",
+     "description": "Data storage for backups and file archives, and object storage for media libraries and application assets.",
+     "icon": "data",
+     "href": "#plans",
+     "cta_label": "See storage plans"
+    },
+    {
+     "title": "Managed hosting",
+     "description": "For business applications that must stay up. We set up, patch, monitor, back up and respond to incidents on your behalf.",
+     "icon": "support",
+     "href": "/services/hosting/managed",
+     "cta_label": "View managed hosting"
+    }
+   ]
+  },
+  {
+   "_type": "pricing_plans",
+   "eyebrow": "Plans",
+   "heading": "Hosting plans",
+   "description": "Every plan lists its resources, backups and data centre. Ask us if you are unsure which one fits; we will recommend the smallest plan that does the job.",
+   "layout": "cards",
+   "columns": "3",
+   "note": "Prices in [USD / INR], billed [monthly / yearly], [excluding taxes; GST added for customers in India]. Renewal prices: [same as first term / state renewal price]. Fair usage policy: [link]. Data centre: [location].",
+   "plans": [
+    {
+     "group": "Shared hosting",
+     "name": "Starter",
+     "tagline": "One small website",
+     "price": "[USD __]",
+     "period": "/month",
+     "price_note": "[billing period and renewal price]",
+     "features": "[_] website\n[_] GB NVMe storage\n[_] GB monthly bandwidth\n[_] email accounts\nFree SSL certificate\n[Daily / weekly] backups, kept [_] days\nControl panel: [name]\nData centre: [location]",
+     "excluded": "Staging site\nRoot access",
+     "badge": "",
+     "featured": false,
+     "cta_label": "Choose Starter",
+     "cta_href": "/contact-us?service=hosting",
+     "new_tab": false
+    },
+    {
+     "group": "Shared hosting",
+     "name": "Business",
+     "tagline": "A few sites for a small organisation",
+     "price": "[USD __]",
+     "period": "/month",
+     "price_note": "[billing period and renewal price]",
+     "features": "[_] websites\n[_] GB NVMe storage\n[_] GB monthly bandwidth\n[_] email accounts\nFree SSL certificates\nDaily backups, kept [_] days\nStaging site [confirm]\nControl panel: [name]\nData centre: [location]",
+     "excluded": "Root access",
+     "badge": "[Most popular]",
+     "featured": true,
+     "cta_label": "Choose Business",
+     "cta_href": "/contact-us?service=hosting",
+     "new_tab": false
+    },
+    {
+     "group": "Shared hosting",
+     "name": "Pro",
+     "tagline": "Busier CMS sites and online shops",
+     "price": "[USD __]",
+     "period": "/month",
+     "price_note": "[billing period and renewal price]",
+     "features": "[_] websites\n[_] GB NVMe storage\n[_] GB monthly bandwidth\n[_] email accounts\nFree SSL certificates\nDaily backups, kept [_] days\nStaging site [confirm]\nCDN [confirm]\nControl panel: [name]\nData centre: [location]",
+     "excluded": "Root access",
+     "badge": "",
+     "featured": false,
+     "cta_label": "Choose Pro",
+     "cta_href": "/contact-us?service=hosting",
+     "new_tab": false
+    },
+    {
+     "group": "VPS",
+     "name": "VPS 2",
+     "tagline": "A first server of your own",
+     "price": "[USD __]",
+     "period": "/month",
+     "price_note": "[billing period and renewal price]",
+     "features": "[_] vCPU\n[_] GB RAM\n[_] GB NVMe storage\n[_] TB monthly bandwidth\n[_] IPv4 address and IPv6\nFull root access\nOS choices: [list]\n[Snapshots / weekly backups]: [included or add-on]\nData centre: [location]",
+     "excluded": "Operating system and application management (see managed hosting)",
+     "badge": "",
+     "featured": false,
+     "cta_label": "Choose VPS 2",
+     "cta_href": "/contact-us?service=hosting",
+     "new_tab": false
+    },
+    {
+     "group": "VPS",
+     "name": "VPS 4",
+     "tagline": "Production apps and CMS sites",
+     "price": "[USD __]",
+     "period": "/month",
+     "price_note": "[billing period and renewal price]",
+     "features": "[_] vCPU\n[_] GB RAM\n[_] GB NVMe storage\n[_] TB monthly bandwidth\n[_] IPv4 address and IPv6\nFull root access\nOS choices: [list]\n[Snapshots / daily backups]: [included or add-on]\nData centre: [location]",
+     "excluded": "Operating system and application management (see managed hosting)",
+     "badge": "[Recommended]",
+     "featured": true,
+     "cta_label": "Choose VPS 4",
+     "cta_href": "/contact-us?service=hosting",
+     "new_tab": false
+    },
+    {
+     "group": "VPS",
+     "name": "VPS 8",
+     "tagline": "Heavier workloads and several apps",
+     "price": "[USD __]",
+     "period": "/month",
+     "price_note": "[billing period and renewal price]",
+     "features": "[_] vCPU\n[_] GB RAM\n[_] GB NVMe storage\n[_] TB monthly bandwidth\n[_] IPv4 address and IPv6\nFull root access\nOS choices: [list]\n[Snapshots / daily backups]: [included or add-on]\nData centre: [location]",
+     "excluded": "Operating system and application management (see managed hosting)",
+     "badge": "",
+     "featured": false,
+     "cta_label": "Choose VPS 8",
+     "cta_href": "/contact-us?service=hosting",
+     "new_tab": false
+    },
+    {
+     "group": "Storage",
+     "name": "Data storage",
+     "tagline": "Space for backups and file archives",
+     "price": "[USD __]",
+     "period": "/month",
+     "price_note": "[per block of _ GB / billing period]",
+     "features": "[_] GB storage included\nAccess by [attached volume / SFTP / rsync: confirm]\n[Redundancy: confirm]\nAdditional storage: [USD __] per [_] GB\nData centre: [location]",
+     "excluded": "",
+     "badge": "",
+     "featured": false,
+     "cta_label": "Ask about data storage",
+     "cta_href": "/contact-us?service=hosting",
+     "new_tab": false
+    },
+    {
+     "group": "Storage",
+     "name": "Object storage",
+     "tagline": "Media, assets and application files",
+     "price": "[USD __]",
+     "period": "/month",
+     "price_note": "[base subscription, usage billed monthly]",
+     "features": "[_] GB storage included\n[_] TB outbound transfer included\n[S3-compatible API: confirm]\nBuckets: [_]\nAdditional storage: [USD __] per GB\nAdditional transfer: [USD __] per GB\nData centre: [location]",
+     "excluded": "",
+     "badge": "",
+     "featured": false,
+     "cta_label": "Ask about object storage",
+     "cta_href": "/contact-us?service=hosting",
+     "new_tab": false
+    }
+   ],
+   "anchor": "plans"
+  },
+  {
+   "_type": "card_grid",
+   "eyebrow": "On every plan",
+   "heading": "What every plan includes",
+   "description": "Owner to confirm each item before publishing. Remove any line that is not true for every plan.",
+   "variant": "icon",
+   "columns": "3",
+   "background": "soft",
+   "cards": [
+    {
+     "title": "Specs in writing",
+     "description": "Resources, backup schedule, retention and data centre are listed on each plan, so you know what you are paying for.",
+     "icon": "define"
+    },
+    {
+     "title": "SSL certificates",
+     "description": "Free SSL certificates for your domains, renewed automatically [confirm for VPS].",
+     "icon": "security"
+    },
+    {
+     "title": "Backups",
+     "description": "Scheduled backups with a stated retention period. Ask us and we will help you restore [confirm restore terms].",
+     "icon": "data"
+    },
+    {
+     "title": "Monitored infrastructure",
+     "description": "We monitor the underlying servers, network and storage, and fix hardware and platform issues.",
+     "icon": "support"
+    },
+    {
+     "title": "Engineers on support",
+     "description": "Support by email and [ticket / chat], answered by engineers. Hours: [days and hours, with time zone].",
+     "icon": "integrate"
+    },
+    {
+     "title": "Help moving in",
+     "description": "We help move your site from another host [free for one site / quoted: owner to decide].",
+     "icon": "deploy"
+    }
+   ]
+  },
+  {
+   "_type": "service_directory",
+   "eyebrow": "Prefer not to run servers?",
+   "heading": "Managed hosting for business applications",
+   "description": "We set up, patch, monitor and back up the servers your Drupal, Node.js or PHP application runs on, and respond when something breaks.",
+   "source": "children",
+   "variant": "feature",
+   "columns": "2",
+   "show_descriptions": true
+  },
+  {
+   "_type": "faq_section",
+   "heading": "Hosting questions",
+   "cta_label": "Ask about hosting",
+   "cta_href": "/contact-us?service=hosting",
+   "items": [
+    {
+     "question": "How does billing work?",
+     "answer": "Plans are billed [monthly / yearly] in [currency], [excluding taxes]. Customers in India are charged GST [confirm rate and invoicing]. You can upgrade at any time; [downgrades and refunds: owner to set policy]."
+    },
+    {
+     "question": "Where are your data centres?",
+     "answer": "Plans are hosted in [location(s)], operated by [infrastructure provider, owner to confirm]. The data centre is shown on every plan, so you know where your data is stored."
+    },
+    {
+     "question": "Can you move my site from my current host?",
+     "answer": "Yes. Tell us where your site is hosted and what it runs on. We copy files, databases and email [confirm], test on the new server, then switch DNS when you are ready. Migration is [free for one site on new plans / quoted per site]."
+    },
+    {
+     "question": "How are backups handled?",
+     "answer": "Each plan lists its backup frequency and how many days backups are kept. Backups are stored [same data centre / separate location: confirm]. For critical sites we recommend keeping your own copy as well, or choosing managed hosting with restore tests."
+    },
+    {
+     "question": "What does support cover?",
+     "answer": "We support the hosting platform: servers, network, storage, control panel, SSL and backups. On VPS plans you manage the operating system and your applications. Help with your website or application code is available through managed hosting or a support plan."
+    },
+    {
+     "question": "Is there an uptime guarantee?",
+     "answer": "[Owner to decide: state a measured uptime target or SLA with credit terms and link the terms, or remove this question until one is agreed.]"
+    },
+    {
+     "question": "What is the difference between a VPS and managed hosting?",
+     "answer": "A VPS gives you a server and root access; you install, patch and secure everything on it. With managed hosting, our engineers do that work, monitor your application and respond to incidents under an agreed SLA."
+    },
+    {
+     "question": "Do you check identity when I sign up?",
+     "answer": "Yes. Indian cybersecurity directions require hosting providers to keep validated customer details, so we ask for your name, contact details and company at sign-up. [Owner to confirm the process with counsel.]"
+    }
+   ]
+  },
+  {
+   "_type": "cta_band",
+   "style": "call",
+   "eyebrow": "Not sure which plan?",
+   "heading": "Tell us what you are hosting",
+   "description": "Share your site or application, traffic and where your users are. We will recommend a plan, or managed hosting if that fits better.",
+   "primary_cta_label": "Ask about hosting",
+   "primary_cta_href": "/contact-us?service=hosting",
+   "secondary_cta_label": "Explore managed hosting",
+   "secondary_cta_href": "/services/hosting/managed",
+   "reassurance": "An engineer reads every enquiry and replies personally. [Reply time: owner to confirm.]"
+  }
+ ]
+}

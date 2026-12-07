@@ -17,6 +17,9 @@ const RESOURCES = {
 	"payload-implementation-guide": { cover: "resource-payload-guide", accent: "#c2410c" },
 	"devops-readiness-checklist": { cover: "resource-devops-checklist", accent: "#0f766e" },
 	"ai-readiness-assessment": { cover: "resource-ai-readiness", accent: "#6b46e5" },
+	"commerce-replatforming-checklist": { cover: "resource-commerce", accent: "#9a4a00" },
+	"bi-dashboard-requirements-template": { cover: "resource-data", accent: "#0b6b8f" },
+	"white-label-partner-guide": { cover: "resource-white-label", accent: "#0d4f8b" },
 };
 
 const pw = await import(process.env.PLAYWRIGHT_CORE ? pathToFileURL(path.join(process.env.PLAYWRIGHT_CORE, "index.mjs")).href : "playwright-core");

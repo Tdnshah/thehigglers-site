@@ -1,0 +1,106 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<meta name="art-size" content="1200x900">
+<meta name="art-alt" content="A Vendure commerce server drawn as a NestJS application exposing two GraphQL APIs: a storefront queries the Shop API for the active order, and the admin dashboard manages products and orders through the Admin API. Inside the server, core commerce services sit beside a row of plugins that extend the schema, entities and services, including a custom plugin. A job queue hands search indexing, emails and imports to a separate worker, and both share a SQL database. It shows how Vendure is extended through plugins rather than forked.">
+<link rel="stylesheet" href="_base.css">
+<style>
+  :root { --w: 1200px; --h: 900px; }
+  body { background: #fff; }
+  .dots { position: absolute; inset: 0; background-image: radial-gradient(circle, rgba(154,77,0,.16) 1px, transparent 1.2px); background-size: 24px 24px; }
+  svg { position: absolute; inset: 0; }
+</style></head>
+<body><div class="canvas">
+<div class="dots"></div>
+<svg width="1200" height="900" viewBox="0 0 1200 900"><g id="g"></g></svg>
+</div>
+<script src="_kit.js"></script>
+<script>
+document.fonts.ready.then(() => {
+  const k = kit('g'), A = '#9a4d00', AB = '#f5a524', INK = '#0b0b0c', T = '#14161a', M = '#5a5d66', LN = '#e4e2dd', OM = '#a3a3a8';
+  k.t(60, 60, 'VENDURE / HEADLESS COMMERCE SERVER', { c: A, ls: 1.6, s: 11 });
+  k.t(1140, 60, 'TYPESCRIPT / NESTJS / GRAPHQL', { c: M, a: 'end', ls: 1.6, s: 11 });
+
+  // Storefront client with a Shop API query
+  k.r(60, 110, 370, 270, { f: '#fff', s: T, rx: 6 });
+  k.t(80, 138, 'STOREFRONT', { c: A, s: 10, ls: 1.4 });
+  k.t(80, 164, 'Any front end', { sans: 1, s: 17, c: T });
+  k.r(80, 182, 330, 178, { f: '#f5f4f2', s: LN, rx: 4 });
+  const q = [['query', ' {', 0], ['activeOrder', ' {', 1], ['code', '', 2], ['lines', ' {', 2], ['productVariant', ' { name }', 3], ['quantity', '', 3], ['}', '', 2], ['totalWithTax', '', 2], ['}', '', 1], ['}', '', 0]];
+  q.forEach(([a, b, d], i) => {
+    const y = 204 + i * 15.5, x = 96 + d * 16;
+    k.raw(`<text x="${x}" y="${y}" font-size="11" fill="${i === 0 ? A : T}">${a}<tspan fill="${M}">${b}</tspan></text>`);
+  });
+
+  // Admin dashboard client
+  k.r(60, 470, 370, 230, { f: '#fff', s: T, rx: 6 });
+  k.t(80, 498, 'ADMIN DASHBOARD', { c: A, s: 10, ls: 1.4 });
+  k.t(80, 524, 'Products, orders, customers', { sans: 1, s: 17, c: T });
+  [['Product', 'Field jacket'], ['Variants', '3 sizes, 2 colours'], ['Channel', 'default, wholesale']].forEach(([l, v], i) => {
+    const y = 546 + i * 42;
+    k.t(80, y + 16, l, { s: 10, c: M, ls: .6 });
+    k.r(170, y, 240, 28, { f: '#fff', s: LN, rx: 4 });
+    k.t(182, y + 18, v, { sans: 1, w: 500, s: 12.5, c: T });
+  });
+
+  // Vendure server
+  k.r(510, 110, 630, 520, { f: INK, s: INK, rx: 10 });
+  k.t(540, 146, 'VENDURE SERVER', { c: AB, s: 10.5, ls: 1.6 });
+  k.t(540, 174, 'NestJS application', { sans: 1, s: 22, c: '#fff' });
+  // API ports
+  [['Shop API', '/shop-api', 230], ['Admin API', '/admin-api', 560]].forEach(([n, p, y]) => {
+    k.r(490, y - 26, 190, 52, { f: '#16161a', s: AB, rx: 6, sw: 1.5 });
+    k.t(508, y - 3, n, { sans: 1, s: 14, c: '#fff' });
+    k.t(508, y + 15, 'GraphQL ' + p, { s: 10, c: '#c9c9cc', ls: .4 });
+  });
+  // schema column between the ports
+  k.t(530, 300, 'GRAPHQL SCHEMA', { c: '#c9c9cc', s: 10, ls: 1.4 });
+  [['type', 'Product', 0], ['type', 'Order', 0], ['type', 'Customer', 0], ['extend', 'Product', 1], ['type', 'Review', 1]].forEach(([a, b, pl], i) => {
+    const y = 316 + i * 36;
+    k.r(530, y, 150, 28, { f: pl ? 'rgba(245,165,36,.12)' : '#16161a', s: pl ? AB : 'rgba(242,241,238,.22)', rx: 4 });
+    k.raw(`<text x="542" y="${y + 18}" font-size="10.5" fill="${pl ? AB : '#c9c9cc'}">${a} <tspan fill="#fff">${b}</tspan></text>`);
+  });
+  k.t(530, 516, 'plugin additions', { s: 9.5, c: AB, ls: .4 });
+  k.p('M430 230 H486', { s: T, sw: 1.5, arrow: 1 });
+  k.p('M430 560 H486', { s: T, sw: 1.5, arrow: 1 });
+
+  // core services
+  k.t(712, 214, 'CORE SERVICES', { c: '#c9c9cc', s: 10, ls: 1.4 });
+  const core = ['Catalog', 'Orders', 'Customers', 'Promotions', 'Channels', 'Payments', 'Shipping', 'Tax zones', 'Assets'];
+  core.forEach((n, i) => {
+    const x = 712 + (i % 3) * 136, y = 228 + Math.floor(i / 3) * 46;
+    k.r(x, y, 126, 36, { f: '#1f1f25', s: 'rgba(242,241,238,.16)', rx: 5 });
+    k.t(x + 12, y + 23, n, { sans: 1, w: 500, s: 13, c: '#f2f1ee' });
+  });
+
+  // plugin row
+  k.t(712, 400, 'PLUGINS / EXTEND SCHEMA, ENTITIES, SERVICES', { c: '#c9c9cc', s: 10, ls: 1.4 });
+  const plugs = [['Payment', 'provider'], ['Search', 'index'], ['Email', 'templates'], ['Custom', 'your domain']];
+  plugs.forEach(([n, s], i) => {
+    const x = 712 + i * 103, y = 414, own = i === 3;
+    k.r(x, y, 94, 82, { f: own ? AB : '#16161a', s: own ? AB : 'rgba(242,241,238,.4)', rx: 5, dash: own ? '' : '' });
+    k.p(`M${x + 34} ${y} v-6 h26 v6`, { s: own ? AB : 'rgba(242,241,238,.4)', sw: 1.5 });
+    k.t(x + 12, y + 30, n, { sans: 1, s: 13.5, c: own ? INK : '#fff' });
+    k.t(x + 12, y + 50, s, { s: 9.5, c: own ? '#3a2400' : '#c9c9cc', ls: .3 });
+  });
+  k.t(712, 540, 'Upgrades stay clean: core is', { s: 10.5, c: '#c9c9cc', ls: .3 });
+  k.t(712, 557, 'configured and extended, not forked.', { s: 10.5, c: '#c9c9cc', ls: .3 });
+
+  // job queue to worker, db
+  k.r(510, 700, 300, 120, { f: '#fff', s: T, rx: 6 });
+  k.t(530, 728, 'WORKER', { c: A, s: 10, ls: 1.4 });
+  k.t(530, 754, 'Background jobs', { sans: 1, s: 17, c: T });
+  k.t(530, 778, 'search indexing, emails,', { s: 10.5, c: M, ls: .3 });
+  k.t(530, 795, 'imports, scheduled tasks', { s: 10.5, c: M, ls: .3 });
+  k.r(840, 700, 300, 120, { f: '#f5f4f2', s: T, rx: 6 });
+  k.t(860, 728, 'DATABASE', { c: A, s: 10, ls: 1.4 });
+  k.t(860, 754, 'SQL via TypeORM', { sans: 1, s: 17, c: T });
+  k.t(860, 778, 'PostgreSQL, MySQL', { s: 10.5, c: M, ls: .3 });
+  k.t(860, 795, 'or MariaDB', { s: 10.5, c: M, ls: .3 });
+  k.p('M660 630 V696', { s: A, sw: 1.5, dash: '4 4', arrow: 1 });
+  k.pill(660, 664, 'job queue', { f: '#fff', s: A, c: A });
+  k.p('M990 630 V696', { s: T, sw: 1.5, arrow: 1, both: 1 });
+  k.p('M810 760 H836', { s: T, sw: 1.5, arrow: 1 });
+
+  k.t(60, 860, 'One schema, two APIs: customers buy through the Shop API, staff operate through the Admin API.', { s: 10.5, c: M, ls: .3 });
+});
+</script></body></html>
