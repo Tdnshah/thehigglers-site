@@ -1,0 +1,235 @@
+---
+// One horizontal row of <Card>s that scrolls sideways (Card Grid block,
+// layout = slider). Native CSS scroll-snap: touch swipe, trackpad and the
+// keyboard (focus the row, then arrow keys) all work without script. The small
+// script below only drives the prev / next buttons, dims them at the ends,
+// hides them when every card fits, and brings a tabbed-to card into view.
+//
+// `columns` = cards fully in view on desktop, plus a peek of the next one;
+// tablets show up to 2, phones about 1.15.
+import Card from "./Card.astro";
+import CardSliderControls from "./CardSliderControls.astro";
+import type { CardItem } from "./CardGrid.astro";
+
+interface Props {
+	/** Unique id for the track (buttons point at it with aria-controls). */
+	id: string;
+	items: CardItem[];
+	columns?: 1 | 2 | 3 | 4;
+	gap?: "small" | "medium" | "large";
+	hover?: "lift" | "glow" | "none";
+	reveal?: boolean;
+	imageFit?: "contain" | "cover";
+	headingLevel?: "h2" | "h3" | "h4";
+	/** Accessible name for the row (usually the section heading). */
+	label?: string | null;
+	/** Where the arrows go. "beside-heading" = the block renders them itself. */
+	arrows?: "below-left" | "below-right" | "none";
+}
+
+const { id, items, columns = 3, gap = "medium", hover = "lift", reveal = true, imageFit = "contain", headingLevel = "h3", label, arrows = "below-left" } = Astro.props;
+const GAPS = { small: "1rem", medium: "2rem", large: "3rem" };
+// Likely to fit on desktop: start with the arrows hidden (the script corrects it).
+const startHidden = items.length <= columns;
+---
+
+{
+	items.length > 0 && (
+		<div class="card-slider" data-card-slider>
+			<div
+				id={id}
+				class="card-slider__track"
+				role="region"
+				aria-roledescription="carousel"
+				aria-label={label || "Cards"}
+				tabindex="0"
+				data-slider-track
+				data-cols={columns}
+				style={`--card-gap:${GAPS[gap]}`}
+			>
+				<ul class="card-slider__list" data-hover={hover} data-card-glow>
+					{items.map((item, i) => (
+						<li class="card-slider__item" data-reveal={reveal ? "" : undefined} style={reveal ? `transition-delay:${Math.min(i, 5) * 80}ms` : undefined}>
+							<Card {...item} fit={imageFit} headingLevel={headingLevel} />
+						</li>
+					))}
+				</ul>
+			</div>
+			{items.length > 1 && arrows !== "none" && <CardSliderControls controls={id} align={arrows === "below-right" ? "right" : "left"} hidden={startHidden} class="card-slider__controls" />}
+		</div>
+	)
+}
+
+<script>
+	import { initCardGlow } from "../../scripts/card-glow";
+
+	const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+	const behavior = (): ScrollBehavior => (reduceMotion.matches ? "auto" : "smooth");
+
+	function initSlider(track: HTMLElement) {
+		if (track.dataset.sliderReady) return;
+		track.dataset.sliderReady = "1";
+
+		const prev = document.querySelectorAll<HTMLButtonElement>(`[data-slider-prev][aria-controls="${track.id}"]`);
+		const next = document.querySelectorAll<HTMLButtonElement>(`[data-slider-next][aria-controls="${track.id}"]`);
+		const groups = document.querySelectorAll<HTMLElement>(`[data-slider-controls="${track.id}"]`);
+		const items = () => Array.from(track.querySelectorAll<HTMLElement>(".card-slider__item"));
+
+		// One "page" = the cards fully in view, measured from the real layout.
+		const pageWidth = () => {
+			const [a, b] = items();
+			if (!a) return track.clientWidth;
+			const step = b ? b.offsetLeft - a.offsetLeft : a.offsetWidth;
+			const perPage = Math.max(1, Math.floor((track.clientWidth + 1) / step));
+			return perPage * step;
+		};
+
+		const setDisabled = (buttons: NodeListOf<HTMLButtonElement>, off: boolean) =>
+			buttons.forEach((btn) => btn.setAttribute("aria-disabled", String(off)));
+
+		let frame = 0;
+		const update = () => {
+			frame = 0;
+			const max = track.scrollWidth - track.clientWidth;
+			const overflows = max > 1;
+			groups.forEach((g) => (g.hidden = !overflows));
+			track.toggleAttribute("data-overflow", overflows);
+			setDisabled(prev, track.scrollLeft <= 1);
+			setDisabled(next, track.scrollLeft >= max - 1);
+		};
+		const schedule = () => {
+			if (!frame) frame = requestAnimationFrame(update);
+		};
+
+		const go = (dir: 1 | -1, btn: HTMLButtonElement) => {
+			if (btn.getAttribute("aria-disabled") === "true") return;
+			track.scrollBy({ left: dir * pageWidth(), behavior: behavior() });
+		};
+		prev.forEach((btn) => btn.addEventListener("click", () => go(-1, btn)));
+		next.forEach((btn) => btn.addEventListener("click", () => go(1, btn)));
+
+		// A card reached with Tab that is not fully in view snaps into view.
+		track.addEventListener("focusin", (e) => {
+			const item = (e.target as HTMLElement).closest<HTMLElement>(".card-slider__item");
+			if (!item) return;
+			// offsetLeft is measured from the track (position: relative).
+			const left = item.offsetLeft;
+			const right = left + item.offsetWidth;
+			if (left < track.scrollLeft || right > track.scrollLeft + track.clientWidth) {
+				const pad = parseFloat(getComputedStyle(track).paddingLeft) || 0;
+				track.scrollTo({ left: left - pad, behavior: behavior() });
+			}
+		});
+
+		track.addEventListener("scroll", schedule, { passive: true });
+		new ResizeObserver(schedule).observe(track);
+		update();
+	}
+
+	function initSliders() {
+		document.querySelectorAll<HTMLElement>("[data-slider-track]").forEach(initSlider);
+		initCardGlow();
+	}
+
+	initSliders();
+	document.addEventListener("astro:page-load", initSliders);
+</script>
+
+<style>
+	.card-slider {
+		/* Cards fully in view, plus a peek of the next one. */
+		--n: 3;
+		--peek: 0.3;
+		min-width: 0;
+	}
+
+	.card-slider__track[data-cols="1"] {
+		--n: 1;
+		--peek: 0.15;
+	}
+
+	.card-slider__track[data-cols="2"] {
+		--n: 2;
+	}
+
+	.card-slider__track[data-cols="3"] {
+		--n: 3;
+	}
+
+	.card-slider__track[data-cols="4"] {
+		--n: 4;
+	}
+
+	.card-slider__track {
+		position: relative;
+		overflow-x: auto;
+		overflow-y: hidden;
+		overscroll-behavior-x: contain;
+		scroll-snap-type: x mandatory;
+		scroll-behavior: smooth;
+		scrollbar-width: none;
+		/* Room for the lift shadow and the focus ring, which the scroll box would clip. */
+		padding: 0.75rem 0.25rem 2rem;
+		margin: -0.75rem -0.25rem 0;
+		scroll-padding-inline: 0.25rem;
+		border-radius: var(--radius-card);
+	}
+
+	.card-slider__track::-webkit-scrollbar {
+		display: none;
+	}
+
+	.card-slider__track:focus-visible {
+		outline: 2px solid var(--accent-fg, var(--color-brand));
+		outline-offset: -2px;
+	}
+
+	.card-slider__list {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: flex;
+		gap: var(--card-gap, 2rem);
+	}
+
+	.card-slider__item {
+		display: flex;
+		flex: 0 0 calc((100% - var(--card-gap, 2rem) * var(--n)) / (var(--n) + var(--peek)));
+		min-width: 0;
+		scroll-snap-align: start;
+	}
+
+	.card-slider__item > :global(.card) {
+		flex: 1;
+	}
+
+	.card-slider__controls {
+		margin-top: 0.25rem;
+	}
+
+	@media (max-width: 1000px) {
+		.card-slider__track[data-cols="4"] {
+			--n: 3;
+		}
+	}
+
+	@media (max-width: 900px) {
+		.card-slider__track[data-cols="3"],
+		.card-slider__track[data-cols="4"] {
+			--n: 2;
+		}
+	}
+
+	@media (max-width: 600px) {
+		.card-slider__track[data-cols] {
+			--n: 1;
+			--peek: 0.15;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.card-slider__track {
+			scroll-behavior: auto;
+		}
+	}
+</style>

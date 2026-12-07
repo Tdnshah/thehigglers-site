@@ -1,12 +1,15 @@
 ---
 import { normalizeHref } from "../../utils/href";
 // "Card Grid" page-layout block: optional heading, then a responsive grid of
-// cards (a repeater). Cards can use any of the Card layouts, mixed freely;
-// every part of a card except the title is optional.
+// cards (a repeater), or with layout = slider one row that scrolls sideways.
+// Cards can use any of the Card layouts, mixed freely; every part of a card
+// except the title is optional.
 import type { BlockComponentProps } from "emdash/ui";
 import type { PageLayoutBlock } from "../../../emdash-env";
 import Eyebrow from "../site/Eyebrow.astro";
 import CardGrid from "../site/CardGrid.astro";
+import CardSlider from "../site/CardSlider.astro";
+import CardSliderControls from "../site/CardSliderControls.astro";
 import SectionShell from "../site/SectionShell.astro";
 import { isStepIcon } from "../../utils/step-icons";
 
@@ -15,7 +18,7 @@ type Props = BlockComponentProps<CardGridValue>;
 
 const { value } = Astro.props;
 
-const VARIANTS = ["image-top", "image-left", "icon", "text", "highlight", "numbered", "link-row", "editorial"] as const;
+const VARIANTS = ["image-top", "image-left", "icon", "text", "highlight", "numbered", "link-row", "editorial", "image-overlay"] as const;
 type Variant = (typeof VARIANTS)[number];
 const asVariant = (v: string | null | undefined, fallback: Variant): Variant => (VARIANTS.includes(v as Variant) ? (v as Variant) : fallback);
 
@@ -27,6 +30,9 @@ const gap = pick(value.gap, ["small", "medium", "large"], "medium");
 const hover = pick(value.hover, ["lift", "glow", "none"], "lift");
 const imageFit = pick(value.image_fit, ["contain", "cover"], "contain");
 const align = pick(value.heading_align, ["left", "center", "right"], "left");
+// Slider fields were added to version 2; read them loosely so older blocks still type-check.
+const extra = value as { layout?: string | null; slider_arrows?: string | null; width?: string | null };
+const isSlider = pick(extra.layout, ["grid", "slider"], "grid") === "slider";
 
 const cards = (value.cards ?? []).filter((c) => c.title);
 const items = cards.map((c, i) => ({
@@ -49,20 +55,43 @@ const items = cards.map((c, i) => ({
 	tone: c.card_background && c.card_background !== "default" ? c.card_background : null,
 }));
 const hasHeading = Boolean(value.eyebrow || value.heading || value.description);
+// Arrows beside the heading need a heading; otherwise they go below, on the right.
+let arrows = pick(extra.slider_arrows, ["below-left", "below-right", "beside-heading"], "below-left");
+if (arrows === "beside-heading" && !hasHeading) arrows = "below-right";
+const sliderId = `card-slider-${(value._key || "").replace(/[^\w-]/g, "") || Math.random().toString(36).slice(2, 10)}`;
+const showHeadArrows = isSlider && arrows === "beside-heading" && items.length > 1;
 ---
 
 {
 	items.length > 0 && (
-		<SectionShell background={value.background} paddingTop={value.padding_top} paddingBottom={value.padding_bottom} image={value.background_image} overlay={value.image_overlay} imagePosition={value.image_position} textColor={value.text_color} width={(value as { width?: string | null }).width}>
+		<SectionShell background={value.background} paddingTop={value.padding_top} paddingBottom={value.padding_bottom} image={value.background_image} overlay={value.image_overlay} imagePosition={value.image_position} textColor={value.text_color} width={extra.width}>
 			<div class="card-grid-block">
 				{hasHeading && (
-					<header class={`card-grid-block__head card-grid-block__head--${align}`}>
-						{value.eyebrow && <Eyebrow tone="accent" class="card-grid-block__eyebrow">{value.eyebrow}</Eyebrow>}
-						{value.heading && <h2>{value.heading}</h2>}
-						{value.description && <p>{value.description}</p>}
-					</header>
+					<div class:list={["card-grid-block__top", showHeadArrows && "card-grid-block__top--arrows"]}>
+						<header class={`card-grid-block__head card-grid-block__head--${align}`}>
+							{value.eyebrow && <Eyebrow tone="accent" class="card-grid-block__eyebrow">{value.eyebrow}</Eyebrow>}
+							{value.heading && <h2>{value.heading}</h2>}
+							{value.description && <p>{value.description}</p>}
+						</header>
+						{showHeadArrows && <CardSliderControls controls={sliderId} hidden={items.length <= columns} class="card-grid-block__arrows" />}
+					</div>
 				)}
-				<CardGrid items={items} columns={columns} gap={gap} hover={hover} reveal={value.reveal !== "none"} imageFit={imageFit} headingLevel={hasHeading ? "h3" : "h2"} />
+				{isSlider ? (
+					<CardSlider
+						id={sliderId}
+						items={items}
+						columns={columns}
+						gap={gap}
+						hover={hover}
+						reveal={value.reveal !== "none"}
+						imageFit={imageFit}
+						headingLevel={hasHeading ? "h3" : "h2"}
+						label={value.heading || value.eyebrow}
+						arrows={arrows === "beside-heading" ? "none" : arrows}
+					/>
+				) : (
+					<CardGrid items={items} columns={columns} gap={gap} hover={hover} reveal={value.reveal !== "none"} imageFit={imageFit} headingLevel={hasHeading ? "h3" : "h2"} />
+				)}
 			</div>
 		</SectionShell>
 	)
@@ -79,6 +108,26 @@ const hasHeading = Boolean(value.eyebrow || value.heading || value.description);
 	.card-grid-block__head {
 		max-width: 44rem;
 		margin: 0 0 3rem;
+	}
+
+	/* Slider arrows beside the heading: heading left, arrows on the right,
+	   aligned to the heading's last line. Wraps under it on narrow screens. */
+	.card-grid-block__top--arrows {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: 1.5rem 2rem;
+		margin-bottom: 3rem;
+	}
+
+	.card-grid-block__top--arrows .card-grid-block__head {
+		flex: 1 1 24rem;
+		margin-bottom: 0;
+	}
+
+	.card-grid-block__top--arrows :global(.card-grid-block__arrows) {
+		flex: 0 0 auto;
 	}
 
 	.card-grid-block__head--center {

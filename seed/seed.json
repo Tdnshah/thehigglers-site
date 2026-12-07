@@ -1164,7 +1164,8 @@
 											"highlight",
 											"numbered",
 											"link-row",
-											"editorial"
+											"editorial",
+											"image-overlay"
 										]
 									},
 									{
@@ -1271,8 +1272,33 @@
 							}
 						},
 						{
+							"slug": "layout",
+							"label": "Design: Layout (grid = rows of cards, slider = one row that scrolls sideways)",
+							"type": "select",
+							"defaultValue": "grid",
+							"validation": {
+								"options": [
+									"grid",
+									"slider"
+								]
+							}
+						},
+						{
+							"slug": "slider_arrows",
+							"label": "Design: Slider arrow position (slider layout only)",
+							"type": "select",
+							"defaultValue": "below-left",
+							"validation": {
+								"options": [
+									"below-left",
+									"below-right",
+									"beside-heading"
+								]
+							}
+						},
+						{
 							"slug": "columns",
-							"label": "Design: Columns (cards per row on desktop)",
+							"label": "Design: Columns (cards per row on desktop; slider = cards in view)",
 							"type": "select",
 							"defaultValue": "3",
 							"validation": {
@@ -1286,7 +1312,7 @@
 						},
 						{
 							"slug": "variant",
-							"label": "Design: Default card layout",
+							"label": "Design: Default card layout (image-overlay = photo with text over it)",
 							"type": "select",
 							"defaultValue": "image-top",
 							"validation": {
@@ -1298,7 +1324,8 @@
 									"highlight",
 									"numbered",
 									"link-row",
-									"editorial"
+									"editorial",
+									"image-overlay"
 								]
 							}
 						},
