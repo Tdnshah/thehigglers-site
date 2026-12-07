@@ -69,3 +69,70 @@ Intent: C = commercial investigation, T = transactional, I = informational.
 
 ## Next measurement step
 After service pages publish: GSC page-level query report at 4 and 8 weeks; record impressions and average position per primary and long-tail term; adjust titles where impressions arrive for a different query than targeted.
+
+---
+
+# Services hierarchy update (7 December 2026)
+
+Volumes and difficulty are still **unmeasured** (no keyword tool). Targets below are judgement calls from intent, not data. New-practice keywords were not SERP-checked in this pass; check each primary term in a live search before the page publishes and validate in GSC 4 to 8 weeks after. Content agents' page briefs may refine secondary terms; the primary terms and the ownership decisions below should not change without updating this file.
+
+## Path changes for existing pages
+
+| Slug | Old path | New path |
+|---|---|---|
+| `services` | `/services` | `/services` (unchanged, rewritten as top hub) |
+| `drupal-development` | `/drupal-development` | `/services/cms/drupal/development` |
+| `drupal-migration` | `/drupal-migration` | `/services/cms/drupal/migration` |
+| `drupal-support-maintenance` | `/drupal-support-maintenance` | `/services/cms/drupal/support` |
+| `payload-cms-development` | `/payload-cms-development` | `/services/cms/payload` |
+| `ai-engineering` | `/ai-engineering` | `/services/ai` |
+| `devops-cloud-engineering` | `/devops-cloud-engineering` | `/services/devops` |
+
+All "In/Out" link notes above now mean the nested paths. Redirects: `SITE_STRUCTURE.md` section 3.
+
+## Hubs
+
+Hubs are navigational and brand-supporting. They target the category head term only and must not be optimised for any child's primary keyword (no child primary term in the hub's SEO title or H1).
+
+| Slug | Path | Primary | Secondary | Intent |
+|---|---|---|---|---|
+| `services` | `/services` | open-source engineering services | open source development company | C, brand-supporting |
+| `services-cms` | `/services/cms` | cms development services | headless cms development, enterprise cms development | C |
+| `services-drupal` | `/services/cms/drupal` | drupal agency | drupal services, drupal company | C, navigational |
+| `services-commerce` | `/services/commerce` | open source ecommerce development | headless commerce development, ecommerce replatforming services | C |
+| `services-data-analytics` | `/services/data-analytics` | data analytics consulting services | bi consulting services, dashboard development services | C |
+| `services-hosting` | `/services/hosting` | vps hosting plans | web hosting plans, cloud vps hosting, shared hosting plans (no "managed" terms: those belong to `/services/hosting/managed`) | T; generic hosting terms are dominated by large hosts, so this page converts referred and existing clients more than it ranks |
+
+## New leaf pages
+
+| Slug | Path | Primary | Secondary and long-tail |
+|---|---|---|---|
+| `drupal-white-label` | `/services/cms/drupal/white-label` | white label drupal development | drupal outsourcing for agencies, drupal white label partner, drupal subcontracting, dedicated drupal developers for agencies |
+| `commerce-vendure` | `/services/commerce/vendure` | vendure development agency | vendure developers, vendure plugin development, headless commerce with vendure |
+| `commerce-medusa` | `/services/commerce/medusa` | medusa.js development agency | medusa developers, medusa commerce development, medusa plugin and module development |
+| `commerce-magento` | `/services/commerce/magento` | magento development services | magento 2 upgrade services, magento support and maintenance, magento extension development |
+| `data-apache-superset` | `/services/data-analytics/apache-superset` | apache superset consulting | superset implementation, superset embedded dashboards, superset support |
+| `data-metabase` | `/services/data-analytics/metabase` | metabase consulting | metabase implementation, metabase embedding, self-hosted metabase setup |
+| `data-power-bi` | `/services/data-analytics/power-bi` | power bi consulting services | power bi dashboard development, power bi data modelling, hire power bi developer |
+| `data-looker` | `/services/data-analytics/looker` | looker consulting | lookml development, looker studio consultant, looker implementation |
+| `data-tableau` | `/services/data-analytics/tableau` | tableau consulting services | tableau dashboard development, tableau performance tuning, hire tableau developer |
+| `hosting-managed` | `/services/hosting/managed` | managed hosting for web applications | managed drupal hosting, managed cloud hosting, managed server support |
+
+## Cannibalisation check and decisions
+
+| # | Pages | Overlap | Decision |
+|---|---|---|---|
+| 1 | Any hub vs its children | Hub copy naturally repeats child names | Hubs target the category head term only; child names appear in body and directory cards, never in the hub's SEO title or H1 with the child's modifier ("development services", "consulting"). |
+| 2 | `/services/cms/drupal` vs `/services/cms/drupal/development` | "drupal development services", "drupal development company" | Development leaf owns both. Drupal hub owns "drupal agency" and "drupal services". If GSC shows the hub ranking for "drupal development services" above the leaf for 4 weeks, remove "development" from the hub title and description. |
+| 3 | `/services/cms/drupal/development` vs `/services/cms/drupal/white-label` | "white label drupal development" was a long-tail of development (above); "hire drupal developers" | White-label leaf owns every agency and white-label term. Development keeps "hire drupal developers" (end-client intent). Remove "white label drupal development" from the development long-tail list. |
+| 4 | `/services/cms/drupal/migration` vs posts | Migration brief lists "drupal 10 end of life" and "drupal 11 upgrade checklist" as secondary | Posts own informational terms (`drupal-10-end-of-life-what-to-do`, `drupal-10-to-11-upgrade-checklist`, `drupal-7-to-11-migrate-or-rebuild`). The page owns "drupal migration services", "drupal 11 upgrade services", "drupal 7 migration services", "drupal upgrade cost". The page may mention end of life, but its title and H1 must not target it. Same rule as before, restated for the new path. |
+| 5 | `/services/cms/drupal/support` vs `/services/hosting/managed` | "drupal hosting", "managed drupal" | Managed hosting owns hosting terms ("managed drupal hosting"). Support owns maintenance, security updates and retainers, and links to managed hosting for hosting. |
+| 6 | `/services/devops` vs `/services/hosting/managed` | "cloud hosting", "drupal hosting migration", "kubernetes" | DevOps owns project and consulting terms (CI/CD, IaC, Kubernetes, "move drupal off acquia", hosting migration as a project). Managed hosting owns ongoing "managed hosting" and "managed server" terms. |
+| 7 | `/services/cms/drupal/development` vs `/services/commerce` | "drupal commerce development" | Stays with Drupal development. The commerce practice covers Vendure, Medusa.js and Magento only. |
+| 8 | `/services/cms` vs `/services/cms/payload` | "headless cms development" | CMS hub owns the generic headless term (lightly; `POSITIONING.md` advises against a standalone headless page). Payload owns every "payload cms" term. |
+| 9 | `/services/cms/payload` vs post `drupal-cms-vs-payload-cms-choosing-the-right-foundation` | "payload cms vs drupal" was a Payload page secondary | The existing post owns it; remove from the page's targets. No new "X vs Y" pages or posts (owner decision, 7 December 2026). |
+| 10 | Commerce leaves (Vendure, Medusa, Magento) | "headless commerce", "open source ecommerce" | Hub owns the generic terms. Each leaf targets only its own platform name. No comparison content between them. |
+| 11 | `/services/data-analytics/looker` | Looker and Looker Studio are different Google products | One page for both, primary "looker consulting", Looker Studio as secondary. Split only if GSC shows separate demand. |
+| 12 | Data hub vs tool leaves | "bi consulting", "dashboard development" | Hub owns generic BI terms; leaves own "<tool> consulting/developer" terms. |
+| 13 | `/services/ai` | This map said "drupal ai integration services"; the page brief targets "AI agent development services" and "RAG development services" | Follow the page as written (generic AI agent and RAG terms, long-tail and governance-led). "drupal ai integration" becomes a secondary term and the job of post A1. Generic terms are crowded with large vendors: expect long-tail traffic first. |
+| 14 | `/services/devops` | This map said "drupal devops consulting"; the brief targets "devops consulting services" | Follow the brief; keep the Drupal angle as secondary and in posts V1 to V3. |

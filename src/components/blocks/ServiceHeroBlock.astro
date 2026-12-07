@@ -11,7 +11,9 @@ import { Image } from "emdash/ui";
 import type { PageLayoutBlock } from "../../../emdash-env";
 import Button from "../site/Button.astro";
 import Eyebrow from "../site/Eyebrow.astro";
+import Breadcrumbs from "../site/Breadcrumbs.astro";
 import { cta, hasImage, pick } from "../../utils/blocks";
+import { pageCrumbs } from "../../utils/page-tree";
 
 type HeroValue = Extract<PageLayoutBlock, { _type: "service_hero" }>;
 type Props = BlockComponentProps<HeroValue>;
@@ -20,10 +22,12 @@ const { value, index } = Astro.props;
 
 const VARIANTS = ["editorial", "split", "visual", "technical", "dark", "product", "minimal"] as const;
 const variant = pick(value.variant, VARIANTS, "split");
-const accent = pick(value.accent, ["brand", "drupal", "payload", "devops", "ai", "support"] as const, "brand");
+const accent = pick(value.accent, ["brand", "drupal", "payload", "devops", "ai", "support", "commerce", "data", "hosting"] as const, "brand");
 const first = index === 0;
 const ink = variant === "dark" || variant === "visual";
 const Heading = first ? "h1" : "h2";
+// The page's breadcrumb trail sits at the top of the first hero (set by the page route).
+const crumbs = first ? (pageCrumbs.get(Astro.request) ?? []) : [];
 
 // *words* in the headline get the practice colour.
 const headlineParts = (value.headline ?? "").split(/(\*[^*]+\*)/g).filter(Boolean).map((part) =>
@@ -64,6 +68,7 @@ const figLabel = `${String((index ?? 0) + 1).padStart(2, "0")}`;
 
 	<div class="sh__inner">
 		<div class="sh__copy">
+			{crumbs.length > 1 && <Breadcrumbs items={crumbs} class="sh__crumbs" />}
 			{
 				value.eyebrow && (
 					<p class="sh__eyebrow">
@@ -260,6 +265,14 @@ const figLabel = `${String((index ?? 0) + 1).padStart(2, "0")}`;
 	.sh__copy {
 		max-width: 40rem;
 		animation: sh-rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+	}
+
+	.sh__copy :global(.sh__crumbs) {
+		margin-bottom: clamp(1.25rem, 1rem + 1vw, 2rem);
+	}
+
+	.sh--minimal :global(.sh__crumbs) {
+		--crumbs-justify: center;
 	}
 
 	.sh__eyebrow {

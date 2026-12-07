@@ -1,5 +1,7 @@
 {
  "title": "Payload CMS Development",
+ "path": "/services/cms/payload",
+ "parent": "services-cms",
  "seo": {
   "title": "Payload CMS Development Services",
   "description": "Payload CMS development for Next.js teams: content modelling, access control, admin customisation, migration, upgrades and ongoing support."
@@ -668,7 +670,7 @@
     {
      "title": "DevOps and cloud engineering",
      "description": "Hosting, CI/CD and infrastructure for Node.js and Next.js applications, including Payload.",
-     "href": "/devops-cloud-engineering",
+     "href": "/services/devops",
      "cta_label": "View service"
     }
    ]

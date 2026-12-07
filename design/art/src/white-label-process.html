@@ -1,0 +1,88 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<meta name="art-size" content="1600x900">
+<meta name="art-alt" content="The white-label delivery model as three swimlanes: client, agency and engineering partner. The client sends a request to the agency. The agency's project lead scopes it and creates a ticket in the agency's tracker. Our engineers pick up the ticket, commit to a branch in the agency's repository and open a merge request, which the agency reviews. The approved change is deployed to the agency's staging site, the agency demos it to the client, and the client signs it off. The client and the partner never talk directly unless the agency asks, and the whole engagement sits on an NDA, non-solicitation terms and code the agency owns.">
+<link rel="stylesheet" href="_base.css">
+<style>
+  :root { --w: 1600px; --h: 900px; }
+  body { background: #fff; }
+  .dots { position: absolute; inset: 0; background-image: radial-gradient(circle, rgba(13,79,139,.14) 1px, transparent 1.2px); background-size: 24px 24px; }
+  svg { position: absolute; inset: 0; }
+</style></head>
+<body><div class="canvas">
+<div class="dots"></div>
+<svg width="1600" height="900" viewBox="0 0 1600 900"><g id="g"></g></svg>
+</div>
+<script src="_kit.js"></script>
+<script>
+document.fonts.ready.then(() => {
+  const k = kit('g'), B = '#0d4f8b', BB = '#7cc0f5', BS = '#e6f0f9', T = '#14161a', M = '#5a5d66', LN = '#e4e2dd';
+  k.t(60, 60, 'WHITE-LABEL DELIVERY / ONE CHANGE, END TO END', { c: B, ls: 1.6, s: 11 });
+  k.t(1540, 60, 'THREE PARTIES, CLEAR LINES', { c: M, a: 'end', ls: 1.6, s: 11 });
+
+  // lanes
+  const lanes = [['Client', 'talks to the agency only', 100, '#f5f4f2', T], ['Your agency', 'owns the relationship, the tools and the review', 320, BS, B], ['Our engineers', 'work inside your tools, under NDA', 540, B, '#fff']];
+  const LH = 200;
+  lanes.forEach(([n, d, y, f, c], i) => {
+    k.r(60, y, 1480, LH, { f: i === 2 ? '#0a2f52' : f, s: i === 2 ? '#0a2f52' : (i ? '#c6d4e3' : LN), rx: 10 });
+    k.r(60, y, 200, LH, { f: i === 2 ? B : (i ? '#d7e6f4' : '#eeece8'), rx: 10 });
+    k.r(240, y, 20, LH, { f: i === 2 ? B : (i ? '#d7e6f4' : '#eeece8') });
+    k.t(84, y + 36, 'LANE 0' + (i + 1), { s: 9.5, c: i === 2 ? BB : B, ls: 1.4 });
+    k.t(84, y + 66, n, { sans: 1, s: 20, c: i === 2 ? '#fff' : T });
+    const words = d.split(', ');
+    words.forEach((w, j) => k.t(84, y + 94 + j * 18, w + (j < words.length - 1 ? ',' : ''), { s: 9.5, c: i === 2 ? '#cfe3f5' : M, ls: .1 }));
+  });
+
+  // steps: [n, lane, x, title, sub]
+  const steps = [
+    [1, 0, 'Request', 'change or feature'],
+    [2, 1, 'Scope, ticket', 'in your tracker'],
+    [3, 2, 'Pick up', 'questions first'],
+    [4, 2, 'Branch, commit', 'your repository'],
+    [5, 1, 'Review', 'by your lead'],
+    [6, 2, 'Deploy', 'your staging'],
+    [7, 1, 'Demo', 'under your brand'],
+    [8, 0, 'Sign-off', 'client accepts'],
+    [9, 1, 'Release', 'to production'],
+  ];
+  const cw = 120, ch = 110;
+  const pos = (s, i) => [290 + i * 138, lanes[s[1]][2] + (LH - ch) / 2];
+  steps.forEach((s, i) => {
+    const [x, y] = pos(s, i), us = s[1] === 2;
+    k.r(x, y, cw, ch, { f: us ? 'rgba(255,255,255,.08)' : '#fff', s: us ? 'rgba(255,255,255,.4)' : (s[1] ? B : T), rx: 8, sw: 1.2 });
+    k.c(x + 24, y + 26, 11, { f: us ? BB : (s[1] ? B : T) });
+    k.t(x + 24, y + 30, String(s[0]), { s: 10.5, c: us ? '#0a2f52' : '#fff', a: 'middle', ls: 0, w: 700 });
+    k.t(x + 14, y + 68, s[2], { sans: 1, s: 13, c: us ? '#fff' : T });
+    k.t(x + 14, y + 88, s[3], { s: 9, c: us ? '#cfe3f5' : M, ls: 0 });
+    if (i < steps.length - 1) {
+      const n = steps[i + 1], [nx, ny] = pos(n, i + 1);
+      const c = us || n[1] === 2 ? BB : B;
+      if (n[1] === s[1]) k.p(`M${x + cw} ${y + ch / 2} H${nx - 2}`, { s: c, sw: 1.5, arrow: 1 });
+      else {
+        const sx = x + cw / 2, sy = ny > y ? y + ch : y;
+        k.p(`M${sx} ${sy} V${ny + ch / 2} H${nx - 2}`, { s: c, sw: 1.5, arrow: 1 });
+      }
+    }
+  });
+  // feedback loop: review back to branch
+  const [x4, y4] = pos(steps[3], 3), [x5, y5] = pos(steps[4], 4), ly = lanes[2][2] + 30;
+  k.p(`M${x5 + 20} ${y5 + ch} V${ly} H${x4 + cw - 18} V${y4 - 2}`, { s: BB, sw: 1.25, dash: '4 4', arrow: 1 });
+  k.t(x5 + 12, lanes[1][2] + LH - 16, 'changes requested', { s: 9, c: B, ls: .2, a: 'end' });
+
+  // no-contact marker on client lane
+  k.r(560, 160, 380, 80, { f: '#fff', s: '#b9b6ae', rx: 8, dash: '5 5' });
+  k.t(580, 192, 'NO DIRECT CONTACT', { s: 9.5, c: B, ls: 1.4 });
+  k.t(580, 214, 'between client and partner unless you ask', { s: 10, c: M, ls: .1 });
+
+  // terms bar
+  const terms = [['NDA', 'signed before details'], ['Non-solicitation', 'in the contract'], ['Code you own', 'in your repositories'], ['Your definition of done', 'quality gates in writing']];
+  terms.forEach(([a, b], i) => {
+    const x = 60 + i * 375;
+    k.r(x, 768, 355, 58, { f: '#fff', s: LN, rx: 6 });
+    k.c(x + 22, 797, 5, { f: B });
+    k.t(x + 38, 792, a, { sans: 1, s: 14, c: T });
+    k.t(x + 38, 810, b, { s: 9.5, c: M, ls: .1 });
+  });
+  k.t(60, 862, 'One change, end to end: your client talks to you, your lead reviews us, your staging site shows the result.', { s: 10.5, c: M, ls: .3 });
+});
+</script></body></html>

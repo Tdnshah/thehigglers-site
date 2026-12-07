@@ -1,5 +1,7 @@
 {
  "title": "DevOps and Cloud Engineering",
+ "path": "/services/devops",
+ "parent": "services",
  "seo": {
   "title": "DevOps Consulting and Cloud Engineering",
   "description": "DevOps consulting for CI/CD, infrastructure as code, Kubernetes, observability, SRE and cloud cost optimisation. Assessment-led, built in your accounts."
@@ -470,7 +472,7 @@
     {
      "title": "Book review: is The Kubernetes Bible, 2nd edition, worth your time?",
      "description": "Our take on a practical Kubernetes reference for engineers moving from containers to clusters.",
-     "href": "https://thehigglers.com/posts/book-review-is-the-kubernetes-bible-2nd-edition-worth-your-time",
+     "href": "/posts/book-review-is-the-kubernetes-bible-2nd-edition-worth-your-time",
      "cta_label": "Read the review",
      "new_tab": false
     }

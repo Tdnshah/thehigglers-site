@@ -1,0 +1,538 @@
+{
+ "title": "Medusa.js Development Services",
+ "path": "/services/commerce/medusa",
+ "parent": "services-commerce",
+ "summary": "Medusa v2 builds, custom modules and workflows, integrations and v1 to v2 migration, with infrastructure you own.",
+ "seo": {
+  "title": "Medusa.js Development Agency | Medusa v2 Builds and Migration",
+  "description": "Medusa.js development: custom modules and workflows, marketplace and B2B flows, ERP and payment integrations, Next.js storefronts and v1 to v2 migration."
+ },
+ "layout": [
+  {
+   "_type": "service_hero",
+   "variant": "product",
+   "accent": "commerce",
+   "eyebrow": "Medusa.js development",
+   "headline": "Custom commerce on Medusa, built as modules and workflows you own",
+   "subheadline": "We build and extend Medusa v2 applications: custom modules, workflows with proper rollback, marketplace and B2B flows, integrations, admin extensions and Next.js storefronts. We also move Medusa v1 projects to v2.",
+   "audience": "For product owners, engineering leads and founders building commerce that does not fit a template",
+   "primary_cta_label": "Discuss your Medusa project",
+   "primary_cta_href": "#enquiry",
+   "secondary_cta_label": "Planning a v1 to v2 migration?",
+   "secondary_cta_href": "#v2-migration",
+   "image": "art:medusa-hero",
+   "image_caption": "A Medusa application as building blocks: API routes call workflows, workflows call commerce modules, and the admin and storefront sit on top.",
+   "highlights": [
+    {
+     "label": "Medusa v2"
+    },
+    {
+     "label": "Custom modules"
+    },
+    {
+     "label": "Workflows"
+    },
+    {
+     "label": "Marketplaces and B2B"
+    },
+    {
+     "label": "Next.js storefronts"
+    }
+   ],
+   "proof_note": "Senior TypeScript engineers. Your repository, your cloud account, your data."
+  },
+  {
+   "_type": "audience_section",
+   "eyebrow": "Who this is for",
+   "heading": "Three starting points we see most",
+   "description": "The first step depends on where you are. We begin there.",
+   "roles": [
+    {
+     "role": "Teams outgrowing a template platform",
+     "concern": "Checkout, pricing or fulfilment rules need workarounds, apps and scripts, and you no longer control your own data model.",
+     "we_help": "A requirements and integration map, a Medusa architecture that puts those rules in workflows, and a phased move that protects revenue."
+    },
+    {
+     "role": "Founders and product teams building something new",
+     "concern": "A marketplace, subscription, rental or B2B model that standard carts were not designed for.",
+     "we_help": "Custom modules and data models linked to Medusa's commerce modules, built in increments you can show customers early."
+    },
+    {
+     "role": "Teams on Medusa v1 or an inherited v2 codebase",
+     "concern": "v1 gets security and critical fixes only, and a v2 codebase with logic scattered outside workflows is hard to change safely.",
+     "we_help": "A readiness review, then a planned migration or refactor with data mapping, tests and a rehearsed cutover."
+    }
+   ]
+  },
+  {
+   "_type": "problem_solution",
+   "eyebrow": "Common problems",
+   "heading": "Where Medusa projects go wrong, and how we fix them",
+   "description": "Medusa v2 gives you modules and workflows for a reason. Most production problems trace back to code that bypasses them.",
+   "background": "soft",
+   "items": [
+    {
+     "problem": "Business logic in API routes",
+     "impact": "Multi-step operations such as order, payment and ERP updates fail halfway and leave data inconsistent, with no clean way to retry.",
+     "solution": "Logic moved into workflows with compensation steps, so a failed step rolls back what came before and can be retried safely."
+    },
+    {
+     "problem": "Integrations without idempotency",
+     "impact": "Webhook retries create duplicate orders or refunds; ERP sync double-counts stock.",
+     "solution": "Idempotency keys, event subscribers, scheduled jobs and reconciliation reports for every external system."
+    },
+    {
+     "problem": "Custom data bolted onto core tables",
+     "impact": "Upgrades break, and queries across products, sellers and customers get slow and fragile.",
+     "solution": "Custom modules with their own data models, joined to commerce modules through module links, as Medusa intends."
+    },
+    {
+     "problem": "Production set up like local development",
+     "impact": "In-memory events, cache and workflow storage lose work on restart, and long-running jobs stall the server.",
+     "solution": "Redis-backed infrastructure modules, separate server and worker processes, pooled PostgreSQL and monitoring."
+    },
+    {
+     "problem": "Enterprise features assumed to be free",
+     "impact": "Plans rely on RBAC, SSO or audit logs, then procurement finds they need a commercial agreement.",
+     "solution": "Licence and feature check in discovery, so the plan either budgets for the commercial terms or designs around them."
+    }
+   ]
+  },
+  {
+   "_type": "card_grid",
+   "eyebrow": "What we do",
+   "heading": "Medusa.js development services",
+   "description": "Pick the pieces you need. Everything is TypeScript, tested and documented in your repository.",
+   "variant": "numbered",
+   "columns": "3",
+   "cards": [
+    {
+     "title": "Medusa implementation",
+     "description": "New Medusa v2 applications from discovery to launch: modules, workflows, admin, storefront, hosting and handover."
+    },
+    {
+     "title": "Custom modules and data models",
+     "description": "Sellers, subscriptions, rentals, quotes or anything else your model needs, linked to Medusa's commerce modules."
+    },
+    {
+     "title": "Workflow engineering",
+     "description": "Multi-step processes with compensation, long-running workflows for approvals and fulfilment, and hooks into core flows."
+    },
+    {
+     "title": "Marketplace and multi-vendor",
+     "description": "Seller onboarding, order splitting, commissions and payouts, designed around your marketplace rules."
+    },
+    {
+     "title": "B2B commerce",
+     "description": "Company accounts, customer-specific price lists, quotes, approvals and invoice payment terms."
+    },
+    {
+     "title": "Integrations",
+     "description": "ERP, PIM, OMS, payments, tax, search and carriers through providers, subscribers and scheduled jobs."
+    },
+    {
+     "title": "Admin extensions",
+     "description": "Widgets and custom routes in Medusa Admin, so operations teams work in one place."
+    },
+    {
+     "title": "Next.js storefronts",
+     "description": "Storefronts built from the Next.js starter or from scratch, with caching, search and checkout tuned for your catalogue."
+    },
+    {
+     "title": "Upgrades and support",
+     "description": "Regular v2 minor upgrades, security updates and a support retainer with agreed response times."
+    }
+   ]
+  },
+  {
+   "_type": "architecture_section",
+   "eyebrow": "Architecture",
+   "heading": "How a Medusa v2 application fits together",
+   "description": "Medusa is a headless commerce platform. Storefronts and the admin call API routes, API routes run workflows, and workflows use isolated commerce and infrastructure modules. PostgreSQL is the supported database.",
+   "image": "art:commerce-architecture",
+   "image_caption": "Reference architecture: storefronts and apps call the commerce API; the commerce server owns catalogue, pricing and orders; background workers sync ERP, PIM, search and payments.",
+   "layout": "image_full",
+   "callouts": [
+    {
+     "title": "API routes",
+     "description": "Thin HTTP handlers for the storefront, admin and partners. They validate input and call workflows."
+    },
+    {
+     "title": "Workflows",
+     "description": "Where business logic lives. Each step can define compensation, so failures roll back cleanly."
+    },
+    {
+     "title": "Commerce modules",
+     "description": "Cart, order, product, pricing, inventory, payment, fulfilment, tax and more, each owning its own data."
+    },
+    {
+     "title": "Custom modules and links",
+     "description": "Your own domain models, linked to commerce modules without editing them."
+    },
+    {
+     "title": "Infrastructure modules",
+     "description": "Events, cache, locking and the workflow engine, backed by Redis in production."
+    },
+    {
+     "title": "Server and worker",
+     "description": "Request handling and background jobs run as separate processes so long jobs never slow checkout."
+    }
+   ]
+  },
+  {
+   "_type": "rich_text",
+   "content": [
+    {
+     "_type": "block",
+     "style": "h2",
+     "children": [
+      {
+       "_type": "span",
+       "text": "Medusa v1 to v2: a migration, not an upgrade",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "style": "normal",
+     "children": [
+      {
+       "_type": "span",
+       "text": "Medusa 2.0, released in October 2024, is a rewrite of the architecture with breaking changes across most areas. The Medusa team has said v1 receives security and critical fixes only. If you run v1, plan the move as a migration project with these steps.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "style": "normal",
+     "listItem": "number",
+     "level": 1,
+     "children": [
+      {
+       "_type": "span",
+       "text": "Inventory custom services, subscribers, plugins, payment providers and storefront calls.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "style": "normal",
+     "listItem": "number",
+     "level": 1,
+     "children": [
+      {
+       "_type": "span",
+       "text": "Map each to its v2 equivalent: workflow, module, module link, provider or admin extension.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "style": "normal",
+     "listItem": "number",
+     "level": 1,
+     "children": [
+      {
+       "_type": "span",
+       "text": "Write repeatable data migration scripts for products, customers, orders and custom data, with validation reports.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "style": "normal",
+     "listItem": "number",
+     "level": 1,
+     "children": [
+      {
+       "_type": "span",
+       "text": "Update the storefront to the v2 Store API, then rehearse the cutover on a copy of production data.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "style": "normal",
+     "listItem": "number",
+     "level": 1,
+     "children": [
+      {
+       "_type": "span",
+       "text": "Cut over with a short freeze, monitor closely and keep a rollback plan for the first days.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "style": "normal",
+     "children": [
+      {
+       "_type": "span",
+       "text": "A readiness review tells you the size of each step before you commit.",
+       "marks": []
+      }
+     ]
+    }
+   ],
+   "anchor": "v2-migration"
+  },
+  {
+   "_type": "process_steps",
+   "eyebrow": "How we work",
+   "heading": "How a Medusa engagement runs",
+   "description": "Timings are estimates for a typical build. We engineer with AI-assisted tooling and human review on every change; integrations, data and your review cycles usually set the pace.",
+   "style": "timeline",
+   "background": "soft",
+   "steps": [
+    {
+     "phase": "Weeks 1 to 2 (estimate)",
+     "title": "Discovery",
+     "description": "Business rules, integrations, data and the licence and hosting decisions, written down and agreed.",
+     "deliverable": "Architecture and delivery plan"
+    },
+    {
+     "phase": "Weeks 2 to 3 (estimate)",
+     "title": "Walking skeleton",
+     "description": "Repository, CI, environments, core modules and a thin checkout running end to end on staging.",
+     "deliverable": "Checkout on staging"
+    },
+    {
+     "phase": "Weeks 3 to 10 (estimate)",
+     "title": "Modules, workflows and integrations",
+     "description": "Custom modules, workflows, providers, admin extensions and storefront in reviewed increments.",
+     "deliverable": "Demo every one to two weeks"
+    },
+    {
+     "phase": "Weeks 10 to 12 (estimate)",
+     "title": "Data, load and failure testing",
+     "description": "Data migration rehearsals, load tests, payment and webhook failure tests, and a cutover plan.",
+     "deliverable": "Test report and cutover runbook"
+    },
+    {
+     "phase": "Launch and after",
+     "title": "Launch and hypercare",
+     "description": "Go-live, close monitoring, fixes and handover, then optional ongoing support.",
+     "deliverable": "Handover documentation"
+    }
+   ]
+  },
+  {
+   "_type": "tech_stack",
+   "eyebrow": "Technology",
+   "heading": "The stack around a Medusa project",
+   "description": "We follow Medusa's documented patterns and keep dependencies few and maintained.",
+   "groups": [
+    {
+     "label": "Medusa core",
+     "items": "Medusa v2, TypeScript, Node.js LTS, workflows, commerce modules, module links, Medusa Admin"
+    },
+    {
+     "label": "Data and infrastructure",
+     "items": "PostgreSQL, Redis, object storage, connection pooling"
+    },
+    {
+     "label": "Storefront",
+     "items": "Next.js, React, Medusa JS SDK, Astro"
+    },
+    {
+     "label": "Payments and tax",
+     "items": "Stripe, other payment providers via custom providers, tax services"
+    },
+    {
+     "label": "Search and content",
+     "items": "Meilisearch, Algolia, OpenSearch, Payload, Drupal"
+    },
+    {
+     "label": "Delivery",
+     "items": "Docker, GitHub Actions, AWS, Google Cloud, Azure, Medusa Cloud"
+    }
+   ]
+  },
+  {
+   "_type": "engagement_models",
+   "eyebrow": "Engagement models",
+   "heading": "Four ways to start",
+   "description": "Durations are estimates and depend on scope, integrations and decision speed.",
+   "models": [
+    {
+     "name": "Readiness review",
+     "best_for": "Teams evaluating Medusa, planning a v1 to v2 migration, or worried about an existing v2 codebase.",
+     "includes": "Requirements and integration map\nCode and architecture review\nLicence and hosting check\nWritten report with options and estimates",
+     "commitment": "Fixed scope, 1 to 2 weeks (estimate)",
+     "cta_label": "Request a review",
+     "cta_href": "#enquiry",
+     "featured": true
+    },
+    {
+     "name": "Medusa build",
+     "best_for": "New commerce applications, marketplaces and B2B platforms.",
+     "includes": "Discovery and architecture\nModules, workflows and integrations\nStorefront and admin extensions\nLaunch and handover",
+     "commitment": "Phased delivery, typically 8 to 16 weeks (estimate)",
+     "cta_label": "Discuss a build",
+     "cta_href": "#enquiry",
+     "featured": false
+    },
+    {
+     "name": "v1 to v2 migration",
+     "best_for": "Live Medusa v1 stores that need to move to a supported architecture.",
+     "includes": "Customisation inventory and mapping\nData migration scripts and rehearsals\nStorefront API update\nCutover and rollback plan",
+     "commitment": "Fixed scope after review, typically 6 to 12 weeks (estimate)",
+     "cta_label": "Plan the migration",
+     "cta_href": "#enquiry",
+     "featured": false
+    },
+    {
+     "name": "Dedicated engineers and support",
+     "best_for": "Product teams needing ongoing Medusa capacity, upgrades and on-call help.",
+     "includes": "Senior engineers in your workflow\nMinor upgrades and security updates\nAgreed response times\nMonthly report",
+     "commitment": "Monthly, minimum term agreed up front",
+     "cta_label": "Talk about capacity",
+     "cta_href": "#enquiry",
+     "featured": false
+    }
+   ]
+  },
+  {
+   "_type": "case_studies",
+   "eyebrow": "Capability examples",
+   "heading": "Typical Medusa engagement shapes",
+   "description": "These describe the kind of work we take on and how we approach it. They are illustrative, not client projects.",
+   "items": [
+    {
+     "kind": "capability_example",
+     "sector": "Marketplace",
+     "title": "A multi-vendor marketplace with split orders",
+     "challenge": "Independent sellers list products; one customer cart spans several sellers, each with their own fulfilment and payout.",
+     "approach": "A seller module linked to products and orders, a checkout workflow that splits orders per seller with compensation steps, and seller views in the admin.",
+     "outcome": "Typical shape: each seller sees only their orders, and a failed payout or fulfilment step rolls back without manual clean-up.",
+     "tags": "Custom modules, Workflows, Marketplace, Admin"
+    },
+    {
+     "kind": "capability_example",
+     "sector": "D2C brand",
+     "title": "Moving off a template platform without losing search traffic",
+     "challenge": "A brand has outgrown its hosted platform's checkout and subscription limits but cannot afford a dip in organic traffic.",
+     "approach": "Data migration scripts, a Next.js storefront keeping the URL structure where possible, a full redirect map and a rehearsed cutover.",
+     "outcome": "Typical shape: custom checkout and subscription logic the team owns, with redirects verified before launch.",
+     "tags": "Replatforming, Next.js, SEO, Data migration"
+    },
+    {
+     "kind": "capability_example",
+     "sector": "Existing Medusa v1 store",
+     "title": "Planned v1 to v2 migration",
+     "challenge": "A live v1 store with custom services and a custom payment provider needs to reach a supported architecture.",
+     "approach": "Inventory and mapping to v2 workflows and providers, repeatable data migration with validation, storefront update, and two cutover rehearsals.",
+     "outcome": "Typical shape: a short, planned freeze rather than an open-ended rebuild.",
+     "tags": "Migration, Workflows, Providers, Cutover"
+    }
+   ]
+  },
+  {
+   "_type": "cta_band",
+   "style": "call",
+   "eyebrow": "Talk to an engineer",
+   "heading": "Have a Medusa build or migration in mind?",
+   "description": "Tell us what you sell, what is in the way and when it matters. We reply with questions and a suggested first step.",
+   "primary_cta_label": "Discuss your Medusa project",
+   "primary_cta_href": "#enquiry",
+   "secondary_cta_label": "Get the replatforming checklist",
+   "secondary_cta_href": "#commerce-replatforming-checklist",
+   "reassurance": "A senior engineer reads every enquiry and replies personally."
+  },
+  {
+   "_type": "faq_section",
+   "heading": "Medusa.js questions we hear most",
+   "cta_label": "Ask us something else",
+   "cta_href": "#enquiry",
+   "items": [
+    {
+     "question": "Is Medusa ready for production?",
+     "answer": "Medusa v2 has been released since October 2024 and ships frequent releases. Production readiness depends on design choices too: logic in workflows with compensation, idempotent integrations, Redis-backed infrastructure modules and tested upgrades. We build for those from day one."
+    },
+    {
+     "question": "Is Medusa free?",
+     "answer": "The repository is MIT licensed, except Enterprise Edition materials (currently RBAC, OIDC single sign-on and audit logs), which need a commercial agreement with Medusa. We check which features you need during discovery."
+    },
+    {
+     "question": "We are on Medusa v1. Can you upgrade us?",
+     "answer": "Yes, but treat it as a migration. v2 is a rewrite, so custom services, subscribers and plugins are mapped to workflows, modules and providers, and data is migrated with scripts we rehearse before cutover."
+    },
+    {
+     "question": "Where should we host Medusa?",
+     "answer": "Medusa Cloud, or your own infrastructure on AWS, Google Cloud or Azure. Self-hosting needs PostgreSQL, Redis, object storage and separate server and worker processes. We set it up as code in your account, or deploy to Medusa Cloud if you prefer managed hosting."
+    },
+    {
+     "question": "Can Medusa handle B2B and marketplaces?",
+     "answer": "Yes, through custom modules and workflows. Company accounts, quotes, price lists, sellers and order splitting are built around your rules rather than configured from a fixed menu, so discovery matters."
+    },
+    {
+     "question": "Do we have to use the Next.js starter?",
+     "answer": "No. It is a good starting point, and any front end can use Medusa's APIs. We choose based on your team, content needs and hosting."
+    },
+    {
+     "question": "How long does a Medusa build take?",
+     "answer": "Focused builds are often 8 to 16 weeks (estimate). Integrations, data migration and your review cycles move that more than storefront pages. A readiness review gives you a written estimate with assumptions."
+    },
+    {
+     "question": "Will we be locked in to you?",
+     "answer": "No. Code is in your repository, infrastructure in your account and data in your PostgreSQL database. We document modules and workflows so your team or another partner can continue."
+    }
+   ]
+  },
+  {
+   "_type": "lead_magnet",
+   "eyebrow": "Free checklist",
+   "title": "Ecommerce replatforming checklist",
+   "description": "A platform-neutral checklist for teams planning a new platform, a rebuild or a migration. Use it to brief stakeholders and test a plan before budget is committed.",
+   "contents": "Business case and success measures\nRequirements: catalogue, pricing, checkout, B2B\nIntegration inventory: ERP, PIM, payments, tax, search\nData migration: customers, orders, products, URLs\nSEO and redirects\nPerformance, security and PCI scope\nCutover, rollback and hypercare",
+   "cover_image": "art:resource-commerce",
+   "resource_id": "commerce-replatforming-checklist",
+   "file_url": "/resources/commerce-replatforming-checklist.pdf",
+   "form": "resource-request",
+   "button_label": "Send me the checklist"
+  },
+  {
+   "_type": "card_grid",
+   "eyebrow": "Related",
+   "heading": "Related services",
+   "variant": "link-row",
+   "columns": "1",
+   "cards": [
+    {
+     "title": "Commerce engineering",
+     "description": "All commerce platforms and services in one place.",
+     "href": "/services/commerce",
+     "cta_label": "View commerce"
+    },
+    {
+     "title": "DevOps and cloud engineering",
+     "description": "Infrastructure as code, CI/CD and monitoring for Node.js servers, workers, PostgreSQL and Redis.",
+     "href": "/services/devops",
+     "cta_label": "View service"
+    },
+    {
+     "title": "AI engineering",
+     "description": "Product data enrichment, search and support workflows with review steps built in.",
+     "href": "/services/ai",
+     "cta_label": "View service"
+    }
+   ]
+  },
+  {
+   "_type": "form_section",
+   "eyebrow": "Start a conversation",
+   "heading": "Tell us about your Medusa project",
+   "description": "Evaluating, building, migrating or already live: tell us where you are. A senior engineer will reply with questions and a suggested next step. We use your details only to respond to this enquiry.",
+   "form": "project-enquiry",
+   "service": "commerce",
+   "success_heading": "Thank you, {name}."
+  }
+ ]
+}

@@ -1,0 +1,348 @@
+{
+ "title": "Looker Development Services",
+ "path": "/services/data-analytics/looker",
+ "parent": "services-data-analytics",
+ "summary": "LookML modelling, Explore design, BigQuery cost control and embedded Looker for Google Cloud teams, plus Data Studio reports where they fit.",
+ "seo": {
+  "title": "Looker Development Services and LookML Consulting",
+  "description": "Looker development services: LookML modelling, Explore design, BigQuery performance and cost, embedded analytics and Data Studio reporting."
+ },
+ "layout": [
+  {
+   "_type": "service_hero",
+   "variant": "dark",
+   "accent": "data",
+   "eyebrow": "Looker development",
+   "headline": "A semantic layer your whole company can build on.",
+   "subheadline": "Looker's strength is LookML: metrics, joins and access rules defined once, in code, under version control. We design and clean up LookML projects, make Explores people can navigate, keep warehouse costs in check and embed governed analytics in your products.",
+   "audience": "For Google Cloud data teams, analytics engineers and product teams",
+   "primary_cta_label": "Talk to a LookML developer",
+   "primary_cta_href": "#enquiry",
+   "secondary_cta_label": "Get the BI requirements template",
+   "secondary_cta_href": "#bi-dashboard-requirements-template",
+   "image": "art:looker-hero",
+   "image_caption": "Views, joins and measures defined in a version-controlled model, feeding Explores, dashboards and embedded content.",
+   "highlights": [
+    { "label": "LookML modelling" },
+    { "label": "Explore design" },
+    { "label": "BigQuery performance and cost" },
+    { "label": "Signed embedding" },
+    { "label": "Data Studio reports" }
+   ],
+   "proof_note": "Metrics as code, reviewed in pull requests, deployed like software."
+  },
+  {
+   "_type": "problem_solution",
+   "eyebrow": "Problems we fix",
+   "heading": "When the semantic layer stops helping",
+   "description": "LookML projects grow quickly. Without structure, the layer meant to create one truth starts creating several.",
+   "items": [
+    {
+      "problem": "A LookML project nobody wants to touch",
+      "impact": "Hundreds of views, copied explores and measures with near-identical names. Every change risks breaking a dashboard somewhere.",
+      "solution": "A refactor into clear layers with refinements and extends, naming conventions, a content validator pass, and data tests so changes are checked before deploy."
+    },
+    {
+      "problem": "Explores people can't navigate",
+      "impact": "Business users see every field from every table, pick the wrong one and stop trusting self-serve.",
+      "solution": "Purpose-built Explores per question area, hidden technical fields, clear labels and descriptions, and joins that match how the business thinks."
+    },
+    {
+      "problem": "Wrong totals from joins",
+      "impact": "Fan-out joins double count revenue in some views, and nobody notices until finance compares figures.",
+      "solution": "Correct primary keys and relationships on every join, symmetric aggregate checks, and tests that compare key measures with trusted totals."
+    },
+    {
+      "problem": "Slow dashboards and a rising warehouse bill",
+      "impact": "Dashboards scan full tables on every refresh. BigQuery or Snowflake costs climb while load times get worse.",
+      "solution": "Partition and cluster-aware modelling, aggregate awareness, persistent derived tables only where they earn their keep, and caching policies tied to data freshness."
+    },
+    {
+      "problem": "Embedding without a clear security model",
+      "impact": "Customer-facing content relies on ad hoc filters, and adding a new customer means manual set-up.",
+      "solution": "Signed embedding with user attributes and access filters, model-level permissions and an automated onboarding path for new tenants."
+    },
+    {
+      "problem": "Governed and ad hoc reporting drifting apart",
+      "impact": "Teams build their own Data Studio reports on raw tables, and the numbers no longer match governed Looker content.",
+      "solution": "Agree which questions belong in governed Looker content and which suit quick Data Studio reports, and point both at the same modelled data."
+    }
+   ]
+  },
+  {
+   "_type": "architecture_section",
+   "eyebrow": "How it fits together",
+   "heading": "One model, many ways to consume it",
+   "description": "We keep transformation in the warehouse and business meaning in LookML. Each layer has one job, so changes stay small and testable.",
+   "image": "art:data-architecture",
+   "image_caption": "Sources land in BigQuery, dbt models shape them, LookML defines business meaning, and Explores, dashboards, embedded views and assistants consume it.",
+   "layout": "image_full",
+   "callouts": [
+    {
+      "title": "Land and model in the warehouse",
+      "description": "Raw data lands in BigQuery or your warehouse and is shaped by tested transformation models, often in dbt or Dataform."
+    },
+    {
+      "title": "Define meaning in LookML",
+      "description": "Dimensions, measures, joins and access rules live in LookML, version-controlled in Git and reviewed in pull requests."
+    },
+    {
+      "title": "Validate before deploy",
+      "description": "LookML and content validation plus data tests run before changes reach production, so broken fields don't reach users."
+    },
+    {
+      "title": "Consume everywhere",
+      "description": "Explores and dashboards for staff, signed embedding for customers, and conversational or AI features that answer from the same definitions."
+    },
+    {
+      "title": "Watch cost and usage",
+      "description": "Query usage and warehouse cost reviewed regularly, with unused content and expensive queries addressed first."
+    }
+   ]
+  },
+  {
+   "_type": "card_grid",
+   "_version": 2,
+   "eyebrow": "What we do",
+   "heading": "Looker services",
+   "columns": "3",
+   "variant": "highlight",
+   "gap": "medium",
+   "background": "soft",
+   "cards": [
+    {
+      "title": "LookML development",
+      "description": "New models and projects designed for growth: layered views, refinements, clear naming and documentation."
+    },
+    {
+      "title": "LookML refactoring and testing",
+      "description": "Untangle an inherited project, remove duplication, fix join logic and add data tests and validation to the release flow."
+    },
+    {
+      "title": "Explore and dashboard design",
+      "description": "Explores built around real questions, and dashboards that lead with decisions rather than every available chart."
+    },
+    {
+      "title": "Performance and warehouse cost",
+      "description": "Aggregate awareness, derived table strategy, caching and query review against your BigQuery or Snowflake bill."
+    },
+    {
+      "title": "Embedded Looker",
+      "description": "Signed embedding with user attributes, access filters and theming, built into your application's sign-in flow."
+    },
+    {
+      "title": "Data Studio reporting",
+      "description": "Reports in Data Studio (formerly Looker Studio) for quick, shareable views, built on the same modelled data."
+    }
+   ]
+  },
+  {
+   "_type": "tech_stack",
+   "eyebrow": "Stack",
+   "heading": "Tools around a typical Looker estate",
+   "description": "Most of our Looker work sits on Google Cloud, but LookML connects to many warehouses.",
+   "groups": [
+    { "label": "Warehouses", "items": "BigQuery, Snowflake, Amazon Redshift, PostgreSQL, Databricks" },
+    { "label": "Transformation", "items": "dbt, Dataform, scheduled queries" },
+    { "label": "Ingestion", "items": "BigQuery Data Transfer Service, Datastream, Airbyte, Fivetran, dlt" },
+    { "label": "Looker development", "items": "LookML, Git, Looker API, Looker Embed SDK, content validator" },
+    { "label": "Reporting", "items": "Looker dashboards, Data Studio, Data Studio Pro, Google Sheets" },
+    { "label": "Identity and access", "items": "Google Cloud IAM, SAML or OIDC single sign-on, user attributes, access filters" }
+   ]
+  },
+  {
+   "_type": "case_studies",
+   "eyebrow": "Capability examples",
+   "heading": "Typical Looker engagements",
+   "description": "These describe the kind of work we take on and how we approach it. They are illustrative, not reports of specific client results.",
+   "items": [
+    {
+      "kind": "capability_example",
+      "sector": "Scale-up on Google Cloud",
+      "title": "Refactoring an inherited LookML project",
+      "challenge": "Three analysts built the project over several years. Revenue is defined in four views, two explores double count orders, and changes regularly break dashboards.",
+      "approach": "Map field usage, consolidate base views with refinements, fix primary keys and join relationships, add data tests for key measures and remove unused content with owners' agreement.",
+      "outcome": "The aim is one definition per core metric, a smaller project that new analysts can follow, and changes validated before they reach users.",
+      "tags": "LookML, Refactoring, Data tests"
+    },
+    {
+      "kind": "capability_example",
+      "sector": "Marketplace",
+      "title": "Bringing BigQuery cost back under control",
+      "challenge": "Dashboards that refresh every few minutes scan full event tables, and the warehouse bill has grown faster than usage.",
+      "approach": "Review the most expensive queries, align models with partitioning and clustering, add aggregate tables Looker can use automatically and set caching to match data freshness.",
+      "outcome": "The output is a ranked list of cost drivers with fixes applied in order and query cost tracked per dashboard from then on.",
+      "tags": "BigQuery, Aggregate awareness, Caching"
+    },
+    {
+      "kind": "capability_example",
+      "sector": "B2B SaaS",
+      "title": "Governed analytics for every customer",
+      "challenge": "Customers ask for analytics in the product. The data team wants the same metrics customers see to match internal reporting.",
+      "approach": "Signed embedding from the application's backend, user attributes carrying the tenant, access filters in the model, and an automated onboarding script for new customers.",
+      "outcome": "The design goal is customer-facing analytics that share definitions with internal reporting, with each customer limited to their own data.",
+      "tags": "Signed embedding, Access filters, Multi-tenant"
+    }
+   ]
+  },
+  {
+   "_type": "process_steps",
+   "eyebrow": "How we work",
+   "heading": "Model review, then incremental change",
+   "description": "Durations are estimates for a mid-sized LookML project.",
+   "style": "columns",
+   "steps": [
+    {
+      "phase": "Week 1",
+      "title": "Model and usage review",
+      "description": "Read the LookML, map which fields and content are actually used, and check join logic, derived tables and warehouse cost.",
+      "deliverable": "Findings and refactor plan"
+    },
+    {
+      "phase": "Week 2",
+      "title": "Definitions",
+      "description": "Agree core metric definitions with their owners using our requirements template, and decide the target project structure.",
+      "deliverable": "Metric catalogue"
+    },
+    {
+      "phase": "Weeks 3 onwards",
+      "title": "Refactor and build",
+      "description": "Changes in small pull requests on development branches, validated and tested before each deploy to production.",
+      "deliverable": "Cleaner model and new content"
+    },
+    {
+      "phase": "Final week",
+      "title": "Handover",
+      "description": "Style guide, contribution workflow and a walkthrough, so your analysts keep the project in shape.",
+      "deliverable": "LookML style guide and runbook"
+    }
+   ]
+  },
+  {
+   "_type": "engagement_models",
+   "eyebrow": "Ways to engage",
+   "heading": "Engagement models",
+   "description": "All durations are estimates. We confirm scope, timeline and price in writing after the first call.",
+   "models": [
+    {
+      "name": "LookML health check",
+      "best_for": "Teams whose Looker project has grown hard to change, slow or expensive.",
+      "includes": "Project structure and join review\nField and content usage analysis\nPerformance and warehouse cost review\nPrioritised refactor plan",
+      "commitment": "Fixed scope, about 1 to 2 weeks (estimate)",
+      "cta_label": "Request a health check",
+      "cta_href": "#enquiry",
+      "featured": true
+    },
+    {
+      "name": "Model build or refactor",
+      "best_for": "New Looker implementations, new business domains or a structured clean-up.",
+      "includes": "Metric definitions with owners\nLookML development in Git\nExplores and dashboards\nData tests and validation in the release flow\nStyle guide and handover",
+      "commitment": "Scoped per project, typically 3 to 8 weeks (estimate)",
+      "cta_label": "Discuss a project",
+      "cta_href": "#enquiry",
+      "featured": false
+    },
+    {
+      "name": "Embedded Looker",
+      "best_for": "Product teams adding governed analytics to their application.",
+      "includes": "Tenancy and access design\nSigned embedding integration\nTheming and content\nTenant onboarding automation",
+      "commitment": "Scoped per project, typically 4 to 8 weeks (estimate)",
+      "cta_label": "Scope embedding",
+      "cta_href": "#enquiry",
+      "featured": false
+    }
+   ]
+  },
+  {
+   "_type": "proof_points",
+   "eyebrow": "Worth knowing",
+   "heading": "Recent changes in Google's BI products",
+   "items": [
+    {
+      "value": "11 Apr 2026",
+      "label": "Google renamed Looker Studio back to Data Studio, with Data Studio Pro for teams. Existing reports moved over without action",
+      "note": "Source: Google Cloud blog. Recheck before publishing."
+    },
+    {
+      "value": "3 editions",
+      "label": "Looker (Google Cloud core) is offered in Standard, Enterprise and Embed editions on annual commitments",
+      "note": "Source: cloud.google.com/looker/pricing"
+    },
+    {
+      "value": "LookML",
+      "label": "Google positions Looker as its enterprise BI platform built around a central semantic model",
+      "note": "Source: Google Cloud blog, April 2026"
+    }
+   ]
+  },
+  {
+   "_type": "faq_section",
+   "_version": 1,
+   "heading": "Questions about Looker work",
+   "items": [
+    {
+      "question": "Are you a Google Cloud partner?",
+      "answer": "We don't claim Google Cloud partner status or certifications. We work in your Google Cloud project and Looker instance under your access policies, and you own the LookML, content and data."
+    },
+    {
+      "question": "What happened to Looker Studio?",
+      "answer": "Google renamed it back to Data Studio in April 2026, and the paid edition is Data Studio Pro. Existing reports carried over. Looker itself, with LookML, remains Google's enterprise BI platform. We build in both where each fits."
+    },
+    {
+      "question": "Do we need to rebuild our LookML project to fix it?",
+      "answer": "Rarely. Most projects can be improved in place with refinements, consolidated views and fixed joins, released in small pull requests. We recommend a rebuild only when the review shows it is cheaper."
+    },
+    {
+      "question": "How do you work with our analysts?",
+      "answer": "In your Git repository, through development mode and pull requests, following or establishing your conventions. Your analysts review our changes and we review theirs if you want a second pair of eyes."
+    },
+    {
+      "question": "Can you reduce our BigQuery costs?",
+      "answer": "Often. Full table scans from dashboards, missing partition filters and over-eager refreshes are common causes. We measure the expensive queries first, so you see the cost drivers before we change anything. We don't promise savings before measuring."
+    },
+    {
+      "question": "Can we use conversational analytics or AI features with Looker?",
+      "answer": "Google offers conversational and AI features that answer from Looker's semantic model. They work best when field names, descriptions and measures are clear and correct, which is the foundation we build."
+    },
+    {
+      "question": "Does dbt replace LookML?",
+      "answer": "They do different jobs. dbt or Dataform shapes tables in the warehouse; LookML defines business meaning, joins and access on top. We keep heavy transformation in the warehouse and meaning in LookML."
+    }
+   ]
+  },
+  {
+   "_type": "lead_magnet",
+   "eyebrow": "Free resource",
+   "title": "BI dashboard requirements template",
+   "description": "Write down the metrics, owners, sources and access rules before they go into LookML. A tool-neutral template you can run with stakeholders in one or two sessions.",
+   "contents": "Stakeholders and the decisions each dashboard supports\nMetric definitions with owners, formulas and edge cases\nData sources, freshness and refresh schedule\nAccess rules and row-level security, including embedded tenants\nPerformance targets and acceptance criteria\nA sign-off checklist",
+   "cover_image": "art:resource-data",
+   "resource_id": "bi-dashboard-requirements-template",
+   "file_url": "/resources/bi-dashboard-requirements-template.pdf",
+   "form": "resource-request",
+   "button_label": "Send me the template"
+  },
+  {
+   "_type": "cta_band",
+   "style": "dark",
+   "eyebrow": "Next step",
+   "heading": "Get your LookML project back in shape",
+   "description": "Tell us about your Looker instance, warehouse and what is slowing you down. We will reply with questions and a suggested first step.",
+   "primary_cta_label": "Talk to a LookML developer",
+   "primary_cta_href": "#enquiry",
+   "secondary_cta_label": "All data and analytics services",
+   "secondary_cta_href": "/services/data-analytics",
+   "reassurance": "A senior engineer reads every enquiry and replies personally."
+  },
+  {
+   "_type": "form_section",
+   "_version": 1,
+   "form": "project-enquiry",
+   "service": "data-analytics",
+   "eyebrow": "Get in touch",
+   "heading": "Tell us about your Looker setup",
+   "description": "Share your edition or hosting, warehouse, the size of the LookML project and what you want to change. Rough notes are fine.",
+   "success_heading": "Thank you, {name}."
+  }
+ ]
+}

@@ -1,0 +1,448 @@
+{
+ "title": "Magento Development Services",
+ "path": "/services/commerce/magento",
+ "parent": "services-commerce",
+ "summary": "Magento and Adobe Commerce upgrades planned around Adobe's support dates and PHP end of life, plus extension clean-up, Hyvä storefronts and ongoing support.",
+ "seo": {
+  "title": "Magento Development Services | Upgrades, Support and Hyvä",
+  "description": "Magento and Adobe Commerce upgrades planned around support and PHP 8.2 deadlines, extension clean-up, Hyvä storefronts and support. Start with an audit."
+ },
+ "layout": [
+  {
+   "_type": "service_hero",
+   "variant": "split",
+   "accent": "commerce",
+   "eyebrow": "Magento development",
+   "headline": "Keep your Magento store supported, patched and fast",
+   "subheadline": "Adobe's support dates and PHP end of life now set the calendar for every Magento 2 store. We audit your codebase, plan the upgrade around those dates, clear extension debt and keep the store patched afterwards. Magento Open Source and Adobe Commerce.",
+   "audience": "For ecommerce managers, heads of digital and CTOs running Magento 2 today",
+   "primary_cta_label": "Request a Magento upgrade audit",
+   "primary_cta_href": "#enquiry",
+   "secondary_cta_label": "Get the replatforming checklist",
+   "secondary_cta_href": "#commerce-replatforming-checklist",
+   "image": "art:magento-hero",
+   "image_caption": "A Magento 2 store as a stack of dated layers: PHP, database, search and cache services, core version, extensions and storefront, each with its own support window.",
+   "highlights": [
+    { "label": "Magento 2.4 upgrades" },
+    { "label": "PHP 8.2 end of life" },
+    { "label": "Extension audits" },
+    { "label": "Hyvä storefronts" },
+    { "label": "Security patching" }
+   ],
+   "proof_note": "Senior PHP engineers. Code in your repository, findings in writing, estimates labelled."
+  },
+  {
+   "_type": "proof_points",
+   "eyebrow": "The dates that shape your plan",
+   "heading": "Support dates published by Adobe and php.net, checked 7 December 2026",
+   "background": "soft",
+   "items": [
+    {
+     "value": "11 Aug 2026",
+     "label": "Standard support for Adobe Commerce 2.4.6 ended",
+     "note": "Source: Adobe Commerce lifecycle policy. Adobe lists extended support for 2.4.6 to 31 Aug 2027."
+    },
+    {
+     "value": "31 Dec 2026",
+     "label": "PHP 8.2 security support ends. 2.4.6 runs on PHP 8.2 or 8.1.",
+     "note": "Source: php.net supported versions and Adobe system requirements. Adobe ties this to PCI compliance for 2.4.6 stores."
+    },
+    {
+     "value": "31 May 2027",
+     "label": "Standard support for Adobe Commerce 2.4.7 ends",
+     "note": "Source: Adobe Commerce lifecycle policy. Extended support listed to 31 May 2028."
+    },
+    {
+     "value": "1 Jun 2027",
+     "label": "Adobe stops maintaining Cloud environments on unsupported versions",
+     "note": "Source: Adobe Commerce lifecycle policy."
+    },
+    {
+     "value": "31 May 2028",
+     "label": "Standard support for Adobe Commerce 2.4.8 ends",
+     "note": "Source: Adobe Commerce lifecycle policy. 2.4.8 runs on PHP 8.3 or 8.4."
+    },
+    {
+     "value": "31 May 2029",
+     "label": "Standard support for Adobe Commerce 2.4.9 ends",
+     "note": "Source: Adobe Commerce lifecycle policy. 2.4.9 requires PHP 8.5."
+    }
+   ]
+  },
+  {
+   "_type": "card_grid",
+   "eyebrow": "Find your version",
+   "heading": "What your version means for the next 12 months",
+   "description": "Run bin/magento --version, or check composer.lock, to find your exact release. The right plan depends on where you start and how much custom code sits on top.",
+   "variant": "numbered",
+   "columns": "2",
+   "cards": [
+    {
+     "title": "On 2.4.6 or earlier: upgrade now",
+     "description": "Standard support for 2.4.6 ended on 11 August 2026 and PHP 8.2 loses security support on 31 December 2026. Adobe advises 2.4.6 stores on PHP 8.2 to upgrade or migrate before the end of 2026 to protect PCI compliance. We usually target 2.4.8 or 2.4.9 directly, chosen by your hosting's PHP options and extension readiness."
+    },
+    {
+     "title": "On 2.4.7: plan the upgrade into 2027",
+     "description": "Standard support ends on 31 May 2027. 2.4.7 runs on PHP 8.2 or 8.3, so move off PHP 8.2 now if you have not, then schedule the version upgrade for the first half of 2027 rather than the last month before the deadline."
+    },
+    {
+     "title": "On 2.4.8 or 2.4.9: stay current",
+     "description": "You are inside standard support. The work is applying security patches as they ship, keeping PHP, the database, OpenSearch and Valkey on supported versions, and reducing extension debt so the next upgrade stays small."
+    },
+    {
+     "title": "On Magento Open Source",
+     "description": "Adobe publishes its lifecycle dates for Adobe Commerce. Magento Open Source ships under the same version numbers, but no separate support window is published for it. We plan Open Source stores against the Adobe Commerce standard-support dates and do not count on an extended year."
+    }
+   ]
+  },
+  {
+   "_type": "problem_solution",
+   "eyebrow": "Where Magento stores get stuck",
+   "heading": "The problems we are asked to fix",
+   "description": "Most Magento upgrades are not hard because of Magento core. They are hard because of what has been added on top of it over the years.",
+   "items": [
+    {
+     "problem": "Fear that the upgrade will break extensions",
+     "impact": "Upgrades get postponed until a deadline forces them, and then run under pressure with no time to test checkout properly.",
+     "solution": "We inventory every module, mark each as keep, update, replace or remove, and test checkout, payment and order flows end to end on staging before any cutover."
+    },
+    {
+     "problem": "PCI scans failing on an unsupported stack",
+     "impact": "Unsupported PHP or Magento versions show up in scans and audits, and payment providers ask questions you cannot answer.",
+     "solution": "We move PHP, the database and the search and cache services to supported versions as part of the plan, and give you a written record of what changed. PCI assessment stays with you and your assessor."
+    },
+    {
+     "problem": "A security patch backlog",
+     "impact": "Patches were skipped because each one felt risky, so the gap to a safe version keeps growing.",
+     "solution": "We bring the store to the latest patch for its line first, then set up a repeatable patch routine with staging tests, so future patches are routine work."
+    },
+    {
+     "problem": "A slow storefront",
+     "impact": "Heavy pages and slow category and search results cost conversions, especially on mobile.",
+     "solution": "We measure first: caching, Varnish, indexers, database queries, third-party scripts and front-end weight. Where the theme is the limit, a Hyvä front end is one option we scope."
+    },
+    {
+     "problem": "Customisations nobody documented",
+     "impact": "The previous vendor has gone, core files may have been edited, and nobody knows which changes still matter.",
+     "solution": "We diff the codebase against a clean Magento install, document every customisation and its purpose, and move core edits into modules or patches."
+    },
+    {
+     "problem": "Infrastructure that has moved on",
+     "impact": "Adobe's current requirements list OpenSearch instead of Elasticsearch, Valkey instead of Redis, and say MySQL 8.0 reached end of support on 30 April 2026.",
+     "solution": "We plan the service changes alongside the code upgrade and rehearse them on staging, whether you host yourself, on a managed host or on Adobe Commerce Cloud."
+    }
+   ]
+  },
+  {
+   "_type": "card_grid",
+   "eyebrow": "What we do",
+   "heading": "Magento development services",
+   "description": "Start with an audit, or bring us in for one piece of work. Everything is reviewed, tested on staging and documented in your repository.",
+   "variant": "icon",
+   "columns": "3",
+   "cards": [
+    {
+     "icon": "discover",
+     "title": "Upgrade and health audit",
+     "description": "Version, PHP and service versions, extensions, core edits, patch level and performance, with a written report and a labelled estimate."
+    },
+    {
+     "icon": "evolve",
+     "title": "Version upgrades",
+     "description": "Magento 2.4.x upgrades with Composer, code compatibility fixes, data patches and a rehearsed, reversible deployment."
+    },
+    {
+     "icon": "cloud",
+     "title": "PHP and stack upgrades",
+     "description": "PHP, MySQL or MariaDB, OpenSearch, Valkey, RabbitMQ and Varnish moved to versions Adobe supports for your target release."
+    },
+    {
+     "icon": "security",
+     "title": "Security patching",
+     "description": "Patch releases and isolated security fixes applied and tested on a schedule, plus admin, access and dependency hardening."
+    },
+    {
+     "icon": "test",
+     "title": "Extension audit and clean-up",
+     "description": "Every third-party and custom module reviewed. Unused ones removed, abandoned ones replaced, conflicts resolved."
+    },
+    {
+     "icon": "design",
+     "title": "Hyvä storefronts",
+     "description": "Hyvä Theme front ends built for your catalogue and extensions, with compatibility modules where needed."
+    },
+    {
+     "icon": "data",
+     "title": "Performance tuning",
+     "description": "Full-page cache, indexers, cron, queues and database queries measured and tuned on real catalogue sizes."
+    },
+    {
+     "icon": "integrate",
+     "title": "Integrations and custom modules",
+     "description": "ERP, PIM, payment, tax and shipping integrations, and custom modules built to Magento's extension patterns."
+    },
+    {
+     "icon": "support",
+     "title": "Support and maintenance",
+     "description": "A retainer with agreed response times, monthly patching, monitoring and a plan for the next upgrade before it is due."
+    }
+   ]
+  },
+  {
+   "_type": "rich_text",
+   "background": "soft",
+   "content": [
+    {
+     "_type": "block",
+     "style": "h2",
+     "children": [{ "_type": "span", "text": "Upgrade, rebuild the front end, or move: decide with evidence", "marks": [] }]
+    },
+    {
+     "_type": "block",
+     "style": "normal",
+     "children": [{ "_type": "span", "text": "A support deadline is a good moment to ask whether Magento still fits the business. For many stores it does, and the right answer is a planned upgrade plus a cleaner codebase. For some, the storefront is the real problem and a new front end on the same backend is enough. For a few, the cost of carrying the platform forward is higher than moving.", "marks": [] }]
+    },
+    {
+     "_type": "block",
+     "style": "normal",
+     "children": [{ "_type": "span", "text": "The audit gives you the facts for that decision: what the upgrade involves, what the extensions and customisations cost to carry, and where performance is lost. We say which option we would choose and why. If you decide to move, our replatforming checklist covers the planning, and the audit findings become the starting requirements.", "marks": [] }]
+    }
+   ]
+  },
+  {
+   "_type": "process_steps",
+   "eyebrow": "How an upgrade runs",
+   "heading": "Six stages, with a decision at each gate",
+   "description": "Durations are estimates for a typical store with a few dozen extensions and some custom modules. We engineer with AI-assisted tooling and human review on every change; extension vendors, hosting changes and your testing time usually set the pace.",
+   "style": "timeline",
+   "steps": [
+    {
+     "phase": "Week 1 (estimate)",
+     "title": "Audit",
+     "description": "Read access to the repository and a sanitised database copy. We check versions, extensions, core edits, patch level and the hosting stack.",
+     "deliverable": "Audit report with target version and labelled estimate"
+    },
+    {
+     "phase": "Week 2 (estimate)",
+     "title": "Plan and environments",
+     "description": "Target release agreed, extension decisions signed off, and a staging environment on the target PHP, database, search and cache versions.",
+     "deliverable": "Upgrade plan and extension decision log"
+    },
+    {
+     "phase": "Weeks 2 to 5 (estimate)",
+     "title": "Code and extension upgrade",
+     "description": "Composer upgrade, compatibility fixes in custom code, extension updates and replacements, core edits moved into modules or patches.",
+     "deliverable": "Upgrade branch with reviewed changes"
+    },
+    {
+     "phase": "Weeks 4 to 6 (estimate)",
+     "title": "Testing",
+     "description": "Automated and manual tests of browse, search, cart, checkout, payment, order and admin flows, plus integration and performance checks.",
+     "deliverable": "Test record and sign-off"
+    },
+    {
+     "phase": "Cutover (estimate: one agreed window)",
+     "title": "Rehearsed release",
+     "description": "A rehearsed deployment with backups, maintenance window and a written rollback, timed for your lowest-traffic period.",
+     "deliverable": "Runbook and rollback plan"
+    },
+    {
+     "phase": "Two weeks after launch",
+     "title": "Aftercare",
+     "description": "Monitoring of errors, orders and performance, quick fixes, and a handover of everything we changed.",
+     "deliverable": "Handover notes and next-upgrade plan"
+    }
+   ]
+  },
+  {
+   "_type": "tech_stack",
+   "eyebrow": "Technology",
+   "heading": "The stack around a Magento store",
+   "description": "We work to Adobe's published system requirements for your target release and keep custom code inside Magento's extension points.",
+   "groups": [
+    { "label": "Platform", "items": "Magento Open Source 2.4.x, Adobe Commerce, Adobe Commerce on Cloud, Composer" },
+    { "label": "Runtime and services", "items": "PHP, MySQL, MariaDB, OpenSearch, Valkey, RabbitMQ, Varnish, Nginx" },
+    { "label": "Front end", "items": "Hyvä Theme, Luma, GraphQL, headless storefronts" },
+    { "label": "Quality", "items": "PHPUnit, integration tests, end-to-end checkout tests, PHPStan, coding standard checks" },
+    { "label": "Delivery", "items": "Git, CI/CD pipelines, staging environments, zero-downtime deployment where the host supports it" }
+   ]
+  },
+  {
+   "_type": "engagement_models",
+   "eyebrow": "Engagement models",
+   "heading": "Start with an audit, commit when the facts are clear",
+   "description": "Durations are estimates and depend on extensions, custom code, hosting and decision speed. Every option starts with a written scope.",
+   "models": [
+    {
+     "name": "Upgrade and health audit",
+     "best_for": "Any Magento 2 store that needs a costed, evidence-based plan before the next support date.",
+     "includes": "Version, PHP and service check\nExtension and customisation inventory\nPatch level and security review\nWritten report with target version and estimate",
+     "commitment": "Fixed scope, 1 to 2 weeks (estimate)",
+     "cta_label": "Request an audit",
+     "cta_href": "#enquiry",
+     "featured": true
+    },
+    {
+     "name": "Version upgrade",
+     "best_for": "Stores on 2.4.7 or earlier that need to reach a supported release and PHP version.",
+     "includes": "Stack and PHP upgrade\nCode and extension upgrade\nEnd-to-end testing\nRehearsed cutover and rollback",
+     "commitment": "Fixed scope after audit, typically 3 to 8 weeks (estimate)",
+     "cta_label": "Plan the upgrade",
+     "cta_href": "#enquiry",
+     "featured": false
+    },
+    {
+     "name": "Hyvä front end",
+     "best_for": "Stores where the Luma-based theme limits speed or makes front-end changes slow.",
+     "includes": "Theme and extension compatibility review\nHyvä build for your templates\nPerformance measurement before and after\nLaunch and handover",
+     "commitment": "Phased delivery, typically 6 to 12 weeks (estimate)",
+     "cta_label": "Discuss a Hyvä build",
+     "cta_href": "#enquiry",
+     "featured": false
+    },
+    {
+     "name": "Support and patching",
+     "best_for": "Live stores that need patches applied, issues fixed and the next upgrade planned in time.",
+     "includes": "Security patches on a schedule\nAgreed response times\nMonitoring and monthly report\nAnnual upgrade plan",
+     "commitment": "Monthly, minimum term agreed up front",
+     "cta_label": "Talk about support",
+     "cta_href": "#enquiry",
+     "featured": false
+    }
+   ]
+  },
+  {
+   "_type": "case_studies",
+   "eyebrow": "Capability examples",
+   "heading": "Typical Magento engagement shapes",
+   "description": "These describe the kind of work we take on and how we approach it. They are illustrative, not client projects.",
+   "items": [
+    {
+     "kind": "capability_example",
+     "sector": "B2C retailer on 2.4.6",
+     "title": "Off PHP 8.2 before the end of 2026",
+     "challenge": "A store on 2.4.6 and PHP 8.2 has passed standard support and faces PHP end of life on 31 December 2026, with peak trading in the way.",
+     "approach": "A one-week audit, an upgrade to a supported 2.4.x release on PHP 8.3 or later, extension updates, and a release rehearsed twice on staging before a low-traffic window.",
+     "outcome": "Typical shape: a supported version and PHP line, a clean patch routine, and a written record for the next PCI assessment.",
+     "tags": "Upgrade, PHP, Security, PCI"
+    },
+    {
+     "kind": "capability_example",
+     "sector": "Store inherited from a previous vendor",
+     "title": "Extension debt cleared before the upgrade",
+     "challenge": "Seventy-plus modules, several abandoned, edits in core files and no documentation. Every past patch broke something.",
+     "approach": "A diff against clean Magento, a module-by-module decision log, core edits moved into modules and patches, then the version upgrade on a smaller codebase.",
+     "outcome": "Typical shape: fewer modules to maintain, documented customisations, and upgrades that no longer need a freeze of weeks.",
+     "tags": "Extension audit, Refactoring, Documentation"
+    },
+    {
+     "kind": "capability_example",
+     "sector": "Mobile-heavy catalogue store",
+     "title": "Hyvä front end on an existing backend",
+     "challenge": "Category and product pages are slow on mobile, and the Luma-based theme makes every front-end change expensive.",
+     "approach": "Back-end caching and indexer fixes first, then a Hyvä Theme build with compatibility modules for the extensions that render on the storefront.",
+     "outcome": "Typical shape: a lighter storefront the team can change quickly, with performance measured before and after on the same pages.",
+     "tags": "Hyvä, Performance, Front end"
+    }
+   ]
+  },
+  {
+   "_type": "faq_section",
+   "heading": "Magento questions we hear most",
+   "cta_label": "Ask us something else",
+   "cta_href": "#enquiry",
+   "items": [
+    {
+     "question": "When does our Magento version lose support?",
+     "answer": "Adobe's lifecycle policy lists standard support for Adobe Commerce 2.4.6 as ended on 11 August 2026, 2.4.7 ending on 31 May 2027, 2.4.8 on 31 May 2028 and 2.4.9 on 31 May 2029. Each release gets three years of standard support from general availability. We recheck these dates on Adobe's page before every plan."
+    },
+    {
+     "question": "Does this apply to Magento Open Source?",
+     "answer": "Adobe publishes the dates for Adobe Commerce. Magento Open Source uses the same version numbers, but Adobe does not publish a separate support window for it, so we plan Open Source stores against the same standard-support dates and do not rely on an extended year."
+    },
+    {
+     "question": "What does PHP 8.2 end of life mean for us?",
+     "answer": "php.net lists security support for PHP 8.2 ending on 31 December 2026. Magento 2.4.6 runs on PHP 8.1 or 8.2, so 2.4.6 stores will be on an unsupported PHP line. Adobe advises those stores to upgrade or migrate before the end of 2026 to maintain PCI compliance. PCI assessment remains the merchant's responsibility."
+    },
+    {
+     "question": "Will the upgrade break our extensions?",
+     "answer": "Usually some need updates or replacements. We check every module in the audit, remove what you no longer use, replace abandoned ones and test checkout end to end before cutover, so breakages are found on staging rather than in production."
+    },
+    {
+     "question": "How long does a Magento upgrade take?",
+     "answer": "Small, clean stores can move in a few weeks. Stores with many extensions, custom modules or hosting changes typically take 3 to 8 weeks (estimate). The audit gives you a written estimate with its assumptions."
+    },
+    {
+     "question": "Is Magento still worth keeping?",
+     "answer": "Often yes, if the business case is sound and the codebase can be brought under control. The audit shows what it costs to carry the platform forward, and we say plainly whether we would upgrade, rebuild the front end or move."
+    }
+   ]
+  },
+  {
+   "_type": "lead_magnet",
+   "eyebrow": "Free checklist",
+   "title": "Ecommerce replatforming checklist",
+   "description": "A platform-neutral checklist for teams weighing a major upgrade, a new front end or a move to another platform. Use it to brief stakeholders and test a plan before budget is committed.",
+   "contents": "Business case and success measures\nRequirements: catalogue, pricing, checkout, B2B\nIntegration inventory: ERP, PIM, payments, tax, search\nData migration: customers, orders, products, URLs\nSEO and redirects\nPerformance, security and PCI scope\nCutover, rollback and hypercare",
+   "cover_image": "art:resource-commerce",
+   "resource_id": "commerce-replatforming-checklist",
+   "file_url": "/resources/commerce-replatforming-checklist.pdf",
+   "form": "resource-request",
+   "button_label": "Send me the checklist"
+  },
+  {
+   "_type": "cta_band",
+   "style": "assessment",
+   "eyebrow": "Start with evidence",
+   "heading": "Request a Magento upgrade audit",
+   "description": "Share read access to your repository, or your composer.json and composer.lock, and tell us where the store is hosted. We return a report with your support position, blockers, the recommended target version and a labelled estimate.",
+   "primary_cta_label": "Request an upgrade audit",
+   "primary_cta_href": "#enquiry",
+   "secondary_cta_label": "Get the replatforming checklist",
+   "secondary_cta_href": "#commerce-replatforming-checklist",
+   "reassurance": "A senior engineer reads every enquiry and replies personally. We never ask for production credentials in the enquiry."
+  },
+  {
+   "_type": "card_grid",
+   "eyebrow": "Related",
+   "heading": "Related services",
+   "variant": "link-row",
+   "columns": "1",
+   "cards": [
+    {
+     "title": "Commerce engineering",
+     "description": "All commerce platforms and services in one place.",
+     "href": "/services/commerce",
+     "cta_label": "View commerce"
+    },
+    {
+     "title": "Managed hosting",
+     "description": "Hosting run for you on supported PHP, database, search and cache versions, with patching and backups.",
+     "href": "/services/hosting/managed",
+     "cta_label": "View service"
+    },
+    {
+     "title": "DevOps and cloud engineering",
+     "description": "CI/CD, staging environments and infrastructure as code for PHP applications and their services.",
+     "href": "/services/devops",
+     "cta_label": "View service"
+    },
+    {
+     "title": "Vendure development",
+     "description": "Headless commerce in TypeScript for complex B2B catalogues and multi-channel selling.",
+     "href": "/services/commerce/vendure",
+     "cta_label": "View service"
+    }
+   ]
+  },
+  {
+   "_type": "form_section",
+   "eyebrow": "Start a conversation",
+   "heading": "Tell us about your Magento store",
+   "description": "Your Magento version, PHP version, hosting and rough number of extensions are enough to start. Please don't include passwords or keys. A senior engineer will reply with questions and a suggested next step. We use your details only to respond to this enquiry.",
+   "form": "project-enquiry",
+   "service": "commerce",
+   "success_heading": "Thank you, {name}."
+  }
+ ]
+}

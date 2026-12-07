@@ -9,7 +9,8 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, "../..");
-const require = createRequire(join(root, "package.json"));
+// ART_MODULES_ROOT lets a worktree without node_modules borrow another checkout's (for sharp).
+const require = createRequire(join(process.env.ART_MODULES_ROOT || root, "package.json"));
 const sharp = require("sharp");
 const pwPath = process.env.PLAYWRIGHT_CORE || "playwright-core";
 const { chromium } = await import(pwPath.startsWith("/") ? pathToFileURL(join(pwPath, "index.mjs")).href : pwPath);
@@ -21,7 +22,8 @@ const files = readdirSync(srcDir).filter((f) => f.endsWith(".html") && !f.starts
   .filter((f) => !want.length || want.includes(f.replace(/\.html$/, "")))
   .map((f) => join(srcDir, f));
 // The contact sheet lives next to this script and is rendered only when asked for by name.
-if (want.includes("contact-sheet")) files.push(join(here, "contact-sheet.html"));
+// Contact sheets (contact-sheet, contact-sheet-services, ...) live next to this script.
+for (const w of want) if (/^contact-sheet[\w-]*$/.test(w) && existsSync(join(here, `${w}.html`))) files.push(join(here, `${w}.html`));
 
 const browser = await chromium.launch();
 const results = [];

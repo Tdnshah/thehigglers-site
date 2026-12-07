@@ -1,0 +1,100 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<meta name="art-size" content="1600x900">
+<meta name="art-alt" content="Reference architecture from operational data to decisions. Operational sources such as application databases, SaaS tools, files and event streams are ingested by batch loads, change data capture and streaming into a cloud warehouse. Inside the warehouse, transformation models move data through raw, staging and mart layers with tests and documentation. A semantic layer defines metrics, joins and access rules once, and it feeds dashboards, embedded analytics, AI assistants, spreadsheets and alerts. Underneath runs a shared foundation of orchestration, data quality tests, lineage and catalogue, access control and cost monitoring. It shows that a dashboard is the last step of a pipeline, not the first.">
+<link rel="stylesheet" href="_base.css">
+<style>
+  :root { --w: 1600px; --h: 900px; }
+  body { background: #fff; }
+  .dots { position: absolute; inset: 0; background-image: radial-gradient(circle, rgba(11,107,143,.15) 1px, transparent 1.2px); background-size: 32px 32px; }
+  svg { position: absolute; inset: 0; }
+</style></head>
+<body><div class="canvas">
+<div class="dots"></div>
+<svg width="1600" height="900" viewBox="0 0 1600 900"><g id="g"></g></svg>
+</div>
+<script src="_kit.js"></script>
+<script>
+document.fonts.ready.then(() => {
+  const k = kit('g'), D = '#0b6b8f', DB = '#5fd0f0', DS = '#e5f3f8', T = '#14161a', M = '#5a5d66', LN = '#e4e2dd';
+  k.t(60, 60, 'DATA PLATFORM / REFERENCE ARCHITECTURE', { c: D, ls: 1.6, s: 11 });
+  k.t(1540, 60, 'TOOLS VARY, THE SHAPE DOES NOT', { c: M, a: 'end', ls: 1.6, s: 11 });
+
+  const group = (x, y, w, h, lab, solid) => {
+    k.r(x, y, w, h, { f: solid ? '#fff' : 'rgba(255,255,255,.6)', s: solid ? T : '#8f9196', rx: 8, dash: solid ? '' : '4 4' });
+    const tw = lab.length * 7.2 + 16;
+    k.r(x + 16, y - 8, tw, 16, { f: '#fff' });
+    k.t(x + 24, y + 4, lab, { s: 9.5, c: D, ls: 1.4 });
+  };
+  const box = (x, y, w, h, t, s, o = {}) => {
+    k.r(x, y, w, h, { f: o.f || '#fff', s: o.s || '#cfccc4', rx: 6 });
+    k.t(x + 14, y + 26, t, { sans: 1, s: 13.5, c: o.c || T });
+    if (s) k.t(x + 14, y + 45, s, { s: 9, c: o.sc || M, ls: 0 });
+  };
+
+  // 1 sources
+  group(60, 110, 200, 560, 'SOURCES');
+  [['App databases', 'Postgres, MySQL'], ['SaaS tools', 'CRM, billing, support'], ['ERP and finance', 'ledgers, stock'], ['Files', 'CSV, spreadsheets'], ['Event streams', 'product analytics']].forEach(([a, b], i) => box(76, 136 + i * 104, 168, 80, a, b));
+
+  // 2 ingestion
+  group(290, 110, 190, 560, 'INGESTION');
+  [['Batch loads', 'scheduled, managed'], ['Change data capture', 'row changes only'], ['Streaming', 'events as they happen']].forEach(([a, b], i) => box(306, 150 + i * 160, 158, 100, a, b));
+  [0, 1, 2, 3, 4].forEach((i) => k.p(`M244 ${176 + i * 104} C268 ${176 + i * 104} 270 ${200 + Math.min(i, 2) * 160} 304 ${200 + Math.min(i, 2) * 160}`, { s: D, sw: 1.1, op: .6 }));
+
+  // 3 warehouse + transform
+  group(510, 110, 360, 560, 'WAREHOUSE AND TRANSFORMATION', true);
+  k.t(530, 152, 'BigQuery, Snowflake, Postgres or similar', { s: 9.5, c: M, ls: 0 });
+  const layers = [['raw', 'as loaded, append only'], ['staging', 'renamed, typed, deduplicated'], ['marts', 'facts and dimensions']];
+  layers.forEach(([n, s], i) => {
+    const y = 176 + i * 120;
+    k.r(530, y, 200, 92, { f: i === 2 ? DS : '#fff', s: i === 2 ? D : '#cfccc4', rx: 6 });
+    k.t(546, y + 32, n, { sans: 1, s: 17, c: i === 2 ? D : T });
+    k.t(546, y + 54, s, { s: 9, c: M, ls: 0 });
+    if (i < 2) k.p(`M630 ${y + 92} V${y + 118}`, { s: D, sw: 1.5, arrow: 1 });
+  });
+  k.r(746, 176, 108, 332, { f: T, rx: 6 });
+  k.t(760, 204, 'MODELS', { s: 9, c: DB, ls: 1.2 });
+  ['SQL in Git', 'reviewed', 'tested', 'documented', 'versioned'].forEach((t, i) => { k.c(766, 236 + i * 30, 3, { f: DB }); k.t(776, 240 + i * 30, t, { s: 9.5, c: '#f2f1ee', ls: 0 }); });
+  k.t(760, 430, 'e.g. dbt', { s: 9, c: '#9a9a9f', ls: 0 });
+  k.p('M746 342 H732', { s: DB, sw: 1.5 });
+  k.r(530, 540, 324, 110, { f: '#f5f4f2', s: LN, rx: 6 });
+  k.t(546, 566, 'TESTS ON EVERY RUN', { s: 9, c: D, ls: 1.2 });
+  ['not null, unique keys', 'relationships hold', 'freshness within target'].forEach((t, i) => { k.c(552, 586 + i * 20, 5, { f: D }); k.p(`M549.5 ${586 + i * 20} l2 2 l3.5 -4`, { s: '#fff', sw: 1.3 }); k.t(566, 590 + i * 20, t, { s: 9.5, c: T, ls: 0 }); });
+  k.p('M464 400 H506', { s: D, sw: 1.5, arrow: 1 });
+
+  // 4 semantic layer
+  k.r(900, 110, 230, 560, { f: D, rx: 8 });
+  k.t(920, 142, 'SEMANTIC LAYER', { s: 9.5, c: '#e5f3f8', ls: 1.4 });
+  k.t(920, 172, 'Meaning, once', { sans: 1, s: 20, c: '#fff' });
+  k.t(920, 194, 'LookML, a metrics layer', { s: 9, c: '#d3eef5', ls: 0 });
+  k.t(920, 210, 'or a BI semantic model', { s: 9, c: '#d3eef5', ls: 0 });
+  [['Metrics', 'revenue, active users'], ['Dimensions', 'time, region, product'], ['Joins', 'declared relationships'], ['Access rules', 'row-level, by role'], ['Definitions', 'owner, description']].forEach(([a, b], i) => {
+    const y = 236 + i * 84;
+    k.r(916, y, 198, 68, { f: 'rgba(255,255,255,.12)', s: 'rgba(255,255,255,.35)', rx: 5 });
+    k.t(930, y + 28, a, { s: 11, c: '#fff', ls: 0, w: 700 });
+    k.t(930, y + 48, b, { s: 9.5, c: '#d3eef5', ls: 0 });
+  });
+  k.p('M870 400 H896', { s: D, sw: 1.5, arrow: 1 });
+
+  // 5 consumers
+  group(1160, 110, 380, 560, 'CONSUMERS');
+  const cons = [['Dashboards', 'Superset, Metabase, Power BI, Looker, Tableau'], ['Embedded analytics', 'inside your product, per customer'], ['AI assistants', 'answers grounded in defined metrics'], ['Spreadsheets', 'governed extracts, live connections'], ['Alerts', 'thresholds and schedules']];
+  cons.forEach(([a, b], i) => {
+    const y = 136 + i * 104;
+    box(1176, y, 348, 80, a, b, i === 2 ? { s: D } : {});
+    k.p(`M1130 ${400} C1150 400 1150 ${y + 40} 1174 ${y + 40}`, { s: D, sw: 1.1, op: .6 });
+  });
+
+  // foundation
+  const fd = [['Orchestration', 'schedules, retries, dependencies'], ['Data quality', 'tests, freshness, alerts'], ['Lineage and catalogue', 'what feeds what'], ['Access control', 'roles, row-level security'], ['Cost monitoring', 'query and storage spend']];
+  k.r(60, 700, 1480, 116, { f: T, rx: 10 });
+  k.t(84, 728, 'FOUNDATION, ACROSS EVERY LAYER', { s: 9.5, c: DB, ls: 1.4 });
+  fd.forEach(([a, b], i) => {
+    const x = 84 + i * 290;
+    k.t(x, 766, a, { sans: 1, s: 14.5, c: '#fff' });
+    k.t(x, 788, b, { s: 9.5, c: '#c9c9cc', ls: .1 });
+    if (i) k.p(`M${x - 18} 750 V800`, { s: 'rgba(242,241,238,.16)' });
+  });
+  k.t(60, 862, 'Each layer can change tools without breaking the next: sources, models and metrics stay in code you own.', { s: 10.5, c: M, ls: .3 });
+});
+</script></body></html>

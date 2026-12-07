@@ -1,0 +1,86 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<meta name="art-size" content="1200x900">
+<meta name="art-alt" content="A managed hosting stack on a dark slate background. In the centre, the layers of one application server: the application, such as Drupal, Node.js or PHP, on a web server and runtime, with a cache and a database, on a hardened operating system. Around it sit the services an engineering team runs: monitoring of uptime, resources, logs and certificates with alerts; a planned patch cycle; off-server backups with a recorded restore test; and access control. Alerts route to an on-call engineer, and an incident moves from alert to acknowledgement, fix and written report. A monthly report lists patches, incidents and restore tests. It shows hosting where the servers are somebody's job.">
+<link rel="stylesheet" href="_base.css">
+<style>
+  :root { --w: 1200px; --h: 900px; }
+  body { background: radial-gradient(120% 90% at 50% 40%, #22324a 0%, #121a26 70%); }
+  .grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(169,191,220,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(169,191,220,.05) 1px, transparent 1px); background-size: 40px 40px; }
+  svg { position: absolute; inset: 0; }
+</style></head>
+<body><div class="canvas">
+<div class="grid"></div>
+<svg width="1200" height="900" viewBox="0 0 1200 900"><g id="g"></g></svg>
+</div>
+<script src="_kit.js"></script>
+<script>
+document.fonts.ready.then(() => {
+  const k = kit('g'), HB = '#a9bfdc', H = '#3d5a80', W = '#f2f1ee', M = '#9aa8ba', P = 'rgba(169,191,220,.07)', PL = 'rgba(169,191,220,.28)', OK = '#8fd49b';
+  k.t(60, 60, 'MANAGED HOSTING / THE STACK AND WHO WATCHES IT', { c: HB, ls: 1.6, s: 11 });
+  k.t(1140, 60, 'WRITTEN SCOPE, AGREED RESPONSE TARGETS', { c: M, a: 'end', ls: 1.6, s: 11 });
+
+  // centre stack
+  const sx = 400, sw = 400;
+  k.r(sx - 20, 110, sw + 40, 450, { f: 'rgba(169,191,220,.04)', s: PL, rx: 14, dash: '5 6' });
+  k.t(sx, 136, 'YOUR APPLICATION SERVER', { s: 9.5, c: HB, ls: 1.4 });
+  const layers = [['Application', 'Drupal, Payload, Next.js, Node.js, PHP', 1], ['Web server and runtime', 'versions you need, workers', 0], ['Cache', 'page and object cache', 0], ['Database', 'tuned, backed up off-server', 0], ['Operating system', 'hardened, patched on a cycle', 0]];
+  layers.forEach(([a, b, app], i) => {
+    const y = 152 + i * 78;
+    if (i === 2 || i === 3) {
+      const half = (sw - 12) / 2, xx = sx + (i === 3 ? half + 12 : 0);
+      if (i === 2) { k.r(sx, y, half, 144, { f: P, s: HB, rx: 8 }); k.t(sx + 18, y + 32, a, { sans: 1, s: 16, c: W }); k.t(sx + 18, y + 54, 'page and object', { s: 9.5, c: M, ls: 0 }); k.t(sx + 18, y + 70, 'cache', { s: 9.5, c: M, ls: 0 });
+        [0, 1, 2, 3].forEach((j) => k.r(sx + 18 + j * 22, y + 100, 16, 22, { f: j < 3 ? HB : 'transparent', s: HB, rx: 3 })); }
+      else { k.r(xx, y - 78, half, 144, { f: P, s: HB, rx: 8 }); k.t(xx + 18, y - 46, a, { sans: 1, s: 16, c: W }); k.t(xx + 18, y - 24, 'tuned, backed up', { s: 9.5, c: M, ls: 0 }); k.t(xx + 18, y - 8, 'off-server', { s: 9.5, c: M, ls: 0 });
+        k.raw(`<g transform="translate(${xx + 18} ${y + 20})"><path d="M0 6 V34 A28 6 0 0 0 56 34 V6" fill="none" stroke="${HB}"/><ellipse cx="28" cy="6" rx="28" ry="6" fill="${H}" stroke="${HB}"/><path d="M0 20 A28 6 0 0 0 56 20" fill="none" stroke="${HB}" stroke-dasharray="3 3"/></g>`); }
+      return;
+    }
+    const yy = i === 4 ? y - 0 : y;
+    k.r(sx, yy, sw, 64, { f: app ? HB : P, s: HB, rx: 8 });
+    k.t(sx + 18, yy + 28, a, { sans: 1, s: 16, c: app ? '#121a26' : W });
+    k.t(sx + 18, yy + 48, b, { s: 9.5, c: app ? H : M, ls: 0 });
+  });
+
+  // side services
+  const svc = (x, y, w, h, lab, title, rows) => {
+    k.r(x, y, w, h, { f: P, s: PL, rx: 10 });
+    k.t(x + 18, y + 28, lab, { s: 9.5, c: HB, ls: 1.4 });
+    k.t(x + 18, y + 54, title, { sans: 1, s: 15, c: W });
+    rows.forEach(([a, b], i) => {
+      const yy = y + 86 + i * 26;
+      k.c(x + 24, yy - 4, 4, { f: b === 'ok' ? OK : HB });
+      k.t(x + 36, yy, a, { s: 10, c: W, ls: 0 });
+      if (b && b !== 'ok') k.t(x + w - 18, yy, b, { s: 9, c: M, ls: 0, a: 'end' });
+    });
+  };
+  svc(60, 110, 300, 210, 'MONITORING', 'Watched, with alerts', [['Uptime checks', 'ok'], ['Disk, memory, CPU', 'ok'], ['Logs and errors', 'ok'], ['Certificate expiry', 'ok']]);
+  svc(60, 350, 300, 210, 'PATCHING', 'A planned cycle', [['OS security updates', 'planned'], ['PHP and Node.js', 'scheduled'], ['Urgent fixes', 'out of cycle'], ['Patch log', 'kept']]);
+  svc(840, 110, 300, 210, 'BACKUPS', 'Off-server, restore tested', [['Database dumps', 'scheduled'], ['Files and uploads', 'scheduled'], ['Kept off-server', 'ok'], ['Restore test', 'recorded']]);
+  svc(840, 350, 300, 210, 'ACCESS', 'Controlled and reviewed', [['SSH keys only', 'ok'], ['Least privilege', 'ok'], ['Access review', 'regular'], ['Runbook', 'you keep it']]);
+  [[360, 215], [360, 455]].forEach(([x, y]) => k.p(`M${x} ${y} H${sx - 22}`, { s: HB, sw: 1.25, dash: '3 4' }));
+  [[840, 215], [840, 455]].forEach(([x, y]) => k.p(`M${sx + sw + 22} ${y} H${x}`, { s: HB, sw: 1.25, dash: '3 4' }));
+
+  // incident flow
+  k.t(1140, 612, 'WHEN SOMETHING BREAKS', { s: 9.5, c: HB, ls: 1.4, a: 'end' });
+  const fl = [['Alert', 'routed to an engineer'], ['Acknowledge', 'within the agreed target'], ['Fix', 'restore service first'], ['Report', 'cause and follow-up']];
+  fl.forEach(([a, b], i) => {
+    const x = 60 + i * 270, y = 630;
+    k.r(x, y, 240, 84, { f: i === 0 ? HB : P, s: HB, rx: 8 });
+    k.t(x + 18, y + 26, '0' + (i + 1), { s: 9.5, c: i === 0 ? H : HB, ls: 1.2 });
+    k.t(x + 18, y + 52, a, { sans: 1, s: 16, c: i === 0 ? '#121a26' : W });
+    k.t(x + 18, y + 72, b, { s: 9.5, c: i === 0 ? H : M, ls: 0 });
+    if (i < 3) k.p(`M${x + 241} ${y + 42} H${x + 268}`, { s: HB, sw: 1.5, arrow: 1 });
+  });
+  k.p('M600 560 V600 H180 V626', { s: HB, sw: 1.25, dash: '3 4', arrow: 1 });
+
+  // monthly report strip
+  k.r(60, 740, 1080, 70, { f: 'rgba(169,191,220,.12)', s: PL, rx: 8 });
+  k.t(80, 768, 'MONTHLY REPORT', { s: 9.5, c: HB, ls: 1.4 });
+  [['Uptime', 'measured'], ['Patches', 'applied, listed'], ['Incidents', 'with reports'], ['Restore tests', 'recorded'], ['Next month', 'planned work']].forEach(([a, b], i) => {
+    const x = 270 + i * 176;
+    k.t(x, 768, a, { sans: 1, s: 13, c: W });
+    k.t(x, 790, b, { s: 9.5, c: M, ls: 0 });
+  });
+  k.t(60, 862, 'Your team ships the application. We keep the servers under it patched, watched and recoverable.', { s: 10.5, c: M, ls: .3 });
+});
+</script></body></html>

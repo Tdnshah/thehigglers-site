@@ -1,0 +1,400 @@
+{
+ "title": "Power BI Consulting Services",
+ "path": "/services/data-analytics/power-bi",
+ "parent": "services-data-analytics",
+ "summary": "Faster Power BI reports, governed semantic models, Fabric capacity planning and embedded analytics for Microsoft-centric organisations.",
+ "seo": {
+  "title": "Power BI Consulting Services and Dashboard Development",
+  "description": "Power BI consulting for semantic models, DAX and report performance, governance, Fabric capacity planning and embedded analytics in your product."
+ },
+ "layout": [
+  {
+   "_type": "service_hero",
+   "variant": "split",
+   "accent": "data",
+   "eyebrow": "Power BI consulting",
+   "headline": "Power BI reports that load fast, agree with finance and fit your licence budget.",
+   "subheadline": "We help Microsoft-centric organisations get more from Power BI: well-shaped semantic models, efficient DAX, workspaces with clear ownership, a capacity plan that matches real use, and embedded reports in your own applications.",
+   "audience": "For BI leads, finance and operations heads, IT and Microsoft 365 administrators",
+   "primary_cta_label": "Request a Power BI review",
+   "primary_cta_href": "#enquiry",
+   "secondary_cta_label": "Get the BI requirements template",
+   "secondary_cta_href": "#bi-dashboard-requirements-template",
+   "image": "art:power-bi-hero",
+   "image_caption": "Shared semantic models feeding reports across workspaces, with refresh, security roles and capacity in view.",
+   "highlights": [
+    { "label": "Semantic models and DAX" },
+    { "label": "Report performance" },
+    { "label": "Workspace governance" },
+    { "label": "Fabric capacity planning" },
+    { "label": "Power BI Embedded" }
+   ],
+   "proof_note": "We work in your tenant, under your admin policies. You keep the licences and the models."
+  },
+  {
+   "_type": "audience_section",
+   "_version": 1,
+   "eyebrow": "Who this is for",
+   "heading": "One platform, four very different concerns",
+   "description": "Power BI touches finance, IT, analysts and leadership. A good engagement answers each of them.",
+   "roles": [
+    {
+     "role": "Head of BI or analytics",
+     "concern": "Report authors copy semantic models, measures drift and nobody knows which workspace is the source of truth.",
+     "we_help": "We consolidate around shared, certified semantic models, set naming and ownership rules and move teams onto them without breaking their reports."
+    },
+    {
+     "role": "Finance or operations head",
+     "concern": "Month-end numbers in Power BI don't match the ledger, so the team falls back to spreadsheets.",
+     "we_help": "We trace every disputed figure to its source, write the definition down, and reconcile the model against the system of record before sign-off."
+    },
+    {
+     "role": "IT or Microsoft 365 administrator",
+     "concern": "Licence costs went up, the capacity throttles at peak times and Premium capacity is moving to Fabric.",
+     "we_help": "We review who uses what, measure capacity load, and plan licences and Fabric capacity size from real usage data rather than guesswork."
+    },
+    {
+     "role": "CTO or product lead",
+     "concern": "Customers want reports inside our application, and they don't have Power BI licences.",
+     "we_help": "We build the embed-for-your-customers pattern with a service principal, embed tokens and row-level security per customer."
+    }
+   ]
+  },
+  {
+   "_type": "problem_solution",
+   "eyebrow": "Problems we fix",
+   "heading": "The Power BI problems that cost the most",
+   "description": "Most are fixable without rebuilding everything. The trick is fixing them in the right order.",
+   "items": [
+    {
+     "problem": "Slow reports and visuals",
+     "impact": "Pages take long enough to load that people export to Excel instead. Every new measure makes it worse.",
+     "solution": "A star schema in place of flat or snowflaked tables, leaner DAX, fewer visuals per page, and measurement with Performance Analyzer before and after each change."
+    },
+    {
+     "problem": "Refresh failures and stale data",
+     "impact": "Scheduled refreshes fail overnight, gateways time out and nobody notices until a meeting.",
+     "solution": "Incremental refresh for large tables, query folding checks in Power Query, gateway review and refresh monitoring with alerts to an owner."
+    },
+    {
+     "problem": "Duplicated semantic models",
+     "impact": "Each report carries its own copy of the data and its own version of every measure. Numbers disagree and refresh load multiplies.",
+     "solution": "Shared, endorsed semantic models with documented measures, and thin reports that connect to them."
+    },
+    {
+     "problem": "Capacity throttling and rising licence cost",
+     "impact": "Interactive reports slow down at peak times, and per-user licence prices rose on 1 April 2025.",
+     "solution": "A usage and capacity review with the Fabric Capacity Metrics app, licence right-sizing, and a capacity plan that weighs per-user licences against Fabric capacity."
+    },
+    {
+     "problem": "Premium P SKU coming to the end of its term",
+     "impact": "Microsoft no longer sells new P SKUs. Each one retires at the end of its agreement term, and content is throttled and then rejected if no Fabric capacity is in place.",
+     "solution": "A planned move to the right Fabric F SKU: inventory, sizing from measured load, pilot workspaces, reassignment outside refresh windows and validation."
+    },
+    {
+     "problem": "Security that leaks or blocks",
+     "impact": "Row-level security roles are inconsistent across reports, or so strict that people request exports by email.",
+     "solution": "Dynamic row-level security defined once in the shared model, tested per role, with workspace permissions and sensitivity labels aligned to it."
+    },
+    {
+     "problem": "No release process",
+     "impact": "Changes go straight to production from someone's laptop. A broken measure reaches the board pack.",
+     "solution": "Development, test and production workspaces with deployment pipelines, and Git integration so changes are reviewed and reversible."
+    }
+   ]
+  },
+  {
+   "_type": "proof_points",
+   "eyebrow": "Licensing changes to plan for",
+   "heading": "Dates and rules that affect your Power BI budget",
+   "items": [
+    {
+     "value": "1 Apr 2025",
+     "label": "Power BI Pro and Premium Per User list prices rose to USD 14 and USD 24 per user per month",
+     "note": "Source: Microsoft Power BI pricing page and Power BI blog. Recheck before publishing."
+    },
+    {
+     "value": "End of term",
+     "label": "Each Power BI Premium P SKU retires at the end of its current agreement term. New P SKUs are no longer sold",
+     "note": "Source: Microsoft Learn, Premium to Fabric migration FAQ, updated 23 November 2026"
+    },
+    {
+     "value": "F64",
+     "label": "Smallest Fabric capacity where viewers with a free licence can view shared content. Smaller F SKUs need Pro or PPU per viewer",
+     "note": "Source: Microsoft Learn, Premium to Fabric migration FAQ"
+    },
+    {
+     "value": "F2+",
+     "label": "Copilot in Power BI needs a paid Fabric capacity of F2 or higher, or P1 or higher. Pro or PPU alone is not enough",
+     "note": "Source: Microsoft Learn, Copilot in Power BI. Recheck before publishing."
+    }
+   ]
+  },
+  {
+   "_type": "card_grid",
+   "_version": 2,
+   "eyebrow": "What we do",
+   "heading": "Power BI services",
+   "columns": "4",
+   "variant": "text",
+   "gap": "medium",
+   "background": "soft",
+   "cards": [
+    {
+      "title": "Dashboard and report development",
+      "description": "Reports designed around decisions, with consistent layout, accessible colours and drill paths that answer the next question."
+    },
+    {
+      "title": "Semantic modelling and DAX",
+      "description": "Star schemas, calculation groups, documented measures and shared models that many reports can use."
+    },
+    {
+      "title": "Performance optimisation",
+      "description": "Model, DAX and visual tuning measured with Performance Analyzer and DAX Studio, plus refresh optimisation."
+    },
+    {
+      "title": "Governance and administration",
+      "description": "Workspace structure, endorsement, deployment pipelines, tenant settings review and a routine for retiring stale content."
+    },
+    {
+      "title": "Fabric capacity and licensing",
+      "description": "Usage analysis, licence right-sizing, P to F SKU migration and capacity sizing from measured load."
+    },
+    {
+      "title": "Power BI Embedded",
+      "description": "Reports embedded in your web application for customers without Power BI licences, with per-customer row-level security."
+    },
+    {
+      "title": "Data pipelines and warehouse",
+      "description": "Ingestion and modelling upstream in Azure SQL, Fabric, Databricks, Snowflake or PostgreSQL, so reports stop doing warehouse work."
+    },
+    {
+      "title": "Copilot readiness",
+      "description": "Clean model names, descriptions and synonyms so Copilot and other assistants answer from well-defined measures."
+    }
+   ]
+  },
+  {
+   "_type": "architecture_section",
+   "eyebrow": "Target architecture",
+   "heading": "Shared models, thin reports, governed releases",
+   "description": "The pattern we work towards. It reduces refresh load and makes every measure traceable to one definition.",
+   "image": "art:data-architecture",
+   "image_caption": "Sources load into a warehouse or lakehouse, shared semantic models sit on top, and thin reports, apps and embedded views connect to them.",
+   "layout": "image_left",
+   "callouts": [
+    {
+      "title": "Upstream transformation",
+      "description": "Heavy shaping happens in the warehouse or lakehouse, not in each report's Power Query steps."
+    },
+    {
+      "title": "Shared semantic models",
+      "description": "One endorsed model per business domain, with documented measures, security roles and an owner."
+    },
+    {
+      "title": "Thin reports",
+      "description": "Reports connect to the shared model and add visuals, not data. Fixing a measure fixes it everywhere."
+    },
+    {
+      "title": "Dev, test, production",
+      "description": "Deployment pipelines and Git integration, so changes are reviewed, tested and reversible."
+    },
+    {
+      "title": "Measured capacity",
+      "description": "Capacity metrics reviewed monthly, with heavy refreshes scheduled away from peak interactive use."
+    }
+   ]
+  },
+  {
+   "_type": "process_steps",
+   "eyebrow": "How we work",
+   "heading": "Review first, then fix in order of value",
+   "description": "Durations are estimates for a mid-sized tenant. We confirm them after the review.",
+   "style": "timeline",
+   "steps": [
+    {
+      "phase": "Week 1",
+      "title": "Access and inventory",
+      "description": "Read-only access through your tenant. We inventory workspaces, semantic models, refresh schedules, gateways, capacity and licence assignments.",
+      "deliverable": "Tenant inventory"
+    },
+    {
+      "phase": "Weeks 1 to 2",
+      "title": "Review",
+      "description": "Model and DAX quality on the most used reports, refresh reliability, security roles, capacity load and licence use.",
+      "deliverable": "Scored findings with evidence"
+    },
+    {
+      "phase": "Week 2",
+      "title": "Plan",
+      "description": "A prioritised plan: quick wins, model consolidation, governance changes and any capacity or licence moves, with effort for each.",
+      "deliverable": "Prioritised roadmap and estimate"
+    },
+    {
+      "phase": "Iterative",
+      "title": "Fix and build",
+      "description": "Changes delivered through your deployment pipeline, one domain at a time, with report owners testing before release.",
+      "deliverable": "Improved models and reports"
+    },
+    {
+      "phase": "Ongoing",
+      "title": "Handover or support",
+      "description": "Documentation, measure catalogue and walkthroughs, or ongoing support for new reports and monthly capacity reviews.",
+      "deliverable": "Measure catalogue and support plan"
+    }
+   ]
+  },
+  {
+   "_type": "engagement_models",
+   "eyebrow": "Ways to engage",
+   "heading": "Engagement models",
+   "description": "All durations are estimates. Scope, timeline and price are confirmed in writing after the first call.",
+   "models": [
+    {
+      "name": "Power BI review",
+      "best_for": "Organisations with slow reports, disputed numbers or rising licence and capacity costs.",
+      "includes": "Tenant and workspace inventory\nModel, DAX and performance review of key reports\nSecurity and governance review\nCapacity and licence usage analysis\nPrioritised roadmap",
+      "commitment": "Fixed scope, about 2 weeks (estimate)",
+      "cta_label": "Request a review",
+      "cta_href": "#enquiry",
+      "featured": true
+    },
+    {
+      "name": "Premium to Fabric capacity move",
+      "best_for": "Tenants with a P SKU approaching the end of its agreement term.",
+      "includes": "Inventory and dependency check\nF SKU sizing from measured load\nPilot workspace migration\nReassignment plan and validation\nCost and governance settings on the new capacity",
+      "commitment": "Fixed scope, typically 2 to 4 weeks (estimate)",
+      "cta_label": "Plan the move",
+      "cta_href": "#enquiry",
+      "featured": false
+    },
+    {
+      "name": "Dashboard and model build",
+      "best_for": "A new reporting area, or a rebuild of reports that can't be tuned any further.",
+      "includes": "Requirements and metric definitions\nShared semantic model\nReports and apps\nRow-level security and deployment pipeline\nHandover",
+      "commitment": "Scoped per project, typically 3 to 8 weeks (estimate)",
+      "cta_label": "Discuss a build",
+      "cta_href": "#enquiry",
+      "featured": false
+    },
+    {
+      "name": "Ongoing BI support",
+      "best_for": "Teams who need a steady capacity of senior Power BI help without hiring.",
+      "includes": "New reports and measures on request\nRefresh and capacity monitoring\nMonthly usage and cost review\nAdmin support",
+      "commitment": "Monthly, scope agreed upfront (estimate)",
+      "cta_label": "Ask about support",
+      "cta_href": "#enquiry",
+      "featured": false
+    }
+   ]
+  },
+  {
+   "_type": "case_studies",
+   "eyebrow": "Capability examples",
+   "heading": "Typical Power BI engagements",
+   "description": "These describe the kind of work we take on and how we approach it. They are illustrative, not reports of specific client results.",
+   "items": [
+    {
+      "kind": "capability_example",
+      "sector": "Finance reporting",
+      "title": "One version of month-end numbers",
+      "challenge": "Five finance reports each import the same ledger data and define gross margin slightly differently. Month-end review starts with reconciliation.",
+      "approach": "Build one shared semantic model on a modelled ledger table, agree and document each measure with finance, reconcile against the system of record and repoint the reports.",
+      "outcome": "The aim is one definition per measure, one refresh instead of five and figures that finance has signed off before they reach a meeting.",
+      "tags": "Semantic model, DAX, Finance"
+    },
+    {
+      "kind": "capability_example",
+      "sector": "Enterprise tenant",
+      "title": "Planning the move from Premium to Fabric capacity",
+      "challenge": "A P1 capacity reaches the end of its agreement term next quarter. Usage has grown unevenly and nobody knows which workspaces drive peak load.",
+      "approach": "Measure load with the Capacity Metrics app, separate development from production, size the F SKU from the data and migrate a pilot workspace before the rest.",
+      "outcome": "The output is a capacity sized to measured use, a tested migration path and no gap in service at the end of the term.",
+      "tags": "Fabric, Capacity, Licensing"
+    },
+    {
+      "kind": "capability_example",
+      "sector": "Software vendor",
+      "title": "Reports for customers who don't have Power BI",
+      "challenge": "A vendor wants to show each customer their own reports inside its web application without buying Power BI licences for those users.",
+      "approach": "Implement embed for your customers with a service principal, generate embed tokens server-side with an effective identity, and enforce row-level security per customer.",
+      "outcome": "The design goal is reports inside the vendor's product, each customer limited to their own data, with capacity sized for expected use.",
+      "tags": "Power BI Embedded, RLS, Service principal"
+    }
+   ]
+  },
+  {
+   "_type": "faq_section",
+   "_version": 1,
+   "heading": "Questions about Power BI engagements",
+   "items": [
+    {
+      "question": "Are you a Microsoft partner?",
+      "answer": "We don't claim Microsoft partner status or certifications. We work in your tenant under your policies, follow Microsoft's documentation and guidance, and you keep ownership of every model and report."
+    },
+    {
+      "question": "What access do you need?",
+      "answer": "We start read-only: a named account in your Microsoft Entra ID with access to the workspaces in scope and, for capacity work, the Capacity Metrics app. Admin rights are granted only where a task needs them and removed afterwards."
+    },
+    {
+      "question": "Our P SKU renews soon. What should we do first?",
+      "answer": "Microsoft's guidance is to buy the F SKU first, reassign and validate workspaces, and only then let the P SKU go. Measure current load before choosing the size. We can run the whole sequence or check your plan."
+    },
+    {
+      "question": "Should we buy per-user licences or Fabric capacity?",
+      "answer": "It depends on how many people view content, how many author it, and whether you need Fabric workloads. On F64 and larger, viewers with free licences can view shared content; on smaller capacities each viewer needs Pro or PPU. We model both options from your usage data."
+    },
+    {
+      "question": "Can you make our existing reports faster without rebuilding them?",
+      "answer": "Often, yes. Model shape, a few expensive measures and too many visuals per page account for most slow reports. We measure first and fix the biggest causes. If a model can't be tuned further, we say so and estimate the rebuild."
+    },
+    {
+      "question": "Can we use Copilot?",
+      "answer": "Copilot needs a paid Fabric capacity of F2 or higher, or P1 or higher, and your admin must enable it. It works best on models with clear names, descriptions and well-defined measures, which is part of what we do."
+    },
+    {
+      "question": "Do you only work with Microsoft data sources?",
+      "answer": "No. Power BI connects to many sources. We often model data in Azure SQL, Fabric, Databricks, Snowflake or PostgreSQL and connect Power BI to the modelled layer."
+    },
+    {
+      "question": "How do we keep improvements from decaying?",
+      "answer": "Shared models with owners, deployment pipelines, a documented measure catalogue and a light monthly review of usage and capacity. We set these up and hand them over, or run them with you."
+    }
+   ]
+  },
+  {
+   "_type": "lead_magnet",
+   "eyebrow": "Free resource",
+   "title": "BI dashboard requirements template",
+   "description": "Agree what a report must answer, how each measure is defined and who may see what, before anyone opens Power BI Desktop. Tool-neutral and ready to use.",
+   "contents": "Stakeholders and the decisions each report supports\nMeasure definitions with owners, formulas and edge cases\nData sources, freshness and refresh schedule\nAccess rules and row-level security\nPerformance targets and acceptance criteria\nA sign-off checklist",
+   "cover_image": "art:resource-data",
+   "resource_id": "bi-dashboard-requirements-template",
+   "file_url": "/resources/bi-dashboard-requirements-template.pdf",
+   "form": "resource-request",
+   "button_label": "Send me the template"
+  },
+  {
+   "_type": "cta_band",
+   "style": "assessment",
+   "eyebrow": "Start with evidence",
+   "heading": "Request a Power BI review",
+   "description": "In about two weeks (estimate) you get a scored view of model quality, performance, security, capacity and licence use, and a plan your team can act on with or without us.",
+   "primary_cta_label": "Request a Power BI review",
+   "primary_cta_href": "#enquiry",
+   "secondary_cta_label": "All data and analytics services",
+   "secondary_cta_href": "/services/data-analytics",
+   "reassurance": "A senior engineer reads every enquiry and replies personally."
+  },
+  {
+   "_type": "form_section",
+   "_version": 1,
+   "form": "project-enquiry",
+   "service": "data-analytics",
+   "eyebrow": "Get in touch",
+   "heading": "Tell us about your Power BI estate",
+   "description": "Share roughly how many workspaces and users you have, your licence or capacity type and what is not working. Rough notes are fine.",
+   "success_heading": "Thank you, {name}."
+  }
+ ]
+}

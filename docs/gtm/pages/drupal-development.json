@@ -1,5 +1,7 @@
 {
  "title": "Drupal Development Services",
+ "path": "/services/cms/drupal/development",
+ "parent": "services-drupal",
  "seo": {
   "title": "Drupal Development Services | Drupal 11 and Canvas",
   "description": "Senior Drupal engineering: custom modules, integrations, Drupal CMS and Canvas, headless, Commerce and architecture reviews. Built to be maintained."
@@ -16,7 +18,7 @@
    "primary_cta_label": "Request a Drupal architecture review",
    "primary_cta_href": "#enquiry",
    "secondary_cta_label": "Planning a Drupal 11 upgrade?",
-   "secondary_cta_href": "/drupal-migration",
+   "secondary_cta_href": "/services/cms/drupal/migration",
    "image": "art:drupal-hero",
    "image_caption": "A Drupal platform in layers: content model, configuration in code, custom modules, theme and APIs.",
    "highlights": [
@@ -106,7 +108,7 @@
      "title": "You need to upgrade",
      "description": "Your site is on an older major version or an unsupported minor. Upgrades and migrations have their own page and process; we can also build the new features you have been holding back.",
      "icon": "evolve",
-     "href": "/drupal-migration",
+     "href": "/services/cms/drupal/migration",
      "cta_label": "Drupal migration and upgrades"
     },
     {
@@ -128,7 +130,7 @@
      "title": "You need ongoing support",
      "description": "Security advisories, updates and small changes need a reliable owner. Our support and maintenance service covers that with an agreed SLA.",
      "icon": "support",
-     "href": "/drupal-support-maintenance",
+     "href": "/services/cms/drupal/support",
      "cta_label": "Drupal support and maintenance"
     },
     {
@@ -535,7 +537,7 @@
      "includes": "Security advisory response\nCore and contrib updates\nMonitoring and backups\nA monthly hours allowance",
      "commitment": "Monthly retainer, see support plans",
      "cta_label": "Compare support options",
-     "cta_href": "/drupal-support-maintenance",
+     "cta_href": "/services/cms/drupal/support",
      "featured": false
     }
    ]
@@ -633,13 +635,19 @@
     {
      "title": "Drupal migration and upgrades",
      "description": "Drupal 7, 9 and 10 to 11, and moves from other platforms to Drupal.",
-     "href": "/drupal-migration",
+     "href": "/services/cms/drupal/migration",
      "cta_label": "View service"
     },
     {
      "title": "Drupal support and maintenance",
      "description": "Security advisories, updates, monitoring and dedicated capacity.",
-     "href": "/drupal-support-maintenance",
+     "href": "/services/cms/drupal/support",
+     "cta_label": "View service"
+    },
+    {
+     "title": "White-label Drupal for agencies",
+     "description": "Drupal delivery under your agency's brand, under NDA.",
+     "href": "/services/cms/drupal/white-label",
      "cta_label": "View service"
     },
     {

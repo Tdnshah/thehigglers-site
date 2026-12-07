@@ -5,6 +5,8 @@ interface MenuItem {
 	url: string;
 	target?: string;
 	label: string;
+	/** Nested items from the CMS menu: an item with children opens a grouped dropdown. */
+	children?: MenuItem[];
 }
 
 interface Props {
@@ -33,6 +35,11 @@ const isActive = (url: string) => {
 	const target = url.replace(/\/$/, "") || "/";
 	return target === "/" ? path === "/" : path === target || path.startsWith(`${target}/`);
 };
+const kids = (item: MenuItem) => item.children ?? [];
+// The dropdown opens with an overview link to the parent page. A child that points
+// to the parent's own URL (e.g. "All services") becomes that link, with its label.
+const overviewOf = (item: MenuItem) => kids(item).find((c) => c.url === item.url)?.label ?? `All ${item.label.toLowerCase()}`;
+const groupsOf = (item: MenuItem) => kids(item).filter((c) => c.url !== item.url);
 ---
 
 <header class:list={["site-header", overlay && "site-header--overlay"]} data-overlay={overlay} data-scrolled="false" data-open="false">
@@ -49,11 +56,51 @@ const isActive = (url: string) => {
 
 		<nav class="site-header__nav" aria-label="Primary">
 			{
-				menuItems.map((item) => (
-					<a href={item.url} target={item.target} aria-current={isActive(item.url) ? "page" : undefined}>
-						{item.label}
-					</a>
-				))
+				menuItems.map((item, i) =>
+					kids(item).length ? (
+						<div class="site-header__group" data-group>
+							<button
+								type="button"
+								class="site-header__trigger"
+								aria-expanded="false"
+								aria-controls={`site-menu-${i}`}
+								data-active={isActive(item.url) ? "true" : undefined}
+							>
+								{item.label}
+								<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" /></svg>
+							</button>
+							<div class="site-header__dropdown" id={`site-menu-${i}`} hidden>
+								<a class="site-header__overview" href={item.url} target={item.target} aria-current={path === item.url ? "page" : undefined}>
+									{overviewOf(item)} <span aria-hidden="true">→</span>
+								</a>
+								<ul class="site-header__columns">
+									{groupsOf(item).map((child) => (
+										<li>
+											<a class="site-header__heading" href={child.url} target={child.target} aria-current={path === child.url ? "page" : undefined}>
+												{child.label}
+											</a>
+											{kids(child).length > 0 && (
+												<ul>
+													{kids(child).map((leaf) => (
+														<li>
+															<a href={leaf.url} target={leaf.target} aria-current={path === leaf.url ? "page" : undefined}>
+																{leaf.label}
+															</a>
+														</li>
+													))}
+												</ul>
+											)}
+										</li>
+									))}
+								</ul>
+							</div>
+						</div>
+					) : (
+						<a href={item.url} target={item.target} aria-current={isActive(item.url) ? "page" : undefined}>
+							{item.label}
+						</a>
+					),
+				)
 			}
 		</nav>
 
@@ -75,11 +122,51 @@ const isActive = (url: string) => {
 
 		<div class="site-header__panel" id="site-header-panel">
 			{
-				menuItems.map((item) => (
-					<a href={item.url} target={item.target} aria-current={isActive(item.url) ? "page" : undefined}>
-						{item.label}
-					</a>
-				))
+				menuItems.map((item, i) =>
+					kids(item).length ? (
+						<div class="site-header__msection">
+							<button
+								type="button"
+								class="site-header__mtrigger"
+								aria-expanded="false"
+								aria-controls={`site-mmenu-${i}`}
+								data-active={isActive(item.url) ? "true" : undefined}
+							>
+								{item.label}
+								<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" /></svg>
+							</button>
+							<ul class="site-header__mlist" id={`site-mmenu-${i}`} hidden>
+								<li>
+									<a href={item.url} target={item.target} aria-current={path === item.url ? "page" : undefined}>
+										{overviewOf(item)}
+									</a>
+								</li>
+								{groupsOf(item).map((child) => (
+									<li>
+										<a href={child.url} target={child.target} aria-current={path === child.url ? "page" : undefined}>
+											{child.label}
+										</a>
+										{kids(child).length > 0 && (
+											<ul>
+												{kids(child).map((leaf) => (
+													<li>
+														<a href={leaf.url} target={leaf.target} aria-current={path === leaf.url ? "page" : undefined}>
+															{leaf.label}
+														</a>
+													</li>
+												))}
+											</ul>
+										)}
+									</li>
+								))}
+							</ul>
+						</div>
+					) : (
+						<a href={item.url} target={item.target} aria-current={isActive(item.url) ? "page" : undefined}>
+							{item.label}
+						</a>
+					),
+				)
 			}
 			{buttons.map((b, i) => <Button href={b.url} target={b.target} variant={i === 0 ? "primary" : "ghost"}>{b.label}</Button>)}
 		</div>
@@ -116,8 +203,75 @@ const isActive = (url: string) => {
 		};
 
 		toggle?.addEventListener("click", () => setOpen(header.dataset.open !== "true"));
+
+		// Grouped dropdowns (desktop): click or Enter/Space toggles, hover opens for
+		// mouse users, Escape and outside clicks close and return focus sensibly.
+		const groups = [...header.querySelectorAll<HTMLElement>("[data-group]")];
+		const setGroup = (group: HTMLElement, open: boolean) => {
+			const trigger = group.querySelector<HTMLButtonElement>(".site-header__trigger");
+			const panel = group.querySelector<HTMLElement>(".site-header__dropdown");
+			if (!trigger || !panel) return;
+			trigger.setAttribute("aria-expanded", String(open));
+			panel.hidden = !open;
+			group.dataset.open = String(open);
+		};
+		const closeGroups = (except?: HTMLElement) => groups.forEach((g) => g !== except && setGroup(g, false));
+		for (const group of groups) {
+			const trigger = group.querySelector<HTMLButtonElement>(".site-header__trigger");
+			let timer: number | undefined;
+			// A click right after hover opened the menu keeps it open instead of toggling it shut.
+			let hoverOpenedAt = 0;
+			trigger?.addEventListener("click", () => {
+				const justHovered = Date.now() - hoverOpenedAt < 600;
+				const open = justHovered || group.dataset.open !== "true";
+				hoverOpenedAt = 0;
+				closeGroups(group);
+				setGroup(group, open);
+			});
+			group.addEventListener("pointerenter", (e) => {
+				if (e.pointerType !== "mouse") return;
+				window.clearTimeout(timer);
+				if (group.dataset.open !== "true") hoverOpenedAt = Date.now();
+				closeGroups(group);
+				setGroup(group, true);
+			});
+			group.addEventListener("pointerleave", (e) => {
+				if (e.pointerType !== "mouse") return;
+				timer = window.setTimeout(() => setGroup(group, false), 180);
+			});
+			group.addEventListener("focusout", (e) => {
+				if (!group.contains(e.relatedTarget as Node | null)) setGroup(group, false);
+			});
+			group.addEventListener("keydown", (e) => {
+				if (e.key === "Escape" && group.dataset.open === "true") {
+					e.stopPropagation();
+					setGroup(group, false);
+					trigger?.focus();
+				}
+			});
+		}
+		document.addEventListener("click", (e) => {
+			if (!groups.some((g) => g.contains(e.target as Node))) closeGroups();
+		});
+
+		// Expandable sections in the mobile panel.
+		header.querySelectorAll<HTMLButtonElement>(".site-header__mtrigger").forEach((btn) => {
+			const list = document.getElementById(btn.getAttribute("aria-controls") ?? "");
+			btn.addEventListener("click", () => {
+				const open = btn.getAttribute("aria-expanded") !== "true";
+				btn.setAttribute("aria-expanded", String(open));
+				if (list) list.hidden = !open;
+			});
+		});
 		header.querySelectorAll(".site-header__panel a").forEach((a) => a.addEventListener("click", () => setOpen(false)));
-		document.addEventListener("keydown", (e) => e.key === "Escape" && setOpen(false));
+		document.addEventListener("keydown", (e) => {
+			if (e.key !== "Escape") return;
+			closeGroups();
+			if (header.dataset.open === "true") {
+				setOpen(false);
+				toggle?.focus();
+			}
+		});
 		window.matchMedia("(min-width: 901px)").addEventListener("change", (e) => e.matches && setOpen(false));
 	}
 </script>
@@ -174,7 +328,7 @@ const isActive = (url: string) => {
 		text-transform: uppercase;
 	}
 
-	.site-header__nav a {
+	.site-header__nav > a {
 		position: relative;
 		padding: 0.6rem 0.95rem;
 		border-radius: var(--radius-pill);
@@ -186,9 +340,144 @@ const isActive = (url: string) => {
 			box-shadow 0.3s ease;
 	}
 
-	.site-header__nav a:hover,
-	.site-header__nav a[aria-current="page"] {
+	.site-header__nav > a:hover,
+	.site-header__nav > a[aria-current="page"] {
 		color: var(--color-text);
+	}
+
+	/* ---------- Grouped dropdown (desktop) ---------- */
+	.site-header__group {
+		position: relative;
+	}
+
+	.site-header__trigger {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35rem;
+		padding: 0.6rem 0.95rem;
+		border: 0;
+		border-radius: var(--radius-pill);
+		background: none;
+		font: inherit;
+		letter-spacing: inherit;
+		text-transform: inherit;
+		color: var(--color-text-muted);
+		cursor: pointer;
+		transition: color 0.2s ease;
+	}
+
+	.site-header__trigger:hover,
+	.site-header__trigger[aria-expanded="true"],
+	.site-header__trigger[data-active="true"] {
+		color: var(--color-text);
+	}
+
+	.site-header__trigger svg,
+	.site-header__mtrigger svg {
+		width: 0.75rem;
+		height: 0.75rem;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1.5;
+		transition: transform 0.2s ease;
+	}
+
+	.site-header__trigger[aria-expanded="true"] svg,
+	.site-header__mtrigger[aria-expanded="true"] svg {
+		transform: rotate(180deg);
+	}
+
+	.site-header__dropdown {
+		position: absolute;
+		top: calc(100% + 0.75rem);
+		left: 50%;
+		width: min(56rem, calc(100vw - 2 * var(--gutter)));
+		transform: translateX(-50%);
+		padding: 1.5rem;
+		border: 1px solid var(--color-line);
+		border-radius: 1.25rem;
+		background: var(--color-paper);
+		box-shadow: 0 24px 60px rgba(20, 30, 60, 0.14);
+		text-transform: none;
+		letter-spacing: normal;
+		font-family: var(--font-body);
+		animation: site-menu-in 0.2s ease;
+	}
+
+	/* Bridge the gap so the pointer can travel from trigger to panel. */
+	.site-header__dropdown::before {
+		content: "";
+		position: absolute;
+		inset: -0.85rem 0 auto;
+		height: 0.85rem;
+	}
+
+	.site-header__dropdown[hidden] {
+		display: none;
+	}
+
+	@keyframes site-menu-in {
+		from {
+			opacity: 0;
+			transform: translate(-50%, -6px);
+		}
+	}
+
+	.site-header__overview {
+		display: inline-flex;
+		gap: 0.4rem;
+		margin-bottom: 1.25rem;
+		font-family: var(--font-mono);
+		font-size: var(--text-label);
+		letter-spacing: var(--tracking-label);
+		text-transform: uppercase;
+	}
+
+	.site-header__dropdown a {
+		text-decoration: none;
+	}
+
+	.site-header__trigger {
+		position: relative;
+	}
+
+	.site-header__dropdown ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.site-header__columns {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1.25rem 1.5rem;
+	}
+
+	.site-header__dropdown .site-header__columns a {
+		display: block;
+		padding: 0.3rem 0.5rem;
+		margin-left: -0.5rem;
+		border-radius: 0.5rem;
+		font-size: 0.95rem;
+		line-height: 1.35;
+		color: var(--color-text-muted);
+	}
+
+	.site-header__dropdown .site-header__columns a.site-header__heading {
+		font-family: var(--font-display);
+		font-weight: 600;
+		font-size: 1rem;
+		color: var(--color-text);
+	}
+
+	.site-header__dropdown a:hover,
+	.site-header__dropdown a[aria-current="page"] {
+		background: var(--color-paper-soft);
+		color: var(--color-text);
+	}
+
+	.site-header__dropdown a[aria-current="page"] {
+		box-shadow: inset 2px 0 0 var(--color-text);
 	}
 
 	.site-header__actions {
@@ -267,13 +556,15 @@ const isActive = (url: string) => {
 		border-color: var(--color-line);
 	}
 
-	.site-header--overlay[data-scrolled="true"] .site-header__nav a[aria-current="page"] {
+	.site-header--overlay[data-scrolled="true"] .site-header__nav > a[aria-current="page"],
+	.site-header--overlay[data-scrolled="true"] .site-header__trigger[data-active="true"] {
 		background: var(--color-paper);
 		box-shadow: 0 2px 10px rgba(20, 30, 60, 0.08);
 	}
 
 	/* Underline marker for the active item while the bar is still full width. */
-	.site-header--overlay[data-scrolled="false"] .site-header__nav a[aria-current="page"]::after {
+	.site-header--overlay[data-scrolled="false"] .site-header__nav > a[aria-current="page"]::after,
+	.site-header--overlay[data-scrolled="false"] .site-header__trigger[data-active="true"]::after {
 		content: "";
 		position: absolute;
 		left: 0.95rem;
@@ -393,6 +684,63 @@ const isActive = (url: string) => {
 			color: var(--color-text);
 		}
 
+		.site-header__msection {
+			display: flex;
+			flex-direction: column;
+		}
+
+		.site-header__mtrigger {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			width: 100%;
+			padding: 0.9rem 1rem;
+			border: 0;
+			border-radius: 0.75rem;
+			background: none;
+			font-family: var(--font-mono);
+			font-size: var(--text-label);
+			letter-spacing: var(--tracking-label);
+			text-transform: uppercase;
+			color: var(--color-text-muted);
+			cursor: pointer;
+		}
+
+		.site-header__mtrigger[data-active="true"] {
+			background: var(--color-paper-soft);
+			color: var(--color-text);
+		}
+
+		.site-header__mlist {
+			list-style: none;
+			margin: 0 0 0.5rem;
+			padding: 0 0 0 1rem;
+		}
+
+		.site-header__mlist[hidden] {
+			display: none;
+		}
+
+		.site-header__mlist ul {
+			list-style: none;
+			margin: 0;
+			padding: 0 0 0 1rem;
+		}
+
+		.site-header__panel .site-header__mlist a {
+			display: block;
+			padding: 0.6rem 1rem;
+			font-family: var(--font-body);
+			font-size: 0.95rem;
+			letter-spacing: normal;
+			text-transform: none;
+		}
+
+		.site-header__panel {
+			max-height: calc(100dvh - 6rem);
+			overflow-y: auto;
+		}
+
 		.site-header__panel :global(.btn) {
 			justify-content: center;
 			margin-top: 0.25rem;
@@ -407,8 +755,14 @@ const isActive = (url: string) => {
 		.site-header--overlay,
 		.site-header--overlay .site-header__bar,
 		.site-header--overlay .site-header__nav,
-		.site-header__panel {
+		.site-header__panel,
+		.site-header__trigger svg,
+		.site-header__mtrigger svg {
 			transition: none;
+		}
+
+		.site-header__dropdown {
+			animation: none;
 		}
 	}
 </style>

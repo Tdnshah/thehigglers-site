@@ -1,0 +1,345 @@
+{
+ "title": "Tableau Consulting Services",
+ "path": "/services/data-analytics/tableau",
+ "parent": "services-data-analytics",
+ "summary": "Faster Tableau workbooks, certified data sources, tidy sites and well-run Tableau Server or Cloud for analyst-led organisations.",
+ "seo": {
+  "title": "Tableau Consulting for Performance, Governance and Dashboards",
+  "description": "Tableau consulting for faster workbooks, certified data sources, site governance, Tableau Server upgrades and dashboard development for analyst teams."
+ },
+ "layout": [
+  {
+   "_type": "service_hero",
+   "variant": "visual",
+   "accent": "data",
+   "eyebrow": "Tableau consulting",
+   "headline": "Keep the freedom your analysts love. Lose the sprawl and the waiting.",
+   "subheadline": "Tableau gives analysts room to explore. Over time that freedom produces slow workbooks, duplicated data sources and sites nobody can navigate. We tune performance, set up certified data sources and governance, and keep Tableau Server or Tableau Cloud running smoothly, without taking the creativity away.",
+   "audience": "For analytics leads, Tableau site administrators and centres of excellence",
+   "primary_cta_label": "Request a Tableau review",
+   "primary_cta_href": "#enquiry",
+   "secondary_cta_label": "Get the BI requirements template",
+   "secondary_cta_href": "#bi-dashboard-requirements-template",
+   "image": "art:tableau-hero",
+   "image_caption": "Workbooks drawing on a small set of certified data sources, organised into governed projects.",
+   "highlights": [
+    { "label": "Workbook performance" },
+    { "label": "Certified data sources" },
+    { "label": "Site and permission governance" },
+    { "label": "Server upgrades and Cloud moves" },
+    { "label": "Dashboard development" }
+   ],
+   "proof_note": "We review with Tableau's own performance tools and show the evidence before we change anything."
+  },
+  {
+   "_type": "audience_section",
+   "_version": 1,
+   "eyebrow": "Who this is for",
+   "heading": "Analyst-led teams with a Tableau estate that grew fast",
+   "description": "Tableau usually spreads from a few enthusiastic analysts to a whole organisation. These are the people who feel the growing pains.",
+   "roles": [
+    {
+      "role": "Head of analytics",
+      "concern": "We have hundreds of workbooks and nobody knows which ones are used, trusted or abandoned.",
+      "we_help": "We inventory content and usage, agree what to certify and what to archive, and set a light routine so the site stays tidy."
+    },
+    {
+      "role": "Senior analyst or Creator",
+      "concern": "My dashboards take too long to load, and I don't know whether the cause is the data, the calculations or the design.",
+      "we_help": "We profile the workbook with performance recording, find the slow queries and calculations, and fix them with you so you learn the patterns."
+    },
+    {
+      "role": "Tableau Server administrator",
+      "concern": "The server is a version behind, backgrounder queues back up every morning and upgrades feel risky.",
+      "we_help": "We review topology and extract schedules, plan and rehearse the upgrade, and set up monitoring so problems show up before users complain."
+    },
+    {
+      "role": "Finance or IT budget owner",
+      "concern": "We pay for Creator and Explorer licences that may not match how people actually use Tableau.",
+      "we_help": "We compare licence roles with real activity, so renewals are based on evidence rather than last year's numbers."
+    }
+   ]
+  },
+  {
+   "_type": "problem_solution",
+   "eyebrow": "Problems we fix",
+   "heading": "Common pain in mature Tableau estates",
+   "description": "None of these need a new platform. They need focused engineering and a few agreed rules.",
+   "items": [
+    {
+      "problem": "Slow workbooks",
+      "impact": "Dashboards take long enough to load that people stop opening them, or ask analysts for screenshots.",
+      "solution": "Performance recording to find the cause, then fewer marks and filters per view, simpler calculations, extracts shaped to the question and work pushed down to the database."
+    },
+    {
+      "problem": "Data source sprawl",
+      "impact": "The same table is connected twenty times with different filters and calculations. Numbers differ between dashboards.",
+      "solution": "A small set of published, certified data sources with documented fields and calculations, and workbooks repointed to them."
+    },
+    {
+      "problem": "Extract refreshes clogging the server",
+      "impact": "Morning refreshes queue for hours, data is stale when people arrive and the backgrounder runs hot.",
+      "solution": "Incremental refreshes where possible, smaller extracts, staggered schedules and retirement of extracts nobody uses."
+    },
+    {
+      "problem": "Sites nobody can navigate",
+      "impact": "Projects named after people, copies of copies and no way to tell which dashboard is official.",
+      "solution": "A project structure by domain, permissions set at project level, certification for trusted content and an archive routine for stale workbooks."
+    },
+    {
+      "problem": "Row-level security done differently everywhere",
+      "impact": "Each workbook filters by user in its own way. Some leak data, others block people who should see it.",
+      "solution": "Row-level security defined centrally with user functions or data policies on shared data sources, then tested per role."
+    },
+    {
+      "problem": "Upgrades and infrastructure that drift",
+      "impact": "Tableau Server falls behind on releases, and nobody is sure the backup restores.",
+      "solution": "A rehearsed upgrade plan, restore tests, resource monitoring and, where it suits, a planned move to Tableau Cloud."
+    }
+   ]
+  },
+  {
+   "_type": "card_grid",
+   "_version": 2,
+   "eyebrow": "What we do",
+   "heading": "Tableau services",
+   "columns": "2",
+   "variant": "text",
+   "gap": "medium",
+   "background": "soft",
+   "cards": [
+    {
+      "title": "Performance optimisation",
+      "description": "Workbook profiling, calculation and layout fixes, extract design and database-side improvements, measured before and after."
+    },
+    {
+      "title": "Dashboard development",
+      "description": "Dashboards designed around decisions, consistent across the site, accessible and fast on the devices people use."
+    },
+    {
+      "title": "Data sources and modelling",
+      "description": "Certified, published data sources on top of tested warehouse models, with relationships and calculations documented."
+    },
+    {
+      "title": "Governance and site design",
+      "description": "Project structure, permissions, certification, naming and a content lifecycle that keeps the site clean."
+    },
+    {
+      "title": "Tableau Server administration",
+      "description": "Topology review, upgrades, backups and restore tests, monitoring and backgrounder tuning on your infrastructure."
+    },
+    {
+      "title": "Moving to Tableau Cloud",
+      "description": "Content inventory, clean-up before the move, connectivity through Tableau Bridge where needed, and user and permission mapping."
+    },
+    {
+      "title": "Embedded Tableau",
+      "description": "Views embedded in your portals or applications with the Embedding API, connected apps for authentication and row-level security."
+    },
+    {
+      "title": "Licence and usage review",
+      "description": "Activity analysis by licence role, so renewals and role changes are based on how people really use Tableau."
+    }
+   ]
+  },
+  {
+   "_type": "process_steps",
+   "eyebrow": "How a review runs",
+   "heading": "Measure, fix the worst first, keep it clean",
+   "description": "Durations are estimates for a site with a few hundred workbooks.",
+   "style": "timeline",
+   "steps": [
+    {
+      "phase": "Week 1",
+      "title": "Inventory and usage",
+      "description": "Admin views and repository data show which content is used, by whom, how often and how long it takes to load.",
+      "deliverable": "Content and usage inventory"
+    },
+    {
+      "phase": "Week 1 to 2",
+      "title": "Performance profiling",
+      "description": "Performance recordings on the most used and slowest workbooks, plus a review of extracts, data sources and server resources.",
+      "deliverable": "Ranked list of performance causes"
+    },
+    {
+      "phase": "Week 2",
+      "title": "Governance plan",
+      "description": "Proposed project structure, certification candidates, permission model and archive list, reviewed with content owners.",
+      "deliverable": "Governance plan"
+    },
+    {
+      "phase": "Weeks 3 onwards",
+      "title": "Fix and certify",
+      "description": "We fix the highest-impact workbooks and data sources first, pairing with your analysts so the patterns stick.",
+      "deliverable": "Faster workbooks and certified sources"
+    },
+    {
+      "phase": "Ongoing",
+      "title": "Keep it clean",
+      "description": "A monthly or quarterly routine for usage review, archiving and performance checks, run by your team or with our support.",
+      "deliverable": "Site health routine"
+    }
+   ]
+  },
+  {
+   "_type": "case_studies",
+   "eyebrow": "Capability examples",
+   "heading": "Typical Tableau engagements",
+   "description": "These describe the kind of work we take on and how we approach it. They are illustrative, not reports of specific client results.",
+   "items": [
+    {
+      "kind": "capability_example",
+      "sector": "Retail analytics",
+      "title": "Making the executive dashboard usable again",
+      "challenge": "The main sales dashboard loads slowly, uses a live connection to a busy database and has dozens of quick filters.",
+      "approach": "Record performance, move to an extract shaped for the dashboard, replace quick filters with parameters and actions, simplify table calculations and split the dashboard by audience.",
+      "outcome": "The aim is a dashboard that loads in an acceptable time agreed with its users, measured with the same performance recording before and after.",
+      "tags": "Performance recording, Extracts, Dashboard design"
+    },
+    {
+      "kind": "capability_example",
+      "sector": "Healthcare or public sector",
+      "title": "From data source sprawl to certified sources",
+      "challenge": "Dozens of embedded data sources connect to the same tables with slightly different filters, and two departments report different activity counts.",
+      "approach": "Agree definitions with both departments, publish certified data sources with documented fields and row-level security, and repoint the most used workbooks.",
+      "outcome": "The design goal is one certified source per subject area and activity counts both departments accept.",
+      "tags": "Certified data sources, Governance, RLS"
+    },
+    {
+      "kind": "capability_example",
+      "sector": "Professional services",
+      "title": "Tableau Server upgrade with a tested way back",
+      "challenge": "Tableau Server is well behind current releases. A previous upgrade attempt failed and was rolled back by hand.",
+      "approach": "Take a verified backup, rehearse the upgrade on a copy of production, test key workbooks and extracts, then upgrade in a planned window with a documented rollback.",
+      "outcome": "The result is a current, supported server, a tested restore and a runbook for the next upgrade.",
+      "tags": "Tableau Server, Upgrades, Backups"
+    }
+   ]
+  },
+  {
+   "_type": "engagement_models",
+   "eyebrow": "Ways to engage",
+   "heading": "Engagement models",
+   "description": "All durations are estimates. Scope, timeline and price are confirmed in writing after the first call.",
+   "models": [
+    {
+      "name": "Tableau site review",
+      "best_for": "Analytics teams with slow workbooks, data source sprawl or an untidy site.",
+      "includes": "Content and usage inventory\nPerformance profiling of key workbooks\nData source and extract review\nGovernance and permission review\nPrioritised plan",
+      "commitment": "Fixed scope, about 2 weeks (estimate)",
+      "cta_label": "Request a review",
+      "cta_href": "#enquiry",
+      "featured": true
+    },
+    {
+      "name": "Performance and governance programme",
+      "best_for": "Organisations ready to fix what the review found and set up lasting rules.",
+      "includes": "Workbook and extract optimisation\nCertified data sources\nProject and permission restructure\nAnalyst pairing and patterns guide",
+      "commitment": "Phased, typically 4 to 10 weeks (estimate)",
+      "cta_label": "Plan a programme",
+      "cta_href": "#enquiry",
+      "featured": false
+    },
+    {
+      "name": "Server upgrade or Cloud move",
+      "best_for": "Teams with an ageing Tableau Server or a decision to move to Tableau Cloud.",
+      "includes": "Inventory and clean-up\nRehearsal on a copy\nCutover plan with rollback\nPost-move validation",
+      "commitment": "Scoped per project, typically 2 to 6 weeks (estimate)",
+      "cta_label": "Discuss the move",
+      "cta_href": "#enquiry",
+      "featured": false
+    },
+    {
+      "name": "Ongoing Tableau support",
+      "best_for": "Teams who want senior Tableau help on call for dashboards, data sources and administration.",
+      "includes": "Dashboard and data source work on request\nServer monitoring and upgrades\nQuarterly site health review",
+      "commitment": "Monthly, scope agreed upfront (estimate)",
+      "cta_label": "Ask about support",
+      "cta_href": "#enquiry",
+      "featured": false
+    }
+   ]
+  },
+  {
+   "_type": "tech_stack",
+   "eyebrow": "Stack",
+   "heading": "What we work with",
+   "groups": [
+    { "label": "Tableau products", "items": "Tableau Desktop, Tableau Prep, Tableau Server, Tableau Cloud, Tableau Bridge" },
+    { "label": "Data", "items": "Snowflake, BigQuery, Databricks, Amazon Redshift, Microsoft SQL Server, PostgreSQL, published data sources, extracts" },
+    { "label": "Modelling", "items": "dbt, warehouse views, Tableau relationships, LOD expressions" },
+    { "label": "Administration", "items": "Tableau Services Manager, REST API, Admin Insights, performance recording, Workbook Optimizer" },
+    { "label": "Embedding and identity", "items": "Embedding API, connected apps, SAML single sign-on, user functions" }
+   ]
+  },
+  {
+   "_type": "faq_section",
+   "_version": 1,
+   "heading": "Questions about Tableau work",
+   "items": [
+    {
+      "question": "Are you a Tableau or Salesforce partner?",
+      "answer": "We don't claim Tableau or Salesforce partner status or certifications. We work in your Tableau site under your policies, use Tableau's own tools and documentation, and you keep ownership of all content."
+    },
+    {
+      "question": "Can you speed up our dashboards without rebuilding them?",
+      "answer": "Usually. Performance recording shows whether time goes on queries, calculations or rendering, and most fixes are targeted: an extract shaped differently, fewer filters, a simpler calculation. We rebuild only when the review shows it is the cheaper option."
+    },
+    {
+      "question": "Should we stay on Tableau Server or move to Tableau Cloud?",
+      "answer": "It depends on where your data lives, regulatory needs and how much infrastructure you want to run. We lay out the trade-offs for your situation and can help with either path."
+    },
+    {
+      "question": "What about Tableau Next, Tableau Agent and Pulse?",
+      "answer": "Salesforce is adding agent and AI features across the Tableau portfolio, and packaging changes often. These features answer from your published data sources and semantic definitions, so clean, certified sources are the best preparation. We check current availability with you before recommending anything."
+    },
+    {
+      "question": "How do you handle access to our site and data?",
+      "answer": "Named accounts with the minimum role needed, read-only first, through your single sign-on. We never ask for credentials over chat or email, and access is removed at the end of the engagement."
+    },
+    {
+      "question": "Can you train our analysts?",
+      "answer": "Yes. We pair with analysts while fixing real workbooks and leave a short patterns guide for performance and data source use, which usually sticks better than generic training."
+    },
+    {
+      "question": "Can you help reduce licence spend?",
+      "answer": "We can show how each licence role is used, based on activity data, so you can decide renewals with evidence. We don't promise savings before we have seen the data."
+    }
+   ]
+  },
+  {
+   "_type": "lead_magnet",
+   "eyebrow": "Free resource",
+   "title": "BI dashboard requirements template",
+   "description": "Agree the decisions, metrics, sources and access rules for a dashboard before an analyst opens Tableau. Tool-neutral, practical and ready to copy.",
+   "contents": "Stakeholders and the decisions each dashboard supports\nMetric definitions with owners, formulas and edge cases\nData sources, freshness and refresh schedule\nAccess rules and row-level security\nPerformance targets and acceptance criteria\nA sign-off checklist",
+   "cover_image": "art:resource-data",
+   "resource_id": "bi-dashboard-requirements-template",
+   "file_url": "/resources/bi-dashboard-requirements-template.pdf",
+   "form": "resource-request",
+   "button_label": "Send me the template"
+  },
+  {
+   "_type": "cta_band",
+   "style": "assessment",
+   "eyebrow": "Start with evidence",
+   "heading": "Request a Tableau site review",
+   "description": "In about two weeks (estimate) you get a usage inventory, the main causes of slow workbooks and a governance plan your team can act on with or without us.",
+   "primary_cta_label": "Request a Tableau review",
+   "primary_cta_href": "#enquiry",
+   "secondary_cta_label": "All data and analytics services",
+   "secondary_cta_href": "/services/data-analytics",
+   "reassurance": "A senior engineer reads every enquiry and replies personally."
+  },
+  {
+   "_type": "form_section",
+   "_version": 1,
+   "form": "project-enquiry",
+   "service": "data-analytics",
+   "eyebrow": "Get in touch",
+   "heading": "Tell us about your Tableau estate",
+   "description": "Share whether you use Tableau Server or Tableau Cloud, roughly how many workbooks and users, and what is not working. Rough notes are fine.",
+   "success_heading": "Thank you, {name}."
+  }
+ ]
+}

@@ -1,0 +1,339 @@
+{
+ "title": "Vendure Development Services",
+ "path": "/services/commerce/vendure",
+ "parent": "services-commerce",
+ "summary": "Vendure builds, plugins, B2B pricing, integrations and Dashboard migration, by senior TypeScript engineers.",
+ "seo": {
+  "title": "Vendure Development Company | Plugins, B2B and Integrations",
+  "description": "Vendure development for TypeScript teams: custom plugins, B2B pricing, ERP and payment integrations, headless storefronts and Dashboard migration."
+ },
+ "layout": [
+  {
+   "_type": "service_hero",
+   "variant": "technical",
+   "accent": "commerce",
+   "eyebrow": "Vendure development",
+   "headline": "Vendure commerce, extended with plugins instead of workarounds",
+   "subheadline": "We design and build Vendure 3 platforms for complex catalogues and B2B rules: custom plugins, pricing and order strategies, GraphQL APIs, ERP and payment integrations, headless storefronts and the move to the new React Dashboard.",
+   "audience": "For CTOs, engineering leads and TypeScript teams building B2B or multi-channel commerce",
+   "primary_cta_label": "Request a Vendure architecture review",
+   "primary_cta_href": "#enquiry",
+   "secondary_cta_label": "Get the replatforming checklist",
+   "secondary_cta_href": "#commerce-replatforming-checklist",
+   "image": "art:vendure-hero",
+   "image_caption": "A Vendure server as layers: core services, your plugins and strategies, the Shop and Admin GraphQL APIs, and the systems around them.",
+   "highlights": [
+    { "label": "Vendure 3.x" },
+    { "label": "Custom plugins" },
+    { "label": "B2B pricing and channels" },
+    { "label": "GraphQL APIs" },
+    { "label": "React Dashboard" }
+   ],
+   "proof_note": "Senior TypeScript engineers. Code in your repository, documented for your team."
+  },
+  {
+   "_type": "proof_points",
+   "eyebrow": "Vendure at a glance",
+   "heading": "Facts to plan around",
+   "background": "soft",
+   "items": [
+    { "value": "3.8", "label": "Current minor line (3.8.2 released 12 Nov 2026)", "note": "Source: Vendure GitHub releases. Recheck before publishing." },
+    { "value": "GPLv3 or commercial", "label": "Dual licence, with a plugin exception for your own plugins", "note": "Source: Vendure LICENSE.md and licence FAQ" },
+    { "value": "July 2026", "label": "Angular Admin UI no longer maintained; React Dashboard replaces it from v3.5", "note": "Source: docs.vendure.io" },
+    { "value": "Node.js 22, 24, 26", "label": "Tested and supported runtimes", "note": "Source: docs.vendure.io installation guide" }
+   ]
+  },
+  {
+   "_type": "problem_solution",
+   "eyebrow": "Where Vendure projects get stuck",
+   "heading": "Problems we are asked to fix",
+   "description": "Vendure gives engineers a lot of control through plugins and strategies. Most problems come from where that control was, or was not, used.",
+   "items": [
+    {
+     "problem": "Pricing rules hard-coded in the storefront",
+     "impact": "Customer-specific, tiered and contract prices disagree between storefront, quotes and invoices, and every change needs a front-end release.",
+     "solution": "Pricing logic moved into the server through Vendure's price calculation and promotion strategies, so every channel and API consumer gets the same answer."
+    },
+    {
+     "problem": "Admin UI extensions with no future",
+     "impact": "Angular Admin UI extensions keep working for now, but the Angular Admin UI is no longer maintained after July 2026, and each new extension adds to the backlog.",
+     "solution": "An inventory of every extension, a port to the React Dashboard using its extension points, and a written list of anything that needs a different design."
+    },
+    {
+     "problem": "Core behaviour patched instead of extended",
+     "impact": "Forked or patched core code turns every Vendure upgrade into a merge exercise, so upgrades get postponed.",
+     "solution": "Changes rebuilt as plugins and strategies, which Vendure is designed for, with upgrade tests in CI."
+    },
+    {
+     "problem": "ERP sync that drifts",
+     "impact": "Stock, prices and orders get out of step with the ERP; failures surface as customer complaints rather than alerts.",
+     "solution": "Job-queue based integrations with idempotent writes, retries, dead-letter handling and dashboards that show sync health."
+    },
+    {
+     "problem": "One instance, many brands, tangled data",
+     "impact": "Several storefronts, regions or currencies share data in ways nobody can explain, and permissions leak between teams.",
+     "solution": "A deliberate channel, seller and role design, with assignment rules tested before launch."
+    },
+    {
+     "problem": "Licence questions left unanswered",
+     "impact": "Legal or procurement stalls the project late because nobody explained GPLv3, the plugin exception or the commercial licence.",
+     "solution": "A plain-language licence summary early in discovery, so your counsel can decide before build starts."
+    }
+   ]
+  },
+  {
+   "_type": "audience_section",
+   "eyebrow": "Who this is for",
+   "heading": "Teams that choose Vendure, and what they need from us",
+   "roles": [
+    {
+     "role": "CTOs and technical directors",
+     "concern": "You need commerce that fits complex B2B rules without building a platform from scratch or living inside a SaaS product's limits.",
+     "we_help": "Architecture review, a delivery plan with labelled estimates, and a codebase your own team can own after launch."
+    },
+    {
+     "role": "Engineering leads in TypeScript teams",
+     "concern": "You want senior hands on plugins, strategies and integrations that follow your standards and review process.",
+     "we_help": "Pull requests into your repository, tests alongside the code, and documentation for every plugin."
+    },
+    {
+     "role": "Heads of ecommerce and B2B sales",
+     "concern": "Your buyers expect account pricing, quick order, approvals and reorder, and your sales team needs quotes that match the invoice.",
+     "we_help": "B2B flows designed with your sales and operations teams, then built and tested against real customer cases."
+    },
+    {
+     "role": "Teams already running Vendure",
+     "concern": "An inherited codebase, a pending Dashboard migration, or upgrades you have been putting off.",
+     "we_help": "A fixed-scope health check, then upgrades, refactoring and support at a pace that fits your roadmap."
+    }
+   ]
+  },
+  {
+   "_type": "card_grid",
+   "eyebrow": "What we do",
+   "heading": "Vendure development services",
+   "description": "Take one area on its own, or combine them into a full build. Everything is TypeScript, reviewed and documented.",
+   "variant": "icon",
+   "columns": "3",
+   "cards": [
+    { "icon": "architect", "title": "Architecture and data model", "description": "Channels, sellers, zones, tax, custom fields and entities designed around your catalogue and how you sell." },
+    { "icon": "develop", "title": "Custom plugin development", "description": "Plugins that add entities, API extensions, services, jobs and event handlers, with tests and upgrade notes." },
+    { "icon": "define", "title": "B2B pricing and ordering", "description": "Customer groups, contract and tiered pricing, quotes, quick order and approval flows through Vendure strategies and plugins." },
+    { "icon": "integrate", "title": "ERP, PIM and OMS integrations", "description": "Product, price, stock and order sync with your ERP, PIM or order management system, built on the job queue with retries and monitoring." },
+    { "icon": "security", "title": "Payments and checkout", "description": "Payment, shipping and tax integrations, custom checkout steps and order process states, tested against failure cases." },
+    { "icon": "design", "title": "Headless storefronts", "description": "Storefronts in Next.js, Astro or your framework of choice on the Shop GraphQL API, with caching and search designed in." },
+    { "icon": "evolve", "title": "React Dashboard migration", "description": "Angular Admin UI extensions ported to the React Dashboard, plus new dashboard pages and widgets for your operations team." },
+    { "icon": "data", "title": "Search and catalogue performance", "description": "Search strategy selection, indexing, faceting and query tuning, measured on real catalogue sizes." },
+    { "icon": "support", "title": "Upgrades and support", "description": "Minor and major upgrades, dependency and security updates, and a support retainer with agreed response times." }
+   ]
+  },
+  {
+   "_type": "architecture_section",
+   "eyebrow": "Architecture",
+   "heading": "How a Vendure platform fits together",
+   "description": "Vendure is a headless commerce server built on NestJS, with separate GraphQL APIs for the shop and the admin. Almost every behaviour can be changed through plugins and strategies, which is what keeps a project upgradeable.",
+   "image": "art:commerce-architecture",
+   "image_caption": "Reference architecture: storefronts and apps call the commerce API; the commerce server owns catalogue, pricing and orders; background workers sync ERP, PIM, search and payments.",
+   "layout": "image_right",
+   "callouts": [
+    { "title": "Plugins, not forks", "description": "Custom entities, API extensions and services live in plugins. Core stays untouched, so upgrades stay routine." },
+    { "title": "Strategies for business rules", "description": "Pricing, tax, shipping eligibility, stock allocation and order states are configured through strategies, in code and under review." },
+    { "title": "Two APIs, two audiences", "description": "The Shop API serves storefronts and apps; the Admin API serves the Dashboard and back-office integrations, each with its own permissions." },
+    { "title": "Worker and job queue", "description": "Heavy and external work, such as ERP sync, search indexing and emails, runs in the worker process, off the request path." },
+    { "title": "Channels", "description": "Several storefronts, regions, currencies and languages from one instance, with data scoped per channel." }
+   ]
+  },
+  {
+   "_type": "rich_text",
+   "background": "soft",
+   "content": [
+    { "_type": "block", "style": "h2", "children": [ { "_type": "span", "text": "Vendure's licence, in plain terms", "marks": [] } ] },
+    { "_type": "block", "style": "normal", "children": [ { "_type": "span", "text": "Licensing is the question procurement asks first, so we answer it in discovery. This is our reading of Vendure's published licence and FAQ, not legal advice.", "marks": [] } ] },
+    { "_type": "block", "style": "normal", "listItem": "bullet", "level": 1, "children": [ { "_type": "span", "text": "Vendure 3 is dual-licensed. Without a separate agreement, the GPLv3 applies. Vendure's paid plans include a commercial licence as an alternative.", "marks": [] } ] },
+    { "_type": "block", "style": "normal", "listItem": "bullet", "level": 1, "children": [ { "_type": "span", "text": "Vendure's FAQ says serving a website is not distribution, so running your store does not oblige you to publish your server code.", "marks": [] } ] },
+    { "_type": "block", "style": "normal", "listItem": "bullet", "level": 1, "children": [ { "_type": "span", "text": "A plugin exception lets you license your own plugins differently. Changes to the Vendure framework itself stay under the GPLv3.", "marks": [] } ] },
+    { "_type": "block", "style": "normal", "listItem": "bullet", "level": 1, "children": [ { "_type": "span", "text": "If you ship software that contains Vendure, or need vendor support and some advanced B2B features, the commercial route is the one to price.", "marks": [] } ] },
+    { "_type": "block", "style": "normal", "children": [ { "_type": "span", "text": "We keep custom behaviour in plugins, which keeps your options open whichever licence you choose. Your legal counsel makes the final call.", "marks": [] } ] }
+   ]
+  },
+  {
+   "_type": "process_steps",
+   "eyebrow": "How we work",
+   "heading": "How a Vendure build runs",
+   "description": "Timings are estimates for a typical build with a few integrations. We engineer with AI-assisted tooling and human review on every change; client reviews and third-party access usually set the pace.",
+   "style": "columns",
+   "steps": [
+    { "phase": "Weeks 1 to 2 (estimate)", "title": "Discovery and architecture", "description": "Catalogue, pricing and order rules, integration map, channel design and licence summary.", "deliverable": "Architecture document and delivery plan" },
+    { "phase": "Weeks 2 to 4 (estimate)", "title": "Foundations", "description": "Repository, environments, CI, data model, first plugins and a thin end-to-end checkout on staging.", "deliverable": "Working checkout on staging" },
+    { "phase": "Weeks 4 to 10 (estimate)", "title": "Features and integrations", "description": "B2B rules, ERP and payment integrations, Dashboard extensions and storefront in short, reviewed increments.", "deliverable": "Increment demos every one to two weeks" },
+    { "phase": "Weeks 10 to 12 (estimate)", "title": "Data, testing and launch", "description": "Product and customer migration, load and failure testing, cutover rehearsal, launch and hypercare.", "deliverable": "Runbook, handover docs and support plan" }
+   ]
+  },
+  {
+   "_type": "tech_stack",
+   "eyebrow": "Technology",
+   "heading": "The stack around a Vendure project",
+   "description": "We stay close to Vendure's documented extension points and widely used open-source tools.",
+   "groups": [
+    { "label": "Vendure core", "items": "Vendure 3.x, NestJS, TypeScript, GraphQL Shop API, GraphQL Admin API, React Dashboard" },
+    { "label": "Data", "items": "PostgreSQL, MySQL, MariaDB, TypeORM migrations" },
+    { "label": "Storefront", "items": "Next.js, Astro, Remix, React, GraphQL code generation" },
+    { "label": "Search", "items": "Default search strategies, OpenSearch, Typesense, Algolia" },
+    { "label": "Integrations", "items": "ERP, PIM, OMS, Stripe, Mollie, Braintree, tax services, carriers" },
+    { "label": "Delivery", "items": "Docker, Kubernetes, GitHub Actions, GitLab CI, AWS, Google Cloud, Azure" }
+   ]
+  },
+  {
+   "_type": "engagement_models",
+   "eyebrow": "Engagement models",
+   "heading": "Ways to work with us",
+   "description": "Durations are estimates and depend on scope, integrations and decision speed. Every option starts with a written scope.",
+   "models": [
+    {
+     "name": "Architecture and plugin review",
+     "best_for": "Teams evaluating Vendure, or running a Vendure codebase they want a second opinion on.",
+     "includes": "Codebase and data model review\nPlugin and upgrade-risk assessment\nLicence summary for procurement\nWritten report with prioritised actions",
+     "commitment": "Fixed scope, 1 to 2 weeks (estimate)",
+     "cta_label": "Request a review",
+     "cta_href": "#enquiry",
+     "featured": true
+    },
+    {
+     "name": "Vendure build",
+     "best_for": "New B2B, B2C or multi-channel platforms on Vendure.",
+     "includes": "Discovery and architecture\nPlugins, integrations and storefront\nData migration and launch\nHandover documentation",
+     "commitment": "Phased delivery, typically 8 to 16 weeks (estimate)",
+     "cta_label": "Discuss a build",
+     "cta_href": "#enquiry",
+     "featured": false
+    },
+    {
+     "name": "Dashboard migration",
+     "best_for": "Teams with Angular Admin UI extensions to move to the React Dashboard.",
+     "includes": "Extension inventory\nPort to Dashboard extension points\nGap list with design options\nRegression testing",
+     "commitment": "Fixed scope after inventory, 1 to 4 weeks (estimate)",
+     "cta_label": "Plan the migration",
+     "cta_href": "#enquiry",
+     "featured": false
+    },
+    {
+     "name": "Dedicated engineers and support",
+     "best_for": "Product teams needing ongoing Vendure capacity or a support retainer.",
+     "includes": "Senior engineers in your workflow\nUpgrades and security updates\nAgreed response times\nMonthly report",
+     "commitment": "Monthly, minimum term agreed up front",
+     "cta_label": "Talk about capacity",
+     "cta_href": "#enquiry",
+     "featured": false
+    }
+   ]
+  },
+  {
+   "_type": "case_studies",
+   "eyebrow": "Capability examples",
+   "heading": "Typical Vendure engagement shapes",
+   "description": "These describe the kind of work we take on and how we approach it. They are illustrative, not client projects.",
+   "items": [
+    {
+     "kind": "capability_example",
+     "sector": "B2B distribution",
+     "title": "Account pricing and approvals for trade buyers",
+     "challenge": "A distributor needs contract prices per customer from the ERP, buyer roles inside each company and order approval above a set value.",
+     "approach": "ERP price sync on the job queue, a price calculation strategy that reads contract prices, customer roles through a plugin, and an approval state in the order process.",
+     "outcome": "Typical shape: one source of truth for prices across storefront, quotes and invoices, with sync health visible in the Dashboard.",
+     "tags": "B2B, Pricing strategy, ERP, Order process"
+    },
+    {
+     "kind": "capability_example",
+     "sector": "Multi-brand retail",
+     "title": "Three storefronts on one Vendure instance",
+     "challenge": "Three brands in two currencies share stock but need separate catalogues, prices, promotions and admin permissions.",
+     "approach": "Channel design per brand and region, role permissions per channel, shared stock locations, and a headless storefront per brand on the Shop API.",
+     "outcome": "Typical shape: one platform to run and upgrade, with brand teams limited to their own data.",
+     "tags": "Channels, Multi-currency, Headless, Permissions"
+    },
+    {
+     "kind": "capability_example",
+     "sector": "Existing Vendure platform",
+     "title": "Admin UI to React Dashboard migration",
+     "challenge": "A team has a dozen Angular Admin UI extensions and wants off the unmaintained UI without pausing feature work.",
+     "approach": "Extension inventory, port in order of business use, gap list for features without a direct Dashboard equivalent, and regression tests run in CI.",
+     "outcome": "Typical shape: a supported admin, with the migration running alongside the product roadmap.",
+     "tags": "Dashboard, React, Upgrade, Testing"
+    }
+   ]
+  },
+  {
+   "_type": "lead_magnet",
+   "eyebrow": "Free checklist",
+   "title": "Ecommerce replatforming checklist",
+   "description": "A platform-neutral checklist for teams planning a new platform, a rebuild or a major upgrade. Use it to brief stakeholders and test a plan before budget is committed.",
+   "contents": "Business case and success measures\nRequirements: catalogue, pricing, checkout, B2B\nIntegration inventory: ERP, PIM, payments, tax, search\nData migration: customers, orders, products, URLs\nSEO and redirects\nPerformance, security and PCI scope\nCutover, rollback and hypercare",
+   "cover_image": "art:resource-commerce",
+   "resource_id": "commerce-replatforming-checklist",
+   "file_url": "/resources/commerce-replatforming-checklist.pdf",
+   "form": "resource-request",
+   "button_label": "Send me the checklist"
+  },
+  {
+   "_type": "faq_section",
+   "heading": "Vendure questions we hear most",
+   "cta_label": "Ask us something else",
+   "cta_href": "#enquiry",
+   "items": [
+    {
+     "question": "Do we need Vendure's commercial licence?",
+     "answer": "Not necessarily. Without a separate agreement Vendure is GPLv3, and Vendure's FAQ says running a website is not distribution. You may want the commercial licence if you distribute software containing Vendure, or want vendor support and the B2B features in Vendure's paid plans. We summarise the options; your counsel decides."
+    },
+    {
+     "question": "Is Vendure a good fit for B2B?",
+     "answer": "Vendure positions itself for complex B2B, and its strategies and plugins make account pricing, approvals and custom order states practical to build. Some ready-made B2B capabilities sit in Vendure's paid plans, so we check which you need before estimating."
+    },
+    {
+     "question": "Our admin extensions use the Angular Admin UI. What now?",
+     "answer": "From v3.5 the React Dashboard replaced the Angular Admin UI, which is not maintained after July 2026. We inventory your extensions, port them, and list anything that needs a different design. It can run alongside feature work."
+    },
+    {
+     "question": "How do you keep Vendure upgradeable?",
+     "answer": "Custom behaviour lives in plugins and strategies, never in patched core files. Upgrades run on a branch with automated tests, and we read the release notes for every minor version."
+    },
+    {
+     "question": "Which storefront should we use?",
+     "answer": "Any front end that can call GraphQL. We often use Next.js or Astro, and we choose based on your team's skills, content needs and hosting, then design caching and search with the storefront."
+    },
+    {
+     "question": "Where should Vendure be hosted?",
+     "answer": "Vendure runs anywhere Node.js and a supported database run: containers on AWS, Google Cloud or Azure, or your own servers. Vendure has announced a managed cloud for paid plans. We plan the server, worker, database and search as separate pieces from the start."
+    },
+    {
+     "question": "How long does a Vendure build take?",
+     "answer": "A focused build with a few integrations is often 8 to 16 weeks (estimate). Integrations, data migration and decision speed move that more than storefront pages do. A review gives you a written estimate with assumptions."
+    },
+    {
+     "question": "Who owns the code?",
+     "answer": "You do. Code lives in your repository, infrastructure in your cloud account, and plugins are documented so your team or another partner can maintain them."
+    }
+   ]
+  },
+  {
+   "_type": "card_grid",
+   "eyebrow": "Related",
+   "heading": "Related services",
+   "variant": "link-row",
+   "columns": "1",
+   "cards": [
+    { "title": "Commerce engineering", "description": "All commerce platforms and services in one place.", "href": "/services/commerce", "cta_label": "View commerce" },
+    { "title": "DevOps and cloud engineering", "description": "Containers, CI/CD and infrastructure for Node.js commerce servers and workers.", "href": "/services/devops", "cta_label": "View service" },
+    { "title": "Payload CMS development", "description": "Structured content in TypeScript, alongside a headless commerce backend.", "href": "/services/cms/payload", "cta_label": "View service" }
+   ]
+  },
+  {
+   "_type": "form_section",
+   "eyebrow": "Start a conversation",
+   "heading": "Tell us about your Vendure project",
+   "description": "Evaluating, building or already in production: tell us where you are. A senior engineer will reply with questions and a suggested next step. We use your details only to respond to this enquiry.",
+   "form": "project-enquiry",
+   "service": "commerce",
+   "success_heading": "Thank you, {name}."
+  }
+ ]
+}

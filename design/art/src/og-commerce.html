@@ -1,0 +1,38 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<meta name="art-size" content="1200x630">
+<meta name="art-alt" content="Open-source commerce engineering by The Higglers Company, shown with an amber order lifecycle running from cart and checkout through payment, order placed and shipping to delivery.">
+<link rel="stylesheet" href="_base.css"><link rel="stylesheet" href="_og.css">
+<style>:root { --bg: #0b0b0c; --fg: #f2f1ee; --acc: #f5a524; --muted: #9a9a9f; --rule: rgba(242,241,238,.14); }
+body { background: radial-gradient(90% 90% at 92% 50%, #2b1a06 0%, #0b0b0c 62%); }
+.motif { width: 460px; }</style>
+</head><body><div class="canvas">
+  <div class="motif"><svg viewBox="0 0 500 630" id="m"></svg></div>
+  <div class="og">
+    <div><div class="lb">Commerce</div><div class="t">Commerce built to operate</div><div class="s">Vendure, Medusa and Magento builds, integrations and replatforming.</div></div>
+    <div class="ft"><span class="wm">The Higglers Company</span><span class="url">thehigglers.com</span></div>
+  </div>
+</div>
+<script>
+document.fonts.ready.then(() => {
+  const m = document.getElementById('m'), A = '#f5a524', W = '#f2f1ee';
+  const add = (h) => m.insertAdjacentHTML('beforeend', h);
+  const st = ['cart', 'checkout', 'payment', 'order placed', 'shipped', 'delivered'];
+  const cx = 150, cy = 315, R = 190;
+  const ang = (i) => (-90 + i * 36) * Math.PI / 180;
+  const pts = st.map((_, i) => [cx + Math.cos(ang(i)) * R, cy + Math.sin(ang(i)) * R]);
+  add(`<path d="M${pts[0].join(' ')} A${R} ${R} 0 0 1 ${pts[5].join(' ')}" fill="none" stroke="rgba(245,165,36,.3)" stroke-width="1.4" stroke-dasharray="3 6"/>`);
+  add(`<path d="M${pts[0].join(' ')} A${R} ${R} 0 0 1 ${pts[3].join(' ')}" fill="none" stroke="${A}" stroke-width="2.5"/>`);
+  st.forEach((n, i) => {
+    const [x, y] = pts[i], done = i <= 3, now = i === 3;
+    add(`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="rgba(242,241,238,.08)"/>`);
+    add(`<circle cx="${x}" cy="${y}" r="${now ? 12 : 8}" fill="${done ? A : '#0b0b0c'}" stroke="${done ? A : 'rgba(242,241,238,.4)'}" stroke-width="2"/>`);
+    if (now) add(`<circle cx="${x}" cy="${y}" r="20" fill="none" stroke="${A}" stroke-opacity=".5"/>`);
+    const lx = i === 0 || i === 5 ? x + 6 : x + 30, ly = i === 0 ? y - 22 : i === 5 ? y + 34 : y + 5;
+    add(`<text x="${lx}" y="${ly}" font-size="13" fill="${done ? W : '#8f9196'}" letter-spacing="1.3">${n.toUpperCase()}</text>`);
+  });
+  add(`<rect x="${cx - 70}" y="${cy - 34}" width="140" height="68" rx="8" fill="#16161a" stroke="rgba(242,241,238,.16)"/>`);
+  add(`<text x="${cx}" y="${cy - 6}" text-anchor="middle" font-size="10" fill="${A}" letter-spacing="1.4">EVERY ORDER</text>`);
+  add(`<text x="${cx}" y="${cy + 18}" text-anchor="middle" class="sans" font-weight="600" font-size="17" fill="${W}">one flow</text>`);
+});
+</script></body></html>

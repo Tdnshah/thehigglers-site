@@ -1,0 +1,155 @@
+---
+/**
+ * CMS pages at their nested path. A page's path comes from its `parent` and
+ * `path_segment` fields (src/utils/page-tree.ts), e.g. /services/cms/drupal/migration.
+ * One live URL per page: the flat /slug of a nested page 301s to its nested
+ * path, and a nested path that no page resolves to is a 404.
+ * More specific routes (/posts/..., /contact, /work, /rss.xml...) win over this one.
+ */
+import { getEmDashEntry, getSeoMeta, getSiteSettings } from "emdash";
+import { Blocks } from "emdash/ui";
+import Base from "../layouts/Base.astro";
+import PageTitle from "../components/site/PageTitle.astro";
+import Breadcrumbs from "../components/site/Breadcrumbs.astro";
+import ServiceDirectoryBlock from "../components/blocks/ServiceDirectoryBlock.astro";
+import { blockComponents, pageAccent, startsWithHero } from "../utils/block-components";
+import { labeledBlockComponents, showBlockLabels } from "../utils/block-components-labeled";
+import { resolveStarterSiteIdentity } from "../utils/site-identity";
+import { breadcrumbJsonLd, faqJsonLd, serviceJsonLd } from "../utils/json-ld";
+import { ancestorsOf, currentPageSlug, getPageTree, pageCrumbs } from "../utils/page-tree";
+
+const segments = (Astro.params.path ?? "")
+	.split("/")
+	.filter(Boolean)
+	.map((s) => {
+		try {
+			return decodeURIComponent(s);
+		} catch {
+			return s;
+		}
+	});
+
+if (segments.length === 0) {
+	return Astro.rewrite("/404"); // render the 404 page with a real 404 status (a 302 to /404 is a soft 404)
+}
+
+const requested = `/${segments.join("/")}`;
+// Keep the query string (UTM tags, signed ?_preview= links). Permanent, except for previews.
+const redirectTo = (target: string) =>
+	Astro.redirect(`${target}${Astro.url.search}`, Astro.url.searchParams.has("_preview") ? 302 : 301);
+
+// The CMS home page is served at "/"; keep one canonical URL.
+if (requested === "/home") return redirectTo("/");
+
+const tree = await getPageTree(Astro.locals);
+// A nested path must belong to a published page. A single segment may also be a
+// page's slug: a flat page, a nested page's old flat URL, or a draft in preview.
+const slug = tree.byPath.get(requested) ?? (segments.length === 1 ? segments[0] : undefined);
+if (!slug) return Astro.rewrite("/404");
+
+const { entry: page, cacheHint, isPreview } = await getEmDashEntry("pages", slug);
+if (!page) return Astro.rewrite("/404");
+
+const node = tree.nodes.get(slug);
+if (node && node.path !== requested) return redirectTo(node.path);
+
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+const { siteTitle } = resolveStarterSiteIdentity(await getSiteSettings());
+const layout = page.data.layout ?? [];
+const heroFirst = startsWithHero(layout);
+// The service hero's practice colour tints the whole page (--service-accent).
+const accent = pageAccent(layout);
+
+const path = node?.path ?? requested;
+const seo = getSeoMeta(page, { siteTitle, siteUrl: Astro.url.origin, path });
+
+// Trail from the real hierarchy, using each page's short nav_label (else its title). Drafts in preview are not in the published
+// tree, so their ancestors are read from the parent reference directly.
+const trail = node
+	? tree.trail(slug).map((n) => ({ name: n.label, path: n.path }))
+	: [
+			...(await ancestorsOf(page.data.id, tree)).map((n) => ({ name: n.label, path: n.path })),
+			{ name: (page.data as { nav_label?: string | null }).nav_label?.trim() || page.data.title, path },
+		];
+const crumbs = [{ name: "Home", path: "/" }, ...trail];
+
+// Service pages: everything at or under /services. They show visible breadcrumbs;
+// leaf service pages (no published children) are a schema.org Service.
+const isService = path === "/services" || path.startsWith("/services/");
+const isLeafService = path.startsWith("/services/") && tree.children(slug).length === 0;
+if (isService) pageCrumbs.set(Astro.request, crumbs);
+currentPageSlug.set(Astro.request, slug);
+
+// Related services (siblings) at the end of pages below /services, unless the
+// editor already placed a service directory of siblings on the page.
+const hasSiblingDirectory = layout.some(
+	(b) => b._type === "service_directory" && (b as { source?: string | null }).source === "siblings",
+);
+const showRelated = path.startsWith("/services/") && !hasSiblingDirectory && tree.siblings(slug).length > 0;
+
+const faqItems = layout
+	.filter((b) => b._type === "faq_section")
+	.flatMap((b) => ((b as { items?: { question?: string | null; answer?: string | null }[] }).items ?? []));
+const jsonLd = [
+	breadcrumbJsonLd(Astro.url.origin, crumbs),
+	...(isLeafService ? [serviceJsonLd({ origin: Astro.url.origin, name: page.data.title, description: seo.description ?? "", path })] : []),
+	faqJsonLd(faqItems),
+].filter(Boolean) as unknown[];
+---
+
+<Base
+	jsonLd={jsonLd}
+	title={seo.title}
+	pageTitle={seo.ogTitle}
+	description={seo.description}
+	canonical={seo.canonical}
+	content={{ collection: "pages", id: page.data.id, slug }}
+	overlayHeader={heroFirst}
+	preview={isPreview}
+>
+	{
+		isService && layout[0]?._type !== "service_hero" && (
+			<div class="page-crumbs">
+				<Breadcrumbs items={crumbs} />
+			</div>
+		)
+	}
+
+	{!heroFirst && <PageTitle title={page.data.title} edit={page.edit.title} settings={page.data} />}
+
+	<div class="page-accent" data-accent={accent}>
+		<Blocks value={layout} components={showBlockLabels(Astro.url, slug) ? labeledBlockComponents : blockComponents} />
+		{
+			showRelated && (
+				<ServiceDirectoryBlock
+					value={{
+						_type: "service_directory",
+						_key: "related-services",
+						eyebrow: "Related services",
+						heading: "More in this area",
+						source: "siblings",
+						variant: "link-row",
+						columns: "2",
+						show_descriptions: true,
+						background: "soft",
+						padding_top: "medium",
+						padding_bottom: "medium",
+					}}
+				/>
+			)
+		}
+	</div>
+</Base>
+
+<style>
+	/* Wrapper only carries the accent tokens; it adds no box. */
+	.page-accent {
+		display: contents;
+	}
+
+	.page-crumbs {
+		max-width: var(--content-max);
+		margin: 0 auto;
+		padding: 1.5rem var(--gutter) 0;
+	}
+</style>

@@ -1,0 +1,122 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<meta name="art-size" content="1200x900">
+<meta name="art-alt" content="Two layers of one white-label Drupal delivery. Above the line, the client sees only the agency: an agency-branded sprint report and the agency's staging site. Below the line, on deep blue, the engineering partner works inside the agency's own tools: tickets in the agency's tracker, a merge request in the agency's repository waiting for the agency lead's review, and updates in the agency's chat channel. It shows that the agency keeps the brand and the client relationship while the Drupal work happens behind it, under NDA.">
+<link rel="stylesheet" href="_base.css">
+<style>
+  :root { --w: 1200px; --h: 900px; }
+  body { background: #fff; }
+  .dots { position: absolute; left: 0; right: 0; top: 0; height: 430px; background-image: radial-gradient(circle, rgba(13,79,139,.16) 1px, transparent 1.2px); background-size: 22px 22px; }
+  .under { position: absolute; left: 0; right: 0; top: 430px; bottom: 0; background: linear-gradient(170deg, #0d4f8b 0%, #0a2f52 75%); }
+  svg { position: absolute; inset: 0; }
+</style></head>
+<body><div class="canvas">
+<div class="dots"></div><div class="under"></div>
+<svg width="1200" height="900" viewBox="0 0 1200 900"><g id="g"></g></svg>
+</div>
+<script src="_kit.js"></script>
+<script>
+document.fonts.ready.then(() => {
+  const k = kit('g'), B = '#0d4f8b', BB = '#7cc0f5', BS = '#e6f0f9', T = '#14161a', M = '#5a5d66', LN = '#e4e2dd', W = '#ffffff', WM = '#b9d3ec', P = 'rgba(255,255,255,.07)', PL = 'rgba(255,255,255,.22)';
+  k.t(60, 60, 'WHITE-LABEL DRUPAL / TWO LAYERS, ONE DELIVERY', { c: B, ls: 1.6, s: 11 });
+  k.t(1140, 60, 'YOUR BRAND IN FRONT', { c: M, a: 'end', ls: 1.6, s: 11 });
+
+  // client
+  k.r(60, 110, 200, 270, { f: '#f5f4f2', s: LN, rx: 8 });
+  k.t(80, 140, 'YOUR CLIENT', { s: 9.5, c: B, ls: 1.4 });
+  k.t(80, 168, 'Sees one agency', { sans: 1, s: 16, c: T });
+  ['agency name on reports', 'agency email and calls', 'agency staging URL', 'agency invoice'].forEach((t, i) => {
+    const y = 210 + i * 40;
+    k.c(88, y - 4, 4, { f: B });
+    k.t(102, y, t, { s: 10, c: M, ls: .1 });
+  });
+  k.p('M262 245 H300', { s: B, sw: 1.5, arrow: 1, both: 1 });
+
+  // agency branded report
+  k.r(304, 100, 430, 290, { f: '#fff', s: T, rx: 10 });
+  k.r(304, 100, 430, 54, { f: BS, s: T, rx: 10 }); k.r(305, 138, 428, 16, { f: BS }); k.p('M304 154 H734', { s: T });
+  k.r(324, 116, 22, 22, { f: B, rx: 5 });
+  k.t(356, 126, 'YOUR AGENCY', { s: 9.5, c: B, ls: 1.4 });
+  k.t(356, 143, 'Sprint report, week 3', { sans: 1, s: 13, c: T });
+  k.t(714, 132, 'prepared by your agency', { s: 9.5, c: M, a: 'end', ls: .2 });
+  [['Homepage components', 'done', 1], ['Search integration', 'in review', 0], ['Drupal 11 upgrade', 'scheduled', 0], ['Editor training notes', 'done', 1]].forEach(([a, b, d], i) => {
+    const y = 192 + i * 42;
+    k.p(`M324 ${y + 16} H714`, { s: '#eeece8' });
+    k.t(324, y + 4, a, { sans: 1, w: 500, s: 13.5, c: T });
+    k.r(604, y - 11, 110, 22, { f: d ? B : '#fff', s: B, rx: 11 });
+    k.t(659, y + 4, b, { s: 9.5, c: d ? '#fff' : B, a: 'middle', ls: .2 });
+  });
+  k.t(324, 372, 'No partner name anywhere the client looks.', { s: 10, c: B, ls: .2 });
+
+  // staging site
+  k.r(770, 100, 370, 290, { f: '#fff', s: T, rx: 10 });
+  k.r(770, 100, 370, 34, { f: '#f5f4f2', s: T, rx: 10 }); k.r(771, 118, 368, 16, { f: '#f5f4f2' }); k.p('M770 134 H1140', { s: T });
+  [0, 1, 2].forEach((i) => k.c(790 + i * 15, 117, 4.5, { s: '#b9b6ae' }));
+  k.r(846, 108, 274, 18, { f: '#fff', s: LN, rx: 9 });
+  k.t(856, 121, 'staging.your-agency.example', { s: 9.5, c: M, ls: 0 });
+  k.r(790, 152, 80, 12, { f: T, rx: 3 });
+  [0, 1, 2].forEach((i) => k.r(960 + i * 52, 154, 40, 8, { f: '#dcd9d2', rx: 4 }));
+  k.r(790, 180, 330, 110, { f: BS, rx: 6 });
+  k.r(810, 206, 170, 14, { f: B, rx: 3 }); k.r(810, 230, 120, 8, { f: '#9fbfdc', rx: 4 }); k.r(810, 256, 84, 22, { f: B, rx: 11 });
+  [0, 1, 2].forEach((i) => { k.r(790 + i * 112, 306, 102, 64, { f: '#fff', s: LN, rx: 5 }); k.r(802 + i * 112, 318, 50, 8, { f: '#cfccc4', rx: 4 }); k.r(802 + i * 112, 334, 78, 6, { f: '#e4e2dd', rx: 3 }); k.r(802 + i * 112, 348, 60, 6, { f: '#e4e2dd', rx: 3 }); });
+
+  // the line
+  k.t(60, 420, 'WHAT THE CLIENT SEES', { s: 9.5, c: B, ls: 1.4 });
+  k.t(1140, 420, 'UNDER NDA', { s: 9.5, c: B, ls: 1.4, a: 'end' });
+  k.t(60, 462, 'BEHIND IT: OUR DRUPAL ENGINEERS, IN YOUR TOOLS', { s: 9.5, c: BB, ls: 1.4 });
+
+  const panel = (x, y, w, h, lab, sub) => {
+    k.r(x, y, w, h, { f: P, s: PL, rx: 10 });
+    k.t(x + 18, y + 28, lab, { s: 9.5, c: BB, ls: 1.4 });
+    k.t(x + w - 18, y + 28, sub, { s: 9.5, c: WM, ls: .2, a: 'end' });
+    k.p(`M${x} ${y + 42} H${x + w}`, { s: PL });
+  };
+  // tracker
+  panel(60, 484, 340, 300, 'YOUR TRACKER', 'board');
+  [['To do', [['Footer menu', ''], ['Event content', 'type']]], ['In progress', [['Search API', 'facets']]], ['Review', [['Card', 'component']]]].forEach(([c, items], i) => {
+    const x = 74 + i * 108;
+    k.t(x, 550, c.toUpperCase(), { s: 8.5, c: WM, ls: 1 });
+    items.forEach((t, j) => {
+      const y = 562 + j * 86;
+      k.r(x, y, 98, 74, { f: i === 1 ? W : 'rgba(255,255,255,.1)', s: i === 1 ? W : PL, rx: 5 });
+      const [l1, l2] = t;
+      k.t(x + 10, y + 22, l1, { sans: 1, w: 500, s: 11, c: i === 1 ? T : W });
+      if (l2) k.t(x + 10, y + 37, l2, { sans: 1, w: 500, s: 11, c: i === 1 ? T : W });
+      k.r(x + 10, y + 54, 34, 10, { f: i === 1 ? BS : 'rgba(255,255,255,.14)', rx: 5 });
+    });
+  });
+  k.t(74, 766, 'assigned by your project lead', { s: 9.5, c: WM, ls: .2 });
+
+  // repository
+  panel(420, 484, 360, 300, 'YOUR REPOSITORY', 'merge request');
+  k.t(440, 556, 'feature/search-api-facets', { s: 11, c: W, ls: 0, w: 700 });
+  k.t(440, 576, 'into develop', { s: 9.5, c: WM, ls: .2 });
+  [['Coding standards', 'phpcs, Drupal'], ['Automated tests', 'kernel, functional'], ['Config exported', 'config/sync'], ['Review', 'your lead approves']].forEach(([a, b], i) => {
+    const y = 604 + i * 38, wait = i === 3;
+    k.c(450, y - 4, 8, { f: wait ? 'none' : BB, s: BB, sw: 1.5 });
+    if (!wait) k.p(`M446 ${y - 4} l3 3 l5 -6`, { s: '#0a2f52', sw: 1.6 });
+    k.t(468, y, a, { sans: 1, w: 500, s: 12.5, c: W });
+    k.t(760, y, b, { s: 9.5, c: WM, ls: .1, a: 'end' });
+  });
+  k.r(440, 744, 160, 26, { f: 'rgba(124,192,245,.16)', s: BB, rx: 13 });
+  k.t(520, 761, 'waiting for your review', { s: 9, c: BB, a: 'middle', ls: .2 });
+
+  // chat
+  panel(800, 484, 340, 300, 'YOUR CHAT', '#project-channel');
+  [['Project lead', 'Card component ready for review?'], ['Engineer', 'Yes, MR is up. Deployed to staging.'], ['Engineer', 'Notes for the client report attached.']].forEach(([n, m], i) => {
+    const y = 552 + i * 72;
+    k.r(818, y, 24, 24, { f: i ? 'rgba(124,192,245,.35)' : W, rx: 6 });
+    k.t(852, y + 10, n.toUpperCase(), { s: 8.5, c: BB, ls: 1 });
+    k.r(852, y + 18, 270, 34, { f: 'rgba(255,255,255,.08)', rx: 6 });
+    k.t(864, y + 39, m, { s: 9.5, c: W, ls: 0 });
+  });
+
+  // up arrows
+  k.p('M600 484 V396', { s: BB, sw: 1.5, arrow: 1, dash: '4 4' });
+  k.t(612, 476, 'deploys to your staging', { s: 9.5, c: BB, ls: .2 });
+  k.p('M955 484 V396', { s: BB, sw: 1.5, arrow: 1, dash: '4 4' });
+  k.t(967, 476, 'release notes, unbranded', { s: 9.5, c: BB, ls: .2 });
+
+  k.t(60, 850, 'Your brand faces the client. Our engineers work inside your process, to your definition of done.', { s: 10.5, c: WM, ls: .3 });
+});
+</script></body></html>
