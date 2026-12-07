@@ -13,3 +13,10 @@ minimumReleaseAgeExclude:
   - emdash
   - "@emdash-cms/*"
 blockExoticSubdeps: true
+
+# sharp is bundled into dist/server by the build, and at runtime it requires its
+# native package (@img/sharp-<platform>) from the top-level node_modules. pnpm's
+# isolated layout does not put it there, so on the server sharp failed to load and
+# /_image served unresized originals. Hoist @img/* to the top level.
+publicHoistPattern:
+  - "@img/*"
