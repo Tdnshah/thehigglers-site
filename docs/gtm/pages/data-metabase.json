@@ -1,0 +1,326 @@
+{
+ "title": "Metabase Consulting and Implementation",
+ "path": "/services/data-analytics/metabase",
+ "parent": "services-data-analytics",
+ "summary": "Metabase set up for real self-serve: clean models, trusted metrics, permissions, SSO and embedding, self-hosted or on Metabase Cloud.",
+ "seo": {
+  "title": "Metabase Consultant for Setup, Embedding and Self-Serve",
+  "description": "Metabase consultant for setup, self-hosting, models and metrics, permissions, SSO and embedded dashboards. Fixed-scope reviews and builds."
+ },
+ "layout": [
+  {
+   "_type": "service_hero",
+   "variant": "product",
+   "accent": "data",
+   "eyebrow": "Metabase consulting",
+   "headline": "Self-serve analytics that still gives everyone the same answer.",
+   "subheadline": "Metabase makes it easy for anyone to ask a question. We make sure the answers agree: curated models, shared metrics, sensible permissions and dashboards people actually open. Self-hosted or on Metabase Cloud, internal or embedded in your product.",
+   "audience": "For founders, product teams, operations leads and first data hires",
+   "primary_cta_label": "Plan your Metabase setup",
+   "primary_cta_href": "#enquiry",
+   "secondary_cta_label": "Get the BI requirements template",
+   "secondary_cta_href": "#bi-dashboard-requirements-template",
+   "image": "art:metabase-hero",
+   "image_caption": "A self-serve workspace: curated models, shared metrics and a dashboard built from them.",
+   "highlights": [
+    { "label": "Models and metrics" },
+    { "label": "Permissions and SSO" },
+    { "label": "Embedded dashboards" },
+    { "label": "Self-hosted or cloud" },
+    { "label": "Edition and licence advice" }
+   ],
+   "proof_note": "We help you choose between the open-source edition and paid plans on your needs, not ours."
+  },
+  {
+   "_type": "problem_solution",
+   "eyebrow": "Sound familiar?",
+   "heading": "When self-serve turns into self-confusion",
+   "description": "Metabase is quick to start with. Six months later, many teams find these problems waiting for them.",
+   "items": [
+    {
+     "problem": "Hundreds of questions, no source of truth",
+     "impact": "Everyone saves their own version of revenue or active users. Meetings start with an argument about whose number is right.",
+     "solution": "Curated models for each business area, shared metrics with written definitions, verified content marked clearly and a clean-up of duplicates."
+    },
+    {
+     "problem": "Queries slowing down the production database",
+     "impact": "Analysts point Metabase straight at the application database. Heavy questions compete with customer traffic.",
+     "solution": "A read replica or a warehouse such as PostgreSQL, BigQuery or ClickHouse, with modelled tables and caching for the dashboards people use most."
+    },
+    {
+     "problem": "Permissions granted one person at a time",
+     "impact": "Sensitive tables are visible to everyone or locked away from people who need them. Leavers keep their accounts.",
+     "solution": "Groups that mirror your organisation, collection and data permissions designed together, and sign-in through your identity provider where your plan supports it."
+    },
+    {
+     "problem": "Unclear licence and edition choices",
+     "impact": "The team embeds dashboards without checking the open-source licence terms, or pays for features it does not use.",
+     "solution": "A plain-language summary of what each edition includes and what the AGPL and embedding terms require, so your team and counsel can decide with the facts."
+    },
+    {
+     "problem": "A self-hosted instance nobody maintains",
+     "impact": "The default H2 application database, no backups and versions several releases behind security patches.",
+     "solution": "A production deployment with a PostgreSQL application database, backups, monitoring and an upgrade routine that tracks security releases."
+    }
+   ]
+  },
+  {
+   "_type": "card_grid",
+   "_version": 2,
+   "eyebrow": "What we do",
+   "heading": "Metabase services",
+   "description": "Take one service for a specific problem or combine them into a setup project.",
+   "columns": "3",
+   "variant": "icon",
+   "gap": "medium",
+   "cards": [
+    {
+     "icon": "define",
+     "title": "Setup and data modelling",
+     "description": "Connect your sources, build models for each business area and define the metrics people will reuse."
+    },
+    {
+     "icon": "cloud",
+     "title": "Self-hosting in your cloud",
+     "description": "Metabase on containers or Kubernetes with a PostgreSQL application database, backups, monitoring and SSL."
+    },
+    {
+     "icon": "integrate",
+     "title": "Embedded dashboards",
+     "description": "Guest embeds or full-app and modular embedding in your product, with each customer seeing only their own data."
+    },
+    {
+     "icon": "security",
+     "title": "Permissions and SSO",
+     "description": "Groups, collection and data permissions, row- and column-level rules and sign-in through your identity provider."
+    },
+    {
+     "icon": "data",
+     "title": "Warehouse and pipelines",
+     "description": "Move analytics off the production database into a warehouse, with ingestion and dbt models that refresh on schedule."
+    },
+    {
+     "icon": "support",
+     "title": "Upgrades and support",
+     "description": "Version upgrades tested on staging, security releases applied promptly and help for your users when they get stuck."
+    }
+   ]
+  },
+  {
+   "_type": "card_grid",
+   "_version": 2,
+   "eyebrow": "Editions and licence",
+   "heading": "What to check before you choose a plan",
+   "description": "Metabase publishes its plans and licence terms openly. These are the points that usually decide the choice. Plans change, so we confirm details against Metabase's current pricing and licence pages with you.",
+   "columns": "2",
+   "variant": "editorial",
+   "gap": "medium",
+   "background": "soft",
+   "cards": [
+    {
+     "title": "Open Source edition",
+     "description": "Self-hosted and free under the AGPL. Includes the query builder, SQL editor, dashboards, models and guest embeds with a \"Powered by Metabase\" badge. Embedding means complying with the AGPL or the Embedding License terms."
+    },
+    {
+     "title": "Paid plans (Starter, Pro, Enterprise)",
+     "description": "Starter is a cloud plan. Pro and Enterprise add SAML, JWT and OIDC sign-in, row- and column-level permissions, white-labelling, and modular or full-app embedding. Enterprise adds support and procurement terms."
+    },
+    {
+     "title": "Embedding needs",
+     "description": "If customers will see dashboards inside your product, decide early whether a guest embed is enough or you need interactive, white-labelled embedding. It changes the plan, the licence and the build."
+    },
+    {
+     "title": "Hosting and data location",
+     "description": "Self-hosting keeps data and versions under your control and makes upgrades your job. Metabase Cloud removes the operations work. We set up and support either."
+    }
+   ]
+  },
+  {
+   "_type": "process_steps",
+   "eyebrow": "How a setup project runs",
+   "heading": "From first connection to trusted self-serve",
+   "description": "Timings are estimates for a typical first rollout to one or two teams.",
+   "style": "timeline",
+   "steps": [
+    {
+     "phase": "Week 1",
+     "title": "Questions and definitions",
+     "description": "Workshops with the teams who will use Metabase to list the decisions they make and the metrics behind them, using our requirements template.",
+     "deliverable": "Agreed metric definitions and access rules"
+    },
+    {
+     "phase": "Week 2",
+     "title": "Foundation",
+     "description": "Deploy or configure Metabase, connect the warehouse or replica, set up groups, permissions and sign-in.",
+     "deliverable": "Configured instance"
+    },
+    {
+     "phase": "Weeks 2 to 3",
+     "title": "Models, metrics and starter dashboards",
+     "description": "Build curated models and shared metrics, then a small set of dashboards that answer the agreed questions.",
+     "deliverable": "Verified models, metrics and dashboards"
+    },
+    {
+     "phase": "Week 4",
+     "title": "Enablement",
+     "description": "Short sessions so people can explore on their own, plus a guide to where trusted content lives and how to request new metrics.",
+     "deliverable": "User guide and recorded sessions"
+    },
+    {
+     "phase": "After launch",
+     "title": "Review and tidy",
+     "description": "A usage review after a few weeks: promote what people use, retire what they don't, and plan the next team.",
+     "deliverable": "Usage review and next-steps plan"
+    }
+   ]
+  },
+  {
+   "_type": "case_studies",
+   "eyebrow": "Capability examples",
+   "heading": "Typical Metabase engagements",
+   "description": "These describe the kind of work we take on and how we approach it. They are illustrative, not reports of specific client results.",
+   "items": [
+    {
+     "kind": "capability_example",
+     "sector": "Scale-up",
+     "title": "From question sprawl to a trusted core",
+     "challenge": "A growing company has several hundred saved questions, three versions of monthly revenue and analysts querying the production database.",
+     "approach": "Move analytics to a warehouse fed by scheduled pipelines, build curated models and shared metrics, mark verified content and archive duplicates with the owners' agreement.",
+     "outcome": "The aim is a small, verified core that answers the common questions the same way for everyone, with production traffic separated from analysis.",
+     "tags": "Models, Metrics, Warehouse"
+    },
+    {
+     "kind": "capability_example",
+     "sector": "SaaS product",
+     "title": "Customer dashboards in the product",
+     "challenge": "Customers want to see their own usage and outcomes inside the app, styled like the product and limited to their account.",
+     "approach": "Confirm the edition and licence that fit the embedding approach, design tenant filtering from the application's identity, build the dashboards and test isolation per tenant.",
+     "outcome": "The design goal is analytics that feel native to the product, with each customer limited to their own data and a clear licence position.",
+     "tags": "Embedding, Tenancy, Licensing"
+    },
+    {
+     "kind": "capability_example",
+     "sector": "Operations team",
+     "title": "A self-hosted instance made production-ready",
+     "challenge": "Metabase runs on one server with the default embedded database, no backups and an old version.",
+     "approach": "Migrate the application database to PostgreSQL, containerise the deployment, add backups, monitoring and SSO, then upgrade through supported versions on staging.",
+     "outcome": "The result is an instance the team can restore, upgrade and secure on a routine schedule.",
+     "tags": "Self-hosting, Upgrades, Backups"
+    }
+   ]
+  },
+  {
+   "_type": "engagement_models",
+   "eyebrow": "Ways to engage",
+   "heading": "Engagement models",
+   "description": "All durations are estimates. We confirm scope, timeline and price in writing after the first call.",
+   "models": [
+    {
+     "name": "Metabase review",
+     "best_for": "Teams with an existing instance that is slow, messy or hard to trust.",
+     "includes": "Review of models, metrics, content and permissions\nDatabase and query performance review\nHosting, backup and upgrade check\nEdition and licence fit\nPrioritised recommendations",
+     "commitment": "Fixed scope, about 1 week (estimate)",
+     "cta_label": "Request a review",
+     "cta_href": "#enquiry",
+     "featured": false
+    },
+    {
+     "name": "Setup and rollout",
+     "best_for": "Teams starting with Metabase, or restarting, who want self-serve done properly.",
+     "includes": "Requirements and metric definitions\nDeployment or cloud configuration\nModels, metrics and starter dashboards\nPermissions and sign-in\nEnablement sessions",
+     "commitment": "Fixed scope, typically 3 to 5 weeks (estimate)",
+     "cta_label": "Plan your setup",
+     "cta_href": "#enquiry",
+     "featured": true
+    },
+    {
+     "name": "Embedding project",
+     "best_for": "Product teams adding customer-facing dashboards to their application.",
+     "includes": "Edition and licence fit\nTenancy and access design\nDashboards and embedding integration\nIsolation tests and handover",
+     "commitment": "Scoped per project, typically 4 to 8 weeks (estimate)",
+     "cta_label": "Scope embedding",
+     "cta_href": "#enquiry",
+     "featured": false
+    },
+    {
+     "name": "Ongoing support",
+     "best_for": "Teams who want upgrades, monitoring and help with new metrics without hiring for it.",
+     "includes": "Security releases and upgrades\nMonitoring and backups for self-hosted instances\nNew models and metrics on request\nQuarterly content clean-up",
+     "commitment": "Monthly, scope agreed upfront (estimate)",
+     "cta_label": "Ask about support",
+     "cta_href": "#enquiry",
+     "featured": false
+    }
+   ]
+  },
+  {
+   "_type": "faq_section",
+   "_version": 1,
+   "heading": "Questions about Metabase",
+   "items": [
+    {
+     "question": "Is the open-source edition enough for us?",
+     "answer": "Often, yes, for internal analytics. You get the query builder, SQL, dashboards, models and guest embeds. Paid plans add features such as SAML and OIDC sign-in, row- and column-level permissions, white-labelling and interactive embedding. We map your requirements to the plans and tell you what you actually need."
+    },
+    {
+     "question": "What does the AGPL mean if we embed Metabase in our product?",
+     "answer": "Metabase's licence page sets out the options for embedding the open-source edition: comply with the AGPL, comply with the Embedding License by keeping the \"Powered by Metabase\" badge, or buy a commercial licence. We explain the technical side; your counsel should confirm the legal position."
+    },
+    {
+     "question": "Should we self-host or use Metabase Cloud?",
+     "answer": "Self-hosting gives you control over data location and versions, and makes backups and upgrades your responsibility. Metabase Cloud removes that work. We weigh your compliance needs, team skills and cost, then set up either."
+    },
+    {
+     "question": "Our dashboards are slow. Is that Metabase?",
+     "answer": "Usually it is the query and the data behind it. Querying a production database, unindexed joins and wide raw tables are the common causes. We fix the data path first, then caching and dashboard design."
+    },
+    {
+     "question": "Can people without SQL really use it?",
+     "answer": "Yes, if they start from good models. The query builder works well on curated, clearly named tables and much less well on raw application schemas. That is why we build models first."
+    },
+    {
+     "question": "Can we use Metabase's AI features?",
+     "answer": "Recent releases add AI-assisted querying. Answers are only as good as the models and metric definitions underneath, so we get those right first, then help you enable and test AI features against questions with known answers."
+    },
+    {
+     "question": "How do you handle upgrades and security releases?",
+     "answer": "Metabase publishes security releases for supported versions. For self-hosted instances we test upgrades on a staging copy, then apply them on an agreed schedule, faster for security fixes."
+    }
+   ]
+  },
+  {
+   "_type": "lead_magnet",
+   "eyebrow": "Free resource",
+   "title": "BI dashboard requirements template",
+   "description": "The template we use to agree metrics, sources, refresh and access before building. It works for any BI tool, and it is the quickest way to stop self-serve drift.",
+   "contents": "Stakeholders and the decisions each dashboard supports\nMetric definitions with owners, formulas and edge cases\nData sources, freshness and refresh schedule\nAccess rules and row-level security\nPerformance targets and acceptance criteria\nA sign-off checklist",
+   "cover_image": "art:resource-data",
+   "resource_id": "bi-dashboard-requirements-template",
+   "file_url": "/resources/bi-dashboard-requirements-template.pdf",
+   "form": "resource-request",
+   "button_label": "Send me the template"
+  },
+  {
+   "_type": "cta_band",
+   "style": "call",
+   "eyebrow": "Next step",
+   "heading": "Make your Metabase answers agree",
+   "description": "Tell us how you use Metabase today, or plan to, and what is getting in the way. We will suggest a first step that fits.",
+   "primary_cta_label": "Plan your Metabase setup",
+   "primary_cta_href": "#enquiry",
+   "secondary_cta_label": "All data and analytics services",
+   "secondary_cta_href": "/services/data-analytics",
+   "reassurance": "A senior engineer reads every enquiry and replies personally."
+  },
+  {
+   "_type": "form_section",
+   "_version": 1,
+   "form": "project-enquiry",
+   "service": "data-analytics",
+   "eyebrow": "Get in touch",
+   "heading": "Tell us about your Metabase setup",
+   "description": "Share your edition, how it is hosted, the data sources and what you want to change. Rough notes are fine.",
+   "success_heading": "Thank you, {name}."
+  }
+ ]
+}

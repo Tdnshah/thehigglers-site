@@ -1,0 +1,198 @@
+{
+ "title": "Drupal Services",
+ "path": "/services/cms/drupal",
+ "parent": "services-cms",
+ "summary": "Drupal development, upgrades, support and white-label delivery for agencies, from a team whose founder maintains Drupal projects.",
+ "seo": {
+  "title": "Drupal Services: Development, Upgrades and Support",
+  "description": "Drupal development, Drupal 11 upgrades, support and maintenance, and white-label delivery for agencies. Senior engineers, based in India, global."
+ },
+ "layout": [
+  {
+   "_type": "service_hero",
+   "variant": "editorial",
+   "accent": "drupal",
+   "eyebrow": "Drupal",
+   "headline": "Drupal engineering *led by a project maintainer*",
+   "subheadline": "Drupal is the core of our practice. We build and extend Drupal platforms, upgrade them before support deadlines, keep them secure, and deliver Drupal work for agencies under their brand.",
+   "audience": "For CTOs, digital leads, Drupal teams and agencies",
+   "primary_cta_label": "Find the right Drupal service",
+   "primary_cta_href": "#drupal-services",
+   "secondary_cta_label": "Still on Drupal 10?",
+   "secondary_cta_href": "/services/cms/drupal/migration",
+   "highlights": [
+    {
+     "label": "Drupal 11"
+    },
+    {
+     "label": "Upgrades and migration"
+    },
+    {
+     "label": "Support and security"
+    },
+    {
+     "label": "White-label for agencies"
+    }
+   ],
+   "proof_note": "Our founder has been on drupal.org for more than 11 years and maintains 7 projects there."
+  },
+  {
+   "_type": "service_directory",
+   "eyebrow": "Drupal services",
+   "heading": "Four ways we work on Drupal",
+   "description": "Each service has its own process, engagement models and FAQ.",
+   "source": "children",
+   "variant": "cards",
+   "columns": "2",
+   "show_descriptions": true,
+   "anchor": "drupal-services"
+  },
+  {
+   "_type": "card_grid",
+   "eyebrow": "Why Drupal with us",
+   "heading": "What you can hold us to",
+   "description": "We would rather show how we work than list claims.",
+   "variant": "icon",
+   "columns": "3",
+   "cards": [
+    {
+     "title": "Contribution, not only consumption",
+     "description": "Our founder maintains projects on drupal.org and organised community porting work for Drupal 10. Upgrade and security decisions rest on how the project actually works.",
+     "icon": "integrate"
+    },
+    {
+     "title": "Core and maintained contrib first",
+     "description": "We choose modules covered by the security advisory policy before writing custom code. Less custom code means cheaper upgrades.",
+     "icon": "architect"
+    },
+    {
+     "title": "Security as a routine",
+     "description": "Advisories are triaged against your installed versions and configuration, with a written decision for each one.",
+     "icon": "security"
+    },
+    {
+     "title": "Upgrades planned around dates",
+     "description": "Major and minor support dates from the drupal.org release schedule go into your roadmap early, so upgrades are planned work, not emergencies.",
+     "icon": "evolve"
+    },
+    {
+     "title": "Written estimates",
+     "description": "Every estimate states assumptions, inclusions and exclusions, and is labelled as an estimate until discovery confirms it.",
+     "icon": "define"
+    },
+    {
+     "title": "No lock-in",
+     "description": "Code in your repository, configuration in code, dependencies in Composer. Any competent Drupal team can continue from where we stop.",
+     "icon": "support"
+    }
+   ]
+  },
+  {
+   "_type": "proof_points",
+   "eyebrow": "On drupal.org",
+   "heading": "Contribution you can check",
+   "background": "soft",
+   "items": [
+    {
+     "value": "11+ years",
+     "label": "Our founder's time on drupal.org",
+     "note": "Source: drupal.org/u/tdnshah"
+    },
+    {
+     "value": "7 projects",
+     "label": "Maintained on drupal.org by our founder, including Seckit CSP Nonce and Entity Revision Diff",
+     "note": "Source: drupal.org/u/tdnshah"
+    },
+    {
+     "value": "Nov 2022",
+     "label": "Organised Drupal 10 Global Porting Day",
+     "note": "Source: drupal.org/u/tdnshah"
+    },
+    {
+     "value": "2023 and 2026",
+     "label": "Volunteered at DrupalCon Pittsburgh and DrupalCon Chicago",
+     "note": "Source: drupal.org/u/tdnshah"
+    }
+   ]
+  },
+  {
+   "_type": "proof_points",
+   "eyebrow": "Dates to plan around",
+   "heading": "Drupal 10 reaches end of life on 9 December 2026",
+   "items": [
+    {
+     "value": "9 Dec 2026",
+     "label": "Drupal 10 end of life: no more security releases",
+     "note": "Source: drupal.org core release schedule (UTC)"
+    },
+    {
+     "value": "Week of 7 Dec 2026",
+     "label": "Drupal 12 scheduled release",
+     "note": "Source: drupal.org core release schedule (UTC)"
+    },
+    {
+     "value": "21 Apr 2027",
+     "label": "Security support ends for Drupal 11.4.x",
+     "note": "Source: drupal.org core release schedule (UTC)"
+    },
+    {
+     "value": "Early Dec 2028",
+     "label": "Drupal 11 end of life",
+     "note": "Source: drupal.org core release schedule"
+    }
+   ]
+  },
+  {
+   "_type": "cta_band",
+   "style": "assessment",
+   "eyebrow": "Drupal 10 end of life",
+   "heading": "Still on Drupal 10, or older?",
+   "description": "After 9 December 2026, new Drupal 10 vulnerabilities are not fixed by the security team. An upgrade readiness audit shows what stands between your site and Drupal 11, with a sequenced plan.",
+   "primary_cta_label": "Plan your Drupal 11 upgrade",
+   "primary_cta_href": "/services/cms/drupal/migration",
+   "secondary_cta_label": "Read: Drupal 10 end of life, what to do",
+   "secondary_cta_href": "/posts/drupal-10-end-of-life-what-to-do",
+   "reassurance": "Audit first. We do not recommend a rebuild before we understand your platform."
+  },
+  {
+   "_type": "faq_section",
+   "heading": "Questions about our Drupal services",
+   "cta_label": "Ask a Drupal engineer",
+   "cta_href": "/contact-us?service=drupal-development",
+   "items": [
+    {
+     "question": "Which Drupal versions do you work on?",
+     "answer": "Drupal 11 and Drupal CMS for new work, and every supported or end-of-life version for upgrades and take-overs, including Drupal 7, 9 and 10 sites moving to Drupal 11."
+    },
+    {
+     "question": "What happens to our Drupal 10 site after 9 December 2026?",
+     "answer": "It keeps running, but new vulnerabilities in Drupal 10 core are no longer fixed by the Drupal security team, and contrib modules will move on. Plan the move to Drupal 11 now; our migration page explains how we run it."
+    },
+    {
+     "question": "Can you take over a site another agency built?",
+     "answer": "Yes. We start with a written health check of the code, configuration, modules and hosting before changing anything."
+    },
+    {
+     "question": "We are an agency. Can you deliver Drupal work under our brand?",
+     "answer": "Yes. Our white-label service covers dedicated developers, fixed-scope projects and ongoing support on your behalf, under NDA and without contacting your clients."
+    },
+    {
+     "question": "How can we check your Drupal experience?",
+     "answer": "Start with our founder's public profile on drupal.org, which lists the projects he maintains and the community events he has organised. Then ask us to review a piece of your code, or start with a small paid task, and judge the result."
+    }
+   ]
+  },
+  {
+   "_type": "cta_band",
+   "style": "call",
+   "eyebrow": "Start with a conversation",
+   "heading": "Tell us about your Drupal platform",
+   "description": "Version, hosting, what is not working and what is coming up. A senior Drupal engineer replies with questions or a suggested first step.",
+   "primary_cta_label": "Talk to a Drupal engineer",
+   "primary_cta_href": "/contact-us?service=drupal-development",
+   "secondary_cta_label": "Agency? See white-label Drupal",
+   "secondary_cta_href": "/services/cms/drupal/white-label",
+   "reassurance": "A senior engineer reads every enquiry and replies personally. No obligation."
+  }
+ ]
+}

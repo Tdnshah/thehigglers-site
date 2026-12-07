@@ -1,0 +1,113 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<meta name="art-size" content="1200x900">
+<meta name="art-alt" content="The Apache Superset path from query to dashboard, drawn as three stepped panels on a dark background. In SQL Lab, a query groups weekly revenue by region from the orders mart and returns a result grid. That query is saved as a semantic dataset with typed columns, a calculated column and reusable metrics such as revenue and orders, marked as certified. Charts built on the dataset are arranged in a dashboard with a big number, a weekly trend, revenue by region and native filters for region and period. It shows how ad hoc SQL becomes governed, reusable dashboards.">
+<link rel="stylesheet" href="_base.css">
+<style>
+  :root { --w: 1200px; --h: 900px; }
+  body { background: #0e1113; }
+  .glow { position: absolute; inset: 0; background: radial-gradient(ellipse 60% 50% at 80% 75%, rgba(79,209,232,.10), transparent 70%); }
+  .grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(79,209,232,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(79,209,232,.05) 1px, transparent 1px); background-size: 40px 40px; }
+  svg { position: absolute; inset: 0; }
+</style></head>
+<body><div class="canvas">
+<div class="grid"></div><div class="glow"></div>
+<svg width="1200" height="900" viewBox="0 0 1200 900"><g id="g"></g></svg>
+</div>
+<script src="_kit.js"></script>
+<script>
+document.fonts.ready.then(() => {
+  const k = kit('g'), DB = '#4fd1e8', W = '#f2f1ee', M = '#a3a3a8', L = 'rgba(242,241,238,.16)', P = '#15191c', P2 = '#1b2024';
+  k.t(60, 60, 'APACHE SUPERSET / QUERY, DATASET, DASHBOARD', { c: DB, ls: 1.6, s: 11 });
+  k.t(1140, 60, 'OPEN SOURCE, SELF-HOSTED', { c: M, a: 'end', ls: 1.6, s: 11 });
+
+  const panel = (x, y, w, h, n, title) => {
+    k.r(x, y, w, h, { f: P, s: 'rgba(79,209,232,.45)', rx: 10 });
+    k.r(x, y, w, 40, { f: P2, rx: 10 }); k.r(x + 1, y + 30, w - 2, 10, { f: P2 });
+    k.p(`M${x} ${y + 40} H${x + w}`, { s: L });
+    k.t(x + 18, y + 25, n, { s: 10, c: DB, ls: 1.4 });
+    k.t(x + w - 18, y + 25, title, { s: 10, c: M, a: 'end', ls: .4 });
+  };
+
+  // 1 SQL Lab
+  panel(60, 100, 590, 300, '01 / SQL LAB', 'query editor');
+  const sql = [
+    ['SELECT', " date_trunc('week', created_at) AS week,"],
+    ['', '       region,'],
+    ['', '       SUM(net_amount) AS revenue'],
+    ['FROM', '   marts.orders'],
+    ['WHERE', "  created_at >= now() - interval '90 days'"],
+    ['GROUP BY', ' 1, 2'],
+  ];
+  sql.forEach(([kw, rest], i) => {
+    const y = 166 + i * 21;
+    k.t(84, y, String(i + 1), { s: 10.5, c: '#6f777c', ls: 0 });
+    k.raw(`<text x="112" y="${y}" font-size="11.5" fill="${DB}" xml:space="preserve">${kw}<tspan fill="${W}">${rest}</tspan></text>`);
+  });
+  k.p('M84 290 H626', { s: L });
+  ['week', 'region', 'revenue'].forEach((h, i) => k.t(96 + i * 170, 310, h.toUpperCase(), { s: 9, c: M, ls: 1 }));
+  [['2026-11-02', 'EMEA', '84,120'], ['2026-11-02', 'APAC', '61,905'], ['2026-11-09', 'EMEA', '88,460']].forEach((r, i) => {
+    const y = 332 + i * 21;
+    if (i % 2 === 0) k.r(84, y - 15, 542, 21, { f: 'rgba(242,241,238,.05)', rx: 3 });
+    r.forEach((c, j) => k.t(96 + j * 170, y, c, { s: 11, c: W, ls: 0 }));
+  });
+  k.t(626, 332, '3 of 26 rows', { s: 9.5, c: M, a: 'end', ls: .4 });
+
+  // 2 Dataset
+  const dx = 700, dy = 170;
+  panel(dx, dy, 440, 320, '02 / DATASET', 'semantic layer');
+  k.t(dx + 20, dy + 74, 'weekly_revenue', { sans: 1, s: 18, c: W });
+  k.r(dx + 172, dy + 58, 80, 22, { f: 'rgba(79,209,232,.14)', s: DB, rx: 11 });
+  k.t(dx + 212, dy + 73, 'certified', { s: 9.5, c: DB, a: 'middle', ls: .4 });
+  k.t(dx + 20, dy + 112, 'COLUMNS', { s: 9, c: M, ls: 1.2 });
+  [['week', 'temporal'], ['region', 'dimension'], ['is_repeat', 'calculated']].forEach(([a, b], i) => {
+    const y = dy + 140 + i * 30;
+    k.t(dx + 20, y, a, { s: 11, c: W, ls: 0 });
+    k.t(dx + 20, y + 14, b, { s: 9.5, c: i === 2 ? DB : M, ls: .2 });
+  });
+  k.t(dx + 210, dy + 112, 'METRICS', { s: 9, c: M, ls: 1.2 });
+  [['revenue', 'SUM(net_amount)'], ['orders', 'COUNT(*)'], ['aov', 'revenue / orders']].forEach(([a, b], i) => {
+    const y = dy + 124 + i * 46;
+    k.r(dx + 210, y, 210, 38, { f: P2, s: L, rx: 5 });
+    k.t(dx + 222, y + 16, a, { s: 10.5, c: DB, ls: 0, w: 700 });
+    k.t(dx + 222, y + 30, b, { s: 9.5, c: M, ls: 0 });
+  });
+  k.t(dx + 20, dy + 296, 'Defined once, reused by every chart.', { s: 10, c: M, ls: .2 });
+
+  // 3 Dashboard
+  const bx = 220, by = 540;
+  panel(bx, by, 920, 290, '03 / DASHBOARD', 'native filters');
+  ['Region: all', 'Last 90 days', 'Channel: all'].forEach((f, i) => { k.r(bx + 20 + i * 116, by + 54, 108, 24, { f: P2, s: L, rx: 12 }); k.t(bx + 74 + i * 116, by + 70, f, { s: 9.5, c: W, a: 'middle', ls: 0 }); });
+  const cy = by + 92, ch = 178;
+  k.r(bx + 20, cy, 210, ch, { f: P2, s: L, rx: 6 });
+  k.t(bx + 36, cy + 26, 'REVENUE', { s: 9, c: M, ls: 1.2 });
+  k.t(bx + 36, cy + 74, '1.02M', { sans: 1, s: 34, c: W, ls: -0.5 });
+  k.t(bx + 36, cy + 98, '+6.2% vs prior', { s: 10, c: DB, ls: 0 });
+  k.p(`M${bx + 36} ${cy + 152} L${bx + 66} ${cy + 144} L${bx + 96} ${cy + 148} L${bx + 126} ${cy + 132} L${bx + 156} ${cy + 136} L${bx + 186} ${cy + 120} L${bx + 212} ${cy + 114}`, { s: DB, sw: 1.75 });
+  k.r(bx + 242, cy, 390, ch, { f: P2, s: L, rx: 6 });
+  k.t(bx + 258, cy + 26, 'REVENUE BY REGION, WEEKLY', { s: 9, c: M, ls: 1.2 });
+  [['EMEA', '#4fd1e8'], ['APAC', '#2c8fa3'], ['AMER', '#1d6878']].forEach(([n, c], i) => { k.r(bx + 438 + i * 60, cy + 17, 10, 10, { f: c, rx: 2 }); k.t(bx + 452 + i * 60, cy + 26, n, { s: 9, c: M, ls: .4 }); });
+  [[40, 30, 18], [44, 28, 20], [48, 34, 18], [46, 36, 22], [54, 38, 24], [58, 40, 26], [62, 44, 26], [66, 42, 28], [70, 46, 30]].forEach((v, i) => {
+    let y = cy + ch - 14; const x = bx + 262 + i * 40;
+    v.forEach((h, j) => { y -= h * .8; k.r(x, y, 24, h * .8 - 2, { f: ['#4fd1e8', '#2c8fa3', '#1d6878'][j], rx: 2 }); });
+  });
+  k.r(bx + 644, cy, 256, ch, { f: P2, s: L, rx: 6 });
+  k.t(bx + 660, cy + 26, 'ORDERS, THIS YEAR / LAST', { s: 9, c: M, ls: 1.2 });
+  k.p(`M${bx + 664} ${cy + 150} C${bx + 700} ${cy + 130} ${bx + 720} ${cy + 140} ${bx + 760} ${cy + 104} S${bx + 840} ${cy + 80} ${bx + 884} ${cy + 52}`, { s: DB, sw: 2 });
+  k.p(`M${bx + 664} ${cy + 160} C${bx + 700} ${cy + 150} ${bx + 740} ${cy + 154} ${bx + 780} ${cy + 136} S${bx + 850} ${cy + 124} ${bx + 884} ${cy + 116}`, { s: M, sw: 1.25, dash: '3 4' });
+
+  // connectors
+  k.p('M650 250 H675 V300 H696', { s: DB, sw: 1.5, arrow: 1 });
+  k.t(700, 152, 'save the query as a dataset', { s: 10, c: DB, ls: .4 });
+  k.p('M920 490 V536', { s: DB, sw: 1.5, arrow: 1 });
+  k.t(906, 518, 'explore, chart, add to dashboard', { s: 10, c: DB, ls: .4, a: 'end' });
+  // step rail
+  [['01', 'Query', 'SQL Lab'], ['02', 'Model', 'datasets, metrics'], ['03', 'Share', 'dashboards, alerts']].forEach(([n, t, d], i) => {
+    const y = 470 + i * 110;
+    k.t(60, y, n, { s: 10, c: DB, ls: 1.2 });
+    k.t(60, y + 24, t, { sans: 1, s: 16, c: W });
+    k.t(60, y + 44, d, { s: 9.5, c: M, ls: .2 });
+  });
+  k.t(60, 860, 'Analysts keep SQL. Everyone else gets trusted metrics.', { s: 10.5, c: M, ls: .3 });
+});
+</script></body></html>

@@ -1,0 +1,112 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<meta name="art-size" content="1600x900">
+<meta name="art-alt" content="From scattered sources to one trusted dashboard. Data from an application database, CRM, ERP, payments, spreadsheets and product events is loaded into a warehouse with raw, staging and mart layers, then passed through a semantic layer where metrics such as revenue, active customers and churn are defined once. On the right, a dashboard built on those metrics shows KPI tiles, a revenue trend, revenue by channel and a ranked table, using sample data. It shows analytics where every chart answers to the same definitions.">
+<link rel="stylesheet" href="_base.css">
+<style>
+  :root { --w: 1600px; --h: 900px; }
+  body { background: var(--soft); }
+  .grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(10,108,133,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(10,108,133,.07) 1px, transparent 1px); background-size: 32px 32px; }
+  svg { position: absolute; inset: 0; }
+</style></head>
+<body><div class="canvas">
+<div class="grid"></div>
+<svg width="1600" height="900" viewBox="0 0 1600 900"><g id="g"></g></svg>
+</div>
+<script src="_kit.js"></script>
+<script>
+document.fonts.ready.then(() => {
+  const k = kit('g'), D = '#0a6c85', DB = '#4fd1e8', DS = '#e4f3f8', T = '#14161a', M = '#5a5d66', LN = '#e4e2dd';
+  k.t(60, 60, 'DATA AND ANALYTICS / SOURCE TO DECISION', { c: D, ls: 1.6, s: 11 });
+  k.t(1540, 60, 'ONE DEFINITION PER METRIC', { c: M, a: 'end', ls: 1.6, s: 11 });
+
+  // sources
+  k.t(60, 116, 'SOURCES', { c: D, s: 10, ls: 1.4 });
+  const src = [['App database', 'Postgres replica'], ['CRM', 'accounts, deals'], ['ERP', 'invoices, stock'], ['Payments', 'charges, refunds'], ['Spreadsheets', 'targets, budgets'], ['Product events', 'clickstream']];
+  src.forEach(([t, s], i) => {
+    const y = 132 + i * 104;
+    k.r(60, y, 220, 80, { f: '#fff', s: '#cfccc4', rx: 6 });
+    k.t(78, y + 34, t, { sans: 1, s: 15, c: T });
+    k.t(78, y + 56, s, { s: 10, c: M, ls: .3 });
+    k.p(`M280 ${y + 40} C330 ${y + 40} 330 ${452} 376 ${452}`, { s: D, sw: 1.25, op: .7 });
+  });
+  k.p('M376 452 H404', { s: D, sw: 1.5, arrow: 1 });
+  k.t(392, 440, 'ELT', { s: 9.5, c: D, a: 'middle', ls: 1.2 });
+
+  // warehouse cylinder
+  const cx = 500, top = 210, h = 480, rw = 90, rh = 22;
+  k.raw(`<path d="M${cx - rw} ${top} V${top + h} A${rw} ${rh} 0 0 0 ${cx + rw} ${top + h} V${top}" fill="#fff" stroke="${T}" stroke-width="1.5"/>`);
+  k.raw(`<ellipse cx="${cx}" cy="${top}" rx="${rw}" ry="${rh}" fill="${DS}" stroke="${T}" stroke-width="1.5"/>`);
+  [['raw', 'as loaded'], ['staging', 'cleaned, typed'], ['marts', 'modelled, tested']].forEach(([n, s], i) => {
+    const y = top + 70 + i * 140;
+    if (i) k.raw(`<path d="M${cx - rw} ${y - 40} A${rw} ${rh} 0 0 0 ${cx + rw} ${y - 40}" fill="none" stroke="${T}" stroke-width="1" stroke-dasharray="3 4"/>`);
+    k.t(cx, y + 16, n, { sans: 1, s: 17, c: i === 2 ? D : T, a: 'middle' });
+    k.t(cx, y + 38, s, { s: 10, c: M, a: 'middle', ls: .3 });
+  });
+  k.t(cx, 162, 'WAREHOUSE', { c: D, s: 10, ls: 1.4, a: 'middle' });
+  k.p('M590 452 H636', { s: D, sw: 1.5, arrow: 1 });
+
+  // semantic layer
+  k.r(640, 150, 170, 604, { f: D, rx: 8 });
+  k.t(660, 182, 'SEMANTIC LAYER', { c: '#e4f3f8', s: 9.5, ls: 1.2 });
+  k.t(660, 210, 'Metrics', { sans: 1, s: 20, c: '#fff' });
+  k.t(660, 230, 'defined once', { s: 10, c: '#d3eef5', ls: .3 });
+  const mets = [['revenue', 'sum(net_amount)'], ['active customers', 'distinct, 30 days'], ['gross margin', 'revenue - cogs'], ['churn rate', 'lost / start'], ['avg order value', 'revenue / orders']];
+  mets.forEach(([n, f], i) => {
+    const y = 258 + i * 96;
+    k.r(656, y, 138, 78, { f: 'rgba(255,255,255,.12)', s: 'rgba(255,255,255,.35)', rx: 5 });
+    k.t(668, y + 30, n, { s: 11, c: '#fff', ls: 0, w: 700 });
+    k.t(668, y + 54, f, { s: 9.5, c: '#d3eef5', ls: 0 });
+  });
+  k.p('M810 452 H856', { s: D, sw: 1.5, arrow: 1 });
+
+  // dashboard
+  k.r(860, 100, 680, 720, { f: '#fff', s: T, rx: 10 });
+  k.t(884, 136, 'Commercial overview', { sans: 1, s: 18, c: T });
+  k.t(1516, 136, 'SAMPLE DATA', { s: 9.5, c: M, a: 'end', ls: 1.2 });
+  ['Last 90 days', 'All regions', 'All channels'].forEach((f, i) => { k.r(884 + i * 122, 152, 112, 26, { f: '#f5f4f2', s: LN, rx: 13 }); k.t(940 + i * 122, 169, f, { s: 9.5, c: T, a: 'middle', ls: 0 }); });
+  const kpi = [['Revenue', '1.24M', '+8.1%'], ['Active customers', '18,402', '+3.4%'], ['Gross margin', '41.6%', '+0.9 pt'], ['Churn rate', '2.3%', '-0.4 pt']];
+  kpi.forEach(([n, v, d], i) => {
+    const x = 884 + i * 160, y = 196;
+    k.r(x, y, 148, 96, { f: '#fff', s: LN, rx: 6 });
+    k.t(x + 14, y + 24, n.toUpperCase(), { s: 8.5, c: M, ls: 1 });
+    k.t(x + 14, y + 60, v, { sans: 1, s: 26, c: T, ls: -0.5 });
+    k.t(x + 14, y + 82, d, { s: 10, c: D, ls: 0, w: 700 });
+  });
+  // line chart
+  k.r(884, 308, 400, 270, { f: '#fff', s: LN, rx: 6 });
+  k.t(900, 334, 'Revenue by week', { sans: 1, s: 13.5, c: T });
+  const pts = [62, 70, 66, 78, 74, 86, 90, 84, 98, 104, 100, 116, 122];
+  const px = (i) => 912 + i * 29, py = (v) => 548 - (v - 50) * 2.6;
+  [0, 1, 2, 3].forEach((i) => k.p(`M906 ${548 - i * 52} H1268`, { s: '#eeece8', sw: 1 }));
+  const prev = [58, 60, 64, 63, 68, 70, 72, 74, 76, 80, 82, 86, 90];
+  k.raw(`<path d="M${px(0)} 548 L${pts.map((v, i) => `${px(i)} ${py(v)}`).join(' L')} L${px(12)} 548 Z" fill="${DS}"/>`);
+  k.p('M' + prev.map((v, i) => `${px(i)} ${py(v)}`).join(' L'), { s: '#9a9da5', sw: 1.5, dash: '4 4' });
+  k.p('M' + pts.map((v, i) => `${px(i)} ${py(v)}`).join(' L'), { s: D, sw: 2.5 });
+  k.c(px(12), py(122), 5, { f: D, s: '#fff', sw: 2 });
+  k.t(1268, 334, 'this year / last year', { s: 9, c: M, a: 'end', ls: 0 });
+  // bars
+  k.r(1296, 308, 220, 270, { f: '#fff', s: LN, rx: 6 });
+  k.t(1312, 334, 'By channel', { sans: 1, s: 13.5, c: T });
+  [['Web', 168], ['Retail', 112], ['Partners', 74], ['Mobile', 52]].forEach(([n, w], i) => {
+    const y = 360 + i * 52;
+    k.t(1312, y + 6, n, { s: 10, c: M, ls: 0 });
+    k.r(1312, y + 14, 180, 14, { f: '#f2f1ee', rx: 3 });
+    k.r(1312, y + 14, w, 14, { f: i ? '#7fb4c3' : D, rx: 3 });
+  });
+  // table
+  k.r(884, 594, 632, 206, { f: '#fff', s: LN, rx: 6 });
+  k.t(900, 620, 'Top products', { sans: 1, s: 13.5, c: T });
+  ['PRODUCT', 'REVENUE', 'MARGIN', 'TREND'].forEach((h, i) => k.t([900, 1180, 1310, 1420][i], 648, h, { s: 8.5, c: M, ls: 1 }));
+  [['Annual plan, team', '214,800', '62%'], ['Starter kit', '168,250', '38%'], ['Annual plan, solo', '121,900', '64%'], ['Add-on seats', '96,410', '71%']].forEach(([a, b, c], i) => {
+    const y = 664 + i * 33;
+    k.p(`M900 ${y} H1500`, { s: '#eeece8', sw: 1 });
+    k.t(900, y + 22, a, { sans: 1, w: 500, s: 12.5, c: T });
+    k.t(1180, y + 22, b, { s: 11, c: T, ls: 0 });
+    k.t(1310, y + 22, c, { s: 11, c: T, ls: 0 });
+    const sp = [[0, 8], [10, 5], [20, 9], [30, 2], [40, 6]].map(([x, yy]) => `${1420 + x * 1.6} ${y + 22 - yy - i}`).join(' L');
+    k.p('M' + sp, { s: D, sw: 1.5 });
+  });
+  k.t(60, 860, 'Sources are loaded, modelled and tested once; every dashboard reads the same metric definitions.', { s: 10.5, c: M, ls: .3 });
+});
+</script></body></html>

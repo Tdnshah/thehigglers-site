@@ -1,0 +1,565 @@
+{
+ "title": "White-Label Drupal Development for Agencies",
+ "path": "/services/cms/drupal/white-label",
+ "parent": "services-drupal",
+ "summary": "Drupal developers, fixed-scope projects and support delivered under your agency's brand, under NDA, with no client contact unless you ask.",
+ "seo": {
+  "title": "White-Label Drupal Development for Agencies",
+  "description": "Drupal delivery under your agency's brand: dedicated developers, fixed-scope projects and support. NDA first, your tools, no client contact unless asked."
+ },
+ "layout": [
+  {
+   "_type": "service_hero",
+   "variant": "split",
+   "accent": "drupal",
+   "eyebrow": "White-label Drupal for agencies",
+   "headline": "Your brand on the work. *Our Drupal engineers* behind it.",
+   "subheadline": "We deliver Drupal builds, upgrades and support for agencies that sell Drupal but do not have the capacity or the senior skills in-house this quarter. Your client sees your agency. We work in your tools, to your standards, under NDA.",
+   "audience": "For digital agencies, design studios, marketing agencies and IT consultancies",
+   "primary_cta_label": "Start with a pilot task",
+   "primary_cta_href": "#enquiry",
+   "secondary_cta_label": "Get the partner guide",
+   "secondary_cta_href": "#white-label-partner-guide",
+   "image": "art:white-label-hero",
+   "image_caption": "Two layers of one delivery: the agency's brand facing the client, and the engineering team working inside the agency's tools behind it.",
+   "highlights": [
+    {
+     "label": "NDA before details"
+    },
+    {
+     "label": "Unbranded deliverables"
+    },
+    {
+     "label": "No client contact unless asked"
+    },
+    {
+     "label": "Your Jira, Git and Slack"
+    },
+    {
+     "label": "Code you own"
+    }
+   ],
+   "proof_note": "Led by a Drupal project maintainer: our founder maintains 7 projects on drupal.org. Check the record before you talk to us."
+  },
+  {
+   "_type": "problem_solution",
+   "eyebrow": "Why agencies look for a partner",
+   "heading": "Selling Drupal is easier than staffing it",
+   "description": "The work is there. The problem is usually people, timing or a specialist skill you need for one project, not forever.",
+   "items": [
+    {
+     "problem": "You won the project, but the team is busy",
+     "impact": "Hiring takes months and a permanent hire is a risk for one project. Saying no costs you the client relationship.",
+     "solution": "Engineers who join your delivery within days of onboarding (estimate), sized to the project and released when it ends."
+    },
+    {
+     "problem": "A client needs skills you do not keep in-house",
+     "impact": "Drupal 7 rebuilds, Drupal 10 to 11 upgrades, complex migrations, custom modules or performance work are hard to learn on a client's budget.",
+     "solution": "Senior Drupal engineers for the hard parts, while your team keeps design, strategy and the client relationship."
+    },
+    {
+     "problem": "Support contracts eat your margin",
+     "impact": "Security advisories land on Wednesdays, updates pile up and small tickets interrupt project work.",
+     "solution": "We run support on your behalf: advisories, updates, monitoring and small changes, reported to you in a format you can forward."
+    },
+    {
+     "problem": "You have been burned by a subcontractor",
+     "impact": "Missed deadlines, code you had to rewrite, or a vendor who approached your client directly.",
+     "solution": "A paid pilot task before any commitment, written quality gates, and confidentiality and non-solicitation terms in the contract."
+    }
+   ]
+  },
+  {
+   "_type": "audience_section",
+   "eyebrow": "Who we partner with",
+   "heading": "Built for agencies that own the client relationship",
+   "description": "We do not compete for your clients. We exist in this model to make your agency deliver more Drupal work, well.",
+   "roles": [
+    {
+     "role": "Digital agencies",
+     "concern": "More Drupal work than the in-house team can deliver, or a Drupal skill gap on a specific project.",
+     "we_help": "Developers inside your sprints, or a fixed-scope piece delivered to your definition of done."
+    },
+    {
+     "role": "Design and UX studios",
+     "concern": "You design the experience, but need a Drupal build that matches it without losing the detail.",
+     "we_help": "Component-based theming from your designs, an editor experience your client can use, and a build you can present as yours."
+    },
+    {
+     "role": "Marketing agencies",
+     "concern": "Clients on Drupal need landing pages, integrations and a site that stays secure, but development is not your core.",
+     "we_help": "A support and small-change service run on your behalf, with clear turnaround and monthly reports."
+    },
+    {
+     "role": "IT consultancies and system integrators",
+     "concern": "A programme includes a Drupal workstream and you need a specialist team that follows your governance.",
+     "we_help": "A Drupal team that works to your delivery process, documentation and security requirements."
+    }
+   ]
+  },
+  {
+   "_type": "card_grid",
+   "eyebrow": "What we deliver under your brand",
+   "heading": "The full Drupal lifecycle, white-labelled",
+   "description": "Everything we do for direct clients is available to agencies, delivered unbranded.",
+   "variant": "numbered",
+   "columns": "3",
+   "background": "soft",
+   "cards": [
+    {
+     "title": "New Drupal builds",
+     "description": "Content models, site building, custom modules and integrations on Drupal 11 and Drupal CMS."
+    },
+    {
+     "title": "Design-to-Drupal theming",
+     "description": "Your designs built as Single Directory Components and Twig templates, responsive and accessible."
+    },
+    {
+     "title": "Upgrades and migrations",
+     "description": "Drupal 7 rebuilds, Drupal 9 and 10 to 11 upgrades, and content migrations from other platforms."
+    },
+    {
+     "title": "Custom modules and integrations",
+     "description": "CRM, SSO, search, payments and internal APIs, written to Drupal coding standards with tests."
+    },
+    {
+     "title": "Support and maintenance",
+     "description": "Security advisory triage, core and contrib updates, monitoring, backups and small changes."
+    },
+    {
+     "title": "Audits and rescues",
+     "description": "Code, performance, security and accessibility reviews of sites you have inherited or need to take over."
+    }
+   ]
+  },
+  {
+   "_type": "engagement_models",
+   "eyebrow": "Engagement models",
+   "heading": "Pick the model that fits the work",
+   "description": "Every model starts with an NDA. Durations and minimums are estimates; we confirm scope, rates and terms in writing before work starts.",
+   "models": [
+    {
+     "name": "Pilot task",
+     "best_for": "Agencies trying us for the first time. A real, well-defined task from your backlog.",
+     "includes": "NDA and access set-up\nOne scoped task in your tools\nCode review against your standards\nA short retrospective with you",
+     "commitment": "Paid, fixed scope, 1 to 2 weeks (estimate)",
+     "cta_label": "Propose a pilot task",
+     "cta_href": "#enquiry",
+     "featured": true
+    },
+    {
+     "name": "Dedicated developers",
+     "best_for": "A steady flow of Drupal work, or a long project that needs extra senior hands.",
+     "includes": "Named engineers in your sprints\nYour backlog, tools and rituals\nAgreed daily overlap window\nMonthly capacity review, scale up or down",
+     "commitment": "Monthly, minimum 1 month after the pilot (estimate)",
+     "cta_label": "Discuss capacity",
+     "cta_href": "#enquiry",
+     "featured": false
+    },
+    {
+     "name": "Fixed-scope project delivery",
+     "best_for": "A defined build, upgrade or feature set you want delivered end to end to your specification.",
+     "includes": "Technical discovery and estimate\nIterative build with demos to you\nQA, accessibility and security checks\nUnbranded handover documentation",
+     "commitment": "Fixed price per agreed scope, typically 4 to 16 weeks (estimate)",
+     "cta_label": "Scope a project",
+     "cta_href": "#enquiry",
+     "featured": false
+    },
+    {
+     "name": "Support on your behalf",
+     "best_for": "Live Drupal sites your agency is responsible for, including sites someone else built.",
+     "includes": "Security advisory triage and updates\nCore and contrib updates via staging\nMonitoring and backup checks\nMonthly report in your format",
+     "commitment": "Monthly retainer per site or portfolio (estimate)",
+     "cta_label": "Ask about support",
+     "cta_href": "#enquiry",
+     "featured": false
+    }
+   ]
+  },
+  {
+   "_type": "card_grid",
+   "eyebrow": "Confidentiality and ownership",
+   "heading": "Your client stays your client",
+   "description": "These are written into the agreement, not only promised on this page.",
+   "variant": "icon",
+   "columns": "3",
+   "cards": [
+    {
+     "title": "NDA before details",
+     "description": "We sign your NDA, or a mutual one, before you share client names, requirements or repositories. It covers everyone who works on your account.",
+     "icon": "security"
+    },
+    {
+     "title": "Unbranded deliverables",
+     "description": "No Higglers name in code comments, commit messages, documentation, emails or reports. Everything is written as your agency's work.",
+     "icon": "design"
+    },
+    {
+     "title": "No client contact unless you ask",
+     "description": "We talk to you. If you want an engineer on a client call, they join as part of your team, on your terms.",
+     "icon": "discover"
+    },
+    {
+     "title": "Non-solicitation",
+     "description": "We do not approach your clients or accept work from them directly during the engagement and for an agreed period after it.",
+     "icon": "define"
+    },
+    {
+     "title": "You own the code",
+     "description": "Work is committed to your repositories. Intellectual property passes to you, or to your client, as your contract requires.",
+     "icon": "build"
+    },
+    {
+     "title": "Your tools, your process",
+     "description": "Jira, Linear or Asana; GitHub, GitLab or Bitbucket; Slack or Teams. We follow your branching, review and release rules.",
+     "icon": "integrate"
+    }
+   ]
+  },
+  {
+   "_type": "architecture_section",
+   "eyebrow": "How the model works",
+   "heading": "One delivery, three parties, clear lines",
+   "description": "Your client deals with your agency. Your agency deals with us. Everything we produce flows through your tools and your review.",
+   "image": "art:white-label-process",
+   "image_caption": "The client talks to the agency. The agency's project lead assigns work in its own tracker. Our engineers commit to the agency's repository, pass the agency's review and deliver to its staging site.",
+   "layout": "image_full",
+   "background": "soft",
+   "callouts": [
+    {
+     "title": "You hold the relationship",
+     "description": "Scope, priorities and client communication stay with your account or project lead."
+    },
+    {
+     "title": "One named lead on our side",
+     "description": "A senior engineer is your single point of contact, accountable for estimates, quality and status."
+    },
+    {
+     "title": "Work in your systems",
+     "description": "Tickets in your tracker, code in your repository, conversations in your channels. Nothing lives only on our side."
+    },
+    {
+     "title": "Your review, then ours",
+     "description": "Every change passes our internal code review before it reaches yours, so your team reviews finished work, not drafts."
+    },
+    {
+     "title": "Status you can forward",
+     "description": "Written updates in plain language, unbranded, so you can pass them to your client as they are."
+    }
+   ]
+  },
+  {
+   "_type": "process_steps",
+   "eyebrow": "Onboarding",
+   "heading": "From first call to a working team",
+   "description": "Timings are estimates and depend on how quickly access and contracts are in place.",
+   "style": "timeline",
+   "steps": [
+    {
+     "phase": "Day 1",
+     "title": "Intro call",
+     "description": "Your agency, your clients' typical Drupal work, how you deliver and what you need from a partner.",
+     "deliverable": "Shared understanding and a proposed first step"
+    },
+    {
+     "phase": "Days 2 to 5 (estimate)",
+     "title": "NDA and terms",
+     "description": "NDA signed, then rates, confidentiality, non-solicitation, IP and payment terms agreed in writing.",
+     "deliverable": "Signed NDA and partnership terms"
+    },
+    {
+     "phase": "Week 1 to 2 (estimate)",
+     "title": "Access and set-up",
+     "description": "Accounts in your tracker, repository and chat, with least-privilege access. Local environments built from your repository.",
+     "deliverable": "Working environment and access log"
+    },
+    {
+     "phase": "Weeks 1 to 3 (estimate)",
+     "title": "Pilot task",
+     "description": "One real task, delivered to your standards and reviewed by your team.",
+     "deliverable": "Merged work and a short retrospective"
+    },
+    {
+     "phase": "Ongoing",
+     "title": "Scale with your pipeline",
+     "description": "Add or release engineers as projects start and finish, with notice periods agreed up front.",
+     "deliverable": "Monthly capacity review"
+    }
+   ]
+  },
+  {
+   "_type": "rich_text",
+   "content": [
+    {
+     "_type": "block",
+     "style": "h2",
+     "children": [
+      {
+       "_type": "span",
+       "text": "Quality gates on every change",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "style": "normal",
+     "children": [
+      {
+       "_type": "span",
+       "text": "You put your name on our work, so these checks run before anything reaches your review. We adapt them to your existing process rather than replacing it.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "style": "normal",
+     "listItem": "bullet",
+     "level": 1,
+     "children": [
+      {
+       "_type": "span",
+       "text": "Code review by a second engineer.",
+       "marks": [
+        "strong"
+       ]
+      },
+      {
+       "_type": "span",
+       "text": " Every merge request is reviewed internally before it is handed to you.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "style": "normal",
+     "listItem": "bullet",
+     "level": 1,
+     "children": [
+      {
+       "_type": "span",
+       "text": "Drupal coding standards.",
+       "marks": [
+        "strong"
+       ]
+      },
+      {
+       "_type": "span",
+       "text": " PHP_CodeSniffer with the Drupal and DrupalPractice standards, plus PHPStan static analysis, in CI where your pipeline allows.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "style": "normal",
+     "listItem": "bullet",
+     "level": 1,
+     "children": [
+      {
+       "_type": "span",
+       "text": "Automated tests.",
+       "marks": [
+        "strong"
+       ]
+      },
+      {
+       "_type": "span",
+       "text": " PHPUnit for custom module logic and browser tests for key journeys, agreed per project.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "style": "normal",
+     "listItem": "bullet",
+     "level": 1,
+     "children": [
+      {
+       "_type": "span",
+       "text": "Configuration in code.",
+       "marks": [
+        "strong"
+       ]
+      },
+      {
+       "_type": "span",
+       "text": " Configuration exported and deployed through Git, never changed by hand on production.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "style": "normal",
+     "listItem": "bullet",
+     "level": 1,
+     "children": [
+      {
+       "_type": "span",
+       "text": "Core and maintained contrib first.",
+       "marks": [
+        "strong"
+       ]
+      },
+      {
+       "_type": "span",
+       "text": " Modules covered by the Drupal security advisory policy before custom code, with reasons recorded.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "style": "normal",
+     "listItem": "bullet",
+     "level": 1,
+     "children": [
+      {
+       "_type": "span",
+       "text": "Accessibility and performance checks.",
+       "marks": [
+        "strong"
+       ]
+      },
+      {
+       "_type": "span",
+       "text": " Automated accessibility checks and a keyboard pass on changed components, plus cache metadata reviewed on new features.",
+       "marks": []
+      }
+     ]
+    },
+    {
+     "_type": "block",
+     "style": "normal",
+     "listItem": "bullet",
+     "level": 1,
+     "children": [
+      {
+       "_type": "span",
+       "text": "Security habits.",
+       "marks": [
+        "strong"
+       ]
+      },
+      {
+       "_type": "span",
+       "text": " Least-privilege access, credentials only in your password manager, no production data copied without approval, and access removed when the engagement ends.",
+       "marks": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "_type": "case_studies",
+   "eyebrow": "Capability examples",
+   "heading": "What white-label engagements typically look like",
+   "description": "Illustrative examples of how we approach agency work. They describe our method, not a specific agency or client, and contain no results.",
+   "items": [
+    {
+     "kind": "capability_example",
+     "sector": "Design studio",
+     "title": "Building a studio's designs as a Drupal site",
+     "challenge": "A studio has designed a site for a client that requires Drupal, but has no Drupal developers.",
+     "approach": "Fixed-scope delivery: content model and component library from the studio's designs, demos to the studio every two weeks, handover documentation in the studio's name.",
+     "outcome": "Deliverable: a Drupal site the studio presents and supports as its own, with editor guides it can rebrand.",
+     "tags": "Fixed scope, Theming, SDC, Unbranded docs"
+    },
+    {
+     "kind": "capability_example",
+     "sector": "Digital agency",
+     "title": "Upgrading a portfolio of Drupal 10 sites",
+     "challenge": "An agency supports several client sites on Drupal 10 and needs them on Drupal 11 before security support ends.",
+     "approach": "An upgrade readiness check per site, a shared plan for common modules, then upgrades in the agency's repositories, reviewed by the agency's lead.",
+     "outcome": "Deliverable: each site upgraded through staging, with release notes the agency can send to its clients.",
+     "tags": "Upgrades, Drupal 11, Portfolio, Support"
+    }
+   ]
+  },
+  {
+   "_type": "lead_magnet",
+   "eyebrow": "Free guide",
+   "title": "The white-label Drupal partner guide",
+   "description": "How to evaluate, contract and onboard a white-label Drupal partner without risking your clients or your margin. Use it with us or with anyone else.",
+   "contents": "Questions to ask before you shortlist a partner\nNDA, IP and non-solicitation checklist\nHow to run a pilot task that tells you something\nCommunication model and overlap hours\nQuality gates to put in writing\nOffboarding and handover checklist",
+   "cover_image": "art:resource-white-label",
+   "resource_id": "white-label-partner-guide",
+   "file_url": "/resources/white-label-partner-guide.pdf",
+   "form": "resource-request",
+   "button_label": "Get the guide"
+  },
+  {
+   "_type": "faq_section",
+   "heading": "Questions agencies ask before partnering",
+   "cta_label": "Ask us directly",
+   "cta_href": "#enquiry",
+   "items": [
+    {
+     "question": "How do we know the quality will match our standards?",
+     "answer": "Start with a paid pilot task from your backlog. Your team reviews the result against your own standards before you commit to more. Every change also passes our internal code review, Drupal coding standards checks and agreed tests before it reaches you."
+    },
+    {
+     "question": "Will you ever contact our clients?",
+     "answer": "No, unless you ask us to. If you want an engineer on a client call, they join as part of your team. Our agreement includes non-solicitation: we do not approach your clients or take work from them directly during the engagement and for an agreed period after it."
+    },
+    {
+     "question": "Who owns the code and intellectual property?",
+     "answer": "You do, or your client does, as your contract with them requires. Work is committed to your repositories from the first day, and the agreement assigns intellectual property to you on payment."
+    },
+    {
+     "question": "How does communication work across time zones?",
+     "answer": "We are based in India (IST, UTC+5:30). We agree a daily overlap window at the start: most of the afternoon for UK and European agencies, and a shifted window for agencies in the Americas. Between calls, we work asynchronously in your tracker and chat, with written daily updates."
+    },
+    {
+     "question": "How is pricing set, and is it transparent?",
+     "answer": "Rates are agreed in writing before work starts: monthly per engineer for dedicated developers, a fixed price for an agreed scope, or a monthly retainer for support. Invoices show the work delivered against tickets, so you can set your own margin with confidence. We do not publish rates because they depend on seniority, overlap hours and commitment."
+    },
+    {
+     "question": "What if a developer is not the right fit, or leaves?",
+     "answer": "Tell us and we replace them, with a handover period so knowledge is not lost. Work is documented in your tracker and repository as it happens, so no project depends on one person's memory."
+    },
+    {
+     "question": "Can we scale the team up and down?",
+     "answer": "Yes. Dedicated capacity is reviewed monthly. We agree notice periods for adding or releasing engineers up front, so you can plan around your sales pipeline."
+    },
+    {
+     "question": "Will our client know you are involved?",
+     "answer": "Only if you tell them. Deliverables, commit messages, documentation and reports carry no Higglers branding. If your contract with the client requires you to disclose subcontractors, we support that."
+    },
+    {
+     "question": "Do your engineers use AI tools on our clients' code?",
+     "answer": "Engineers use AI coding tools for routine work such as tests and documentation drafts, and a senior engineer reviews every change. Client secrets and production data never go into those tools. If your client's contract restricts AI use, we follow your policy."
+    },
+    {
+     "question": "Can you work on sites we did not build?",
+     "answer": "Yes. We start with a written review of the code, configuration, modules and hosting, so you know the risks before you commit to your client."
+    }
+   ]
+  },
+  {
+   "_type": "cta_band",
+   "style": "dark",
+   "eyebrow": "Partner with us",
+   "heading": "Bring us one task. Judge us on the result.",
+   "description": "Tell us about your agency and the Drupal work in your pipeline. We will sign your NDA, then propose a pilot task you can review against your own standards.",
+   "primary_cta_label": "Start with a pilot task",
+   "primary_cta_href": "#enquiry",
+   "secondary_cta_label": "Read the partner guide first",
+   "secondary_cta_href": "#white-label-partner-guide",
+   "reassurance": "A senior engineer reads every enquiry. We sign your NDA before you share client details."
+  },
+  {
+   "_type": "form_section",
+   "eyebrow": "Agency enquiry",
+   "heading": "Tell us about your agency and your Drupal work",
+   "description": "Share the kind of Drupal work you sell, what you need help with and how you prefer to work. No client names needed at this stage. A senior Drupal engineer will reply with questions or a proposed pilot task.",
+   "form": "project-enquiry",
+   "service": "drupal-white-label",
+   "success_heading": "Thank you, {name}."
+  }
+ ]
+}

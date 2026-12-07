@@ -1,0 +1,141 @@
+{
+ "title": "Data and Analytics Services",
+ "path": "/services/data-analytics",
+ "parent": "services",
+ "summary": "Dashboards, embedded analytics and governed metrics on Apache Superset, Metabase, Power BI, Looker and Tableau, built on pipelines and models you own.",
+ "seo": {
+  "title": "Data Analytics Consulting and BI Dashboard Services",
+  "description": "Data analytics consulting for BI dashboards, embedded analytics and governed metrics on Superset, Metabase, Power BI, Looker and Tableau."
+ },
+ "layout": [
+  {
+   "_type": "service_hero",
+   "variant": "editorial",
+   "accent": "data",
+   "eyebrow": "Data and analytics",
+   "headline": "Dashboards people trust, on numbers everyone defines the same way.",
+   "subheadline": "We build business intelligence on the tool you run or the one that fits: pipelines into your warehouse, tested models, one set of metric definitions, and dashboards with the right access for each person. Engineers based in India, working with teams worldwide.",
+   "audience": "For data leads, CTOs, product teams and finance and operations heads",
+   "primary_cta_label": "Talk to a data engineer",
+   "primary_cta_href": "/contact-us?service=data-analytics",
+   "image": "art:data-hero",
+   "image_caption": "Sources, pipelines, a modelled warehouse and a semantic layer feeding dashboards and embedded views.",
+   "highlights": [
+    { "label": "BI dashboards" },
+    { "label": "Embedded analytics" },
+    { "label": "Metric definitions" },
+    { "label": "Row-level security" },
+    { "label": "Pipelines and modelling" }
+   ],
+   "proof_note": "Every engagement can start with a fixed-scope review and a written result."
+  },
+  {
+   "_type": "service_directory",
+   "eyebrow": "Tools",
+   "heading": "Choose the tool you work in",
+   "description": "Each page explains who the service is for, the problems we fix and how an engagement runs. If you are not sure which page fits, send us a note and we will point you to the right one.",
+   "source": "children",
+   "variant": "cards",
+   "columns": "3",
+   "show_descriptions": true
+  },
+  {
+   "_type": "architecture_section",
+   "eyebrow": "How we work across the data stack",
+   "heading": "A dashboard is the last step, not the first",
+   "description": "Most slow or disputed dashboards are symptoms of problems further back. Whatever the BI tool, we look at the whole path from source to screen and fix the part that is actually broken.",
+   "image": "art:data-architecture",
+   "image_caption": "Reference path from operational sources through ingestion, a modelled warehouse and a semantic layer to dashboards, embedded views and AI assistants.",
+   "layout": "image_full",
+   "callouts": [
+    {
+     "title": "Pipelines",
+     "description": "Reliable ingestion from your databases, SaaS tools and files into a warehouse such as PostgreSQL, BigQuery, Snowflake or ClickHouse, scheduled, monitored and documented."
+    },
+    {
+     "title": "Modelling",
+     "description": "Tested, version-controlled models (often in dbt) that turn raw tables into clean facts and dimensions, so every report starts from the same shape of data."
+    },
+    {
+     "title": "Metric definitions",
+     "description": "Revenue, active customer or churn defined once, in the semantic layer of your BI tool or a shared layer, with an owner and a written definition."
+    },
+    {
+     "title": "Governance and access",
+     "description": "Single sign-on, row-level security tied to identity, certified datasets and a routine for retiring dashboards nobody opens."
+    },
+    {
+     "title": "Dashboards and embedding",
+     "description": "Dashboards designed around decisions, plus analytics embedded in your own product with per-customer data isolation where you need it."
+    },
+    {
+     "title": "AI-ready by design",
+     "description": "Natural-language and assistant features in modern BI tools answer from your semantic model. Clean definitions are what make those answers right."
+    }
+   ]
+  },
+  {
+   "_type": "card_grid",
+   "_version": 2,
+   "eyebrow": "Principles",
+   "heading": "What you can expect from us",
+   "columns": "3",
+   "variant": "text",
+   "gap": "medium",
+   "background": "soft",
+   "cards": [
+    {
+     "title": "Requirements before charts",
+     "description": "We agree the decisions, metrics, sources, refresh and access rules in writing before building. Our free template shows exactly how."
+    },
+    {
+     "title": "Your accounts, your code",
+     "description": "Pipelines, models and dashboards live in your cloud, tenant and Git repositories. Documentation and handover are part of every engagement."
+    },
+    {
+     "title": "One team for the whole path",
+     "description": "The same engineers handle ingestion, modelling, BI, embedding and hosting, so problems don't bounce between vendors."
+    }
+   ]
+  },
+  {
+   "_type": "faq_section",
+   "_version": 1,
+   "heading": "Common questions",
+   "items": [
+    {
+     "question": "Can you help us choose a BI tool?",
+     "answer": "We start from your constraints: where your data lives, who will use the dashboards, whether analytics goes into your own product, your identity provider and your budget. If you already run a tool that does the job, we usually recommend improving it rather than replacing it."
+    },
+    {
+     "question": "Do you only build dashboards?",
+     "answer": "No. Dashboards are often the smallest part. We also build pipelines, warehouse models, metric definitions, access controls, embedding in your application and the hosting for self-managed tools."
+    },
+    {
+     "question": "Are you a Microsoft, Google, Salesforce or Tableau partner?",
+     "answer": "We don't claim any vendor partnership or certification. We work in your tenant and accounts, follow the vendor's documentation, and you hold the licences and the work."
+    },
+    {
+     "question": "Where is your team, and how do you work across time zones?",
+     "answer": "The Higglers Company is based in India and works with clients globally. We agree overlap hours, a written scope and a weekly status update at the start of every engagement."
+    },
+    {
+     "question": "How do engagements usually start?",
+     "answer": "With a short call, then a fixed-scope review or a requirements sprint that ends with a written result. Durations depend on scope; we quote in writing before any work starts."
+    }
+   ]
+  },
+  {
+   "_type": "cta_band",
+   "style": "call",
+   "eyebrow": "Next step",
+   "heading": "Tell us what your dashboards should answer",
+   "description": "Share the tool you use, where your data lives and what isn't working. A senior engineer will reply with questions and a suggested first step.",
+   "primary_cta_label": "Talk to a data engineer",
+   "primary_cta_href": "/contact-us?service=data-analytics",
+   "secondary_cta_label": "Get the BI requirements template",
+   "secondary_cta_href": "/services/data-analytics/metabase#bi-dashboard-requirements-template",
+   "reassurance": "A senior engineer reads every enquiry and replies personally."
+  }
+ ]
+}

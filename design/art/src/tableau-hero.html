@@ -1,0 +1,118 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<meta name="art-size" content="1200x900">
+<meta name="art-alt" content="A Tableau estate before and after governance. On the left, workbook sprawl: many workbooks with near-identical names each connect separately to the same warehouse tables, producing a tangle of duplicate connections and numbers that disagree. On the right, the same estate organised into governed projects for finance, sales and operations, each with certified and sandbox areas, where every workbook draws on a small set of certified, published data sources with documented fields, refreshed on staggered schedules. It shows analysts keeping their freedom while the data underneath becomes shared and trusted.">
+<link rel="stylesheet" href="_base.css">
+<style>
+  :root { --w: 1200px; --h: 900px; }
+  body { background: #fff; }
+  .left { position: absolute; left: 0; top: 0; bottom: 0; width: 470px; background: var(--soft); background-image: repeating-linear-gradient(135deg, rgba(90,93,102,.06) 0 1px, transparent 1px 12px); }
+  svg { position: absolute; inset: 0; }
+</style></head>
+<body><div class="canvas">
+<div class="left"></div>
+<svg width="1200" height="900" viewBox="0 0 1200 900"><g id="g"></g></svg>
+</div>
+<script src="_kit.js"></script>
+<script>
+document.fonts.ready.then(() => {
+  const k = kit('g'), D = '#0b6b8f', DB = '#5fd0f0', DS = '#e5f3f8', T = '#14161a', M = '#5a5d66', LN = '#e4e2dd', G = '#9a9da5';
+  k.t(60, 60, 'TABLEAU / FROM SPRAWL TO GOVERNED', { c: D, ls: 1.6, s: 11 });
+  k.t(1140, 60, 'FREEDOM ON TOP, TRUST UNDERNEATH', { c: M, a: 'end', ls: 1.6, s: 11 });
+
+  // BEFORE
+  k.t(60, 116, 'BEFORE', { s: 10, c: M, ls: 1.4 });
+  k.t(60, 142, 'Every workbook its own connection', { sans: 1, s: 17, c: T });
+  const wbs = ['Sales v2', 'Sales final', 'Sales final (2)', 'Revenue EMEA', 'Revenue copy', 'Ops weekly', 'Ops weekly old', 'Exec pack', 'Margin test', 'Pipeline', 'Pipeline v3', 'Board draft'];
+  const pos = wbs.map((_, i) => [60 + (i % 3) * 132, 170 + Math.floor(i / 3) * 66]);
+  const tables = [['orders', 120], ['customers', 265], ['finance_gl', 410]];
+  pos.forEach(([x, y], i) => {
+    [(i * 2) % 3, (i + 1) % 3].forEach((t, j) => {
+      const tx = tables[t][1] + ((i * 13 + j * 23) % 60) - 30, sx = x + 40 + j * 40;
+      k.p(`M${sx} ${y + 50} C${sx} ${y + 160} ${tx} ${540} ${tx} 656`, { s: j ? '#b9b6ae' : G, sw: 1, op: .8 });
+    });
+  });
+  wbs.forEach((n, i) => {
+    const [x, y] = pos[i];
+    k.r(x, y, 120, 50, { f: '#fff', s: '#cfccc4', rx: 5 });
+    k.r(x + 10, y + 10, 18, 14, { f: '#eeece8', rx: 2 });
+    k.t(x + 36, y + 22, n, { sans: 1, w: 500, s: 10.5, c: T });
+    k.t(x + 36, y + 38, 'own extract', { s: 8.5, c: G, ls: 0 });
+  });
+  tables.forEach(([n, x]) => {
+    k.raw(`<path d="M${x - 50} 668 V708 A50 10 0 0 0 ${x + 50} 708 V668" fill="#fff" stroke="${T}"/><ellipse cx="${x}" cy="668" rx="50" ry="10" fill="#eeece8" stroke="${T}"/>`);
+    k.t(x, 700, n, { s: 10, c: T, a: 'middle', ls: 0 });
+  });
+  k.r(60, 740, 360, 76, { f: '#fff', s: '#cfccc4', rx: 6, dash: '4 4' });
+  k.t(78, 766, 'SYMPTOMS', { s: 9, c: M, ls: 1.2 });
+  k.t(78, 786, 'numbers differ between dashboards', { s: 10, c: T, ls: 0 });
+  k.t(78, 804, 'morning refresh queues, slow views', { s: 10, c: T, ls: 0 });
+
+  // arrow
+  k.r(452, 410, 36, 36, { f: D, rx: 18 });
+  k.p('M462 428 H478', { s: '#fff', sw: 2, arrow: 1 });
+
+  // AFTER
+  const ax = 520;
+  k.t(ax, 116, 'AFTER', { s: 10, c: D, ls: 1.4 });
+  k.t(ax, 142, 'Governed projects, certified sources', { sans: 1, s: 17, c: T });
+  const projects = [['Finance', ['Close review', 'Cash view']], ['Sales', ['Pipeline', 'Revenue']], ['Operations', ['Weekly ops', 'Fulfilment']]];
+  const wbPos = [];
+  projects.forEach(([n, items], i) => {
+    const x = ax + i * 208, y = 170, w = 196;
+    k.r(x, y, w, 250, { f: '#fff', s: T, rx: 8 });
+    k.raw(`<path d="M${x + 16} ${y + 18} h22 l5 5 h22 v18 h-49 z" fill="${DS}" stroke="${D}"/>`);
+    k.t(x + 76, y + 36, n, { sans: 1, s: 14, c: T });
+    k.p(`M${x} ${y + 54} H${x + w}`, { s: LN });
+    k.t(x + 16, y + 76, 'CERTIFIED', { s: 8.5, c: D, ls: 1.2 });
+    items.forEach((it, j) => {
+      const yy = y + 88 + j * 50;
+      k.r(x + 14, yy, w - 28, 40, { f: DS, s: D, rx: 5 });
+      k.t(x + 28, yy + 25, it, { sans: 1, w: 500, s: 12, c: T });
+      k.c(x + w - 32, yy + 20, 7, { f: D });
+      k.p(`M${x + w - 35.5} ${yy + 20} l2.5 2.5 l4.5 -5`, { s: '#fff', sw: 1.5 });
+      wbPos.push([x + w / 2, yy + 40, j]);
+    });
+    k.t(x + 16, y + 206, 'SANDBOX', { s: 8.5, c: M, ls: 1.2 });
+    k.r(x + 14, y + 216, w - 28, 22, { f: '#fff', s: '#cfccc4', rx: 4, dash: '3 3' });
+    k.t(x + 28, y + 231, 'explore freely', { s: 9, c: M, ls: 0 });
+  });
+
+  // certified sources
+  k.t(ax, 470, 'CERTIFIED SOURCES', { s: 9.5, c: D, ls: 1.4 });
+  const srcs = [['Orders', 'documented fields'], ['Customers', 'one definition'], ['Finance GL', 'incremental refresh']];
+  srcs.forEach(([n, d], i) => {
+    const x = ax + i * 208, y = 486, w = 196;
+    k.r(x, y, w, 70, { f: D, rx: 8 });
+    k.t(x + 16, y + 30, n, { sans: 1, s: 15, c: '#fff' });
+    k.t(x + 16, y + 52, d, { s: 9.5, c: '#d3eef5', ls: 0 });
+    k.r(x + w - 62, y + 14, 48, 18, { f: 'rgba(255,255,255,.16)', rx: 9 });
+    k.t(x + w - 38, y + 27, 'cert', { s: 9, c: '#fff', a: 'middle', ls: .4 });
+  });
+  // links workbooks -> sources (wb above to sources below; draw lines from project bottoms)
+  projects.forEach((_, i) => {
+    const x = ax + i * 208 + 170;
+    k.p(`M${x} 420 V482`, { s: D, sw: 1.5, arrow: 1 });
+  });
+
+  // warehouse
+  k.r(ax, 590, 620, 58, { f: '#fff', s: T, rx: 8 });
+  k.t(ax + 18, 624, 'Warehouse', { sans: 1, s: 15, c: T });
+  k.t(ax + 120, 624, 'orders, customers, finance_gl', { s: 10, c: M, ls: 0 });
+  [0, 1, 2].forEach((i) => k.p(`M${ax + 98 + i * 208} 556 V586`, { s: D, sw: 1.5 }));
+
+  // routines
+  const rt = [['Extract schedules', 'staggered, incremental'], ['Performance recording', 'before any change'], ['Usage review', 'archive what nobody opens']];
+  rt.forEach(([a, b], i) => {
+    const x = ax + i * 208, y = 672;
+    k.r(x, y, 196, 144, { f: '#f5f4f2', s: LN, rx: 6 });
+    k.t(x + 16, y + 28, String(i + 1).padStart(2, '0'), { s: 9.5, c: D, ls: 1.2 });
+    k.t(x + 16, y + 54, a, { sans: 1, s: 13, c: T });
+    k.t(x + 16, y + 74, b, { s: 9, c: M, ls: 0 });
+    if (i === 0) [0, 1, 2, 3].forEach((j) => k.r(x + 16 + j * 14, y + 96 + (j % 2) * 10, 40, 8, { f: j ? '#9fcbd6' : D, rx: 3 }));
+    if (i === 1) { k.r(x + 16, y + 96, 164, 8, { f: '#e4e2dd', rx: 3 }); k.r(x + 16, y + 96, 110, 8, { f: D, rx: 3 }); k.r(x + 16, y + 112, 164, 8, { f: '#e4e2dd', rx: 3 }); k.r(x + 16, y + 112, 44, 8, { f: '#9fcbd6', rx: 3 }); }
+    if (i === 2) [0, 1, 2, 3, 4].forEach((j) => k.r(x + 16 + j * 32, y + 96, 26, 26, { f: j > 2 ? '#fff' : DS, s: j > 2 ? '#cfccc4' : D, rx: 3, dash: j > 2 ? '3 3' : '' }));
+  });
+  k.t(60, 862, 'Analysts keep building. The data under their workbooks is certified once and shared.', { s: 10.5, c: M, ls: .3 });
+});
+</script></body></html>

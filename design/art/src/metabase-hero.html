@@ -1,0 +1,101 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<meta name="art-size" content="1200x900">
+<meta name="art-alt" content="Metabase from curated data to embedded analytics. A model of customers carries friendly column names, descriptions and semantic types. A question is built on it step by step: start from the model, filter to one plan, summarise by count per signup month and visualise as a line. Below, a host product window shows that dashboard embedded in its own interface, and a side panel explains signed embedding: the server signs a token with locked parameters, so each customer sees only their own data. It shows self-serve questions for staff and safe analytics inside a product for customers.">
+<link rel="stylesheet" href="_base.css">
+<style>
+  :root { --w: 1200px; --h: 900px; }
+  body { background: #fff; }
+  .dots { position: absolute; inset: 0; background-image: radial-gradient(circle, rgba(10,108,133,.16) 1px, transparent 1.2px); background-size: 22px 22px; }
+  svg { position: absolute; inset: 0; }
+</style></head>
+<body><div class="canvas">
+<div class="dots"></div>
+<svg width="1200" height="900" viewBox="0 0 1200 900"><g id="g"></g></svg>
+</div>
+<script src="_kit.js"></script>
+<script>
+document.fonts.ready.then(() => {
+  const k = kit('g'), D = '#0a6c85', DB = '#4fd1e8', DS = '#e4f3f8', T = '#14161a', M = '#5a5d66', LN = '#e4e2dd';
+  k.t(60, 60, 'METABASE / QUESTIONS, MODELS, EMBEDDING', { c: D, ls: 1.6, s: 11 });
+  k.t(1140, 60, 'SELF-SERVE FOR STAFF AND CUSTOMERS', { c: M, a: 'end', ls: 1.6, s: 11 });
+
+  // model card
+  k.r(60, 96, 330, 250, { f: '#fff', s: T, rx: 8 });
+  k.r(60, 96, 330, 52, { f: DS, s: T, rx: 8 }); k.r(61, 130, 328, 18, { f: DS }); k.p('M60 148 H390', { s: T });
+  k.t(78, 118, 'MODEL', { s: 9.5, c: D, ls: 1.4 });
+  k.t(78, 139, 'Customers, curated', { sans: 1, s: 15, c: T });
+  [['Customer name', 'Entity name'], ['Email', 'Email'], ['Plan', 'Category'], ['Signed up', 'Creation date'], ['Lifetime value', 'Currency']].forEach(([a, b], i) => {
+    const y = 172 + i * 34;
+    k.t(78, y, a, { sans: 1, w: 500, s: 12.5, c: T });
+    k.r(240, y - 15, 132, 22, { f: '#f5f4f2', s: LN, rx: 11 });
+    k.t(306, y, b, { s: 9.5, c: M, a: 'middle', ls: .2 });
+  });
+  k.t(78, 336, 'descriptions and types set once', { s: 9.5, c: D, ls: .2 });
+
+  // question builder
+  k.r(430, 96, 710, 250, { f: '#f5f4f2', s: LN, rx: 8 });
+  k.t(452, 124, 'QUESTION', { s: 9.5, c: D, ls: 1.4 });
+  k.t(452, 148, 'Pro customers by signup month', { sans: 1, s: 16, c: T });
+  const steps = [['Data', 'Customers model'], ['Filter', 'Plan is Pro'], ['Summarise', 'Count by month'], ['Visualise', 'Line']];
+  steps.forEach(([a, b], i) => {
+    const x = 452 + i * 170, y = 172;
+    k.r(x, y, 156, 74, { f: '#fff', s: i === 3 ? D : '#b9b6ae', rx: 6, sw: i === 3 ? 1.5 : 1 });
+    k.t(x + 14, y + 24, a.toUpperCase(), { s: 9, c: D, ls: 1.2 });
+    k.t(x + 14, y + 50, b, { sans: 1, w: 500, s: 13.5, c: T });
+    if (i < 3) k.p(`M${x + 157} ${y + 37} H${x + 168}`, { s: D, sw: 1.5, arrow: 1 });
+  });
+  // result preview line
+  k.r(452, 262, 666, 66, { f: '#fff', s: LN, rx: 6 });
+  const v = [8, 10, 9, 14, 16, 15, 20, 24, 23, 28, 33, 38];
+  k.raw(`<path d="M468 316 ${v.map((n, i) => `L${468 + i * 57} ${316 - n * 1.3}`).join(' ')} L${468 + 11 * 57} 316 Z" fill="${DS}"/>`);
+  k.p('M' + v.map((n, i) => `${468 + i * 57} ${316 - n * 1.3}`).join(' L'), { s: D, sw: 2 });
+  k.p('M390 220 H426', { s: T, sw: 1.25, arrow: 1 });
+
+  // host product window
+  k.r(60, 396, 720, 430, { f: '#fff', s: T, rx: 10 });
+  k.r(60, 396, 720, 36, { f: '#f5f4f2', s: T, rx: 10 }); k.r(61, 416, 718, 16, { f: '#f5f4f2' }); k.p('M60 432 H780', { s: T });
+  [0, 1, 2].forEach((i) => k.c(80 + i * 15, 414, 4.5, { s: '#b9b6ae' }));
+  k.t(420, 418, 'YOUR PRODUCT / ACCOUNT / REPORTS', { s: 9, c: M, a: 'middle', ls: 1 });
+  // app sidebar
+  k.r(61, 433, 150, 392, { f: '#fbfbfa' }); k.p('M211 433 V825', { s: LN });
+  k.r(80, 452, 90, 12, { f: T, rx: 3 });
+  ['Home', 'Projects', 'Billing', 'Reports', 'Settings'].forEach((n, i) => {
+    const y = 498 + i * 34;
+    if (i === 3) k.r(72, y - 18, 128, 28, { f: DS, rx: 5 });
+    k.t(84, y, n, { sans: 1, w: i === 3 ? 600 : 400, s: 12.5, c: i === 3 ? D : M });
+  });
+  k.t(232, 470, 'Usage reports', { sans: 1, s: 18, c: T });
+  k.t(232, 490, 'Signed in as Customer 42', { s: 10, c: M, ls: .2 });
+  // embedded area
+  k.r(232, 508, 528, 298, { f: '#fff', s: D, rx: 6, dash: '6 5', sw: 1.5 });
+  k.r(244, 500, 156, 18, { f: '#fff' });
+  k.t(250, 513, 'EMBEDDED DASHBOARD', { s: 9, c: D, ls: 1.2 });
+  ['Customer: 42 (locked)', 'Last 6 months'].forEach((f, i) => { const w = i ? 110 : 160; const x = i ? 424 : 252; k.r(x, 530, w, 24, { f: i ? '#f5f4f2' : DS, s: i ? LN : D, rx: 12 }); k.t(x + w / 2, 546, f, { s: 9.5, c: i ? T : D, a: 'middle', ls: 0 }); });
+  [['Active seats', '128'], ['Projects', '34'], ['Storage', '61%']].forEach(([a, b], i) => {
+    const x = 252 + i * 168;
+    k.r(x, 568, 156, 70, { f: '#fff', s: LN, rx: 5 });
+    k.t(x + 12, 588, a.toUpperCase(), { s: 8.5, c: M, ls: 1 });
+    k.t(x + 12, 624, b, { sans: 1, s: 24, c: T });
+  });
+  [26, 34, 30, 42, 46, 40, 52, 58, 55, 64, 70, 76].forEach((h, i) => k.r(256 + i * 41, 790 - h * 1.8, 26, h * 1.8, { f: i === 11 ? D : '#9fcbd6', rx: 3 }));
+  k.p('M252 792 H740', { s: LN });
+
+  // how signed embedding works
+  k.r(820, 396, 320, 430, { f: '#0b0b0c', rx: 10 });
+  k.t(842, 428, 'SIGNED EMBEDDING', { s: 9.5, c: DB, ls: 1.4 });
+  k.t(842, 456, 'Each customer sees', { sans: 1, s: 18, c: '#fff' });
+  k.t(842, 480, 'only their own data', { sans: 1, s: 18, c: '#fff' });
+  const fl = [['1', 'Your server signs a token', 'secret key never leaves it'], ['2', 'Parameters are locked', 'customer_id: 42'], ['3', 'Browser loads the embed', 'token in the URL, expires'], ['4', 'Queries run filtered', 'no other rows reachable']];
+  fl.forEach(([n, a, b], i) => {
+    const y = 514 + i * 74;
+    k.c(856, y + 14, 13, { s: DB, sw: 1.5 });
+    k.t(856, y + 18, n, { s: 11, c: DB, a: 'middle', ls: 0, w: 700 });
+    k.t(880, y + 12, a, { sans: 1, w: 500, s: 13, c: '#fff' });
+    k.t(880, y + 32, b, { s: 9.5, c: '#c9c9cc', ls: .2 });
+    if (i < 3) k.p(`M856 ${y + 30} V${y + 58}`, { s: 'rgba(79,209,232,.5)', sw: 1.25 });
+  });
+  k.p('M816 640 H784', { s: T, sw: 1.25, arrow: 1 });
+  k.t(60, 862, 'Staff ask questions on curated models; customers get the same answers inside your product.', { s: 10.5, c: M, ls: .3 });
+});
+</script></body></html>

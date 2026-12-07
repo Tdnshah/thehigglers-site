@@ -1,5 +1,7 @@
 {
  "title": "Drupal Support and Maintenance",
+ "path": "/services/cms/drupal/support",
+ "parent": "services-drupal",
  "seo": {
   "title": "Drupal Support and Maintenance | Security and SLAs",
   "description": "Drupal support with a security advisory workflow, core and contrib updates, tested backups, monitoring and agreed SLAs. Take-overs welcome."
@@ -532,7 +534,7 @@
       {
        "_type": "link",
        "_key": "link0",
-       "href": "/drupal-migration"
+       "href": "/services/cms/drupal/migration"
       }
      ]
     }
@@ -608,13 +610,13 @@
     {
      "title": "Drupal development",
      "description": "Custom modules, integrations, architecture reviews and dedicated teams.",
-     "href": "/drupal-development",
+     "href": "/services/cms/drupal/development",
      "cta_label": "View service"
     },
     {
      "title": "Drupal migration and upgrades",
      "description": "Major-version upgrades and migrations to Drupal 11.",
-     "href": "/drupal-migration",
+     "href": "/services/cms/drupal/migration",
      "cta_label": "View service"
     },
     {

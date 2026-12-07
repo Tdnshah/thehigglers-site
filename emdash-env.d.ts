@@ -3,7 +3,7 @@
 
 /// <reference types="emdash/locals" />
 
-import type { BylineSummary, ContentBylineCredit, TaxonomyTerm, PortableTextBlock } from "emdash";
+import type { BylineSummary, ContentBylineCredit, TaxonomyTerm, PortableTextBlock, ReferencePage } from "emdash";
 
 export interface PageLayoutHeroSectionV1Block {
   _type: "hero_section";
@@ -187,6 +187,7 @@ export interface PageLayoutRichTextV1Block {
   "image_overlay"?: "dark" | "light" | "none" | null;
   "image_position"?: "center" | "top" | "bottom" | null;
   "text_color"?: "default" | "light" | "dark" | null;
+  "anchor"?: string | null;
 }
 
 export type PageLayoutRichTextBlock = PageLayoutRichTextV1Block;
@@ -353,7 +354,7 @@ export interface PageLayoutServiceHeroV1Block {
   _version: 1;
   _key: string;
   "variant"?: "editorial" | "split" | "visual" | "technical" | "dark" | "product" | "minimal" | null;
-  "accent"?: "brand" | "drupal" | "payload" | "devops" | "ai" | "support" | null;
+  "accent"?: "brand" | "drupal" | "payload" | "devops" | "ai" | "support" | "commerce" | "data" | "hosting" | null;
   "eyebrow"?: string | null;
   "headline"?: string | null;
   "subheadline"?: string | null;
@@ -618,7 +619,58 @@ export interface PageLayoutLeadMagnetV1Block {
 
 export type PageLayoutLeadMagnetBlock = PageLayoutLeadMagnetV1Block;
 
-export type PageLayoutBlock = PageLayoutHeroSectionBlock | PageLayoutLogoWallBlock | PageLayoutGoalsSectionBlock | PageLayoutWorkSectionBlock | PageLayoutTestimonialsSectionBlock | PageLayoutFaqSectionBlock | PageLayoutLatestWritingBlock | PageLayoutRichTextBlock | PageLayoutTextImageBlock | PageLayoutFormSectionBlock | PageLayoutCardGridBlock | PageLayoutSocialLinksBlock | PageLayoutServiceHeroBlock | PageLayoutAudienceSectionBlock | PageLayoutProblemSolutionBlock | PageLayoutArchitectureSectionBlock | PageLayoutProcessStepsBlock | PageLayoutTechStackBlock | PageLayoutEngagementModelsBlock | PageLayoutCaseStudiesBlock | PageLayoutProofPointsBlock | PageLayoutCtaBandBlock | PageLayoutNewsletterSignupBlock | PageLayoutLeadMagnetBlock;
+export interface PageLayoutPricingPlansV1Block {
+  _type: "pricing_plans";
+  _version: 1;
+  _key: string;
+  "eyebrow"?: string | null;
+  "heading"?: string | null;
+  "description"?: string | null;
+  "anchor"?: string | null;
+  "plans"?: { "group"?: string | null; "name": string; "tagline"?: string | null; "price"?: string | null; "period"?: string | null; "price_note"?: string | null; "features"?: string | null; "excluded"?: string | null; "badge"?: string | null; "featured"?: boolean | null; "cta_label"?: string | null; "cta_href"?: string | null; "new_tab"?: boolean | null }[] | null;
+  "note"?: string | null;
+  "layout"?: "cards" | "compact" | null;
+  "columns"?: "2" | "3" | "4" | null;
+  "width"?: "contained" | "wide" | "full" | null;
+  "heading_align"?: "left" | "center" | "right" | null;
+  "background"?: "default" | "white" | "soft" | "dark" | "accent" | null;
+  "padding_top"?: "default" | "none" | "small" | "medium" | "large" | null;
+  "padding_bottom"?: "default" | "none" | "small" | "medium" | "large" | null;
+  "background_image"?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } } | null;
+  "image_overlay"?: "dark" | "light" | "none" | null;
+  "image_position"?: "center" | "top" | "bottom" | null;
+  "text_color"?: "default" | "light" | "dark" | null;
+}
+
+export type PageLayoutPricingPlansBlock = PageLayoutPricingPlansV1Block;
+
+export interface PageLayoutServiceDirectoryV1Block {
+  _type: "service_directory";
+  _version: 1;
+  _key: string;
+  "eyebrow"?: string | null;
+  "heading"?: string | null;
+  "description"?: string | null;
+  "anchor"?: string | null;
+  "source"?: "children" | "siblings" | "custom" | null;
+  "items"?: { "title": string; "description"?: string | null; "href"?: string | null; "tags"?: string | null }[] | null;
+  "show_descriptions"?: boolean | null;
+  "variant"?: "cards" | "link-row" | "feature" | null;
+  "columns"?: "2" | "3" | "4" | null;
+  "width"?: "contained" | "wide" | "full" | null;
+  "heading_align"?: "left" | "center" | "right" | null;
+  "background"?: "default" | "white" | "soft" | "dark" | "accent" | null;
+  "padding_top"?: "default" | "none" | "small" | "medium" | "large" | null;
+  "padding_bottom"?: "default" | "none" | "small" | "medium" | "large" | null;
+  "background_image"?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } } | null;
+  "image_overlay"?: "dark" | "light" | "none" | null;
+  "image_position"?: "center" | "top" | "bottom" | null;
+  "text_color"?: "default" | "light" | "dark" | null;
+}
+
+export type PageLayoutServiceDirectoryBlock = PageLayoutServiceDirectoryV1Block;
+
+export type PageLayoutBlock = PageLayoutHeroSectionBlock | PageLayoutLogoWallBlock | PageLayoutGoalsSectionBlock | PageLayoutWorkSectionBlock | PageLayoutTestimonialsSectionBlock | PageLayoutFaqSectionBlock | PageLayoutLatestWritingBlock | PageLayoutRichTextBlock | PageLayoutTextImageBlock | PageLayoutFormSectionBlock | PageLayoutCardGridBlock | PageLayoutSocialLinksBlock | PageLayoutServiceHeroBlock | PageLayoutAudienceSectionBlock | PageLayoutProblemSolutionBlock | PageLayoutArchitectureSectionBlock | PageLayoutProcessStepsBlock | PageLayoutTechStackBlock | PageLayoutEngagementModelsBlock | PageLayoutCaseStudiesBlock | PageLayoutProofPointsBlock | PageLayoutCtaBandBlock | PageLayoutNewsletterSignupBlock | PageLayoutLeadMagnetBlock | PageLayoutPricingPlansBlock | PageLayoutServiceDirectoryBlock;
 
 export interface Page {
   id: string;
@@ -627,6 +679,10 @@ export interface Page {
   title: string;
   title_design?: unknown;
   title_background_image?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
+  path_segment?: string;
+  nav_label?: string;
+  summary?: string;
+  sort_order?: number;
   layout?: PageLayoutBlock[];
   createdAt: Date;
   updatedAt: Date;
@@ -676,10 +732,17 @@ export interface Testimonial {
   terms?: Record<string, TaxonomyTerm[]>;
 }
 
+export interface PageReferences {
+  parent: ReferencePage<Page>;
+}
+
 declare module "emdash" {
   interface EmDashCollections {
     pages: Page;
     posts: Post;
     testimonials: Testimonial;
+  }
+  interface EmDashCollectionReferences {
+    pages: PageReferences;
   }
 }

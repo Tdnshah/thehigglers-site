@@ -1,0 +1,85 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<meta name="art-size" content="1600x900">
+<meta name="art-alt" content="A commerce build from shelf to doorstep. On the left, a product page wireframe with variants, stock by location and an add to cart button. In the centre, the order lifecycle runs from cart and checkout through payment authorisation, order placed, picking, shipping and delivery, each step emitting an event. On the right, the commerce core exchanges data with the systems around it: ERP, PIM, payments, tax, shipping, search, CMS and analytics. It shows that a store is the storefront, the order flow and the integrations working as one.">
+<link rel="stylesheet" href="_base.css">
+<style>
+  :root { --w: 1600px; --h: 900px; }
+  body { background: #f7f3ec; }
+  .grid { position: absolute; inset: 0; background-image: radial-gradient(circle, rgba(154,77,0,.18) 1px, transparent 1.2px); background-size: 28px 28px; }
+  svg { position: absolute; inset: 0; }
+</style></head>
+<body><div class="canvas">
+<div class="grid"></div>
+<svg width="1600" height="900" viewBox="0 0 1600 900"><g id="g"></g></svg>
+</div>
+<script src="_kit.js"></script>
+<script>
+document.fonts.ready.then(() => {
+  const k = kit('g'), A = '#9a4d00', AB = '#f5a524', AS = '#fbf1e4', T = '#14161a', M = '#5a5d66', LN = '#e4e2dd';
+  k.t(60, 60, 'COMMERCE / STOREFRONT, ORDERS, INTEGRATIONS', { c: A, ls: 1.6, s: 11 });
+  k.t(1540, 60, 'HEADLESS OR PLATFORM, BUILT TO OPERATE', { c: M, a: 'end', ls: 1.6, s: 11 });
+
+  // product page
+  k.r(60, 100, 440, 720, { f: '#fff', s: T, rx: 10 });
+  k.r(60, 100, 440, 36, { f: '#f5f4f2', s: T, rx: 10 });
+  k.r(61, 120, 438, 16, { f: '#f5f4f2' });
+  [0, 1, 2].forEach((i) => k.c(82 + i * 16, 118, 4.5, { s: '#b9b6ae' }));
+  k.r(150, 109, 300, 18, { f: '#fff', s: LN, rx: 9 });
+  k.t(162, 122, '/products/field-jacket', { s: 9.5, c: M, ls: 0 });
+  // product visual: geometric, no photo
+  k.r(84, 160, 392, 300, { f: AS, rx: 6 });
+  k.raw(`<g opacity=".9"><path d="M200 230 L250 205 H310 L360 230 L392 300 L360 312 L350 280 V420 H210 V280 L200 312 L168 300 Z" fill="#fff" stroke="${A}" stroke-width="1.5" stroke-linejoin="round"/><path d="M280 210 V420" stroke="${A}" stroke-width="1.2" stroke-dasharray="3 4"/><rect x="226" y="320" width="34" height="26" rx="3" fill="none" stroke="${A}" stroke-width="1.2"/><rect x="300" y="320" width="34" height="26" rx="3" fill="none" stroke="${A}" stroke-width="1.2"/></g>`);
+  [0, 1, 2, 3].forEach((i) => k.r(84 + i * 52, 472, 44, 44, { f: i ? '#f5f4f2' : AS, s: i ? LN : A, rx: 4 }));
+  k.t(84, 552, 'OUTERWEAR', { s: 9.5, c: M, ls: 1.2 });
+  k.t(84, 582, 'Field jacket', { sans: 1, s: 24, c: T });
+  k.t(476, 582, '120.00', { sans: 1, s: 20, c: T, a: 'end', w: 500 });
+  k.t(84, 616, 'SIZE', { s: 9.5, c: M, ls: 1.2 });
+  ['S', 'M', 'L', 'XL'].forEach((s, i) => { k.r(84 + i * 52, 626, 44, 34, { f: i === 1 ? T : '#fff', s: i === 1 ? T : '#b9b6ae', rx: 4 }); k.t(106 + i * 52, 648, s, { sans: 1, s: 13, c: i === 1 ? '#fff' : T, a: 'middle', w: 500 }); });
+  k.t(310, 616, 'COLOUR', { s: 9.5, c: M, ls: 1.2 });
+  [['#4a4b3f', 1], ['#9a4d00', 0], ['#1f2a44', 0]].forEach(([c, on], i) => { k.c(326 + i * 36, 643, 13, { f: c }); if (on) k.c(326, 643, 17, { s: T, sw: 1.5 }); });
+  k.c(90, 688, 4.5, { f: '#2e7d5b' });
+  k.t(102, 692, 'In stock at 2 locations', { s: 10.5, c: T, ls: .2 });
+  k.r(84, 712, 392, 50, { f: AB, rx: 25 });
+  k.t(280, 743, 'Add to cart', { sans: 1, s: 15, c: '#0b0b0c', a: 'middle' });
+  k.t(280, 794, 'Ships in 2 to 4 days (example)', { s: 10, c: M, a: 'middle', ls: .2 });
+
+  // order lifecycle
+  k.t(580, 116, 'ORDER LIFECYCLE', { c: A, s: 10, ls: 1.4 });
+  k.t(580, 144, 'Every step is an event', { sans: 1, s: 20, c: T });
+  const st = [['Cart', 'cart.updated', 'items, promotions applied'], ['Checkout', 'checkout.started', 'address, shipping rate, tax'], ['Payment authorised', 'payment.authorized', 'captured on fulfilment'], ['Order placed', 'order.placed', 'confirmation email sent'], ['Picked and packed', 'fulfillment.created', 'stock decremented'], ['Shipped', 'shipment.created', 'tracking number issued'], ['Delivered', 'order.completed', 'review request queued']];
+  const tx = 600, ty = 184, step = 88;
+  k.p(`M${tx} ${ty} V${ty + step * (st.length - 1)}`, { s: '#b9b6ae', sw: 2 });
+  k.p(`M${tx} ${ty} V${ty + step * 3}`, { s: A, sw: 3 });
+  st.forEach(([t, e, s], i) => {
+    const y = ty + i * step, done = i <= 3, now = i === 3;
+    k.c(tx, y, now ? 11 : 8, { f: done ? (now ? AB : A) : '#fff', s: done ? A : '#b9b6ae', sw: 2 });
+    if (now) k.c(tx, y, 18, { s: AB, sw: 1.5 });
+    k.t(tx + 32, y - 4, t, { sans: 1, s: 16, c: done ? T : M });
+    k.t(tx + 32, y + 16, s, { s: 10, c: M, ls: .2 });
+    k.r(tx + 270, y - 14, 170, 26, { f: done ? AS : '#fff', s: done ? A : '#cfccc4', rx: 4 });
+    k.t(tx + 282, y + 3, e, { s: 10, c: done ? A : M, ls: 0 });
+  });
+  k.p('M500 400 H560 V448 H586', { s: T, sw: 1.25, arrow: 1 });
+
+  // core + integrations
+  k.r(1100, 100, 440, 720, { f: '#0b0b0c', rx: 10 });
+  k.t(1124, 136, 'COMMERCE CORE', { c: AB, s: 10, ls: 1.4 });
+  k.t(1124, 166, 'Catalogue, pricing, cart,', { sans: 1, s: 19, c: '#fff' });
+  k.t(1124, 192, 'orders, customers, stock', { sans: 1, s: 19, c: '#fff' });
+  const ints = [['ERP', 'orders out, stock in', 2], ['PIM', 'product data in', 0], ['Payments', 'authorise, capture, refund', 2], ['Tax', 'rates at checkout', 2], ['Shipping', 'rates, labels, tracking', 2], ['Search', 'catalogue index out', 1], ['CMS', 'content, landing pages', 0], ['Analytics', 'events out', 1]];
+  ints.forEach(([n, d, dir], i) => {
+    const y = 222 + i * 70;
+    k.r(1124, y, 392, 56, { f: '#16171a', s: 'rgba(242,241,238,.16)', rx: 6 });
+    k.t(1144, y + 34, n, { sans: 1, s: 15, c: '#fff' });
+    k.t(1250, y + 33, d, { s: 10.5, c: '#c9c9cc', ls: .2 });
+    const ax = 1470, ay = y + 28;
+    if (dir === 2) k.p(`M${ax} ${ay} H${ax + 30}`, { s: AB, sw: 1.5, arrow: 1, both: 1 });
+    else if (dir === 1) k.p(`M${ax} ${ay} H${ax + 30}`, { s: AB, sw: 1.5, arrow: 1 });
+    else k.p(`M${ax + 30} ${ay} H${ax}`, { s: AB, sw: 1.5, arrow: 1 });
+  });
+  k.p('M1040 448 H1096', { s: T, sw: 1.25, arrow: 1, both: 1 });
+
+  k.t(60, 860, 'A store is three things working as one: the storefront, the order flow and the systems behind it.', { s: 10.5, c: M, ls: .3 });
+});
+</script></body></html>

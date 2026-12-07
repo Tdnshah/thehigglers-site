@@ -1,0 +1,106 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<meta name="art-size" content="1200x900">
+<meta name="art-alt" content="A Magento platform on a dark background. Shopper requests pass a CDN and the Varnish full page cache, and only cache misses reach the PHP application. Inside, a theme inherits from parent themes and modules extend the core through plugins and observers, including a custom ERP module. On the right, indexers run on schedule through cron and report their status. Underneath sit MySQL, Redis for cache and sessions, OpenSearch for catalogue search and a message queue for asynchronous work. It shows the parts that decide whether a Magento store stays fast and upgradeable.">
+<link rel="stylesheet" href="_base.css">
+<style>
+  :root { --w: 1200px; --h: 900px; }
+  body { background: #0e0f11; }
+  .grid { position: absolute; inset: 0; background-image: radial-gradient(circle, rgba(245,165,36,.18) 1px, transparent 1.2px); background-size: 30px 30px; opacity: .6; }
+  svg { position: absolute; inset: 0; }
+</style></head>
+<body><div class="canvas">
+<div class="grid"></div>
+<svg width="1200" height="900" viewBox="0 0 1200 900"><g id="g"></g></svg>
+</div>
+<script src="_kit.js"></script>
+<script>
+document.fonts.ready.then(() => {
+  const k = kit('g'), AB = '#f5a524', W = '#f2f1ee', M = '#a3a3a8', L = 'rgba(242,241,238,.16)', P = '#16171a', G = '#8be28b';
+  k.t(60, 60, 'MAGENTO / PLATFORM ANATOMY', { c: AB, ls: 1.6, s: 11 });
+  k.t(1140, 60, 'PHP / MYSQL / OPENSEARCH', { c: M, a: 'end', ls: 1.6, s: 11 });
+
+  // request path
+  const req = [['Shopper', 'browser, app'], ['CDN', 'static assets, edge'], ['Varnish', 'full page cache']];
+  req.forEach(([t, s], i) => {
+    const y = 104 + i * 118, hi = i === 2;
+    k.r(60, y, 270, 82, { f: hi ? 'rgba(245,165,36,.1)' : P, s: hi ? AB : L, rx: 7, sw: hi ? 1.5 : 1 });
+    k.t(80, y + 34, t, { sans: 1, s: 17, c: W });
+    k.t(80, y + 58, s, { s: 10.5, c: hi ? AB : M, ls: .3 });
+    if (i < 2) k.p(`M195 ${y + 84} V${y + 114}`, { s: W, sw: 1.25, arrow: 1, op: .7 });
+  });
+  k.t(80, 448, 'HIT: page returned', { s: 10, c: G, ls: .6 });
+  k.t(80, 466, 'without touching PHP', { s: 10, c: G, ls: .6 });
+  k.r(60, 500, 270, 152, { f: P, s: L, rx: 7, dash: '4 4' });
+  k.t(80, 528, 'PURGE BY CACHE TAG', { s: 9.5, c: AB, ls: 1.2 });
+  ['product saved in admin', 'tags cat_p_42 invalidated', 'only affected pages', 'leave the cache'].forEach((l, i) => k.t(80, 556 + i * 20, l, { s: 10.5, c: i ? M : W, ls: .2 }));
+  k.p('M330 386 H392', { s: AB, sw: 1.5, arrow: 1 });
+  k.t(361, 376, 'MISS', { s: 9.5, c: AB, a: 'middle', ls: 1.2 });
+
+  // application
+  k.r(396, 104, 430, 548, { f: '#131416', s: 'rgba(242,241,238,.5)', rx: 10 });
+  k.t(420, 136, 'MAGENTO APPLICATION / PHP-FPM', { c: AB, s: 10, ls: 1.4 });
+
+  k.t(420, 172, 'Theme fallback', { sans: 1, s: 16, c: W });
+  const th = ['Vendor/store', 'Magento/luma', 'Magento/blank'];
+  th.forEach((t, i) => {
+    const x = 420 + i * 132;
+    k.r(x, 186, 120, 40, { f: i === 0 ? AB : P, s: i === 0 ? AB : L, rx: 5 });
+    k.t(x + 12, 211, t, { s: 10.5, c: i === 0 ? '#0b0b0c' : W, ls: 0, w: i === 0 ? 700 : 400 });
+    if (i < 2) k.p(`M${x + 121} 206 H${x + 131}`, { s: M, sw: 1.25, arrow: 1 });
+  });
+  k.t(420, 248, 'layouts, templates, LESS; override only what changes', { s: 9.5, c: M, ls: .2 });
+
+  k.t(420, 290, 'Modules', { sans: 1, s: 16, c: W });
+  const mods = [['Catalog', 0], ['Checkout', 0], ['Sales', 0], ['Customer', 0], ['Inventory', 0], ['Quote', 0], ['Vendor_Erp', 1], ['Vendor_Pricing', 1], ['Vendor_Search', 1]];
+  mods.forEach(([n, c], i) => {
+    const x = 420 + (i % 3) * 132, y = 304 + Math.floor(i / 3) * 50;
+    k.r(x, y, 120, 40, { f: c ? 'rgba(245,165,36,.1)' : P, s: c ? AB : L, rx: 5, dash: c ? '4 3' : '' });
+    k.t(x + 12, y + 25, n, { s: 10.5, c: c ? AB : W, ls: 0 });
+  });
+  k.t(420, 474, 'core modules / custom in app/code', { s: 9.5, c: M, ls: .2 });
+
+  k.r(420, 496, 382, 132, { f: P, s: L, rx: 6 });
+  k.t(438, 522, 'EXTEND, NEVER EDIT CORE', { c: AB, s: 9.5, ls: 1.2 });
+  [['plugins', 'before / after / around'], ['observers', 'events.xml'], ['preferences', 'di.xml, used sparingly']].forEach(([a, b], i) => {
+    const y = 552 + i * 26;
+    k.t(438, y, a, { s: 11, c: W, ls: 0, w: 700 });
+    k.t(560, y, b, { s: 10.5, c: M, ls: .2 });
+  });
+
+  // indexers
+  k.r(866, 104, 274, 548, { f: P, s: L, rx: 10 });
+  k.t(886, 136, 'INDEXERS', { c: AB, s: 10, ls: 1.4 });
+  k.t(886, 162, 'Update by schedule', { sans: 1, s: 16, c: W });
+  const idx = [['catalog_product_price', 1], ['catalogsearch_fulltext', 1], ['catalog_category_product', 1], ['cataloginventory_stock', 0], ['catalogrule_rule', 1], ['inventory', 1], ['customer_grid', 1]];
+  idx.forEach(([n, ok], i) => {
+    const y = 184 + i * 50;
+    k.r(886, y, 234, 40, { f: '#0e0f11', s: L, rx: 5 });
+    k.c(902, y + 20, 4.5, { f: ok ? G : AB });
+    k.t(916, y + 18, n, { s: 9.5, c: W, ls: 0 });
+    k.t(916, y + 32, ok ? 'valid' : 'reindex queued', { s: 9, c: ok ? G : AB, ls: .4 });
+  });
+  k.r(886, 548, 234, 82, { f: 'rgba(245,165,36,.1)', s: AB, rx: 6 });
+  k.t(902, 574, 'CRON', { c: AB, s: 9.5, ls: 1.2 });
+  k.t(902, 596, 'changelogs (mview) feed', { s: 10, c: W, ls: .2 });
+  k.t(902, 614, 'partial reindex every run', { s: 10, c: W, ls: .2 });
+  k.p('M826 400 H862', { s: M, sw: 1.25, arrow: 1 });
+
+  // services
+  const svc = [['MySQL', 'catalogue, orders, EAV'], ['Redis', 'cache and sessions'], ['OpenSearch', 'catalogue search'], ['Message queue', 'async consumers']];
+  svc.forEach(([t, s], i) => {
+    const x = 60 + i * 274, y = 716;
+    k.r(x, y, 258, 96, { f: P, s: i === 2 ? AB : L, rx: 7 });
+    k.t(x + 20, y + 34, 'SERVICE', { s: 9.5, c: M, ls: 1.2 });
+    k.t(x + 20, y + 60, t, { sans: 1, s: 17, c: W });
+    k.t(x + 20, y + 81, s, { s: 10.5, c: M, ls: .3 });
+  });
+  k.p('M611 652 V684 H189 V712', { s: M, sw: 1.25, arrow: 1 });
+  [463, 737, 1011].forEach((x) => k.p(`M${x} 684 V712`, { s: M, sw: 1.25, arrow: 1 }));
+  k.p('M611 684 H1011', { s: M, sw: 1.25 });
+  k.p('M1003 652 V668 H747 V712', { s: AB, sw: 1.25, dash: '4 4', arrow: 1 });
+  k.t(1016, 666, 'search index', { s: 9.5, c: AB, ls: .4 });
+
+  k.t(60, 860, 'Fast pages come from cache and indexes. Clean upgrades come from modules that extend, not edit.', { s: 10.5, c: M, ls: .3 });
+});
+</script></body></html>

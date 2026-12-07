@@ -108,3 +108,60 @@ Decision: optimise for qualified enquiries per month; revisit the 100k ambition 
 3. **Upgrade-readiness report:** input `composer.json`, `composer.lock` and Upgrade Status output; output a one-page risk summary and effort range. Doubles as the readiness review's first draft (human review required).
 
 I can draft the specs for any of these: inputs, outputs, data sources, and where the skill files live (`.agents/skills/`), plus guidance on testing them against a real week of data.
+
+---
+
+## 13. Addendum: 30/60/90 for the new practices (7 December 2026)
+
+Scope: commerce (Vendure, Medusa.js, Magento), data and analytics (Apache Superset, Metabase, Power BI, Looker, Tableau), web hosting (self-serve plans and managed hosting) and white-label Drupal for agencies, now confirmed by the owner (`SERVICES_ARCHITECTURE.md`). This supersedes the "Commerce, data/BI, web hosting: not now" line in `POSITIONING.md` section 5. The Drupal programme above stays first priority; these practices run alongside it with less founder time.
+
+**No baselines exist for these practices** (no traffic, enquiries or cases). Every figure below is an activity target or an estimate, labelled. Success at day 90 is measured as conversations and qualified enquiries per practice, not traffic.
+
+### Principles
+- One audience, one message and one conversion path per practice. No cross-practice bundles in outreach and no "X vs Y" content.
+- Proof before promotion: no paid spend on a practice until its page has at least one badged capability example and a working lead magnet or plan page.
+- Never claim partner, certification or marketplace status until it is granted in writing. Eligibility for every programme below is **unverified** and must be checked first.
+- Effort assumes engineers drafting with AI tooling (pages and posts in days, not weeks); founder review, vendor-fact checks and client approvals still take real time.
+
+### Channels by practice
+
+| Practice | Primary channels | Notes |
+|---|---|---|
+| White-label Drupal | Direct agency outreach (founder, LinkedIn and email, no scraped lists); drupal.org organisation profile and marketplace listing; Drupal Slack; DrupalCamp hallway and sponsor conversations | Highest-fit channel: agencies already short of Drupal 11 capacity. Partner guide is the follow-up asset. Referral thank-you, not commission, as in section 7. |
+| Commerce (Vendure, Medusa.js) | Vendure and Medusa community Discord/GitHub Discussions (answer real questions); vendor partner or agency directories **[eligibility unverified]**; open-source plugin or example published to GitHub/npm | Contribute first, list second. One public plugin or starter is stronger proof than a page claim. |
+| Commerce (Magento) | Agencies needing Magento capacity (overlaps white-label outreach); Magento community forums and Stack Exchange answers; Adobe partner programme only if pursued and granted **[unverified]** | Do not use Adobe or Magento logos or imply partnership. |
+| Data (Superset, Metabase) | Apache Superset Slack and GitHub; Metabase community forum and expert or partner directory **[eligibility unverified]**; posts B2, B3 | Open-source communities reward specific, reproducible answers. |
+| Data (Power BI, Looker, Tableau) | Microsoft Fabric/Power BI community, Tableau community forums, Looker community; LinkedIn posts with worked examples; referrals from data engineers | Large vendor ecosystems with many certified partners: compete on specific problems (slow models, embedding, governance), not on breadth. |
+| Hosting | Existing and new service clients (offer at handover of every project); support-plan bundles; hosting page linked from DevOps and support pages | No paid acquisition for hosting: generic hosting is a price-led, crowded market. |
+| All | Newsletter section per practice once posts exist; LinkedIn founder posts (one new-practice post a week at most, inside the existing 3-a-week cadence) | Keep Drupal as the main LinkedIn voice. |
+
+### Roadmap
+
+| When | Action | Owner | Effort | Cost |
+|---|---|---|---|---|
+| Days 1 to 7 | Publish nested hierarchy, hubs, new practice pages, menus and 301s; resubmit sitemap in GSC | Dev + content | Medium | 0 |
+| Days 1 to 7 | Owner enters real hosting plans and prices; no placeholder prices go live | Founder | Low | 0 |
+| Days 1 to 14 | Apply corrected homepage capabilities block and links (`HOMEPAGE_CHANGES.md`) | CMS | Low | 0 |
+| Days 1 to 14 | Check eligibility and requirements for drupal.org marketplace, Vendure, Medusa and Metabase partner or expert listings; record results in this file | Founder | Low | 0 |
+| Days 8 to 30 | Lead magnets live: white-label partner guide, commerce replatforming checklist, BI dashboard requirements template | Dev + content | Medium | 0 |
+| Days 8 to 30 | Agency outreach list: 20 Drupal agencies with visible Drupal 11 demand **[activity target, estimate]**; first 10 conversations | Founder | Medium | 0 |
+| Days 8 to 30 | Add hosting offer to every active client handover and support proposal | Founder | Low | 0 |
+| Days 31 to 60 | Publish P1 posts: C1, C2, C5, B1, B2, H1, W1, W3 | Founder + writer | Medium | 0 |
+| Days 31 to 60 | One badged capability example each for commerce and data (internal build or public demo, not a client claim) | Engineers | Medium | 0 |
+| Days 31 to 60 | Community presence: answer questions weekly in Vendure, Medusa, Superset and Metabase channels; publish one small open-source plugin, starter or dashboard example | Engineers | Low to medium | 0 |
+| Days 31 to 60 | Apply to the listings found eligible in days 1 to 14 | Founder | Low | Listing fees if any **[unknown]** |
+| Days 61 to 90 | Publish P2 posts (C3, C4, B3, B4, B7, H2 to H4, W2) | Writer | Medium | 0 |
+| Days 61 to 90 | White-label: aim for 2 trial tickets or small fixed-scope jobs **[estimate]**; ask each agency what made them say yes or no | Founder | Medium | 0 |
+| Days 61 to 90 | Review per practice: conversations, enquiries, qualified enquiries, source. Keep, pause or cut each practice's promotion based on conversations started, not traffic | Founder | Low | 0 |
+
+### What to measure (weekly review, section 11)
+- Enquiries by `service` value (`drupal-white-label`, `commerce`, `data-analytics`, `hosting`) and landing page.
+- Resource downloads per new lead magnet (`file_download`).
+- Agency conversations and trial tickets (manual log).
+- Community answers given and listings applied for (manual log).
+- Hosting: plan orders and hosting added to service clients.
+
+### Risks
+- Spreading founder time across six practices weakens the Drupal programme. Mitigation: new practices get outreach only in the channels above, and promotion pauses for any practice with no conversations by day 90.
+- Proof gap: no cases yet in commerce, data or hosting. Mitigation: badged capability examples and public open-source work; no implied client work.
+- Vendor programme claims: no partner or certification language until granted in writing.
