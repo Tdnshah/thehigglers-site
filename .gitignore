@@ -14,3 +14,11 @@ data.db-wal
 !.env.example
 .DS_Store
 keys
+.emdash/schema.json
+.emdash/types.ts
+
+# Blog editorial context (claude-blog)
+docs/BRAND.md
+docs/VOICE.md
+docs/DYNAMIC_COMPONENTS.md
+docs/SETUP_DEPLOYMENT.md

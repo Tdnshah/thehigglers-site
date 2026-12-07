@@ -39,7 +39,7 @@ FORMS_NOTIFY_EMAILS=<your inbox> node scripts/create-forms.mjs --url https://the
 
 Then submit one real test enquiry yourself and delete it from the admin.
 
-## 4. Media and page drafts (Claude, after steps 1 to 3)
+## 4. Media and page drafts (Claude, after steps 1 to 3): done 7 December 2026
 
 - Upload the 22 WebP assets from `design/art/out/` with alt text from `design/art/manifest.json`.
 - Create as **drafts**: `drupal-development`, `drupal-migration`, `drupal-support-maintenance`, `payload-cms-development`, `devops-cloud-engineering`, `ai-engineering`, `privacy`.
@@ -71,5 +71,5 @@ Publish order: `privacy` first (forms link to it), then the six service pages, t
 - Spam protection (Turnstile) and UTM capture before consent.
 - "Based in India" on the service pages; long DevOps and AI headlines; trimming the Drupal development page.
 - `/work`: remove demo case studies and the placeholder testimonial.
-- Delete old drafts: `headless-cms-development`, `cloud-devops-consulting`, `ai-agents-automation`, `drupal-10-end-of-life`.
+- Old 6 Dec drafts (all 8) and the old `services` draft revision: done 7 Dec 2026 (moved to Trash, draft discarded). Empty the Trash once the new drafts are approved.
 - Date-sensitive facts to recheck at publish: Drupal 12 timing, Payload 4.0, EU AI Act dates, Ingress NGINX retirement.

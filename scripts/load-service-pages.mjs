@@ -216,8 +216,12 @@ for (const page of pages) {
 	let id;
 	if (found) {
 		const { layout, ...hierarchy } = data;
+		// SEO is not revisioned: on a published page it changes the live site at once, so it is only
+		// sent for pages that are not live yet. Change a live page's SEO in the admin when you publish.
+		const seoIfSafe = found.item.status === "published" ? {} : { seo };
+		if (replaceLayout && found.item.status === "published") console.log(`  (SEO left unchanged on live page ${page.slug})`);
 		const body = replaceLayout
-			? { data, seo, references, replaceBlocks: true, _rev: found._rev }
+			? { data, ...seoIfSafe, references, replaceBlocks: true, _rev: found._rev }
 			: { data: { ...hierarchy, title: found.item.data?.title ?? data.title }, references, _rev: found._rev };
 		await must("PUT", `/content/pages/${found.item.id}`, body);
 		id = found.item.id;
