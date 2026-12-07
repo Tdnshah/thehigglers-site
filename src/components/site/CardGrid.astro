@@ -44,7 +44,7 @@ const GAPS = { small: "1rem", medium: "2rem", large: "3rem" };
 	items.length === 0 ? (
 		emptyLabel ? <p class="card-grid__empty">{emptyLabel}</p> : null
 	) : (
-		<ul class:list={["card-grid", featureFirst && "card-grid--feature-first"]} data-hover={hover} data-cols={columns} style={`--card-gap:${GAPS[gap]}`}>
+		<ul class:list={["card-grid", featureFirst && "card-grid--feature-first"]} data-hover={hover} data-card-glow data-cols={columns} style={`--card-gap:${GAPS[gap]}`}>
 			{items.map((item, i) => (
 				<li class="card-grid__item" data-reveal={reveal ? "" : undefined} style={reveal ? `transition-delay:${Math.min(i, 5) * 80}ms` : undefined}>
 					<Card {...item} fit={imageFit} featured={featureFirst && i === 0} headingLevel={headingLevel} />
@@ -55,20 +55,7 @@ const GAPS = { small: "1rem", medium: "2rem", large: "3rem" };
 }
 
 <script>
-	// Pointer-following glow for grids with hover="glow".
-	function initCardGlow() {
-		document.querySelectorAll<HTMLElement>('.card-grid[data-hover="glow"]').forEach((grid) => {
-			if (grid.dataset.glow) return;
-			grid.dataset.glow = "1";
-			grid.addEventListener("pointermove", (e) => {
-				const card = (e.target as HTMLElement).closest<HTMLElement>(".card");
-				if (!card) return;
-				const r = card.getBoundingClientRect();
-				card.style.setProperty("--mx", `${e.clientX - r.left}px`);
-				card.style.setProperty("--my", `${e.clientY - r.top}px`);
-			});
-		});
-	}
+	import { initCardGlow } from "../../scripts/card-glow";
 	initCardGlow();
 	document.addEventListener("astro:page-load", initCardGlow);
 </script>

@@ -1,0 +1,90 @@
+---
+// Prev / next buttons for a <CardSlider>. Linked to the track by aria-controls,
+// so they can sit anywhere (below the row or beside the section heading); the
+// slider script finds them through that attribute. Rendered hidden when the
+// cards are known to fit; the script shows them only while the row overflows.
+interface Props {
+	/** id of the slider track these buttons scroll. */
+	controls: string;
+	align?: "left" | "right";
+	hidden?: boolean;
+	class?: string;
+}
+
+const { controls, align = "left", hidden = false, class: className } = Astro.props;
+---
+
+<div class:list={["card-slider-controls", `card-slider-controls--${align}`, className]} data-slider-controls={controls} hidden={hidden}>
+	<button type="button" class="card-slider-controls__btn" data-slider-prev aria-controls={controls} aria-label="Previous cards" aria-disabled="true">
+		<svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+			<path d="M15 9H3M3 9l5.5-5.5M3 9l5.5 5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+		</svg>
+	</button>
+	<button type="button" class="card-slider-controls__btn" data-slider-next aria-controls={controls} aria-label="Next cards">
+		<svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+			<path d="M3 9h12M15 9l-5.5-5.5M15 9l-5.5 5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+		</svg>
+	</button>
+</div>
+
+<style>
+	.card-slider-controls {
+		display: flex;
+		gap: 0.75rem;
+	}
+
+	.card-slider-controls[hidden] {
+		display: none;
+	}
+
+	.card-slider-controls--right {
+		justify-content: flex-end;
+	}
+
+	.card-slider-controls__btn {
+		display: grid;
+		place-items: center;
+		width: 2.875rem;
+		height: 2.875rem;
+		padding: 0;
+		border: 1px solid transparent;
+		border-radius: var(--radius-pill);
+		background: var(--color-accent);
+		color: var(--color-accent-ink);
+		cursor: pointer;
+		transition:
+			opacity 0.2s ease,
+			transform 0.2s ease,
+			background 0.2s ease;
+	}
+
+	.card-slider-controls__btn:hover:not([aria-disabled="true"]) {
+		transform: scale(1.06);
+	}
+
+	.card-slider-controls__btn:active:not([aria-disabled="true"]) {
+		transform: scale(0.96);
+	}
+
+	.card-slider-controls__btn:focus-visible {
+		outline: 2px solid var(--accent-fg, var(--color-brand));
+		outline-offset: 3px;
+	}
+
+	/* At the start / end: stays focusable (no focus loss mid-use), just dimmed. */
+	.card-slider-controls__btn[aria-disabled="true"] {
+		opacity: 0.38;
+		cursor: default;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.card-slider-controls__btn {
+			transition: none;
+		}
+
+		.card-slider-controls__btn:hover:not([aria-disabled="true"]),
+		.card-slider-controls__btn:active:not([aria-disabled="true"]) {
+			transform: none;
+		}
+	}
+</style>
