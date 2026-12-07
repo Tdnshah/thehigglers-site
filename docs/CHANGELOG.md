@@ -2,6 +2,13 @@
 
 Why each repository change was made. Newest first.
 
+## 7 December 2026: images served unresized in production
+
+- **Symptom:** `/_image` returned the original file at full size and format. The server log showed `Could not load the "sharp" module using the linux-x64 runtime`.
+- **Cause:** the build bundles `sharp` into `dist/server`, and at runtime it requires its native package (`@img/sharp-linux-x64`) from the top-level `node_modules`. pnpm's isolated layout does not put it there. The server's CPU, glibc and Node were fine, and the binaries were installed (under `node_modules/.pnpm`). A flat npm-style `node_modules` hides the problem locally.
+- **Fix:** `publicHoistPattern: ["@img/*"]` in `pnpm-workspace.yaml`. Verified from a CI-style frozen install and build that the native package resolves from `dist/server`. The lockfile is unchanged.
+- **After deploy:** `/_image?...&w=96&f=webp` should return a small `image/webp`, not the original bytes.
+
 ## 7 December 2026: repository cleanup
 
 ### Kept (this branch, `feature/repo-cleanup-docs`)
