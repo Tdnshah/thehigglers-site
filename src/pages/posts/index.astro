@@ -27,26 +27,61 @@ const toItem = (post: (typeof posts)[number]) => ({
 });
 
 const featured = posts[0] ? toItem(posts[0]) : null;
-const gridItems = posts.map(toItem);
+const recent = posts.slice(1, 7).map(toItem);
+const archive = posts.slice(7).map(toItem);
+const latest = featured?.date ?? null;
 ---
 
 <Base title="Posts" description="News and blogs, where we share expert insights">
 	<section class="section">
 		<div class="section__inner">
-			<h1>News and blogs, where we share expert insights</h1>
-			<p class="lede">Perspective on the platforms, migrations, and engineering decisions we work through.</p>
+			<header class="masthead">
+				<div>
+					<Eyebrow tone="muted">Journal</Eyebrow>
+					<h1>News and blogs, where we share expert insights</h1>
+					<p class="lede">Perspective on the platforms, migrations, and engineering decisions we work through.</p>
+				</div>
+				<dl class="masthead__stats">
+					<div><dt>Articles</dt><dd>{posts.length}</dd></div>
+					{latest && <div><dt>Last published</dt><dd>{latest}</dd></div>}
+				</dl>
+			</header>
+
+			{featured && <FeaturedPost {...featured} />}
 
 			{
-				featured && (
-					<div class="section__featured">
-						<Eyebrow tone="muted">Featured</Eyebrow>
-						<FeaturedPost {...featured} />
+				recent.length > 0 && (
+					<div class="block">
+						<Eyebrow tone="muted">Recent</Eyebrow>
+						<PostCardGrid items={recent} />
 					</div>
 				)
 			}
 
-			<Eyebrow tone="muted">New posts</Eyebrow>
-			<PostCardGrid items={gridItems} emptyLabel="No posts yet." />
+			{
+				archive.length > 0 && (
+					<div class="block">
+						<Eyebrow tone="muted">Archive</Eyebrow>
+						<ol class="archive">
+							{archive.map((p) => (
+								<li class="archive__row">
+									<span class="archive__date">{p.date}</span>
+									<div class="archive__main">
+										<h3><a href={p.href}>{p.title}</a></h3>
+										{p.excerpt && <p>{p.excerpt}</p>}
+									</div>
+									<span class="archive__read">
+										{p.readTime}
+										<svg width="14" height="14" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+									</span>
+								</li>
+							))}
+						</ol>
+					</div>
+				)
+			}
+
+			{posts.length === 0 && <p class="lede">No posts yet.</p>}
 		</div>
 	</section>
 </Base>
@@ -61,9 +96,14 @@ const gridItems = posts.map(toItem);
 		margin: 0 auto;
 	}
 
-	.section__inner > :global(.eyebrow) {
-		display: block;
-		margin: 3rem 0 1.5rem;
+	.masthead {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		align-items: end;
+		gap: 2rem;
+		margin-bottom: clamp(2rem, 4vw, 3.5rem);
+		padding-bottom: 2rem;
+		border-bottom: 1px solid var(--color-line);
 	}
 
 	h1 {
@@ -71,22 +111,148 @@ const gridItems = posts.map(toItem);
 		font-weight: 600;
 		font-size: var(--text-h1);
 		line-height: var(--leading-tight);
-		max-width: 34rem;
-		margin: 0 0 1rem;
+		max-width: 38rem;
+		margin: 1rem 0;
+		text-wrap: balance;
 	}
 
 	.lede {
 		color: var(--color-text-muted);
 		font-size: var(--text-body);
-		max-width: 30rem;
-		margin: 0 0 2.5rem;
+		max-width: 32rem;
+		margin: 0;
 	}
 
-	.section__featured {
-		margin-bottom: 1rem;
+	.masthead__stats {
+		display: flex;
+		gap: 2.5rem;
+		margin: 0;
 	}
 
-	.section__featured > :global(.eyebrow) {
-		margin-top: 0 !important;
+	.masthead__stats dt {
+		font-family: var(--font-mono);
+		font-size: var(--text-label);
+		letter-spacing: var(--tracking-label);
+		text-transform: uppercase;
+		color: var(--color-text-muted);
+		margin-bottom: 0.4rem;
+	}
+
+	.masthead__stats dd {
+		margin: 0;
+		font-family: var(--font-display);
+		font-weight: 600;
+		font-size: 1.15rem;
+	}
+
+	.block {
+		margin-top: clamp(3rem, 6vw, 5rem);
+	}
+
+	.block > :global(.eyebrow) {
+		display: block;
+		margin-bottom: 1.75rem;
+	}
+
+	.archive {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		border-top: 1px solid var(--color-line);
+	}
+
+	.archive__row {
+		position: relative;
+		display: grid;
+		grid-template-columns: 10rem minmax(0, 1fr) auto;
+		gap: 1.5rem;
+		align-items: baseline;
+		padding: 1.4rem 0;
+		border-bottom: 1px solid var(--color-line);
+		transition: padding-left 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+	}
+
+	.archive__row:hover {
+		padding-left: 0.75rem;
+	}
+
+	.archive__date,
+	.archive__read {
+		font-family: var(--font-mono);
+		font-size: var(--text-label);
+		letter-spacing: var(--tracking-label);
+		text-transform: uppercase;
+		color: var(--color-text-muted);
+	}
+
+	.archive__read {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+	}
+
+	.archive__main h3 {
+		margin: 0;
+		font-family: var(--font-display);
+		font-weight: 600;
+		font-size: 1.2rem;
+		line-height: var(--leading-snug);
+	}
+
+	.archive__main a {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.archive__main a::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+	}
+
+	.archive__main a:focus-visible {
+		outline: none;
+	}
+
+	.archive__row:has(a:focus-visible) {
+		outline: 3px solid color-mix(in srgb, var(--color-accent) 70%, transparent);
+		outline-offset: 2px;
+	}
+
+	.archive__main p {
+		margin: 0.4rem 0 0;
+		color: var(--color-text-muted);
+		font-size: var(--text-small);
+		line-height: var(--leading-normal);
+		display: -webkit-box;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 2;
+		line-clamp: 2;
+		overflow: hidden;
+	}
+
+	@media (max-width: 800px) {
+		.masthead {
+			grid-template-columns: 1fr;
+		}
+
+		.archive__row {
+			grid-template-columns: 1fr;
+			gap: 0.4rem;
+		}
+
+		.archive__read {
+			display: none;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.archive__row {
+			transition: none;
+		}
+
+		.archive__row:hover {
+			padding-left: 0;
+		}
 	}
 </style>
