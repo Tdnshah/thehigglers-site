@@ -78,6 +78,9 @@ const toneOverride = ["white", "soft", "dark", "accent"].includes(tone ?? "") ? 
 // Overlay cards with a photo always use light text on the gradient (tone is
 // ignored there); without a photo they fall back to a solid surface.
 const cardTone = isOverlay ? (hasImage ? "photo" : (toneOverride ?? "accent")) : (toneOverride ?? (variant === "highlight" ? "dark" : "default"));
+// Editorial media takes the photo's own proportions, so it fills the frame with no
+// letterbox bars and no crop. Falls back to the 1200x630 art size.
+const editorialRatio = variant === "editorial" && hasImage && image?.width && image?.height ? `${image.width} / ${image.height}` : null;
 const target = newTab ? "_blank" : undefined;
 const rel = newTab ? "noopener noreferrer" : undefined;
 ---
@@ -85,7 +88,7 @@ const rel = newTab ? "noopener noreferrer" : undefined;
 <article class:list={["card", `card--${variant}`, featured && "card--featured", fit === "cover" || isOverlay ? "card--fit-cover" : "card--fit-contain"]} data-tone={cardTone} data-linked={href ? "" : undefined}>
 	{
 		hasMedia && (hasImage || variant === "editorial") && (
-			<div class="card__media">
+			<div class="card__media" style={editorialRatio ? `--media-ratio:${editorialRatio}` : undefined}>
 				{hasImage && image ? <Image image={image} /> : <div class="card__placeholder" aria-hidden="true" />}
 			</div>
 		)
@@ -120,11 +123,12 @@ const rel = newTab ? "noopener noreferrer" : undefined;
 			)
 		}
 
-		{variant === "editorial" && meta && (
-			<>
-				<span class="card__meta card__meta--top">{meta}</span>
-				<span class="card__divider" aria-hidden="true" />
-			</>
+		{variant === "editorial" && (meta || metaAfter) && (
+			<span class="card__meta card__meta--top">
+				{meta}
+				{meta && metaAfter && <span class="card__dot" aria-hidden="true" />}
+				{metaAfter}
+			</span>
 		)}
 
 		<Heading class="card__title">
@@ -135,7 +139,6 @@ const rel = newTab ? "noopener noreferrer" : undefined;
 
 		{description && <p class="card__text">{description}</p>}
 
-		{variant === "editorial" && metaAfter && <span class="card__meta card__meta--after">{metaAfter}</span>}
 		{variant !== "editorial" && meta && <span class="card__meta">{meta}</span>}
 
 		{
@@ -588,24 +591,30 @@ const rel = newTab ? "noopener noreferrer" : undefined;
 		height: 1.5rem;
 	}
 
-	/* ---- editorial (blog listing) ---- */
+	/* ---- editorial (blog listing) ----
+	   The photo sets its own frame (--media-ratio), so nothing is letterboxed or
+	   cropped. The frame and card edge are drawn by a hairline, not a grey panel. */
 	.card--editorial {
 		border: 0;
-		border-top: 1px solid var(--card-line);
 		border-radius: 0;
 		background: transparent;
 		overflow: visible;
 	}
 
 	.card--editorial .card__media {
-		aspect-ratio: 4 / 3;
-		margin-top: 1.5rem;
+		aspect-ratio: var(--media-ratio, 1200 / 630);
 		border-radius: var(--radius-card);
+		background: var(--color-paper-soft);
+		box-shadow: inset 0 0 0 1px rgba(11, 11, 12, 0.08);
 	}
 
-	.card--editorial.card--featured .card__media {
-		aspect-ratio: unset;
-		height: clamp(14rem, 22vw, 23rem);
+	.card--editorial .card__media :global(img) {
+		object-fit: cover;
+		transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+	}
+
+	.card--editorial:hover .card__media :global(img) {
+		transform: scale(1.025);
 	}
 
 	.card--editorial .card__body {
@@ -613,50 +622,48 @@ const rel = newTab ? "noopener noreferrer" : undefined;
 		gap: 0;
 	}
 
-	.card--editorial .card__title {
-		font-size: 1.2rem;
-		margin: 0 0 0.5rem;
+	.card--editorial .card__meta--top {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.6rem;
+		margin-bottom: 0.7rem;
+		font-family: var(--font-mono);
+		font-size: var(--text-label);
+		letter-spacing: var(--tracking-label);
+		text-transform: uppercase;
+		color: var(--card-muted);
 	}
 
-	/* Excerpt: at most 3 lines, so cards in a row stay the same height. */
+	.card__dot {
+		width: 3px;
+		height: 3px;
+		border-radius: 50%;
+		background: currentColor;
+	}
+
+	.card--editorial .card__title {
+		font-size: clamp(1.15rem, 1.05rem + 0.35vw, 1.35rem);
+		line-height: 1.25;
+		margin: 0 0 0.6rem;
+		text-wrap: balance;
+	}
+
+	.card--editorial .card__link {
+		background: linear-gradient(currentColor, currentColor) left 100% / 0% 1px no-repeat;
+		transition: background-size 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+	}
+
+	.card--editorial:hover .card__link {
+		background-size: 100% 1px;
+	}
+
+	/* Excerpt: at most 3 lines, so cards in a row stay tidy. */
 	.card--editorial .card__text {
 		display: -webkit-box;
 		-webkit-box-orient: vertical;
 		-webkit-line-clamp: 3;
 		line-clamp: 3;
 		overflow: hidden;
-		margin: 0 0 0.9rem;
-	}
-
-	/* Read time sits at the bottom of every card, whatever the excerpt length. */
-	.card--editorial .card__meta--after {
-		margin-top: auto;
-	}
-
-	.card--editorial .card__meta {
-		font-family: inherit;
-		font-size: var(--text-small);
-		letter-spacing: 0;
-		text-transform: none;
-		color: var(--card-muted);
-	}
-
-	.card--editorial .card__meta--top {
-		margin-bottom: 0.75rem;
-	}
-
-	.card__divider {
-		display: block;
-		align-self: stretch;
-		border-top: 1px solid var(--card-line);
-		margin-bottom: 1rem;
-	}
-
-	@media (max-width: 900px) {
-		.card--editorial.card--featured .card__media {
-			aspect-ratio: 4 / 3;
-			height: auto;
-		}
 	}
 
 	/* ---- image-overlay: photo fills a tall card, text on a bottom gradient ---- */
@@ -746,6 +753,7 @@ const rel = newTab ? "noopener noreferrer" : undefined;
 		}
 
 		.card:hover .card__media :global(img),
+		.card--editorial:hover .card__media :global(img),
 		.card:hover .card__icon,
 		.card:hover .card__arrow,
 		.card--highlight:hover::after {
