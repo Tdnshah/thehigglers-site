@@ -1,8 +1,9 @@
 ---
 import { getEmDashEntry, getEmDashCollection, getSeoMeta, decodeSlug, getSiteSettings } from "emdash";
-import { Image, PortableText } from "emdash/ui";
+import { PortableText } from "emdash/ui";
 import Base from "../../layouts/Base.astro";
 import Eyebrow from "../../components/site/Eyebrow.astro";
+import ContentImage from "../../components/site/ContentImage.astro";
 import PageTitle from "../../components/site/PageTitle.astro";
 import PostCardGrid from "../../components/site/PostCardGrid.astro";
 import PostToc from "../../components/site/PostToc.astro";
@@ -10,6 +11,7 @@ import TocHeading from "../../components/site/TocHeading.astro";
 import { buildToc } from "../../utils/toc";
 import { resolveStarterSiteIdentity } from "../../utils/site-identity";
 import { estimateReadingMinutes } from "../../utils/reading-time";
+import { defaultImageUrl, imageOrFallback, mediaImageUrl } from "../../utils/default-image";
 
 const slug = decodeSlug(Astro.params.slug);
 
@@ -32,10 +34,14 @@ const titleDesign: Record<string, unknown> = {
 };
 const { siteTitle } = resolveStarterSiteIdentity(await getSiteSettings());
 
+const featuredImage = imageOrFallback(post.data.featured_image);
+const featuredOgImage = mediaImageUrl(post.data.featured_image, Astro.url.origin);
+// Social card: explicit SEO image > featured image > site default.
 const seo = getSeoMeta(post, {
 	siteTitle,
 	siteUrl: Astro.url.origin,
 	path: Astro.url.pathname.replace(/\/$/, ""),
+	defaultOgImage: featuredOgImage ?? defaultImageUrl(Astro.url.origin),
 });
 
 const tags = post.data.terms?.tag ?? [];
@@ -118,13 +124,9 @@ const relatedColumns = Math.min(4, Math.max(1, related.length)) as 1 | 2 | 3 | 4
 			<span>{readMinutes} min read</span>
 		</div>
 
-		{
-			post.data.featured_image && (
-				<div class="post__image" {...post.edit.featured_image}>
-					<Image image={post.data.featured_image} />
-				</div>
-			)
-		}
+		<div class="post__image" {...post.edit.featured_image}>
+			<ContentImage image={featuredImage} />
+		</div>
 
 		<div class:list={["post__layout", toc.length > 1 && "post__layout--toc"]}>
 			{toc.length > 1 && (

@@ -1,0 +1,53 @@
+---
+// EmDash Image for CMS media, with the static default artwork rendered as a
+// plain <img> so it bypasses the media image endpoint and never crops.
+import { Image } from "emdash/ui";
+import type { ImageValue } from "emdash";
+import {
+	DEFAULT_IMAGE_ALT,
+	DEFAULT_IMAGE_HEIGHT,
+	DEFAULT_IMAGE_PATH,
+	DEFAULT_IMAGE_WIDTH,
+	imageOrFallback,
+	isDefaultImage,
+} from "../../utils/default-image";
+
+interface Props {
+	image?: ImageValue | null;
+	alt?: string;
+	class?: string;
+	sizes?: string;
+	priority?: boolean;
+	loading?: "eager" | "lazy";
+	decoding?: "async" | "sync" | "auto";
+	/** Use the site-wide default when the image is missing (default true). */
+	fallback?: boolean;
+}
+
+const { image, alt, class: className, sizes, priority, loading, decoding, fallback = true } = Astro.props;
+const resolved = fallback ? imageOrFallback(image) : image;
+const isStaticDefault = Boolean(resolved && isDefaultImage(resolved));
+---
+
+{isStaticDefault ? (
+	<img
+		src={DEFAULT_IMAGE_PATH}
+		alt={alt ?? resolved?.alt ?? DEFAULT_IMAGE_ALT}
+		width={DEFAULT_IMAGE_WIDTH}
+		height={DEFAULT_IMAGE_HEIGHT}
+		class={className}
+		loading={priority ? "eager" : (loading ?? "lazy")}
+		fetchpriority={priority ? "high" : undefined}
+		decoding={decoding ?? "async"}
+	/>
+) : resolved ? (
+	<Image
+		image={resolved}
+		alt={alt}
+		class={className}
+		sizes={sizes}
+		priority={priority}
+		loading={loading}
+		decoding={decoding}
+	/>
+) : null}

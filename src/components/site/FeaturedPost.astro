@@ -1,8 +1,9 @@
 ---
 // Lead story on the posts page: the artwork at its own proportions on the left
 // (no letterbox, no crop), a dark panel on the right that stretches to match.
-import { Image } from "emdash/ui";
 import type { ImageValue } from "emdash";
+import ContentImage from "./ContentImage.astro";
+import { imageOrFallback } from "../../utils/default-image";
 
 interface Props {
 	title: string;
@@ -14,12 +15,14 @@ interface Props {
 }
 
 const { title, href, image, date, readTime, excerpt } = Astro.props;
-const ratio = image?.width && image?.height ? `${image.width} / ${image.height}` : "1200 / 630";
+const resolvedImage = imageOrFallback(image);
+const ratio =
+	resolvedImage.width && resolvedImage.height ? `${resolvedImage.width} / ${resolvedImage.height}` : "2400 / 1260";
 ---
 
 <article class="featured-post" style={`--media-ratio:${ratio}`}>
 	<div class="featured-post__media">
-		{image ? <Image image={image} /> : <div class="featured-post__placeholder" aria-hidden="true" />}
+		<ContentImage image={resolvedImage} />
 	</div>
 
 	<div class="featured-post__panel">
@@ -53,17 +56,12 @@ const ratio = image?.width && image?.height ? `${image.width} / ${image.height}`
 		overflow: hidden;
 	}
 
-	.featured-post__media :global(img),
-	.featured-post__placeholder {
+	.featured-post__media :global(img) {
 		display: block;
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
 		transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-	}
-
-	.featured-post__placeholder {
-		background: var(--color-ink-raised);
 	}
 
 	.featured-post:hover .featured-post__media :global(img) {

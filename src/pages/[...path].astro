@@ -17,6 +17,7 @@ import { labeledBlockComponents, showBlockLabels } from "../utils/block-componen
 import { resolveStarterSiteIdentity } from "../utils/site-identity";
 import { breadcrumbJsonLd, faqJsonLd, serviceJsonLd } from "../utils/json-ld";
 import { ancestorsOf, currentPageSlug, getPageTree, pageCrumbs } from "../utils/page-tree";
+import { defaultImageUrl } from "../utils/default-image";
 
 const segments = (Astro.params.path ?? "")
 	.split("/")
@@ -61,7 +62,12 @@ const heroFirst = startsWithHero(layout);
 const accent = pageAccent(layout);
 
 const path = node?.path ?? requested;
-const seo = getSeoMeta(page, { siteTitle, siteUrl: Astro.url.origin, path });
+const seo = getSeoMeta(page, {
+	siteTitle,
+	siteUrl: Astro.url.origin,
+	path,
+	defaultOgImage: defaultImageUrl(Astro.url.origin),
+});
 
 // Trail from the real hierarchy, using each page's short nav_label (else its title). Drafts in preview are not in the published
 // tree, so their ancestors are read from the parent reference directly.
@@ -103,6 +109,7 @@ const jsonLd = [
 	pageTitle={seo.ogTitle}
 	description={seo.description}
 	canonical={seo.canonical}
+	image={seo.ogImage}
 	content={{ collection: "pages", id: page.data.id, slug }}
 	overlayHeader={heroFirst}
 	preview={isPreview}

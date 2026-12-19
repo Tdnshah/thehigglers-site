@@ -14,6 +14,7 @@ import Faq from "../components/site/Faq.astro";
 import PostCardGrid from "../components/site/PostCardGrid.astro";
 import { resolveStarterSiteIdentity } from "../utils/site-identity";
 import { estimateReadingMinutes } from "../utils/reading-time";
+import { defaultImageUrl } from "../utils/default-image";
 
 const { entries: posts, cacheHint } = await getEmDashCollection("posts", {
 	orderBy: { published_at: "desc" },
@@ -33,7 +34,12 @@ if (Astro.cache?.enabled) Astro.cache.set(cmsDriven ? homeCacheHint : cacheHint)
 // title and one description, and always declare the canonical URL (the www host
 // serves the same page, so the canonical tells Google which one to keep).
 const homeSeo = homePage
-	? getSeoMeta(homePage, { siteTitle, siteUrl: Astro.url.origin, path: "" })
+	? getSeoMeta(homePage, {
+			siteTitle,
+			siteUrl: Astro.url.origin,
+			path: "",
+			defaultOgImage: defaultImageUrl(Astro.url.origin),
+		})
 	: null;
 const homeTitle = homeSeo?.title || siteTitle;
 const homeDescription = homeSeo?.description || siteTagline;
@@ -152,6 +158,7 @@ const faqItems = [
 	title={homeTitle}
 	description={homeDescription}
 	canonical={homeCanonical}
+	image={homeSeo?.ogImage}
 	overlayHeader={cmsDriven ? startsWithHero(layout) : true}
 	content={cmsDriven && homePage ? { collection: "pages", id: homePage.data.id, slug: "home" } : undefined}
 	preview={isPreview}
