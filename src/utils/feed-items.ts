@@ -1,5 +1,11 @@
 import { getEmDashCollection, getSiteSettings } from "emdash";
 import { plainSummary, type FeedItem } from "./rss";
+import {
+	DEFAULT_IMAGE_ALT,
+	DEFAULT_IMAGE_HEIGHT,
+	DEFAULT_IMAGE_WIDTH,
+	defaultImageUrl,
+} from "./default-image";
 
 interface PostImage {
 	src?: string | null;
@@ -43,6 +49,11 @@ export async function loadFeedItems(origin: string, where: PostWhere = {}, limit
 		pubDate: post.data.publishedAt ? new Date(post.data.publishedAt) : null,
 		summary: plainSummary(post.data.content) || post.data.excerpt || "",
 		categories: (post.data.terms?.category ?? []).map((t: { label: string }) => t.label),
-		image: featuredImage(post.data.featured_image as PostImage | null, origin),
+		image: featuredImage(post.data.featured_image as PostImage | null, origin) ?? {
+			url: defaultImageUrl(origin),
+			alt: DEFAULT_IMAGE_ALT,
+			width: DEFAULT_IMAGE_WIDTH,
+			height: DEFAULT_IMAGE_HEIGHT,
+		},
 	}));
 }

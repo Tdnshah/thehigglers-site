@@ -16,6 +16,8 @@
 //               bottom (falls back to an accent surface when there is no photo)
 import { Image } from "emdash/ui";
 import type { ImageValue } from "emdash";
+import ContentImage from "./ContentImage.astro";
+import { imageOrFallback } from "../../utils/default-image";
 import { STEP_ICONS, isStepIcon } from "../../utils/step-icons";
 
 export type CardVariant = "image-top" | "image-left" | "icon" | "text" | "highlight" | "numbered" | "link-row" | "editorial" | "image-overlay";
@@ -69,7 +71,9 @@ const {
 }: Props = Astro.props;
 
 const Heading = headingLevel;
-const hasImage = Boolean(image && (image.src || image.id));
+// Blog listing cards always show artwork: use the default when none is set.
+const resolvedImage = variant === "editorial" ? imageOrFallback(image) : image;
+const hasImage = Boolean(resolvedImage && (resolvedImage.src || resolvedImage.id));
 const isOverlay = variant === "image-overlay";
 const hasMedia = variant === "image-top" || variant === "image-left" || variant === "editorial" || isOverlay;
 const hasIconImage = Boolean(iconImage && (iconImage.src || iconImage.id));
@@ -80,7 +84,7 @@ const toneOverride = ["white", "soft", "dark", "accent"].includes(tone ?? "") ? 
 const cardTone = isOverlay ? (hasImage ? "photo" : (toneOverride ?? "accent")) : (toneOverride ?? (variant === "highlight" ? "dark" : "default"));
 // Editorial media takes the photo's own proportions, so it fills the frame with no
 // letterbox bars and no crop. Falls back to the 1200x630 art size.
-const editorialRatio = variant === "editorial" && hasImage && image?.width && image?.height ? `${image.width} / ${image.height}` : null;
+const editorialRatio = variant === "editorial" && hasImage && resolvedImage?.width && resolvedImage?.height ? `${resolvedImage.width} / ${resolvedImage.height}` : null;
 const target = newTab ? "_blank" : undefined;
 const rel = newTab ? "noopener noreferrer" : undefined;
 ---
@@ -89,7 +93,7 @@ const rel = newTab ? "noopener noreferrer" : undefined;
 	{
 		hasMedia && (hasImage || variant === "editorial") && (
 			<div class="card__media" style={editorialRatio ? `--media-ratio:${editorialRatio}` : undefined}>
-				{hasImage && image ? <Image image={image} /> : <div class="card__placeholder" aria-hidden="true" />}
+				{hasImage && resolvedImage ? <ContentImage image={resolvedImage} /> : <div class="card__placeholder" aria-hidden="true" />}
 			</div>
 		)
 	}
