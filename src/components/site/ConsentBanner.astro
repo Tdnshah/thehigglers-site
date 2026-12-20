@@ -1,8 +1,7 @@
 ---
-// Cookie consent + Google Analytics 4. Analytics loads ONLY after the visitor
-// accepts; "Decline" loads nothing. The choice is remembered for 12 months and
-// can be changed from the footer ("Cookie settings"). Analytics is skipped on
-// the dev server so local visits never pollute the real data.
+// Cookie consent + Google Analytics 4 (Consent Mode v2).
+// Cookieless pings run when undecided; full analytics cookies activate when the
+// visitor accepts. "Decline" disables analytics and clears cookies.
 interface Props {
 	gaId: string;
 }
@@ -11,10 +10,18 @@ const { gaId } = Astro.props;
 const isDev = import.meta.env.DEV;
 ---
 
-<div class="consent" role="region" aria-label="Cookie consent" data-consent data-ga={gaId} data-dev={isDev ? "" : undefined} hidden>
+<div
+	class="consent"
+	role="region"
+	aria-label="Cookie consent"
+	data-consent
+	data-ga={gaId}
+	data-dev={isDev ? "" : undefined}
+	hidden
+>
 	<div class="consent__text">
 		<p class="consent__title">Cookies</p>
-		<p>We use analytics cookies to understand how the site is used and to improve it. They stay off unless you accept.</p>
+		<p>We use analytics to understand how the site is used and improve it. Analytics cookies stay off unless you accept.</p>
 	</div>
 	<div class="consent__actions">
 		<button type="button" class="consent__btn consent__btn--primary" data-consent-accept>Accept</button>
@@ -28,45 +35,76 @@ const isDev = import.meta.env.DEV;
 
 	const root = document.querySelector<HTMLElement>("[data-consent]");
 	if (root) {
-		const gaId = root.dataset.ga ?? "";
+		const gaId = (root.dataset.ga ?? "").trim();
 		const isDev = root.dataset.dev !== undefined;
-		const w = window as unknown as Record<string, unknown> & { dataLayer?: unknown[]; gtag?: (...a: unknown[]) => void };
+		const w = window as unknown as Record<string, unknown> & {
+			dataLayer?: unknown[];
+			gtag?: (...a: unknown[]) => void;
+		};
 
-		const loadAnalytics = () => {
+		const initAnalytics = (initialGranted: boolean) => {
 			if (isDev || !gaId || w.__gaLoaded) return;
 			w.__gaLoaded = true;
-			w[`ga-disable-${gaId}`] = false;
+			w["ga-disable-" + gaId] = false;
+
 			w.dataLayer = w.dataLayer ?? [];
 			w.gtag = function () {
 				// eslint-disable-next-line prefer-rest-params
 				w.dataLayer!.push(arguments);
 			};
+
+			// Set default consent state BEFORE loading gtag.js
 			w.gtag("consent", "default", {
-				analytics_storage: "granted",
+				analytics_storage: initialGranted ? "granted" : "denied",
 				ad_storage: "denied",
 				ad_user_data: "denied",
 				ad_personalization: "denied",
+				wait_for_update: 500,
 			});
+
 			w.gtag("js", new Date());
 			w.gtag("config", gaId);
+
+			// Use string concatenation so bundlers never corrupt the URL
 			const s = document.createElement("script");
 			s.async = true;
-			s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`;
+			s.src = "https://www.googletagmanager.com" + "/gtag/js?id=" + encodeURIComponent(gaId);
 			document.head.appendChild(s);
 		};
 
+		const grantAnalytics = () => {
+			if (isDev || !gaId) return;
+			w["ga-disable-" + gaId] = false;
+			if (!w.__gaLoaded) {
+				initAnalytics(true);
+			} else if (typeof w.gtag === "function") {
+				w.gtag("consent", "update", {
+					analytics_storage: "granted",
+				});
+			}
+		};
+
 		const stopAnalytics = () => {
-			if (gaId) w[`ga-disable-${gaId}`] = true;
+			if (gaId) w["ga-disable-" + gaId] = true;
+			if (typeof w.gtag === "function") {
+				w.gtag("consent", "update", {
+					analytics_storage: "denied",
+				});
+			}
+
 			// Remove Google Analytics cookies set earlier (own domain and parent domain).
 			const host = location.hostname.split(".");
-			const domains = [location.hostname, host.length > 2 ? `.${host.slice(-2).join(".")}` : `.${location.hostname}`];
+			const domains = [
+				location.hostname,
+				host.length > 2 ? "." + host.slice(-2).join(".") : "." + location.hostname,
+			];
 			document.cookie.split(";").forEach((c) => {
 				const name = c.split("=")[0].trim();
 				if (name === "_ga" || name.startsWith("_ga_") || name === "_gid") {
 					domains.forEach((d) => {
-						document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; domain=${d}`;
+						document.cookie = name + "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; domain=" + d;
 					});
-					document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/`;
+					document.cookie = name + "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/";
 				}
 			});
 		};
@@ -82,14 +120,22 @@ const isDev = import.meta.env.DEV;
 		};
 
 		const choice = read();
-		if (choice === "granted") loadAnalytics();
-		else if (choice === null) show();
+		if (choice === "granted") {
+			initAnalytics(true);
+		} else if (choice === "denied") {
+			stopAnalytics();
+		} else {
+			// Load cookieless Consent Mode pings while banner is undecided
+			initAnalytics(false);
+			show();
+		}
 
 		root.querySelector("[data-consent-accept]")?.addEventListener("click", () => {
 			write("granted");
-			loadAnalytics();
+			grantAnalytics();
 			hide();
 		});
+
 		root.querySelector("[data-consent-decline]")?.addEventListener("click", () => {
 			write("denied");
 			stopAnalytics();
@@ -105,8 +151,7 @@ const isDev = import.meta.env.DEV;
 		});
 	}
 
-	// Conversion events (CTAs, forms, contact and marketplace links). They check
-	// consent on every event, so "Decline" stops them immediately.
+	// Conversion events (CTAs, forms, contact and marketplace links).
 	initTracking();
 </script>
 
