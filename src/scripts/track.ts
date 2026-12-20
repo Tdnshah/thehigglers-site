@@ -3,9 +3,9 @@
  * "Analytics contract"; full taxonomy in docs/gtm/ANALYTICS.md).
  *
  * - One delegated listener per event type, registered once.
- * - Events are sent only when the visitor has granted consent and gtag has been
- *   loaded by the cookie banner. Nothing is sent on page view and nothing is
- *   queued or replayed if consent is given later.
+ * - Events run under Google Consent Mode v2 whenever consent is not "denied"
+ *   (cookieless pings while undecided; full cookies once accepted). "Decline"
+ *   stops all events immediately.
  * - One event per real action: each click maps to exactly one event, and
  *   repeats of the same action within a short window are dropped.
  * - On the dev server events are logged to the console instead (GA is never
@@ -46,9 +46,18 @@ function send(name: string, params: Params = {}, dedupeKey?: string, dedupeMs = 
 	for (const [k, v] of Object.entries(params)) {
 		if (v !== undefined && v !== null && v !== "") clean[k] = typeof v === "string" ? v.slice(0, 100) : v;
 	}
-	const granted = readConsent() === "granted";
-	if (DEV) console.info(`[analytics] ${name}`, clean, granted ? "(consent granted)" : "(no consent: not sent)");
-	if (!granted) return;
+	const choice = readConsent();
+	const allowed = choice !== "denied";
+	if (DEV) {
+		const status =
+			choice === "granted"
+				? "(consent granted)"
+				: choice === null
+					? "(cookieless ping)"
+					: "(declined: not sent)";
+		console.info(`[analytics] ${name}`, clean, status);
+	}
+	if (!allowed) return;
 	if (dedupeKey && !firstWithin(dedupeKey, dedupeMs)) return;
 	const gtag = (window as unknown as { gtag?: Gtag }).gtag;
 	if (typeof gtag === "function") gtag("event", name, clean);

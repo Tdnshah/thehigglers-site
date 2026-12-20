@@ -1,7 +1,8 @@
 /**
  * Browser-side consent store shared by the cookie banner and the event tracker.
- * The visitor's choice lives in localStorage for 12 months. Nothing analytics
- * related may run unless readConsent() returns "granted".
+ * The visitor's choice lives in localStorage for 12 months. When undecided (null),
+ * Google Consent Mode v2 runs in cookieless mode; when "denied", all analytics
+ * are disabled.
  */
 export const CONSENT_KEY = "thg-consent";
 const MAX_AGE_MS = 365 * 24 * 60 * 60 * 1000;
